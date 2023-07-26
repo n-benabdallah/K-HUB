@@ -18,18 +18,26 @@ namespace Hkn.Domain.Notes
 
         public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
 
+        [Required]
         public required AccessLevelEnum AccessLevel { get; set; }
 
+        [Required]
         public required Guid Related { get; set; }
 
+        [Required]
+        [MinLength(2)]
+        [MaxLength(20)]
         public required string Category { get; set; }
 
+        [Required]
         public required string Text { get; set; }
 
+        [Required]
         public required Guid CreatedById { get; set; }
 
         public UserEntity? CreatedBy { get; set; }
 
+        [Required]
         public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     }
 }
