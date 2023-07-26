@@ -17,6 +17,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Persistence.SqlServer",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes", "Hkn.Module.Notes\Hkn.Module.Notes.csproj", "{1709E28F-1B12-40C2-A279-CDA238C02496}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Core.Authorization", "Hkn.Core.Authorization\Hkn.Core.Authorization.csproj", "{0C195874-A5F2-4E47-8EAC-334B3BE48344}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Core.Exceptions", "Hkn.Core.Exceptions\Hkn.Core.Exceptions.csproj", "{D84416FF-151D-4ED3-A871-FF1C03AE5B94}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +43,14 @@ Global
 		{1709E28F-1B12-40C2-A279-CDA238C02496}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1709E28F-1B12-40C2-A279-CDA238C02496}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1709E28F-1B12-40C2-A279-CDA238C02496}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C195874-A5F2-4E47-8EAC-334B3BE48344}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C195874-A5F2-4E47-8EAC-334B3BE48344}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C195874-A5F2-4E47-8EAC-334B3BE48344}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C195874-A5F2-4E47-8EAC-334B3BE48344}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D84416FF-151D-4ED3-A871-FF1C03AE5B94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D84416FF-151D-4ED3-A871-FF1C03AE5B94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D84416FF-151D-4ED3-A871-FF1C03AE5B94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D84416FF-151D-4ED3-A871-FF1C03AE5B94}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -48,6 +60,8 @@ Global
 		{2A00337A-CDBF-4E13-BA3D-4DA593C025B4} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{685E9F1B-0F27-421C-9C86-C5993330F029} = {472C7B60-7032-4187-8741-AE7EDF711A95}
 		{1709E28F-1B12-40C2-A279-CDA238C02496} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{0C195874-A5F2-4E47-8EAC-334B3BE48344} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{D84416FF-151D-4ED3-A871-FF1C03AE5B94} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

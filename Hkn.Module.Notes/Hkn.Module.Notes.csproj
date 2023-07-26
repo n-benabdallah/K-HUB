@@ -7,10 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
     <PackageReference Include="FluentValidation" Version="11.6.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="7.0.9" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
+    <ProjectReference Include="..\Hkn.Core.Exceptions\Hkn.Core.Exceptions.csproj" />
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
