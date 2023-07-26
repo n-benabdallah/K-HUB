@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.Module.Note.Models
+namespace Hkn.Module.Notes.Models
 {
     public class User
     {
@@ -16,6 +16,6 @@ namespace Hkn.Module.Note.Models
 
         public required string Nom { get; set; }
 
-        public IEnumerable<Note> Notes { get; set; }
+        public IEnumerable<Note>? Notes { get; set; }
     }
 }

@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.Module.Note.Enums
+namespace Hkn.Module.Notes.Enums
 {
-    public enum StatusEnum
+    public enum SeverityEnum
     {
-        Published,
-        Draft,
-        Deleted
+        Critical,
+        Important,
+        Warning,
+        Information
     }
 }

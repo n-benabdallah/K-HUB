@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.Module.Note.Enums
+namespace Hkn.Module.Notes.Enums
 {
     public enum AccessLevelEnum
     {
