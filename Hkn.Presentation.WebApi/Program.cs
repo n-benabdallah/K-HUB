@@ -19,6 +19,7 @@ builder.Services.AddHokenAuthentication();
 builder.Services.AddHokenAuthorization();
 
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
