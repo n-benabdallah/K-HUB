@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.1.1" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.9" />
     <PackageReference Include="Serilog.AspNetCore" Version="7.0.0" />
     <PackageReference Include="Serilog.Enrichers.ClientInfo" Version="2.0.0" />
@@ -20,7 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
     <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
+    <ProjectReference Include="..\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
     <ProjectReference Include="..\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
   </ItemGroup>
 

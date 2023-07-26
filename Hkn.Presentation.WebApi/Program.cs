@@ -1,3 +1,4 @@
+using Hkn.Application.Mediators;
 using Hkn.Persistence.SqlServer.Extensions;
 using Hkn.Presentation.WebApi.Extensions;
 using Serilog;
@@ -12,11 +13,14 @@ builder.Host.UseSerilog(configureLogger: (context, configuration) =>
 });
 
 builder.Services.AddHokenDbContext(
-    builder.Configuration.GetConnectionString("Database Connection"), 
+    builder.Configuration.GetConnectionString("Database Connection")!, 
     builder.Environment.IsDevelopment());
 
 builder.Services.AddHokenAuthentication();
 builder.Services.AddHokenAuthorization();
+
+builder.Services.AddHokenServices();
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreeNoteCommand>());
 
 builder.Services.AddControllers();
 builder.Services.AddSignalR();

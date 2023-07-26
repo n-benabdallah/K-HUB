@@ -12,7 +12,7 @@ namespace Hkn.Application.Mediators
 {
     public class CreeNoteCommand : IRequest<Note>
     {
-        public ClaimsPrincipal Principal { get; set; }
+        public required ClaimsPrincipal Principal { get; set; }
 
         public required Note Note { get; set; }
 
