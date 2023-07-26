@@ -1,6 +1,7 @@
 using Hkn.Application.Mediators;
 using Hkn.Persistence.SqlServer.Extensions;
 using Hkn.Presentation.WebApi.Extensions;
+using Hkn.Presentation.WebApi.Hubs;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +42,7 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+app.MapHub<NoteHub>("/notHub");
 app.MapControllers();
 
 app.Run();

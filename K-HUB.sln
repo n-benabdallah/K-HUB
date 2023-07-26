@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Core.Exceptions", "Hkn.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Presentation.WebApi", "Hkn.Presentation.WebApi\Hkn.Presentation.WebApi.csproj", "{57845124-AC4E-4FA2-94EF-864E7212C015}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Presentation.WebApi.Authorizations", "Hkn.Presentation.WebApi.Authorizations\Hkn.Presentation.WebApi.Authorizations.csproj", "{D010B1C1-5BEF-4DEC-A7D8-BF9481384956}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,10 @@ Global
 		{57845124-AC4E-4FA2-94EF-864E7212C015}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{57845124-AC4E-4FA2-94EF-864E7212C015}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{57845124-AC4E-4FA2-94EF-864E7212C015}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D010B1C1-5BEF-4DEC-A7D8-BF9481384956}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D010B1C1-5BEF-4DEC-A7D8-BF9481384956}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D010B1C1-5BEF-4DEC-A7D8-BF9481384956}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D010B1C1-5BEF-4DEC-A7D8-BF9481384956}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -69,6 +75,7 @@ Global
 		{0C195874-A5F2-4E47-8EAC-334B3BE48344} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{D84416FF-151D-4ED3-A871-FF1C03AE5B94} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{57845124-AC4E-4FA2-94EF-864E7212C015} = {3960877F-A20A-4B63-BC25-8255142BEA41}
+		{D010B1C1-5BEF-4DEC-A7D8-BF9481384956} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
