@@ -10,6 +10,8 @@ namespace Hkn.Presentation.WebApi.Extensions
         public static IServiceCollection AddHokenValidators(this IServiceCollection services)
         {
             services.AddScoped<IValidator<Note>, NoteValidator>();
+            services.AddScoped<IValidator<Projet>, ProjetValidator>();
+            services.AddScoped<IValidator<User>, UserValidator>();
 
             return services;
         }

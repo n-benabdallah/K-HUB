@@ -8,13 +8,15 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.Application.Mediators
+namespace Hkn.Application.Mediators.Notes
 {
-    public class ObtenirNotesQuery : IRequest<IEnumerable<Note>>
+    public class ObtenirNoteQuery : IRequest<Note>
     {
         public required ClaimsPrincipal Principal { get; set; }
 
-        private class Handler : IRequestHandler<ObtenirNotesQuery, IEnumerable<Note>>
+        public required Guid NoteId { get; set; }
+
+        private class Handler : IRequestHandler<ObtenirNoteQuery, Note>
         {
             private readonly INotesServices _notesServices;
 
@@ -23,10 +25,10 @@ namespace Hkn.Application.Mediators
                 _notesServices = notesServices;
             }
 
-            public async Task<IEnumerable<Note>> Handle(ObtenirNotesQuery request, CancellationToken cancellationToken)
+            public async Task<Note> Handle(ObtenirNoteQuery request, CancellationToken cancellationToken)
             {
-                IEnumerable<Note> note = await _notesServices
-                    .GetNotesAsync(request.Principal, cancellationToken);
+                Note note = await _notesServices
+                    .GetNoteAsync(request.Principal, request.NoteId, cancellationToken);
 
                 return note;
             }

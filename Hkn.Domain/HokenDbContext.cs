@@ -1,4 +1,5 @@
 ﻿using Hkn.Domain.Notes;
+using Hkn.Domain.Projet;
 using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -12,6 +13,8 @@ namespace Hkn.Domain
     public class HokenDbContext : DbContext
     {
         public DbSet<NoteEntity> Notes { get; set; }
+
+        public DbSet<ProjetEntity> Projets { get; set; }
 
         public DbSet<UserEntity> Users { get; set; }
 

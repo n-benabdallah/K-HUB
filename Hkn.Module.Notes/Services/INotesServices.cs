@@ -10,10 +10,11 @@ namespace Hkn.Module.Notes.Services
 {
     public interface INotesServices
     {
-        Task<IEnumerable<Note>> GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken);
-        Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken);
-        Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken);
-        Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken);
-        Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken);
+        Task<IEnumerable<Note>> GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default);
+        Task<IEnumerable<Note>> GetNotesByRelatedAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default);
+        Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default);
+        Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default);
+        Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default);
+        Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default);
     }
 }

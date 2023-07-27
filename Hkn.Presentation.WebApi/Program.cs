@@ -1,4 +1,4 @@
-using Hkn.Application.Mediators;
+using Hkn.Application.Mediators.Notes;
 using Hkn.Domain;
 using Hkn.Persistence.SqlServer.Extensions;
 using Hkn.Presentation.WebApi.Data;

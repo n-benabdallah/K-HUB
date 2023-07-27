@@ -1,4 +1,5 @@
 ﻿using Hkn.Core.Authorization;
+using Hkn.Presentation.WebApi.AuthHandlers;
 
 namespace Hkn.Presentation.WebApi.Extensions
 {
@@ -8,6 +9,9 @@ namespace Hkn.Presentation.WebApi.Extensions
         {
             // TODO : Ajouter le/les schemas d'authentification
             //services.AddAuthentication();
+
+            services.AddAuthentication(DemoAuthDefaults.AuthenticationScheme)
+                .AddHokenDemoAuth(DemoAuthDefaults.AuthenticationScheme);
 
             return services;
         }

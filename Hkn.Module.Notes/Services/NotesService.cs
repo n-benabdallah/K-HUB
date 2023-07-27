@@ -40,7 +40,7 @@ namespace Hkn.Module.Notes.Services
             _mapper = mapper;
         }
 
-        public async Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken)
+        public async Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
         {
             _validator.ValidateAndThrow(note);
 
@@ -57,7 +57,7 @@ namespace Hkn.Module.Notes.Services
             return _mapper.Map<Note>(entity);
         }
 
-        public async Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken)
+        public async Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
         {
             NoteEntity? entity = await _context.Notes
                 .AsNoTracking()
@@ -79,7 +79,7 @@ namespace Hkn.Module.Notes.Services
             return _mapper.Map<Note>(entity);
         }
 
-        public async Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken)
+        public async Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
         {
             NoteEntity? entity = await _context.Notes
                 .AsNoTracking()
@@ -98,7 +98,7 @@ namespace Hkn.Module.Notes.Services
             return note;
         }
 
-        public async Task<IEnumerable<Note>> GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Note>> GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
         {
             IEnumerable<NoteEntity> entities = await _context.Notes
                 .AsNoTracking()
@@ -117,7 +117,27 @@ namespace Hkn.Module.Notes.Services
             return authorizedNotes;
         }
 
-        public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+        {
+            IEnumerable<NoteEntity> entities = await _context.Notes
+                .Where(x => x.Related == id)
+                .AsNoTracking()
+                .ToListAsync(cancellationToken);
+
+            List<Note> authorizedNotes = new();
+
+            foreach (Note note in _mapper.Map<List<Note>>(entities))
+            {
+                var authorizeResult = await _authorizationService
+                    .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
+
+                if (authorizeResult.Succeeded) authorizedNotes.Add(note);
+            }
+
+            return authorizedNotes;
+        }
+
+        public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
         {
             NoteEntity? entity = await _context.Notes
                 .Where(x => x.Id == note.Id)

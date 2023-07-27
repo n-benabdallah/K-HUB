@@ -17,10 +17,12 @@ namespace Hkn.Presentation.WebApi.Extensions
                     if (exceptionHandlerFeature?.Error is NotFoundResourceException notFoundResourceException)
                     {
                         context.Response.StatusCode = (int)HttpStatusCode.NotFound;
+                        await context.Response.WriteAsync(string.Empty);
                     }
                     if (exceptionHandlerFeature?.Error is UnauthorizedAccessResourceException unauthorizedAccessResourceException)
                     {
                         context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                        await context.Response.WriteAsync(string.Empty);
                     }
                     if (exceptionHandlerFeature?.Error is ValidationException validationException)
                     {

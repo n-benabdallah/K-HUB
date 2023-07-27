@@ -68,6 +68,25 @@ namespace Hkn.Domain.Migrations
                     b.ToTable("Notes");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Projet.ProjetEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Projets");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Users.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
