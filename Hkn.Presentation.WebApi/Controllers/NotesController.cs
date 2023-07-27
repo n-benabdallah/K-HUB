@@ -1,4 +1,9 @@
-﻿using Hkn.Presentation.WebApi.Authorizations;
+﻿using AutoMapper;
+using Hkn.Application.Mediators;
+using Hkn.Module.Notes.Models;
+using Hkn.Presentation.DTOs;
+using Hkn.Presentation.WebApi.Authorizations;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,19 +14,27 @@ namespace Hkn.Presentation.WebApi.Controllers
     [ApiController]
     public class NotesController : ControllerBase
     {
-        private readonly ILogger<NotesController> _logger;
+        private readonly IMapper _mapper;
+        private readonly IMediator _mediator;
 
-        public NotesController(ILogger<NotesController> logger)
+        public NotesController(
+            IMapper mapper,
+            IMediator mediator)
         {
-            _logger = logger;
+            _mapper = mapper;
+            _mediator = mediator;
         }
 
         [Authorize(NoteEndpointPolicies.GetAll)]
+        [HttpGet]
         public async Task<IActionResult> GetAsync()
         {
-            throw new NotImplementedException();
+            IEnumerable<Note> notes = await _mediator.Send(new ObtenirNotesQuery
+            {
+                Principal = User
+            });
 
-            return Ok();
+            return Ok(_mapper.Map<List<NoteDTO>>(notes));
         }
     }
 }

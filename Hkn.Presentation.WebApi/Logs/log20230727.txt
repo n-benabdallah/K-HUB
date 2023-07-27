@@ -1,0 +1,1048 @@
+[09:35:23 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:35:24 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:35:24 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:35:24 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:35:24 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:35:24 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:24 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:24 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:24 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:35:24 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:35:24 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:35:24 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP1" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP1" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP2" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP2" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP1" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP2" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:25 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:35:25 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP2" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP1" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP1" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:25 DBG] Connection id "0HMSEEG5BBLP2" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:28 DBG] Connection id "0HMSEEG5BBLP3" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:28 DBG] Connection id "0HMSEEG5BBLP3" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:35:28 DBG] Connection 0HMSEEG5BBLP3 established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/swagger - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:35:29 DBG] No candidates found for the request path '/swagger' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:29 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:29 INF] Request finished HTTP/2 GET https://localhost:5001/swagger - - - 301 0 - 238.9409ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:29 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:29 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/swagger-ui.css - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/swagger-ui-standalone-preset.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/swagger-ui-bundle.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 DBG] No candidates found for the request path '/swagger/swagger-ui-standalone-preset.js' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:29 DBG] No candidates found for the request path '/swagger/swagger-ui.css' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:29 DBG] No candidates found for the request path '/swagger/swagger-ui-bundle.js' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:29 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:29 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:29 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:29 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:35:29 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 520.6505ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 80.6481ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A' <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:35:29 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/swagger-ui.css - - - 200 144929 text/css 111.3828ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:29 INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A' <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:35:29 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/swagger-ui-standalone-preset.js - - - 200 312163 text/javascript 115.3008ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A' <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:35:30 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/swagger-ui-bundle.js - - - 200 1061536 text/javascript 156.7179ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 207.9762ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:30 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:30 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/favicon-32x32.png - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 DBG] No candidates found for the request path '/swagger/favicon-32x32.png' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:35:30 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:35:30 INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A' <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:35:30 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/favicon-32x32.png - - - 200 628 image/png 5.0909ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:30 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware>
+Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Ambiguous HTTP method for action - Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi). Actions require an explicit HttpMethod binding for Swagger/OpenAPI 3.0
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperations(IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePaths(IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerDocumentWithoutFilters(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerAsync(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+[09:35:30 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 500 - text/plain;+charset=utf-8 202.4302ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:35:33 DBG] Connection id "0HMSEEG5BBLP3" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:33 DBG] The connection queue processing loop for 0HMSEEG5BBLP3 completed. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:35:33 DBG] Connection id "0HMSEEG5BBLP3" is closed. The last processed stream ID was 17. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:35:33 DBG] Connection id "0HMSEEG5BBLP3" sending FIN because: "The client closed the connection." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:35:33 DBG] Connection id "0HMSEEG5BBLP3" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:12 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:38:12 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:38:12 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:38:12 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:38:12 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:38:12 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:12 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:12 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:12 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:38:12 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:38:12 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:38:12 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:38:13 DBG] Connection id "0HMSEEHNDP983" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP983" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP984" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP984" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP983" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:13 DBG] Connection id "0HMSEEHNDP984" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:13 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:38:13 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:38:13 DBG] Connection id "0HMSEEHNDP983" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP984" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP984" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:13 DBG] Connection id "0HMSEEHNDP983" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:13 DBG] Connection id "0HMSEEHNDP985" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection id "0HMSEEHNDP985" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:13 DBG] Connection 0HMSEEHNDP985 established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:38:13 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:13 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:38:13 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:38:13 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:38:14 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:38:14 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:38:14 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 434.0991ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 19.9188ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 105.0467ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:14 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:38:14 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:38:14 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 152.0332ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:17 DBG] Connection id "0HMSEEHNDP985" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:17 DBG] The connection queue processing loop for 0HMSEEHNDP985 completed. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:38:17 DBG] Connection id "0HMSEEHNDP985" is closed. The last processed stream ID was 7. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:38:17 DBG] Connection id "0HMSEEHNDP985" sending FIN because: "The client closed the connection." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:38:17 DBG] Connection id "0HMSEEHNDP985" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:18 DBG] Connection id "0HMSEEHNDP986" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:18 DBG] Connection id "0HMSEEHNDP986" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:38:18 DBG] Connection 0HMSEEHNDP986 established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:38:18 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:38:18 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:38:18 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:38:18 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:38:18 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:38:18 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:38:18 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:38:18 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:18 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:20 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:38:22 ERR] An error occurred using the connection to database '' on server ''. <s:Microsoft.EntityFrameworkCore.Database.Connection>
+[09:38:22 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+   at Microsoft.Data.SqlClient.SqlConnection.PermissionDemand()
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.PermissionDemand(DbConnection outerConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.InternalOpenAsync(CancellationToken cancellationToken)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync() <s:Microsoft.EntityFrameworkCore.Query>
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+   at Microsoft.Data.SqlClient.SqlConnection.PermissionDemand()
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.PermissionDemand(DbConnection outerConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.InternalOpenAsync(CancellationToken cancellationToken)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+[09:38:22 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 4015.0608ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:38:22 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:38:22 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+   at Microsoft.Data.SqlClient.SqlConnection.PermissionDemand()
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.PermissionDemand(DbConnection outerConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.InternalOpenAsync(CancellationToken cancellationToken)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+[09:38:22 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 4198.5694ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:52 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:41:52 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:41:52 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:41:52 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:41:52 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:41:52 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:52 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:52 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:52 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:41:52 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:41:52 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:41:52 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8R" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8S" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8S" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8R" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8S" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8R" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:41:53 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8S" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8R" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8S" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8R" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8T" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection id "0HMSEEJP1RM8T" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:53 DBG] Connection 0HMSEEJP1RM8T established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:41:53 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:53 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:41:53 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:41:53 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:41:53 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:41:53 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:41:53 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 218.9616ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:53 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:53 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:54 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 14.4219ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:54 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 64.9876ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:54 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:54 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:41:54 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:41:54 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 61.7693ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8T" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:57 DBG] The connection queue processing loop for 0HMSEEJP1RM8T completed. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8T" is closed. The last processed stream ID was 7. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8T" sending FIN because: "The client closed the connection." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8T" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8U" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:57 DBG] Connection id "0HMSEEJP1RM8U" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:41:57 DBG] Connection 0HMSEEJP1RM8U established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:41:57 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:41:57 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:41:57 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:41:57 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:41:57 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:41:57 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:41:57 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:41:57 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:57 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:41:58 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:42:23 ERR] An error occurred using the connection to database 'H_Hub' on server 'localhost'. <s:Microsoft.EntityFrameworkCore.Database.Connection>
+[09:42:23 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (2): The system cannot find the file specified.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:2,State:0,Class:20 <s:Microsoft.EntityFrameworkCore.Query>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (2): The system cannot find the file specified.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:2,State:0,Class:20
+[09:42:24 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 26493.491ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:42:24 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:42:24 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (2): The system cannot find the file specified.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, Boolean ignoreSniOpenTimeout, Int64 timerExpire, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:2,State:0,Class:20
+[09:42:24 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 26670.9839ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:18 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:45:18 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:45:18 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:45:18 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:45:18 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:45:18 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:18 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:18 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:18 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:45:18 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:45:18 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:45:18 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:45:19 DBG] Connection id "0HMSEELMFJF31" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF31" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF32" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF32" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF31" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:19 DBG] Connection id "0HMSEELMFJF32" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:19 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:45:19 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:45:19 DBG] Connection id "0HMSEELMFJF32" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF31" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF31" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:19 DBG] Connection id "0HMSEELMFJF32" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:19 DBG] Connection id "0HMSEELMFJF33" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection id "0HMSEELMFJF33" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:19 DBG] Connection 0HMSEELMFJF33 established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:45:19 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:19 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:45:19 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:19 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:20 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:45:20 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:45:20 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 271.2210ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 28.6119ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 73.1793ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:20 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:20 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:20 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 60.4372ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:23 DBG] Connection id "0HMSEELMFJF33" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:23 DBG] The connection queue processing loop for 0HMSEELMFJF33 completed. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:45:23 DBG] Connection id "0HMSEELMFJF33" is closed. The last processed stream ID was 7. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:45:23 DBG] Connection id "0HMSEELMFJF33" sending FIN because: "The client closed the connection." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:23 DBG] Connection id "0HMSEELMFJF33" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:23 DBG] Connection id "0HMSEELMFJF34" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:23 DBG] Connection id "0HMSEELMFJF34" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:23 DBG] Connection 0HMSEELMFJF34 established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:45:23 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:23 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:23 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:23 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:23 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:45:23 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:45:23 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:45:23 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:23 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:24 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:45:25 ERR] An error occurred using the connection to database 'H_Hub' on server 'HKN-PDR\SQLEXPRESS'. <s:Microsoft.EntityFrameworkCore.Database.Connection>
+[09:45:25 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:c90d48cc-9204-448f-9f33-fa25819d6a67
+Error Number:-2146893019,State:0,Class:20 <s:Microsoft.EntityFrameworkCore.Query>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:c90d48cc-9204-448f-9f33-fa25819d6a67
+Error Number:-2146893019,State:0,Class:20
+[09:45:26 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 2678.9297ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:26 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:45:26 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+ClientConnectionId:c90d48cc-9204-448f-9f33-fa25819d6a67
+Error Number:-2146893019,State:0,Class:20
+[09:45:26 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 3115.1421ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:55 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:45:55 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:45:55 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:45:55 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:45:55 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:45:55 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:55 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:55 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:55 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:45:55 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:45:55 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:45:55 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:45:55 DBG] Connection id "0HMSEEM1B6949" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6948" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6948" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6949" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6948" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:55 DBG] Connection id "0HMSEEM1B6949" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:55 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:45:55 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:45:55 DBG] Connection id "0HMSEEM1B6948" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6949" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:55 DBG] Connection id "0HMSEEM1B6948" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:55 DBG] Connection id "0HMSEEM1B6949" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:45:56 DBG] Connection id "0HMSEEM1B694A" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:56 DBG] Connection id "0HMSEEM1B694A" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:45:56 DBG] Connection 0HMSEEM1B694A established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:45:56 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:45:56 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:56 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:56 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:45:56 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:45:56 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 231.4631ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 9.1989ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 54.3189ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:56 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:56 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:56 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 62.5461ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:59 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:45:59 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:59 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:45:59 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:45:59 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:45:59 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:45:59 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:45:59 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:45:59 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:46:00 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:46:01 ERR] An error occurred using the connection to database 'H_Hub' on server 'HKN-PDR\SQLEXPRESS'. <s:Microsoft.EntityFrameworkCore.Database.Connection>
+[09:46:01 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:b942ae7f-5337-4e64-8103-72518df3024a
+Error Number:-2146893019,State:0,Class:20 <s:Microsoft.EntityFrameworkCore.Query>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:b942ae7f-5337-4e64-8103-72518df3024a
+Error Number:-2146893019,State:0,Class:20
+[09:46:02 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 3411.7237ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:46:02 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:46:03 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
+ ---> System.ComponentModel.Win32Exception (0x80090325): The certificate chain was issued by an authority that is not trusted.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.ThrowExceptionAndWarning(Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.SNIWritePacket(PacketHandle packet, UInt32& sniError, Boolean canAccumulate, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WriteSni(Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParserStateObject.WritePacket(Byte flushMode, Boolean canAccumulate)
+   at Microsoft.Data.SqlClient.TdsParser.TdsLogin(SqlLogin rec, FeatureExtension requestedFeatures, SessionData recoverySessionData, FederatedAuthenticationFeatureExtensionData fedAuthFeatureExtensionData, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.Login(ServerInfo server, TimeoutTimer timeout, String newPassword, SecureString newSecurePassword, SqlConnectionEncryptOption encrypt)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+ClientConnectionId:b942ae7f-5337-4e64-8103-72518df3024a
+Error Number:-2146893019,State:0,Class:20
+[09:46:03 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 3853.2947ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:10 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:47:10 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:47:10 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:47:10 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:47:10 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:47:10 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:10 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:10 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:10 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:47:10 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:47:10 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:47:10 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES8" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES9" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES9" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES8" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES9" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES8" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:47:10 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:47:10 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:47:10 DBG] Connection id "0HMSEEMNIHES8" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES9" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES8" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:47:10 DBG] Connection id "0HMSEEMNIHES9" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:47:10 DBG] Connection id "0HMSEEMNIHESA" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection id "0HMSEEMNIHESA" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:47:10 DBG] Connection 0HMSEEMNIHESA established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:47:10 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:10 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:47:10 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:47:10 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:47:10 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:47:11 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:47:11 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 220.7590ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 17.2875ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 59.4163ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:11 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:47:11 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:47:11 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 55.4932ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:13 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:47:13 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:47:13 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:47:13 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:47:13 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:47:13 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:47:13 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:47:13 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:13 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:14 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:47:15 ERR] Failed executing DbCommand (212ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [n].[Id], [n].[AccessLevel], [n].[Category], [n].[CreatedAt], [n].[CreatedById], [n].[Related], [n].[Severity], [n].[Statut], [n].[Text]
+FROM [Notes] AS [n] <s:Microsoft.EntityFrameworkCore.Database.Command>
+[09:47:15 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:278deea8-6c32-4c6a-b07d-47c21cdabc88
+Error Number:208,State:1,Class:16 <s:Microsoft.EntityFrameworkCore.Query>
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:278deea8-6c32-4c6a-b07d-47c21cdabc88
+Error Number:208,State:1,Class:16
+[09:47:15 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 2052.1146ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:47:16 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:47:16 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+ClientConnectionId:278deea8-6c32-4c6a-b07d-47c21cdabc88
+Error Number:208,State:1,Class:16
+[09:47:16 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 2290.5793ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:09 INF] Applying migrations (Hoken WebApi)... <s:Program>
+[09:57:10 INF] Migrating database associated with context HokenDbContext <s:Hkn.Domain.HokenDbContext>
+[09:57:10 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[09:57:11 INF] Migrated database associated with context HokenDbContext <s:Hkn.Domain.HokenDbContext>
+[09:57:11 DBG] Registered SignalR Protocol: json, implemented by Microsoft.AspNetCore.SignalR.Protocol.JsonHubProtocol. <s:Microsoft.AspNetCore.SignalR.Internal.DefaultHubProtocolResolver>
+[09:57:11 DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"] <s:Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderFactory>
+[09:57:11 DBG] Hosting starting <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:57:11 INF] Now listening on: https://localhost:5001 <s:Microsoft.Hosting.Lifetime>
+[09:57:11 INF] Now listening on: http://localhost:5000 <s:Microsoft.Hosting.Lifetime>
+[09:57:11 DBG] Loaded hosting startup assembly Hkn.Presentation.WebApi <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:11 DBG] Loaded hosting startup assembly Microsoft.AspNetCore.Watch.BrowserRefresh <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:11 DBG] Loaded hosting startup assembly Microsoft.WebTools.BrowserLink.Net <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:11 INF] Application started. Press Ctrl+C to shut down. <s:Microsoft.Hosting.Lifetime>
+[09:57:11 INF] Hosting environment: Development <s:Microsoft.Hosting.Lifetime>
+[09:57:11 INF] Content root path: C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi <s:Microsoft.Hosting.Lifetime>
+[09:57:11 DBG] Hosting started <s:Microsoft.Extensions.Hosting.Internal.Host>
+[09:57:12 DBG] Connection id "0HMSEESAURNGF" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGF" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:12 DBG] Connection id "0HMSEESAURNGE" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:12 DBG] Connection id "0HMSEESAURNGE" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGF" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGE" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:57:12 DBG] Failed to authenticate HTTPS connection. <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+System.IO.IOException:  Received an unexpected EOF or 0 bytes from the transport stream.
+   at System.Net.Security.SslStream.ReceiveBlobAsync[TIOAdapter](CancellationToken cancellationToken)
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware.OnConnectionAsync(ConnectionContext context)
+[09:57:12 DBG] Connection id "0HMSEESAURNGF" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGE" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGF" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:12 DBG] Connection id "0HMSEESAURNGE" sending FIN because: "The Socket transport's send loop completed gracefully." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:12 DBG] Connection id "0HMSEESAURNGG" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection id "0HMSEESAURNGG" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:12 DBG] Connection 0HMSEESAURNGG established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:57:13 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/index.html - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 DBG] Wildcard detected, all requests with hosts will be allowed. <s:Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware>
+[09:57:13 DBG] No candidates found for the request path '/swagger/index.html' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:57:13 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:57:13 DBG] Response markup is scheduled to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:57:13 DBG] Response markup was updated to include browser refresh script injection. <s:Microsoft.AspNetCore.Watch.BrowserRefresh.BrowserRefreshMiddleware>
+[09:57:13 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/index.html - - - 200 - text/html;charset=utf-8 240.7432ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 INF] Request starting HTTP/2 GET https://localhost:5001/_vs/browserLink - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 INF] Request starting HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 INF] Request finished HTTP/2 GET https://localhost:5001/_framework/aspnetcore-browser-refresh.js - - - 200 12378 application/javascript;+charset=utf-8 9.8161ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 INF] Request finished HTTP/2 GET https://localhost:5001/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 57.6299ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 INF] Request starting HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:13 DBG] No candidates found for the request path '/swagger/v1/swagger.json' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:57:13 DBG] Request did not match any endpoints <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:57:13 INF] Request finished HTTP/2 GET https://localhost:5001/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 58.2539ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:16 DBG] Connection id "0HMSEESAURNGG" received FIN. <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:16 DBG] The connection queue processing loop for 0HMSEESAURNGG completed. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:57:16 DBG] Connection id "0HMSEESAURNGG" is closed. The last processed stream ID was 7. <s:Microsoft.AspNetCore.Server.Kestrel.Http2>
+[09:57:16 DBG] Connection id "0HMSEESAURNGG" sending FIN because: "The client closed the connection." <s:Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets>
+[09:57:16 DBG] Connection id "0HMSEESAURNGG" stopped. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:19 DBG] Connection id "0HMSEESAURNGH" accepted. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:19 DBG] Connection id "0HMSEESAURNGH" started. <s:Microsoft.AspNetCore.Server.Kestrel.Connections>
+[09:57:19 DBG] Connection 0HMSEESAURNGH established using the following protocol: "Tls13" <s:Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware>
+[09:57:19 INF] Request starting HTTP/2 GET https://localhost:5001/api/Notes - - <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[09:57:19 DBG] 1 candidate(s) found for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:57:19 DBG] Endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' with route pattern 'api/Notes' is valid for the request path '/api/Notes' <s:Microsoft.AspNetCore.Routing.Matching.DfaMatcher>
+[09:57:19 DBG] Request matched endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware>
+[09:57:19 DBG] Static files was skipped as the request already matched an endpoint. <s:Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware>
+[09:57:19 DBG] Authorization was successful. <s:Microsoft.AspNetCore.Authorization.DefaultAuthorizationService>
+[09:57:19 INF] Executing endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:57:19 INF] Route matched with {action = "Get", controller = "Notes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAsync() on controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi). <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Execution plan of authorization filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Execution plan of resource filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Execution plan of exception filters (in the following order): ["None"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"] <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Executing controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:19 DBG] Executed controller factory for controller Hkn.Presentation.WebApi.Controllers.NotesController (Hkn.Presentation.WebApi) <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:20 ERR] Failed executing DbCommand (178ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [n].[Id], [n].[AccessLevel], [n].[Category], [n].[CreatedAt], [n].[CreatedById], [n].[Related], [n].[Severity], [n].[Statut], [n].[Text]
+FROM [Notes] AS [n] <s:Microsoft.EntityFrameworkCore.Database.Command>
+[09:57:20 ERR] An exception occurred while iterating over the results of a query for context type 'Hkn.Domain.HokenDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:fd011f8a-f2d6-4655-bc6e-849a10d7010d
+Error Number:208,State:1,Class:16 <s:Microsoft.EntityFrameworkCore.Query>
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:fd011f8a-f2d6-4655-bc6e-849a10d7010d
+Error Number:208,State:1,Class:16
+[09:57:20 INF] Executed action Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi) in 827.5446ms <s:Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker>
+[09:57:20 INF] Executed endpoint 'Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync (Hkn.Presentation.WebApi)' <s:Microsoft.AspNetCore.Routing.EndpointMiddleware>
+[09:57:20 ERR] An unhandled exception has occurred while executing the request. <s:Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware>
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Notes'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__208_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Hkn.Module.Notes.Services.NotesService.GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Module.Notes\Services\NotesService.cs:line 103
+   at Hkn.Application.Mediators.ObtenirNotesQuery.Handler.Handle(ObtenirNotesQuery request, CancellationToken cancellationToken) in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Application\Mediators\ObtenirNotesQuery.cs:line 28
+   at Hkn.Presentation.WebApi.Controllers.NotesController.GetAsync() in C:\Users\PedroDERYCKER\OneDrive - HOKEN\Documents\projects\K-HUB\Hkn.Presentation.WebApi\Controllers\NotesController.cs:line 29
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|8_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+ClientConnectionId:fd011f8a-f2d6-4655-bc6e-849a10d7010d
+Error Number:208,State:1,Class:16
+[09:57:20 INF] Request finished HTTP/2 GET https://localhost:5001/api/Notes - - - 500 0 - 1006.9283ms <s:Microsoft.AspNetCore.Hosting.Diagnostics>
+[10:00:24 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>
+[10:04:41 WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. <s:Microsoft.EntityFrameworkCore.Model.Validation>

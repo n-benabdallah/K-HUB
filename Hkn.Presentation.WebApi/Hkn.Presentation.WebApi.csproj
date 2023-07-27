@@ -7,8 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="MediatR" Version="12.1.1" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Polly" Version="7.2.4" />
     <PackageReference Include="Serilog.AspNetCore" Version="7.0.0" />
     <PackageReference Include="Serilog.Enrichers.ClientInfo" Version="2.0.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
@@ -20,6 +26,7 @@
     <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
     <ProjectReference Include="..\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
     <ProjectReference Include="..\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
+    <ProjectReference Include="..\Hkn.Presentation.DTOs\Hkn.Presentation.DTOs.csproj" />
     <ProjectReference Include="..\Hkn.Presentation.WebApi.Authorizations\Hkn.Presentation.WebApi.Authorizations.csproj" />
   </ItemGroup>
 
