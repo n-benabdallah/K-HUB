@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Domain.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20230727125546_Ajout projet")]
-    partial class Ajoutprojet
+    [Migration("20230728092320_initial migration")]
+    partial class initialmigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

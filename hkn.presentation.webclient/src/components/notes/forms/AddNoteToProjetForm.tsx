@@ -1,12 +1,11 @@
 import { useForm, SubmitHandler } from "react-hook-form";
+import { useSWRConfig } from "swr";
 import axios from 'axios';
 import { INoteDTO } from "../../../models/INoteDTO";
 import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import React from "react";
 import { AuthenticationContext } from "../../../contexts/AuthenticationContext";
-import { useQueryClient } from "react-query";
-import { Updater } from "react-query/types/core/utils";
 
 interface IProps {
   projetId: string;
@@ -17,8 +16,9 @@ interface Inputs {
 }
 
 export default function AddNoteToProjetForm(props: IProps) {
-  const queryClient = useQueryClient();
   const { email } = React.useContext(AuthenticationContext);
+  const { mutate, cache } = useSWRConfig();
+  console.log(cache);
   const {
     register,
     handleSubmit,
@@ -28,15 +28,14 @@ export default function AddNoteToProjetForm(props: IProps) {
 
   async function onSubmit(data: Inputs) {
     try {
-      const note = axios.post<INoteDTO>(`${API_URL}/api/notes`, {
+      const note = await axios.post<INoteDTO>(`${API_URL}/api/notes`, {
         text: data.text,
         category: 'Person',
         accessLevel: AccessLevelEnum.Courtier,
         related: props.projetId,
         createdById:"00000000-0000-0000-0000-000000000000"
       } as INoteDTO, { headers: { Authorization: email }});
-
-      queryClient.setQueryData([`/projets/${props.projetId}`, email], (old: any) => [...old, note])
+      mutate(`/projets/${props.projetId}/notes`)
     } catch (err) {
 
     }
@@ -51,7 +50,7 @@ export default function AddNoteToProjetForm(props: IProps) {
               <div className="flex items-center space-x-1 sm:pr-4">
                 <button type="button" className="p-2 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-600">
                   <svg className="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 20">
-                    <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M1 6v8a5 5 0 1 0 10 0V4.5a3.5 3.5 0 1 0-7 0V13a2 2 0 0 0 4 0V6" />
+                    <path stroke="currentColor" strokeLinejoin="round" strokeWidth="2" d="M1 6v8a5 5 0 1 0 10 0V4.5a3.5 3.5 0 1 0-7 0V13a2 2 0 0 0 4 0V6" />
                   </svg>
                   <span className="sr-only">Attach file</span>
                 </button>
@@ -127,7 +126,7 @@ export default function AddNoteToProjetForm(props: IProps) {
             <textarea id="editor" {...register('text', { required: true, minLength: 2 })} rows={8} className="block w-full px-0 text-sm text-gray-800 bg-white border-0 dark:bg-gray-800 focus:ring-0 dark:text-white dark:placeholder-gray-400" placeholder="&Eacute;crire une note..." required></textarea>
           </div>
         </div>
-        <button type="submit" disabled={!isValid} className="inline-flex items-center px-5 py-2.5 text-sm font-medium text-center text-white bg-blue-700 rounded-lg focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900 hover:bg-blue-800 disabled:bg-blue-900 disabled:focus:bg-blue-900 disabled:hover:bg-blue-900">
+        <button type="submit" disabled={!isValid} className="w-full px-5 py-2.5 text-sm font-medium text-center text-white bg-blue-700 rounded-lg focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900 hover:bg-blue-800 disabled:bg-blue-900 disabled:focus:bg-blue-900 disabled:hover:bg-blue-900">
           Publier
         </button>
       </form>

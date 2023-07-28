@@ -98,11 +98,22 @@ namespace Hkn.Module.Notes.Services
             return note;
         }
 
-        public async Task<IEnumerable<Note>> GetNotesAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
+        public async Task<IEnumerable<Note>> GetNotesAsync(
+            ClaimsPrincipal principal,
+            bool includeCreatedBy = false,
+            CancellationToken cancellationToken = default)
         {
-            IEnumerable<NoteEntity> entities = await _context.Notes
+            IQueryable<NoteEntity> query = _context.Notes
+                .OrderByDescending(x => x.CreatedAt);
+
+            if (includeCreatedBy)
+            {
+                query.Include(x => x.CreatedBy);
+            }
+
+            IEnumerable<NoteEntity> entities = await query
                 .AsNoTracking()
-                .ToListAsync(cancellationToken);
+                .ToListAsync();
 
             List<Note> authorizedNotes = new();
 
@@ -117,12 +128,24 @@ namespace Hkn.Module.Notes.Services
             return authorizedNotes;
         }
 
-        public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+        public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(
+            ClaimsPrincipal principal, 
+            Guid id,
+            bool includeCreatedBy = false,
+            CancellationToken cancellationToken = default)
         {
-            IEnumerable<NoteEntity> entities = await _context.Notes
+            IQueryable<NoteEntity> query = _context.Notes
                 .Where(x => x.Related == id)
+                .OrderByDescending(x => x.CreatedAt);
+
+            if (includeCreatedBy)
+            {
+                query = query.Include(x => x.CreatedBy);
+            }
+
+            IEnumerable<NoteEntity> entities = await query
                 .AsNoTracking()
-                .ToListAsync(cancellationToken);
+                .ToListAsync();
 
             List<Note> authorizedNotes = new();
 

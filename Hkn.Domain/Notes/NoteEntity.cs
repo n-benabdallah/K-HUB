@@ -3,6 +3,7 @@ using Hkn.Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -33,6 +34,7 @@ namespace Hkn.Domain.Notes
         public required string Text { get; set; }
 
         [Required]
+        [ForeignKey(nameof(CreatedBy))]
         public required Guid CreatedById { get; set; }
 
         public UserEntity? CreatedBy { get; set; }

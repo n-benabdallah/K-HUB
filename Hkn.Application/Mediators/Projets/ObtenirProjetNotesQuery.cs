@@ -32,7 +32,7 @@ namespace Hkn.Application.Mediators
             public async Task<IEnumerable<Note>> Handle(ObtenirProjetNotesQuery request, CancellationToken cancellationToken)
             {
                 IEnumerable<Note> notes = await _notesServices
-                    .GetNotesByRelatedAsync(request.Principal, request.ProjetId, cancellationToken);
+                    .GetNotesByRelatedAsync(request.Principal, request.ProjetId, true, cancellationToken);
 
                 return notes;
             }

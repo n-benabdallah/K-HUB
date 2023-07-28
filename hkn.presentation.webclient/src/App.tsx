@@ -4,8 +4,6 @@ import {
   RouterProvider,
 } from "react-router-dom";
 
-import { QueryClient, QueryClientProvider, QueryFunction } from 'react-query';
-
 import MainLayout from './components/layouts/MainLayout';
 import HomePage from './pages/page';
 import ProjetsPage from './pages/projets/page';
@@ -16,6 +14,7 @@ import AuthenticationLayout from './components/layouts/AuthenticationLayout';
 import LoginPage from './pages/authentification/login/page';
 import { AuthenticationContext } from './contexts/AuthenticationContext';
 import React from 'react';
+import { SWRConfig } from 'swr';
 
 const router = createBrowserRouter([
   {
@@ -48,25 +47,9 @@ const router = createBrowserRouter([
   }
 ]);
 
-const defaultQueryFn = async ({ queryKey }: any) => {
-  const { data } = await axios.get(
-    `${API_URL}/api${queryKey[0]}`,
-    { headers: { Authorization: queryKey[1]}}
-  )
-  return data
-}
-
 
 function App() {
   const [email, setEmail] = React.useState<string | undefined>(undefined);
-
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        queryFn: defaultQueryFn
-      }
-    }
-  });
 
   return (
     <div>
@@ -74,9 +57,16 @@ function App() {
         <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.7.0/flowbite.min.js"></script>
       </Helmet>
       <AuthenticationContext.Provider value={{email, setEmail}}>
-        <QueryClientProvider client={queryClient}>
+        <SWRConfig value={{
+          refreshInterval: 10000,
+          fetcher: async (path) => {
+            console.log("email", email)
+            const result = await axios.get(`${API_URL}/api${path}`, { headers: { Authorization: email }});
+            return result.data;
+          }
+        }}>
           <RouterProvider router={router} />
-        </QueryClientProvider>
+        </SWRConfig>
       </AuthenticationContext.Provider>
     </div>
   );

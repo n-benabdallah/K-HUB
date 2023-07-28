@@ -1,16 +1,13 @@
-import { useQuery } from "react-query";
-import { API_URL } from "../../environment"
+import useSWR from 'swr'
+
 import { IProjetDTO } from "../../models/IProjetDTO";
 import ProjetsTable from "../../components/projets/tables/ProjetsTable";
 import SimpleLoader from "../../components/loaders/SimpleLoader";
-import { useContext } from "react";
-import { AuthenticationContext } from "../../contexts/AuthenticationContext";
 
 export default function ProjetsPage() {
-    const { email } = useContext(AuthenticationContext);
-    const query = useQuery<IProjetDTO[]>({ queryKey: [`/projets`, email]});
+    const { data, error } = useSWR<IProjetDTO[]>('/projets');
 
-    if (query.isLoading) {
+    if (!data && !error) {
         return (
         <>
             <SimpleLoader />
@@ -20,7 +17,7 @@ export default function ProjetsPage() {
 
     return(
         <>
-            <ProjetsTable projets={query.data!} />
+            <ProjetsTable projets={data!} />
         </>
     )
 }

@@ -27,7 +27,12 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi.Aut
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.presentation.webclient", "Hkn.Presentation.WebClient\hkn.presentation.webclient.esproj", "{345EEADE-869A-4758-A54D-18D183A32C8D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Presentation.DTOs", "Hkn.Presentation.DTOs\Hkn.Presentation.DTOs.csproj", "{9792289E-E4B2-4FA0-BAC3-D46DB5FA4942}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.DTOs", "Hkn.Presentation.DTOs\Hkn.Presentation.DTOs.csproj", "{9792289E-E4B2-4FA0-BAC3-D46DB5FA4942}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{89F3FD84-0A08-418B-ACC5-5435A2A8B9FB}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
