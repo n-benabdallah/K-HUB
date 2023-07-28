@@ -90,6 +90,7 @@ app.UseAuthorization();
 app.UseHokenExceptionHandler();
 
 app.MapHub<NoteHub>("/notHub");
+app.MapHub<ProjetHub>("/notHub");
 app.MapControllers();
 
 app.Run();
