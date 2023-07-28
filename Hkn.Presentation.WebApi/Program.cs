@@ -8,6 +8,7 @@ using Hkn.Presentation.WebApi.Options;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
+using System.Text.Json.Serialization;
 
 var appName = "Hoken WebApi";
 var builder = WebApplication.CreateBuilder(args);
@@ -30,7 +31,8 @@ builder.Services.AddHokenServices();
 builder.Services.AddHokenValidators();
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreeNoteCommand>());
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 builder.Services.AddSignalR();
 builder.Services.AddHokenMapping();
 

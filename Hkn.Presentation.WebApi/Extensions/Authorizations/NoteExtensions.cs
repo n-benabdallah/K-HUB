@@ -10,47 +10,47 @@ namespace Hkn.Presentation.WebApi.Extensions.Authorizations
         {
             options.AddPolicy(NoteEndpointPolicies.GetAll, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteEndpointPolicies.Get, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteEndpointPolicies.Post, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteEndpointPolicies.Update, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteEndpointPolicies.Delete, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteResourcePolicies.Read, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteResourcePolicies.Create, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteResourcePolicies.Update, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             options.AddPolicy(NoteResourcePolicies.Delete, policy =>
             {
-                policy.RequireAssertion(x => true);
+                policy.RequireAuthenticatedUser();
             });
 
             return options;

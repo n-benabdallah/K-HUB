@@ -16,6 +16,6 @@ namespace Hkn.Presentation.DTOs
 
         public required string Nom { get; set; }
 
-        public IEnumerable<NoteDTO>? Notes { get; set; }
+        public List<NoteDTO>? Notes { get; set; }
     }
 }

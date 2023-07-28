@@ -30,20 +30,13 @@ namespace Hkn.Application.Mediators.Notes
 
             public async Task<Note> Handle(CreeNoteCommand request, CancellationToken cancellationToken)
             {
-                Claim? claim = request.Principal.FindFirst(ClaimTypes.Email);
+                Claim? claim = request.Principal.FindFirst(ClaimTypes.NameIdentifier);
+                request.Note.CreatedById = Guid.Parse(claim!.Value);
 
-                if (claim is not null)
-                {
-                    User user = await _usersService.GetUserAsync(request.Principal, claim.Value, cancellationToken);
-                    request.Note.CreatedById = user.Id;
+                Note note = await _notesServices
+                    .CreateNoteAsync(request.Principal, request.Note, cancellationToken);
 
-                    Note note = await _notesServices
-                        .CreateNoteAsync(request.Principal, request.Note, cancellationToken);
-
-                    return note;
-                }
-
-                throw new UnauthorizedAccessResourceException();
+                return note;
             }
         }
     }

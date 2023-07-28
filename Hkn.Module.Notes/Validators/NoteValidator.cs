@@ -7,9 +7,6 @@ namespace Hkn.Module.Notes.Validators
     {
         public NoteValidator()
         {
-            RuleFor(x => x.Id)
-                .NotEmpty();
-
             RuleFor(x => x.Statut)
                 .IsInEnum();
 

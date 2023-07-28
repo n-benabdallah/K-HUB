@@ -5,6 +5,8 @@ import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import React from "react";
 import { AuthenticationContext } from "../../../contexts/AuthenticationContext";
+import { useQueryClient } from "react-query";
+import { Updater } from "react-query/types/core/utils";
 
 interface IProps {
   projetId: string;
@@ -15,7 +17,8 @@ interface Inputs {
 }
 
 export default function AddNoteToProjetForm(props: IProps) {
-const { email } = React.useContext(AuthenticationContext);
+  const queryClient = useQueryClient();
+  const { email } = React.useContext(AuthenticationContext);
   const {
     register,
     handleSubmit,
@@ -25,12 +28,15 @@ const { email } = React.useContext(AuthenticationContext);
 
   async function onSubmit(data: Inputs) {
     try {
-      axios.post<INoteDTO>(`${API_URL}/api/notes`, {
+      const note = axios.post<INoteDTO>(`${API_URL}/api/notes`, {
         text: data.text,
         category: 'Person',
         accessLevel: AccessLevelEnum.Courtier,
-        related: props.projetId
-      } as INoteDTO, { headers: { Authorization: email }})
+        related: props.projetId,
+        createdById:"00000000-0000-0000-0000-000000000000"
+      } as INoteDTO, { headers: { Authorization: email }});
+
+      queryClient.setQueryData([`/projets/${props.projetId}`, email], (old: any) => [...old, note])
     } catch (err) {
 
     }
@@ -79,7 +85,7 @@ const { email } = React.useContext(AuthenticationContext);
               <div className="flex flex-wrap items-center space-x-1 sm:pl-4">
                 <button type="button" className="p-2 text-gray-500 rounded cursor-pointer hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-600">
                   <svg className="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 21 18">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 3h9.563M9.5 9h9.563M9.5 15h9.563M1.5 13a2 2 0 1 1 3.321 1.5L1.5 17h5m-5-15 2-1v6m-2 0h4" />
+                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.5 3h9.563M9.5 9h9.563M9.5 15h9.563M1.5 13a2 2 0 1 1 3.321 1.5L1.5 17h5m-5-15 2-1v6m-2 0h4" />
                   </svg>
                   <span className="sr-only">Add list</span>
                 </button>
@@ -107,7 +113,7 @@ const { email } = React.useContext(AuthenticationContext);
             </div>
             <button type="button" data-tooltip-target="tooltip-fullscreen" className="p-2 text-gray-500 rounded cursor-pointer sm:ml-auto hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-600">
               <svg className="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 19 19">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 1h5m0 0v5m0-5-5 5M1.979 6V1H7m0 16.042H1.979V12M18 12v5.042h-5M13 12l5 5M2 1l5 5m0 6-5 5" />
+                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 1h5m0 0v5m0-5-5 5M1.979 6V1H7m0 16.042H1.979V12M18 12v5.042h-5M13 12l5 5M2 1l5 5m0 6-5 5" />
               </svg>
               <span className="sr-only">Full screen</span>
             </button>
