@@ -10,7 +10,11 @@ namespace Hkn.Presentation.WebApi.Extensions
             // TODO : Ajouter le/les schemas d'authentification
             //services.AddAuthentication();
 
-            services.AddAuthentication(DemoAuthDefaults.AuthenticationScheme)
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = DemoAuthDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = DemoAuthDefaults.AuthenticationScheme;
+            })
                 .AddHokenDemoAuth(DemoAuthDefaults.AuthenticationScheme);
 
             return services;

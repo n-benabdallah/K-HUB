@@ -17,7 +17,9 @@ export default function ProjetsPage() {
 
     return(
         <>
-            <ProjetsTable projets={data!} />
+            <div className='flex flex-col items-center'>
+                <ProjetsTable projets={data!} />
+            </div>
         </>
     )
 }

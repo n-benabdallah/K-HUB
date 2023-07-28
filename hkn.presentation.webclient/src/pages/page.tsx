@@ -1,7 +1,7 @@
 export default function HomePage() {
     return(
         <>
-        <p>Homepage</p>
+            <p>Homepage</p>
         </>
     )
 }

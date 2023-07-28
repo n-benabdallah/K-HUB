@@ -49,7 +49,8 @@ builder.Services.AddCors(options =>
         var cors = builder.Configuration.GetSection("CORS").Get<CORSOptions>();
         policy.WithOrigins(cors!.Allowed.Values.ToArray())
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -89,8 +90,8 @@ app.UseHealthChecks("/health-checks");
 app.UseAuthorization();
 app.UseHokenExceptionHandler();
 
-app.MapHub<NoteHub>("/notHub");
-app.MapHub<ProjetHub>("/notHub");
+app.MapHub<NoteHub>("/noteHub");
+app.MapHub<ProjetHub>("/projetHub");
 app.MapControllers();
 
 app.Run();

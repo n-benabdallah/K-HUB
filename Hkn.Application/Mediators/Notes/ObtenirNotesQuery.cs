@@ -26,7 +26,7 @@ namespace Hkn.Application.Mediators.Notes
             public async Task<IEnumerable<Note>> Handle(ObtenirNotesQuery request, CancellationToken cancellationToken)
             {
                 IEnumerable<Note> note = await _notesServices
-                    .GetNotesAsync(request.Principal, false, cancellationToken);
+                    .GetNotesAsync(request.Principal, true, cancellationToken);
 
                 return note;
             }

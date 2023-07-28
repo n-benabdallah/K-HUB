@@ -54,7 +54,13 @@ namespace Hkn.Presentation.WebApi.Hubs
 
             await Clients.GroupExcept(projetId.ToString(), new string[] { Context.ConnectionId })
                 .SendAsync("OpenedProjet", _mapper.Map<UserDTO>(user));
-            await Clients.Client(Context.ConnectionId).SendAsync("UsersOnProjet", _mapper.Map<UserDTO>(users));
+            await Clients.Client(Context.ConnectionId).SendAsync("UsersOnProjet", _mapper.Map<List<UserDTO>>(users.Keys));
+
+            if(users.Where(x => x.Value).Any())
+            {
+                var lockUser = users.Where(x => x.Value).Single();
+                await Clients.Group(projetId.ToString()).SendAsync("UserLockedProjet", _mapper.Map<UserDTO>(lockUser.Key));
+            }
         }
 
         [Authorize(ProjetEndpointPolicies.Get)]
@@ -68,7 +74,7 @@ namespace Hkn.Presentation.WebApi.Hubs
             _cache.Set(projetId, users);
 
             await Clients.GroupExcept(projetId.ToString(), new string[] { Context.ConnectionId })
-                .SendAsync("ClosedProjet", claimId);
+                .SendAsync("ClosedProjet", claimId!.Value);
         }
 
         [Authorize(ProjetEndpointPolicies.Get)]

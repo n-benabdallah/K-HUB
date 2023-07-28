@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet';
+import { createSignalRContext } from "react-signalr";
 import {
   createBrowserRouter,
   RouterProvider,
@@ -15,6 +16,7 @@ import LoginPage from './pages/authentification/login/page';
 import { AuthenticationContext } from './contexts/AuthenticationContext';
 import React from 'react';
 import { SWRConfig } from 'swr';
+import { Provider as ProjectSignalRProvider } from './contexts/ProjetSignalRContext';
 
 const router = createBrowserRouter([
   {
@@ -47,7 +49,6 @@ const router = createBrowserRouter([
   }
 ]);
 
-
 function App() {
   const [email, setEmail] = React.useState<string | undefined>(undefined);
 
@@ -60,12 +61,18 @@ function App() {
         <SWRConfig value={{
           refreshInterval: 10000,
           fetcher: async (path) => {
-            console.log("email", email)
             const result = await axios.get(`${API_URL}/api${path}`, { headers: { Authorization: email }});
             return result.data;
           }
         }}>
-          <RouterProvider router={router} />
+          <ProjectSignalRProvider connectEnabled={email !== undefined}
+                    url={`${API_URL}/projetHub`}
+                    accessTokenFactory={() => email as string}
+                    dependencies={[email]}
+                    automaticReconnect
+                    >
+            <RouterProvider router={router} />
+          </ProjectSignalRProvider>
         </SWRConfig>
       </AuthenticationContext.Provider>
     </div>
