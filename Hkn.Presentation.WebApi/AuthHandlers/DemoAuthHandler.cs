@@ -1,6 +1,5 @@
 ﻿using Hkn.Domain;
 using Hkn.Domain.Users;
-using Hkn.Module.Notes.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;

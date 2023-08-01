@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
-using Hkn.Application.Mediators;
-using Hkn.Module.Notes.Models;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Temporaries.Projets.Features;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Presentation.DTOs;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 

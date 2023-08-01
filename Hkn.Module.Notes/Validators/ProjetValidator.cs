@@ -1,10 +1,5 @@
 ﻿using FluentValidation;
-using Hkn.Module.Notes.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Hkn.Application.Temporaries.Projets.Models;
 
 namespace Hkn.Module.Notes.Validators
 {

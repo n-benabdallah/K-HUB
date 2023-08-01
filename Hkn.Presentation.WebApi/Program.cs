@@ -1,11 +1,12 @@
-using Hkn.Application.Mediators.Notes;
+using Hkn.Application;
+using Hkn.Application.Modules.Notes.Features;
 using Hkn.Domain;
-using Hkn.Persistence.SqlServer.Extensions;
+using Hkn.Module.Notes;
+using Hkn.Persistence.SqlServer;
 using Hkn.Presentation.WebApi.Data;
 using Hkn.Presentation.WebApi.Extensions;
 using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
-using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
 using System.Text.Json.Serialization;
@@ -20,15 +21,23 @@ builder.Host.UseSerilog(configureLogger: (context, configuration) =>
         .ReadFrom.Configuration(builder.Configuration);
 });
 
-builder.Services.AddHokenDbContext(
-    builder.Configuration.GetConnectionString("Database Connection")!, 
-    builder.Environment.IsDevelopment());
+//builder.Services.AddPersistenceSqlServer(
+//    builder.Configuration.GetConnectionString("Database Connection")!,
+//    builder.Environment.IsDevelopment());
 
 builder.Services.AddHokenAuthentication();
 builder.Services.AddHokenAuthorization();
 
-builder.Services.AddHokenServices();
-builder.Services.AddHokenValidators();
+builder.Services
+    .AddModuleNotes()
+    .AddPersistenceSqlServer(
+        builder.Configuration.GetConnectionString("Database Connection")!,
+        builder.Environment.IsDevelopment()
+    )
+    .AddApplication()
+
+    ;
+//builder.Services.AddModuleNotes();
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreeNoteCommand>());
 
 builder.Services.AddControllers()
@@ -58,14 +67,14 @@ var app = builder.Build();
 
 ILogger<Program> logger = app.Services.GetRequiredService<ILogger<Program>>();
 logger.LogInformation("Applying migrations ({ApplicationContext})...", appName);
-app.MigrateDbContext<HokenDbContext>((context, services) =>
-{
-    var logger = services.GetRequiredService<ILogger<HokenDbContext>>();
+//app.MigrateDbContext<HokenDbContext>((context, services) =>
+//{
+//    var logger = services.GetRequiredService<ILogger<HokenDbContext>>();
 
-    new HokenDbContextSeed()
-        .SeedAsync(context, services, logger)
-        .Wait();
-});
+//    new HokenDbContextSeed()
+//        .SeedAsync(context, services, logger)
+//        .Wait();
+//});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

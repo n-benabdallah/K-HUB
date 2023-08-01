@@ -1,49 +1,44 @@
 ﻿using AutoMapper;
 using FluentValidation;
+using Hkn.Application.Temporaries.Projets.Interfaces;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Core.Authorization;
 using Hkn.Core.Exceptions;
 using Hkn.Domain;
-using Hkn.Domain.Notes;
 using Hkn.Domain.Projet;
-using Hkn.Module.Notes.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Module.Notes.Services
 {
-    public class ProjetsService : IProjetsServices
+    public class ProjetsService : IProjetsService
     {
         private readonly ILogger<ProjetsService> _logger;
         private readonly IAuthorizationService _authorizationService;
 
         private readonly HokenDbContext _context;
-        private readonly IValidator<Projet> _validator;
+        //private readonly IValidator<Projet> _validator;
         private readonly IMapper _mapper;
 
         public ProjetsService(
             ILogger<ProjetsService> logger,
             IAuthorizationService authorizationService,
             HokenDbContext context,
-            IValidator<Projet> validator,
-            IMapper mapper) 
+            //IValidator<Projet> validator,
+            IMapper mapper)
         {
             _logger = logger;
             _authorizationService = authorizationService;
             _context = context;
-            _validator = validator;
+            //_validator = validator;
             _mapper = mapper;
         }
 
         public async Task<Projet> CreateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
         {
-            _validator.ValidateAndThrow(projet);
+            //_validator.ValidateAndThrow(projet);
 
             var authorizeResult = await _authorizationService
                 .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Create);

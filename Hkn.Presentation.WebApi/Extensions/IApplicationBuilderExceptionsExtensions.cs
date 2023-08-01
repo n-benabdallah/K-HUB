@@ -1,6 +1,6 @@
-﻿using FluentValidation;
-using Hkn.Core.Exceptions;
+﻿using Hkn.Core.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using System.ComponentModel.DataAnnotations;
 using System.Net;
 
 namespace Hkn.Presentation.WebApi.Extensions

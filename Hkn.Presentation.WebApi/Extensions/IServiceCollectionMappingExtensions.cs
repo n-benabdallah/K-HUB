@@ -1,5 +1,4 @@
-﻿using Hkn.Module.Notes.Models;
-using Hkn.Presentation.DTOs;
+﻿using Hkn.Application.Modules.Notes.Models;
 using Hkn.Presentation.WebApi.Profiles;
 
 namespace Hkn.Presentation.WebApi.Extensions

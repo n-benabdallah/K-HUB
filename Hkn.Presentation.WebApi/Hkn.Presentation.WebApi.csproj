@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
-    <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
     <ProjectReference Include="..\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
     <ProjectReference Include="..\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
     <ProjectReference Include="..\Hkn.Presentation.DTOs\Hkn.Presentation.DTOs.csproj" />

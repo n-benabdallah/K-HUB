@@ -1,14 +1,9 @@
-﻿using Hkn.Module.Notes.Models;
-using Hkn.Module.Notes.Services;
+﻿using Hkn.Application.Modules.Notes.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Hkn.Application.Mediators.Notes
+namespace Hkn.Application.Modules.Notes.Features
 {
     public class ObtenirNoteQuery : IRequest<Note>
     {
@@ -18,9 +13,9 @@ namespace Hkn.Application.Mediators.Notes
 
         private class Handler : IRequestHandler<ObtenirNoteQuery, Note>
         {
-            private readonly INotesServices _notesServices;
+            private readonly INotesService _notesServices;
 
-            public Handler(INotesServices notesServices)
+            public Handler(INotesService notesServices)
             {
                 _notesServices = notesServices;
             }

@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain;
 using Hkn.Domain.Projet;
 using Hkn.Domain.Users;
-using Hkn.Module.Notes.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Presentation.WebApi.Data;

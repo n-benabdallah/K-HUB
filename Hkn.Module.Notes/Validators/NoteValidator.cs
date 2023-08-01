@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using Hkn.Module.Notes.Models;
+using Hkn.Application.Modules.Notes.Models;
 
 namespace Hkn.Module.Notes.Validators
 {

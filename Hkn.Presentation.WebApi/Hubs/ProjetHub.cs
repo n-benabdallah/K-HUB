@@ -1,13 +1,12 @@
 ﻿using AutoMapper;
-using Hkn.Application.Mediators.Users;
-using Hkn.Module.Notes.Models;
+using Hkn.Application.Temporaries.Projets.Models;
+using Hkn.Application.Temporaries.Users.Features;
 using Hkn.Presentation.DTOs;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Caching.Memory;
-using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Security.Claims;
 
 namespace Hkn.Presentation.WebApi.Hubs
@@ -15,7 +14,7 @@ namespace Hkn.Presentation.WebApi.Hubs
     public class ProjetHub : Hub
     {
         private readonly IMapper _mapper;
-        private readonly IMediator _mediator; 
+        private readonly IMediator _mediator;
         private readonly IMemoryCache _cache;
 
         public ProjetHub(

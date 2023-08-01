@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Hkn.Module.Notes.Models;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Presentation.DTOs;
 
 namespace Hkn.Presentation.WebApi.Profiles

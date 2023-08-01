@@ -13,9 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
-    <ProjectReference Include="..\Hkn.Core.Exceptions\Hkn.Core.Exceptions.csproj" />
-    <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
+    <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
   </ItemGroup>
 
 </Project>

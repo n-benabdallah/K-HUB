@@ -11,7 +11,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
+    <Folder Include="Mediators\Notes\" />
+    <Folder Include="Mediators\Projets\" />
+    <Folder Include="Mediators\Users\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hkn.Core.Authorization\Hkn.Core.Authorization.csproj" />
+    <ProjectReference Include="..\Hkn.Core.Exceptions\Hkn.Core.Exceptions.csproj" />
+    <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
 </Project>

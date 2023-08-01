@@ -1,0 +1,29 @@
+﻿using Hkn.Application.Temporaries.Projets.Interfaces;
+using Hkn.Application.Temporaries.Projets.Models;
+using MediatR;
+using System.Security.Claims;
+
+namespace Hkn.Application.Temporaries.Projets.Features;
+
+public class ObtenirProjetsQuery : IRequest<IEnumerable<Projet>>
+{
+    public required ClaimsPrincipal Principal { get; set; }
+
+    private class Handler : IRequestHandler<ObtenirProjetsQuery, IEnumerable<Projet>>
+    {
+        private readonly IProjetsService _projetsServices;
+
+        public Handler(IProjetsService projetsServices)
+        {
+            _projetsServices = projetsServices;
+        }
+
+        public async Task<IEnumerable<Projet>> Handle(ObtenirProjetsQuery request, CancellationToken cancellationToken)
+        {
+            IEnumerable<Projet> projet = await _projetsServices
+                .GetProjetsAsync(request.Principal, cancellationToken);
+
+            return projet;
+        }
+    }
+}

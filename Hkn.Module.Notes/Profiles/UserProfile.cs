@@ -1,21 +1,14 @@
 ﻿using AutoMapper;
-using Hkn.Domain.Notes;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain.Users;
-using Hkn.Module.Notes.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Hkn.Module.Notes.Profiles
+namespace Hkn.Module.Notes.Profiles;
+
+public class UserProfile : Profile
 {
-    public class UserProfile : Profile
+    public UserProfile()
     {
-        public UserProfile()
-        {
-            CreateMap<UserEntity, User>()
-                .ReverseMap();
-        }
+        CreateMap<UserEntity, User>()
+            .ReverseMap();
     }
 }
