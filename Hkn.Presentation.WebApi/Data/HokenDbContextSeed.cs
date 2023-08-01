@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.Common;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain;
 using Hkn.Domain.Projet;
@@ -9,8 +10,8 @@ namespace Hkn.Presentation.WebApi.Data;
 
 public class HokenDbContextSeed
 {
-    public async Task SeedAsync(HokenDbContext context, IServiceProvider services,
-    ILogger<HokenDbContext> logger, int retry = 0)
+    public async Task SeedAsync(IHokenDbContext context, IServiceProvider services,
+    ILogger<IHokenDbContext> logger, int retry = 0)
     {
         int retryForAvaiability = retry;
 
@@ -20,18 +21,18 @@ public class HokenDbContextSeed
         {
             foreach (Projet projet in GetInitialProjets())
             {
-                if(!await context.Projets.AnyAsync(x => x.Nom == projet.Nom))
+                if(!await context.Set<ProjetEntity>().AnyAsync(x => x.Nom == projet.Nom))
                 {
-                    _ = await context.Projets.AddAsync(mapper.Map<ProjetEntity>(projet));
+                    _ = await context.Set<ProjetEntity>().AddAsync(mapper.Map<ProjetEntity>(projet));
                     _ = await context.SaveChangesAsync();
                 }
             }
 
             foreach (User user in GetInitialUsers())
             {
-                if (!await context.Users.AnyAsync(x => x.Email == user.Email))
+                if (!await context.Set<UserEntity>().AnyAsync(x => x.Email == user.Email))
                 {
-                    _ = await context.Users.AddAsync(mapper.Map<UserEntity>(user));
+                    _ = await context.Set<UserEntity>().AddAsync(mapper.Map<UserEntity>(user));
                     _ = await context.SaveChangesAsync();
                 }
             }
@@ -42,7 +43,7 @@ public class HokenDbContextSeed
             {
                 retryForAvaiability++;
 
-                logger.LogError(ex, "EXCEPTION ERROR while migrating {DbContextName}", nameof(HokenDbContext));
+                logger.LogError(ex, "EXCEPTION ERROR while migrating {DbContextName}", nameof(IHokenDbContext));
 
                 await SeedAsync(context, services, logger, retryForAvaiability);
             }

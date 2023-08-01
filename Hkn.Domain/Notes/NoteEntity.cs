@@ -1,11 +1,12 @@
-﻿using Hkn.Domain.Enums;
+﻿using Hkn.Domain.Common;
+using Hkn.Domain.Enums;
 using Hkn.Domain.Users;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Hkn.Domain.Notes;
 
-public class NoteEntity
+public class NoteEntity : BaseEntity
 {
     [Key]
     public Guid Id { get; set; }

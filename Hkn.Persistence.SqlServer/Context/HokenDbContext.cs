@@ -1,11 +1,12 @@
-﻿using Hkn.Domain.Notes;
+﻿using Hkn.Application.Common;
+using Hkn.Domain.Notes;
 using Hkn.Domain.Projet;
 using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 
-namespace Hkn.Domain;
+namespace Hkn.Persistence.SqlServer.Context;
 
-public class HokenDbContext : DbContext
+public class HokenDbContext : DbContext, IHokenDbContext
 {
     public DbSet<NoteEntity> Notes { get; set; }
 
@@ -23,4 +24,6 @@ public class HokenDbContext : DbContext
 
         base.OnModelCreating(modelBuilder);
     }
+
+    Task<int> IHokenDbContext.SaveChangesAsync(CancellationToken ct) => base.SaveChangesAsync(ct);
 }

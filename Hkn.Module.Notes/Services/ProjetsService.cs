@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
 using FluentValidation;
+using Hkn.Application.Common;
 using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Core.Authorization;
 using Hkn.Core.Exceptions;
-using Hkn.Domain;
 using Hkn.Domain.Projet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -18,13 +18,13 @@ public class ProjetsService : IProjetsService
     private readonly ILogger<ProjetsService> _logger;
     private readonly IAuthorizationService _authorizationService;
 
-    private readonly HokenDbContext _context;
+    private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
 
     public ProjetsService(
         ILogger<ProjetsService> logger,
         IAuthorizationService authorizationService,
-        HokenDbContext context,
+        IHokenDbContext context,
         IMapper mapper)
     {
         _logger = logger;
@@ -42,7 +42,7 @@ public class ProjetsService : IProjetsService
 
         ProjetEntity entity = _mapper.Map<ProjetEntity>(projet);
 
-        _ = await _context.Projets.AddAsync(entity, cancellationToken);
+        _ = await _context.Set<ProjetEntity>().AddAsync(entity, cancellationToken);
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Projet>(entity);
@@ -50,7 +50,7 @@ public class ProjetsService : IProjetsService
 
     public async Task<Projet> DeleteProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
     {
-        ProjetEntity? entity = await _context.Projets
+        ProjetEntity? entity = await _context.Set<ProjetEntity>()
             .AsNoTracking()
             .Where(x => x.Id == id)
             .SingleOrDefaultAsync(cancellationToken);
@@ -64,7 +64,7 @@ public class ProjetsService : IProjetsService
 
         if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
 
-        _ = _context.Projets.Remove(entity);
+        _ = _context.Set<ProjetEntity>().Remove(entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Projet>(entity);
@@ -72,7 +72,7 @@ public class ProjetsService : IProjetsService
 
     public async Task<Projet> GetProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
     {
-        ProjetEntity? entity = await _context.Projets
+        ProjetEntity? entity = await _context.Set<ProjetEntity>()
             .AsNoTracking()
             .Where(x => x.Id == id)
             .SingleOrDefaultAsync(cancellationToken);
@@ -93,7 +93,7 @@ public class ProjetsService : IProjetsService
 
     public async Task<IEnumerable<Projet>> GetProjetsAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
     {
-        IEnumerable<ProjetEntity> entities = await _context.Projets
+        IEnumerable<ProjetEntity> entities = await _context.Set<ProjetEntity>()
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
@@ -115,7 +115,7 @@ public class ProjetsService : IProjetsService
 
     public async Task<Projet> UpdateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
     {
-        ProjetEntity? entity = await _context.Projets
+        ProjetEntity? entity = await _context.Set<ProjetEntity>()
             .Where(x => x.Id == projet.Id)
             .SingleOrDefaultAsync(cancellationToken);
 

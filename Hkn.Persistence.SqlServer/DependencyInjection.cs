@@ -1,4 +1,5 @@
-﻿using Hkn.Domain;
+﻿using Hkn.Application.Common;
+using Hkn.Persistence.SqlServer.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,8 +14,13 @@ public static class DependencyInjection
     {
         _ = services.AddDbContext<HokenDbContext>(options =>
         {
-            options.UseSqlServer(connectionString);
-            options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
+            _ = options.UseSqlServer(connectionString, b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
+            _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
+        }, ServiceLifetime.Transient);
+
+        _ = services.AddScoped<IHokenDbContext>(provider =>
+        {
+            return provider.GetService<HokenDbContext>();
         });
 
         return services;

@@ -1,9 +1,10 @@
-﻿using Hkn.Domain.Notes;
+﻿using Hkn.Domain.Common;
+using Hkn.Domain.Notes;
 using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Domain.Users;
 
-public class UserEntity
+public class UserEntity : BaseEntity
 {
     [Key]
     public Guid Id { get; set; }

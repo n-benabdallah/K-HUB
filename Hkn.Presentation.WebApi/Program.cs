@@ -1,9 +1,7 @@
 using Hkn.Application;
 using Hkn.Application.Modules.Notes.Features;
-using Hkn.Domain;
 using Hkn.Module.Notes;
 using Hkn.Persistence.SqlServer;
-using Hkn.Presentation.WebApi.Data;
 using Hkn.Presentation.WebApi.Extensions;
 using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;

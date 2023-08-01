@@ -1,4 +1,5 @@
-﻿using Hkn.Domain;
+﻿using Hkn.Application.Common;
+using Hkn.Domain;
 using Hkn.Domain.Users;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -13,14 +14,14 @@ namespace Hkn.Presentation.WebApi.AuthHandlers;
 public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
 {
     private readonly DemoAuthOptions _options;
-    private readonly HokenDbContext _context;
+    private readonly IHokenDbContext _context;
 
     public DemoAuthHandler(
         IOptionsMonitor<DemoAuthOptions> options,
         ILoggerFactory logger,
         UrlEncoder encoder,
         ISystemClock clock,
-        HokenDbContext context) : base(options, logger, encoder, clock)
+        IHokenDbContext context) : base(options, logger, encoder, clock)
     {
         _options = options.CurrentValue;
         _context = context;
@@ -33,7 +34,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
             StringValues access_token = Request.Query.Where(x => x.Key == "access_token").Single().Value;
             if (MailAddress.TryCreate(access_token, out MailAddress? mail))
             {
-                UserEntity? user = await _context.Users
+                UserEntity? user = await _context.Set<UserEntity>()
                     .Where(x => x.Email == mail.Address)
                     .SingleOrDefaultAsync();
 
@@ -66,7 +67,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
             {
                 if(MailAddress.TryCreate(token?.Replace("Bearer ", string.Empty), out MailAddress? mail))
                 {
-                    UserEntity? user = await _context.Users
+                    UserEntity? user = await _context.Set<UserEntity>()
                         .Where(x => x.Email == mail.Address)
                         .SingleOrDefaultAsync();
 
