@@ -1,8 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Presentation.DTOs;
 
-namespace Hkn.Presentation.WebApi.Profiles
+namespace Hkn.Presentation.DTOs.Profiles
 {
     public class NoteProfile : Profile
     {

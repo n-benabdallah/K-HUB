@@ -1,11 +1,6 @@
-﻿using Hkn.Domain.Enums;
+﻿using Hkn.Application.Temporaries.Projets.Enums;
 using Reinforced.Typings.Ast.TypeNames;
 using Reinforced.Typings.Fluent;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Presentation.DTOs.Configurations;
 

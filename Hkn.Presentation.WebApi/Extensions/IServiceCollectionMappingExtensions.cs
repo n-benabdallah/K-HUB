@@ -1,18 +1,17 @@
-﻿using Hkn.Application.Modules.Notes.Models;
-using Hkn.Presentation.WebApi.Profiles;
+﻿using ApplicationNotesProfile = Hkn.Presentation.DTOs.Profiles.NoteProfile;
+using DtoNotesProfile = Hkn.Module.Notes.Profiles.NoteProfile;
 
-namespace Hkn.Presentation.WebApi.Extensions
+namespace Hkn.Presentation.WebApi.Extensions;
+
+public static class IServiceCollectionMappingExtensions
 {
-    public static class IServiceCollectionMappingExtensions
+    public static IServiceCollection AddHokenMapping(this IServiceCollection services)
     {
-        public static IServiceCollection AddHokenMapping(this IServiceCollection services)
+        services.AddAutoMapper(config =>
         {
-            services.AddAutoMapper(config =>
-            {
-                config.AllowNullCollections = true;
-            },  typeof(NoteProfile).Assembly, typeof(Hkn.Module.Notes.Profiles.NoteProfile).Assembly);
+            config.AllowNullCollections = true;
+        }, typeof(ApplicationNotesProfile).Assembly, typeof(DtoNotesProfile).Assembly);
 
-            return services;
-        }
+        return services;
     }
 }

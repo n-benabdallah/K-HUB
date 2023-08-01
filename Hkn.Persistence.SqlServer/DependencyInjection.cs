@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Hkn.Persistence.SqlServer;
+
 public static class DependencyInjection
 {
     public static IServiceCollection AddPersistenceSqlServer(
