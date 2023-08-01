@@ -5,11 +5,11 @@ using System.Security.Claims;
 
 namespace Hkn.Application.Modules.Notes.Features;
 
-public class ObtenirNotesQuery : IRequest<IEnumerable<Note>>
+public class ListerNotesQuery : IRequest<IEnumerable<Note>>
 {
     public required ClaimsPrincipal Principal { get; set; }
 
-    private class Handler : IRequestHandler<ObtenirNotesQuery, IEnumerable<Note>>
+    private class Handler : IRequestHandler<ListerNotesQuery, IEnumerable<Note>>
     {
         private readonly INotesService _notesServices;
 
@@ -18,10 +18,13 @@ public class ObtenirNotesQuery : IRequest<IEnumerable<Note>>
             _notesServices = notesServices;
         }
 
-        public async Task<IEnumerable<Note>> Handle(ObtenirNotesQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Note>> Handle(ListerNotesQuery request, CancellationToken cancellationToken)
         {
             IEnumerable<Note> note = await _notesServices
-                .GetNotesAsync(request.Principal, true, cancellationToken);
+                .GetNotesAsync(
+                    request.Principal,
+                    true,
+                    cancellationToken);
 
             return note;
         }

@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 
-namespace Hkn.Presentation.WebApi.AuthHandlers
+namespace Hkn.Presentation.WebApi.AuthHandlers;
+
+public class DemoAuthOptions : AuthenticationSchemeOptions
 {
-    public class DemoAuthOptions : AuthenticationSchemeOptions
-    {
-    }
 }

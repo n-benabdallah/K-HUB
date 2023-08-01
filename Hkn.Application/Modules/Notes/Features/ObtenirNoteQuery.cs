@@ -3,30 +3,32 @@ using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using System.Security.Claims;
 
-namespace Hkn.Application.Modules.Notes.Features
+namespace Hkn.Application.Modules.Notes.Features;
+
+public class ObtenirNoteQuery : IRequest<Note>
 {
-    public class ObtenirNoteQuery : IRequest<Note>
+    public required ClaimsPrincipal Principal { get; set; }
+
+    public required Guid NoteId { get; set; }
+
+    private class Handler : IRequestHandler<ObtenirNoteQuery, Note>
     {
-        public required ClaimsPrincipal Principal { get; set; }
+        private readonly INotesService _notesServices;
 
-        public required Guid NoteId { get; set; }
-
-        private class Handler : IRequestHandler<ObtenirNoteQuery, Note>
+        public Handler(INotesService notesServices)
         {
-            private readonly INotesService _notesServices;
+            _notesServices = notesServices;
+        }
 
-            public Handler(INotesService notesServices)
-            {
-                _notesServices = notesServices;
-            }
+        public async Task<Note> Handle(ObtenirNoteQuery request, CancellationToken cancellationToken)
+        {
+            Note note = await _notesServices
+                .GetNoteAsync(
+                    request.Principal,
+                    request.NoteId,
+                    cancellationToken);
 
-            public async Task<Note> Handle(ObtenirNoteQuery request, CancellationToken cancellationToken)
-            {
-                Note note = await _notesServices
-                    .GetNoteAsync(request.Principal, request.NoteId, cancellationToken);
-
-                return note;
-            }
+            return note;
         }
     }
 }

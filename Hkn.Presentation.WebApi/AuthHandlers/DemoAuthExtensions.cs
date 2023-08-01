@@ -1,17 +1,16 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 
-namespace Hkn.Presentation.WebApi.AuthHandlers
+namespace Hkn.Presentation.WebApi.AuthHandlers;
+
+public static class DemoAuthExtensions
 {
-    public static class DemoAuthExtensions
+    public static AuthenticationBuilder AddHokenDemoAuth(this AuthenticationBuilder builder, string name)
     {
-        public static AuthenticationBuilder AddHokenDemoAuth(this AuthenticationBuilder builder, string name)
+        _ = builder.AddScheme<DemoAuthOptions, DemoAuthHandler>(DemoAuthDefaults.AuthenticationScheme, options =>
         {
-            builder.AddScheme<DemoAuthOptions, DemoAuthHandler>(DemoAuthDefaults.AuthenticationScheme, options =>
-            {
 
-            });
+        });
 
-            return builder;
-        }
+        return builder;
     }
 }

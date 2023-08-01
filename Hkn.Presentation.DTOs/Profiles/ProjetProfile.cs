@@ -1,15 +1,14 @@
 ﻿using AutoMapper;
 using Hkn.Application.Temporaries.Projets.Models;
 
-namespace Hkn.Presentation.DTOs.Profiles
+namespace Hkn.Presentation.DTOs.Profiles;
+
+public class ProjetProfile : Profile
 {
-    public class ProjetProfile : Profile
+    public ProjetProfile()
     {
-        public ProjetProfile()
-        {
-            CreateMap<ProjetDTO, Projet>()
-                .ForMember(m => m.CreatedAt, dto => dto.Ignore())
-                .ReverseMap();
-        }
+        _ = CreateMap<ProjetDTO, Projet>()
+            .ForMember(m => m.CreatedAt, dto => dto.Ignore())
+            .ReverseMap();
     }
 }

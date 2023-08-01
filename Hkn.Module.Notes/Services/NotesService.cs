@@ -37,15 +37,16 @@ public class NotesService : INotesService
     {
         //_validator.ValidateAndThrow(note);
 
-        var authorizeResult = await _authorizationService
+        AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Create);
 
-        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+        if (!authorizeResult.Succeeded)
+            throw new UnauthorizedAccessResourceException();
 
-        var entity = _mapper.Map<NoteEntity>(note);
+        NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
-        await _context.Notes.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
+        _ = await _context.Notes.AddAsync(entity, cancellationToken);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -61,13 +62,14 @@ public class NotesService : INotesService
 
         Note note = _mapper.Map<Note>(entity);
 
-        var authorizeResult = await _authorizationService
+        AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Delete);
 
-        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+        if (!authorizeResult.Succeeded)
+            throw new UnauthorizedAccessResourceException();
 
-        _context.Notes.Remove(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        _ = _context.Notes.Remove(entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -79,14 +81,16 @@ public class NotesService : INotesService
             .Where(x => x.Id == id)
             .SingleOrDefaultAsync(cancellationToken);
 
-        if (entity == null) throw new NotFoundResourceException();
+        if (entity == null)
+            throw new NotFoundResourceException();
 
         Note note = _mapper.Map<Note>(entity);
 
-        var authorizeResult = await _authorizationService
+        AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
-        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+        if (!authorizeResult.Succeeded)
+            throw new UnauthorizedAccessResourceException();
 
         return note;
     }
@@ -101,7 +105,7 @@ public class NotesService : INotesService
 
         if (includeCreatedBy)
         {
-            query.Include(x => x.CreatedBy);
+            _ = query.Include(x => x.CreatedBy);
         }
 
         IEnumerable<NoteEntity> entities = await query
@@ -112,10 +116,11 @@ public class NotesService : INotesService
 
         foreach (Note note in _mapper.Map<List<Note>>(entities))
         {
-            var authorizeResult = await _authorizationService
+            AuthorizationResult authorizeResult = await _authorizationService
                 .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
-            if(authorizeResult.Succeeded) authorizedNotes.Add(note);
+            if (authorizeResult.Succeeded)
+                authorizedNotes.Add(note);
         }
 
         return authorizedNotes;
@@ -144,10 +149,11 @@ public class NotesService : INotesService
 
         foreach (Note note in _mapper.Map<List<Note>>(entities))
         {
-            var authorizeResult = await _authorizationService
+            AuthorizationResult authorizeResult = await _authorizationService
                 .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
-            if (authorizeResult.Succeeded) authorizedNotes.Add(note);
+            if (authorizeResult.Succeeded)
+                authorizedNotes.Add(note);
         }
 
         return authorizedNotes;
@@ -161,14 +167,14 @@ public class NotesService : INotesService
 
         if (entity == null) throw new NotFoundResourceException();
 
-        var authorizeResult = await _authorizationService
+        AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
         if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
 
-        _mapper.Map(note, entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        _ = _mapper.Map(note, entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+        return _mapper.Map<Note>(source: entity);
     }
 }

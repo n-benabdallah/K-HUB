@@ -1,20 +1,17 @@
-﻿using Hkn.Core.Authorization;
-using Hkn.Presentation.WebApi.Authorizations;
-using Hkn.Presentation.WebApi.Extensions.Authorizations;
+﻿using Hkn.Presentation.WebApi.Extensions.Authorizations;
 
-namespace Hkn.Presentation.WebApi.Extensions
+namespace Hkn.Presentation.WebApi.Extensions;
+
+public static class IServiceCollectionAuthorizationExtensions
 {
-    public static class IServiceCollectionAuthorizationExtensions
+    public static IServiceCollection AddHokenAuthorization(this IServiceCollection services)
     {
-        public static IServiceCollection AddHokenAuthorization(this IServiceCollection services)
+        _ = services.AddAuthorization(configure =>
         {
-            services.AddAuthorization(configure =>
-            {
-                configure.AddNoteAuthorizations();
-                configure.AddProjetAuthorizations();
-            });
+            configure.AddNoteAuthorizations();
+            configure.AddProjetAuthorizations();
+        });
 
-            return services;
-        }
+        return services;
     }
 }

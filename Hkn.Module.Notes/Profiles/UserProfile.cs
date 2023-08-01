@@ -8,7 +8,7 @@ public class UserProfile : Profile
 {
     public UserProfile()
     {
-        CreateMap<UserEntity, User>()
+        _ = CreateMap<UserEntity, User>()
             .ReverseMap();
     }
 }

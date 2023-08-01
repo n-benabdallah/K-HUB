@@ -8,7 +8,7 @@ public class NoteProfile : Profile
 {
     public NoteProfile()
     {
-        CreateMap<NoteEntity, Note>()
+        _ = CreateMap<NoteEntity, Note>()
             .ReverseMap();
     }
 }

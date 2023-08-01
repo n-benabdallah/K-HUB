@@ -7,21 +7,21 @@ public class UserValidator : AbstractValidator<User>
 {
     public UserValidator()
     {
-        RuleFor(x => x.Id)
+        _ = RuleFor(x => x.Id)
             .NotEmpty();
 
-        RuleFor(x => x.Email)
+        _ = RuleFor(x => x.Email)
             .NotEmpty()
             .MinimumLength(5)
             .MaximumLength(320)
             .EmailAddress();
 
-        RuleFor(x => x.Prenom)
+        _ = RuleFor(x => x.Prenom)
             .NotEmpty()
             .MinimumLength(2)
             .MaximumLength(255);
 
-        RuleFor(x => x.Nom)
+        _ = RuleFor(x => x.Nom)
             .NotEmpty()
             .MinimumLength(2)
             .MaximumLength(255);

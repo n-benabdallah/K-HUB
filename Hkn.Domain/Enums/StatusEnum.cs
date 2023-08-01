@@ -1,15 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Hkn.Domain.Enums;
 
-namespace Hkn.Domain.Enums
+public enum StatusEnum
 {
-    public enum StatusEnum
-    {
-        Published,
-        Draft,
-        Deleted
-    }
+    Published,
+    Draft,
+    Deleted
 }

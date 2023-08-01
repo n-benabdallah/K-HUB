@@ -5,11 +5,11 @@ using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Users.Features;
 
-public class ObtenirUtilisateurQuery : IRequest<User>
+public class ObtenirUserQuery : IRequest<User>
 {
     public required ClaimsPrincipal Principal { get; set; }
 
-    private class Handler : IRequestHandler<ObtenirUtilisateurQuery, User>
+    private class Handler : IRequestHandler<ObtenirUserQuery, User>
     {
         private readonly IUsersService _usersService;
 
@@ -18,11 +18,16 @@ public class ObtenirUtilisateurQuery : IRequest<User>
             _usersService = usersService;
         }
 
-        public async Task<User> Handle(ObtenirUtilisateurQuery request, CancellationToken cancellationToken)
+        public async Task<User> Handle(ObtenirUserQuery request, CancellationToken cancellationToken)
         {
-            Claim? claim = request.Principal.FindFirst(ClaimTypes.Email);
+            Claim? claim = request.Principal
+                .FindFirst(ClaimTypes.Email);
 
-            User user = await _usersService.GetUserAsync(request.Principal, claim!.Value, cancellationToken);
+            User user = await _usersService
+                .GetUserAsync(
+                    request.Principal,
+                    claim!.Value,
+                    cancellationToken);
 
             return user;
         }

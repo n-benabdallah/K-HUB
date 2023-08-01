@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Temporaries.Projets.Enums;
+﻿using Hkn.Application.Modules.Notes.Enums;
 
 namespace Hkn.Presentation.DTOs;
 

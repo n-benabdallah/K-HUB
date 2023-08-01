@@ -11,124 +11,126 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
-namespace Hkn.Module.Notes.Services
+namespace Hkn.Module.Notes.Services;
+
+public class ProjetsService : IProjetsService
 {
-    public class ProjetsService : IProjetsService
+    private readonly ILogger<ProjetsService> _logger;
+    private readonly IAuthorizationService _authorizationService;
+
+    private readonly HokenDbContext _context;
+    private readonly IMapper _mapper;
+
+    public ProjetsService(
+        ILogger<ProjetsService> logger,
+        IAuthorizationService authorizationService,
+        HokenDbContext context,
+        IMapper mapper)
     {
-        private readonly ILogger<ProjetsService> _logger;
-        private readonly IAuthorizationService _authorizationService;
+        _logger = logger;
+        _authorizationService = authorizationService;
+        _context = context;
+        _mapper = mapper;
+    }
 
-        private readonly HokenDbContext _context;
-        private readonly IMapper _mapper;
+    public async Task<Projet> CreateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
+    {
+        AuthorizationResult authorizeResult = await _authorizationService
+            .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Create);
 
-        public ProjetsService(
-            ILogger<ProjetsService> logger,
-            IAuthorizationService authorizationService,
-            HokenDbContext context,
-            IMapper mapper)
+        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+
+        ProjetEntity entity = _mapper.Map<ProjetEntity>(projet);
+
+        _ = await _context.Projets.AddAsync(entity, cancellationToken);
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Projet>(entity);
+    }
+
+    public async Task<Projet> DeleteProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    {
+        ProjetEntity? entity = await _context.Projets
+            .AsNoTracking()
+            .Where(x => x.Id == id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity is null) throw new NotFoundResourceException();
+
+        Projet projet = _mapper.Map<Projet>(entity);
+
+        AuthorizationResult authorizeResult = await _authorizationService
+            .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Delete);
+
+        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+
+        _ = _context.Projets.Remove(entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Projet>(entity);
+    }
+
+    public async Task<Projet> GetProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    {
+        ProjetEntity? entity = await _context.Projets
+            .AsNoTracking()
+            .Where(x => x.Id == id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity == null)
+            throw new NotFoundResourceException();
+
+        Projet projet = _mapper.Map<Projet>(entity);
+
+        AuthorizationResult authorizeResult = await _authorizationService
+            .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
+
+        if (!authorizeResult.Succeeded)
+            throw new UnauthorizedAccessResourceException();
+
+        return projet;
+    }
+
+    public async Task<IEnumerable<Projet>> GetProjetsAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
+    {
+        IEnumerable<ProjetEntity> entities = await _context.Projets
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        List<Projet> authorizedProjets = new();
+
+        List<Projet> projets = _mapper.Map<List<Projet>>(entities);
+
+        foreach (Projet projet in projets)
         {
-            _logger = logger;
-            _authorizationService = authorizationService;
-            _context = context;
-            _mapper = mapper;
-        }
-
-        public async Task<Projet> CreateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
-        {
-            //_validator.ValidateAndThrow(projet);
-
-            var authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Create);
-
-            if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
-
-            var entity = _mapper.Map<ProjetEntity>(projet);
-
-            await _context.Projets.AddAsync(entity, cancellationToken);
-            await _context.SaveChangesAsync(cancellationToken);
-
-            return _mapper.Map<Projet>(entity);
-        }
-
-        public async Task<Projet> DeleteProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
-        {
-            ProjetEntity? entity = await _context.Projets
-                .AsNoTracking()
-                .Where(x => x.Id == id)
-                .SingleOrDefaultAsync(cancellationToken);
-
-            if (entity is null) throw new NotFoundResourceException();
-
-            Projet projet = _mapper.Map<Projet>(entity);
-
-            var authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Delete);
-
-            if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
-
-            _context.Projets.Remove(entity);
-            await _context.SaveChangesAsync(cancellationToken);
-
-            return _mapper.Map<Projet>(entity);
-        }
-
-        public async Task<Projet> GetProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
-        {
-            ProjetEntity? entity = await _context.Projets
-                .AsNoTracking()
-                .Where(x => x.Id == id)
-                .SingleOrDefaultAsync(cancellationToken);
-
-            if (entity == null) throw new NotFoundResourceException();
-
-            Projet projet = _mapper.Map<Projet>(entity);
-
-            var authorizeResult = await _authorizationService
+            AuthorizationResult authorizeResult = await _authorizationService
                 .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
 
-            if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
-
-            return projet;
+            if (authorizeResult.Succeeded)
+                authorizedProjets.Add(projet);
         }
 
-        public async Task<IEnumerable<Projet>> GetProjetsAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
-        {
-            IEnumerable<ProjetEntity> entities = await _context.Projets
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
+        return authorizedProjets;
+    }
 
-            List<Projet> authorizedProjets = new();
+    public async Task<Projet> UpdateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
+    {
+        ProjetEntity? entity = await _context.Projets
+            .Where(x => x.Id == projet.Id)
+            .SingleOrDefaultAsync(cancellationToken);
 
-            var projets = _mapper.Map<List<Projet>>(entities);
+        if (entity == null)
+            throw new NotFoundResourceException();
 
-            foreach (Projet projet in projets)
-            {
-                var authorizeResult = await _authorizationService
-                    .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
+        AuthorizationResult authorizeResult = await _authorizationService
+            .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
 
-                if(authorizeResult.Succeeded) authorizedProjets.Add(projet);
-            }
+        if (!authorizeResult.Succeeded)
+            throw new UnauthorizedAccessResourceException();
 
-            return authorizedProjets;
-        }
+        _ = _mapper.Map(projet, entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
-        public async Task<Projet> UpdateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
-        {
-            ProjetEntity? entity = await _context.Projets
-                .Where(x => x.Id == projet.Id)
-                .SingleOrDefaultAsync(cancellationToken);
-
-            if (entity == null) throw new NotFoundResourceException();
-
-            var authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
-
-            if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
-
-            _mapper.Map(projet, entity);
-            await _context.SaveChangesAsync(cancellationToken);
-
-            return _mapper.Map<Projet>(entity);
-        }
+        return _mapper.Map<Projet>(entity);
     }
 }

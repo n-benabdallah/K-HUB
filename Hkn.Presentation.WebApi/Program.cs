@@ -11,12 +11,12 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
 using System.Text.Json.Serialization;
 
-var appName = "Hoken WebApi";
-var builder = WebApplication.CreateBuilder(args);
+string appName = "Hoken WebApi";
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog(configureLogger: (context, configuration) =>
 {
-    configuration.Enrich.WithProperty("ApplicationContext", appName)
+    _ = configuration.Enrich.WithProperty("ApplicationContext", appName)
         .Enrich.FromLogContext()
         .ReadFrom.Configuration(builder.Configuration);
 });
@@ -38,7 +38,7 @@ builder.Services
 
     ;
 //builder.Services.AddModuleNotes();
-builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreeNoteCommand>());
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>());
 
 builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
@@ -55,15 +55,15 @@ builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        var cors = builder.Configuration.GetSection("CORS").Get<CORSOptions>();
-        policy.WithOrigins(cors!.Allowed.Values.ToArray())
+        CORSOptions? cors = builder.Configuration.GetSection("CORS").Get<CORSOptions>();
+        _ = policy.WithOrigins(cors!.Allowed.Values.ToArray())
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
     });
 });
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 ILogger<Program> logger = app.Services.GetRequiredService<ILogger<Program>>();
 logger.LogInformation("Applying migrations ({ApplicationContext})...", appName);
@@ -79,28 +79,28 @@ logger.LogInformation("Applying migrations ({ApplicationContext})...", appName);
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    _ = app.UseSwagger();
+    _ = app.UseSwaggerUI();
 }
 else
 {
-    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    _ = app.UseForwardedHeaders(new ForwardedHeadersOptions
     {
         ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
     });
 
-    app.UseHttpsRedirection();
+    _ = app.UseHttpsRedirection();
 }
 
-app.UseCors();
+_ = app.UseCors();
 
-app.UseHealthChecks("/health-checks");
+_ = app.UseHealthChecks("/health-checks");
 
-app.UseAuthorization();
-app.UseHokenExceptionHandler();
+_ = app.UseAuthorization();
+_ = app.UseHokenExceptionHandler();
 
-app.MapHub<NoteHub>("/noteHub");
-app.MapHub<ProjetHub>("/projetHub");
-app.MapControllers();
+_ = app.MapHub<NoteHub>("/noteHub");
+_ = app.MapHub<ProjetHub>("/projetHub");
+_ = app.MapControllers();
 
 app.Run();

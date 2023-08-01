@@ -23,7 +23,10 @@ public class ObtenirProjetQuery : IRequest<Projet>
         public async Task<Projet> Handle(ObtenirProjetQuery request, CancellationToken cancellationToken)
         {
             Projet projet = await _projetsServices
-                .GetProjetAsync(request.Principal, request.ProjetId, cancellationToken);
+                .GetProjetAsync(
+                    request.Principal,
+                    request.ProjetId,
+                    cancellationToken);
 
             return projet;
         }

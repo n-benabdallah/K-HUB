@@ -7,30 +7,30 @@ public class NoteValidator : AbstractValidator<Note>
 {
     public NoteValidator()
     {
-        RuleFor(x => x.Statut)
+        _ = RuleFor(x => x.Statut)
             .IsInEnum();
 
-        RuleFor(x => x.Severity)
+        _ = RuleFor(x => x.Severity)
             .IsInEnum();
 
-        RuleFor(x => x.AccessLevel)
+        _ = RuleFor(x => x.AccessLevel)
             .IsInEnum();
 
-        RuleFor(x => x.Related)
+        _ = RuleFor(x => x.Related)
             .NotEmpty();
 
-        RuleFor(x => x.Category)
+        _ = RuleFor(x => x.Category)
             .NotEmpty()
             .MinimumLength(2)
             .MaximumLength(20);
 
-        RuleFor(x => x.Text)
+        _ = RuleFor(x => x.Text)
             .NotEmpty();
 
-        RuleFor(x => x.CreatedById)
+        _ = RuleFor(x => x.CreatedById)
             .NotEmpty();
 
-        RuleFor(x => x.CreatedAt)
+        _ = RuleFor(x => x.CreatedAt)
             .NotEmpty()
             .GreaterThan(DateTimeOffset.UtcNow.AddMinutes(-10))
             .LessThan(DateTimeOffset.UtcNow.AddHours(10));

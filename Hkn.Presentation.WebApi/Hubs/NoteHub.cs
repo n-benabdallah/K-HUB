@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.SignalR;
 
-namespace Hkn.Presentation.WebApi.Hubs
+namespace Hkn.Presentation.WebApi.Hubs;
+
+public class NoteHub : Hub
 {
-    public class NoteHub : Hub
-    {
-    }
 }

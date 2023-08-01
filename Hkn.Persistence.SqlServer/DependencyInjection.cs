@@ -11,7 +11,7 @@ public static class DependencyInjection
             string connectionString,
             bool enableSensitiveDataLogging = false)
     {
-        services.AddDbContext<HokenDbContext>(options =>
+        _ = services.AddDbContext<HokenDbContext>(options =>
         {
             options.UseSqlServer(connectionString);
             options.EnableSensitiveDataLogging(enableSensitiveDataLogging);

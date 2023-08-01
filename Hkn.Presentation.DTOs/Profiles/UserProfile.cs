@@ -1,14 +1,13 @@
 ﻿using AutoMapper;
 using Hkn.Application.Temporaries.Projets.Models;
 
-namespace Hkn.Presentation.DTOs.Profiles
+namespace Hkn.Presentation.DTOs.Profiles;
+
+public class UserProfile : Profile
 {
-    public class UserProfile : Profile
+    public UserProfile()
     {
-        public UserProfile()
-        {
-            CreateMap<UserDTO, User>()
-                .ReverseMap();
-        }
+        _ = CreateMap<UserDTO, User>()
+            .ReverseMap();
     }
 }

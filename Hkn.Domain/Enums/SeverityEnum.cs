@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Hkn.Domain.Enums;
 
-namespace Hkn.Domain.Enums
+public enum SeverityEnum
 {
-    public enum SeverityEnum
-    {
-        Critical,
-        Important,
-        Warning,
-        Information
-    }
+    Critical,
+    Important,
+    Warning,
+    Information
 }

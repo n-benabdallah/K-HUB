@@ -7,7 +7,7 @@ public static class IServiceCollectionMappingExtensions
 {
     public static IServiceCollection AddHokenMapping(this IServiceCollection services)
     {
-        services.AddAutoMapper(config =>
+        _ = services.AddAutoMapper(config =>
         {
             config.AllowNullCollections = true;
         }, typeof(ApplicationNotesProfile).Assembly, typeof(DtoNotesProfile).Assembly);

@@ -14,7 +14,7 @@ public class HokenDbContextSeed
     {
         int retryForAvaiability = retry;
 
-        var mapper = services.GetRequiredService<IMapper>();
+        IMapper mapper = services.GetRequiredService<IMapper>();
 
         try
         {
@@ -22,8 +22,8 @@ public class HokenDbContextSeed
             {
                 if(!await context.Projets.AnyAsync(x => x.Nom == projet.Nom))
                 {
-                    await context.Projets.AddAsync(mapper.Map<ProjetEntity>(projet));
-                    await context.SaveChangesAsync();
+                    _ = await context.Projets.AddAsync(mapper.Map<ProjetEntity>(projet));
+                    _ = await context.SaveChangesAsync();
                 }
             }
 
@@ -31,8 +31,8 @@ public class HokenDbContextSeed
             {
                 if (!await context.Users.AnyAsync(x => x.Email == user.Email))
                 {
-                    await context.Users.AddAsync(mapper.Map<UserEntity>(user));
-                    await context.SaveChangesAsync();
+                    _ = await context.Users.AddAsync(mapper.Map<UserEntity>(user));
+                    _ = await context.SaveChangesAsync();
                 }
             }
         }

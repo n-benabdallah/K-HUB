@@ -1,7 +1,6 @@
-﻿namespace Hkn.Presentation.WebApi.Options
+﻿namespace Hkn.Presentation.WebApi.Options;
+
+public class CORSOptions
 {
-    public class CORSOptions
-    {
-        public IDictionary<string, string> Allowed { get; set; } = new Dictionary<string, string>();
-    }
+    public IDictionary<string, string> Allowed { get; set; } = new Dictionary<string, string>();
 }

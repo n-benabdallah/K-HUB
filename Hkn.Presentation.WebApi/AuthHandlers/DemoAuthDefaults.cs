@@ -1,7 +1,6 @@
-﻿namespace Hkn.Presentation.WebApi.AuthHandlers
+﻿namespace Hkn.Presentation.WebApi.AuthHandlers;
+
+public static class DemoAuthDefaults
 {
-    public static class DemoAuthDefaults
-    {
-        public static string AuthenticationScheme = "DemoAuth";
-    }
+    public static string AuthenticationScheme { get; set; } = "DemoAuth";
 }

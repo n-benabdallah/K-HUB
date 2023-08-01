@@ -8,19 +8,19 @@ public static class IHostMigrationsExtensions
 {
     public static IHost MigrateDbContext<TContext>(this IHost webHost, Action<TContext, IServiceProvider> seeder) where TContext : DbContext
     {
-        using (var scope = webHost.Services.CreateScope())
+        using (IServiceScope scope = webHost.Services.CreateScope())
         {
-            var services = scope.ServiceProvider;
+            IServiceProvider services = scope.ServiceProvider;
 
-            var logger = services.GetRequiredService<ILogger<TContext>>();
+            ILogger<TContext> logger = services.GetRequiredService<ILogger<TContext>>();
 
-            var context = services.GetRequiredService<TContext>();
+            TContext context = services.GetRequiredService<TContext>();
 
             try
             {
                 logger.LogInformation("Migrating database associated with context {DbContextName}", typeof(TContext).Name);
 
-                var retry = Policy.Handle<SqlException>()
+                Polly.Retry.RetryPolicy retry = Policy.Handle<SqlException>()
                         .WaitAndRetry(new TimeSpan[]
                         {
                     TimeSpan.FromSeconds(3),
@@ -29,7 +29,7 @@ public static class IHostMigrationsExtensions
                         });
 
                 //if the sql server container is not created on run docker compose this
-                //migration can't fail for network related exception. The retry options for DbContext only 
+                //migration can't fail for network related exception. The retry options for DbContext only
                 //apply to transient exceptions
                 // Note that this is NOT applied when running some orchestrators (let the orchestrator to recreate the failing service)
                 retry.Execute(() => InvokeSeeder(seeder, context, services));

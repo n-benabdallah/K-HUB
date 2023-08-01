@@ -2,58 +2,57 @@
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
 
-namespace Hkn.Presentation.WebApi.Extensions.Authorizations
+namespace Hkn.Presentation.WebApi.Extensions.Authorizations;
+
+public static class NoteExtensions
 {
-    public static class NoteExtensions
+    public static AuthorizationOptions AddNoteAuthorizations(this AuthorizationOptions options)
     {
-        public static AuthorizationOptions AddNoteAuthorizations(this AuthorizationOptions options)
+        options.AddPolicy(NoteEndpointPolicies.GetAll, policy =>
         {
-            options.AddPolicy(NoteEndpointPolicies.GetAll, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteEndpointPolicies.Get, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteEndpointPolicies.Get, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteEndpointPolicies.Post, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteEndpointPolicies.Post, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteEndpointPolicies.Update, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteEndpointPolicies.Update, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteEndpointPolicies.Delete, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteEndpointPolicies.Delete, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteResourcePolicies.Read, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteResourcePolicies.Read, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteResourcePolicies.Create, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteResourcePolicies.Create, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteResourcePolicies.Update, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteResourcePolicies.Update, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            options.AddPolicy(NoteResourcePolicies.Delete, policy =>
-            {
-                policy.RequireAuthenticatedUser();
-            });
+        options.AddPolicy(NoteResourcePolicies.Delete, policy =>
+        {
+            _ = policy.RequireAuthenticatedUser();
+        });
 
-            return options;
-        }
+        return options;
     }
 }

@@ -30,7 +30,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
     {
         if(Request.Query.Any(x => x.Key == "access_token"))
         {
-            var access_token = Request.Query.Where(x => x.Key == "access_token").Single().Value;
+            StringValues access_token = Request.Query.Where(x => x.Key == "access_token").Single().Value;
             if (MailAddress.TryCreate(access_token, out MailAddress? mail))
             {
                 UserEntity? user = await _context.Users
@@ -39,7 +39,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
 
                 if (user is not null)
                 {
-                    var claims = new List<Claim>
+                    List<Claim> claims = new List<Claim>
                     {
                         new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                         new Claim(ClaimTypes.Email, user.Email.ToString()),
@@ -47,10 +47,10 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
                         new Claim(ClaimTypes.Surname, user.Nom.ToString())
                     };
 
-                    var claimsIdentity = new ClaimsIdentity(claims,
+                    ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims,
                             nameof(DemoAuthHandler));
 
-                    var ticket = new AuthenticationTicket(
+                    AuthenticationTicket ticket = new AuthenticationTicket(
                     new ClaimsPrincipal(claimsIdentity), this.Scheme.Name);
 
                     return AuthenticateResult.Success(ticket);
@@ -72,7 +72,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
 
                     if (user is not null)
                     {
-                        var claims = new List<Claim>
+                        List<Claim> claims = new List<Claim>
                         {
                             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                             new Claim(ClaimTypes.Email, user.Email.ToString()),
@@ -80,10 +80,10 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
                             new Claim(ClaimTypes.Surname, user.Nom.ToString())
                         };
 
-                        var claimsIdentity = new ClaimsIdentity(claims,
+                        ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims,
                                 nameof(DemoAuthHandler));
 
-                        var ticket = new AuthenticationTicket(
+                        AuthenticationTicket ticket = new AuthenticationTicket(
                         new ClaimsPrincipal(claimsIdentity), this.Scheme.Name);
 
                         return AuthenticateResult.Success(ticket);

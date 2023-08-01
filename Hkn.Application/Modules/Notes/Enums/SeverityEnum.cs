@@ -1,4 +1,4 @@
-﻿namespace Hkn.Application.Temporaries.Projets.Enums;
+﻿namespace Hkn.Application.Modules.Notes.Enums;
 
 public enum SeverityEnum
 {
