@@ -29,4 +29,8 @@
     <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Configurations\" />
+  </ItemGroup>
+
 </Project>

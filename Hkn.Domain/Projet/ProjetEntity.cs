@@ -1,9 +1,8 @@
-﻿using Hkn.Domain.Common;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Domain.Projet;
 
-public class ProjetEntity: BaseEntity
+public class ProjetEntity
 {
     [Key]
     public Guid Id { get; set; }
