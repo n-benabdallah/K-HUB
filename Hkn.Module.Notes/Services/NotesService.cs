@@ -19,20 +19,17 @@ public class NotesService : INotesService
     private readonly IAuthorizationService _authorizationService;
 
     private readonly HokenDbContext _context;
-    //private readonly IValidator<Note> _validator;
     private readonly IMapper _mapper;
 
     public NotesService(
         ILogger<NotesService> logger,
         IAuthorizationService authorizationService,
         HokenDbContext context,
-        //IValidator<Note> validator,
         IMapper mapper)
     {
         _logger = logger;
         _authorizationService = authorizationService;
         _context = context;
-        //_validator = validator;
         _mapper = mapper;
     }
 

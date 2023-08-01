@@ -5,7 +5,7 @@ import ProjetsTable from "../../components/projets/tables/ProjetsTable";
 import SimpleLoader from "../../components/loaders/SimpleLoader";
 
 export default function ProjetsPage() {
-    const { data, error } = useSWR<IProjetDTO[]>('/projets');
+    const { data, error } = useSWR<IProjetDTO[]>('/projets', {refreshInterval : 0});
 
     if (!data && !error) {
         return (

@@ -19,20 +19,17 @@ namespace Hkn.Module.Notes.Services
         private readonly IAuthorizationService _authorizationService;
 
         private readonly HokenDbContext _context;
-        //private readonly IValidator<Projet> _validator;
         private readonly IMapper _mapper;
 
         public ProjetsService(
             ILogger<ProjetsService> logger,
             IAuthorizationService authorizationService,
             HokenDbContext context,
-            //IValidator<Projet> validator,
             IMapper mapper)
         {
             _logger = logger;
             _authorizationService = authorizationService;
             _context = context;
-            //_validator = validator;
             _mapper = mapper;
         }
 
@@ -102,7 +99,9 @@ namespace Hkn.Module.Notes.Services
 
             List<Projet> authorizedProjets = new();
 
-            foreach (Projet projet in _mapper.Map<List<Projet>>(entities))
+            var projets = _mapper.Map<List<Projet>>(entities);
+
+            foreach (Projet projet in projets)
             {
                 var authorizeResult = await _authorizationService
                     .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);

@@ -11,9 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Mediators\Notes\" />
-    <Folder Include="Mediators\Projets\" />
-    <Folder Include="Mediators\Users\" />
+    <Folder Include="Modules\Notes\Profiles\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -10,7 +10,7 @@ namespace Hkn.Presentation.WebApi.Extensions
             services.AddAutoMapper(config =>
             {
                 config.AllowNullCollections = true;
-            },  typeof(NoteProfile).Assembly, typeof(Note).Assembly);
+            },  typeof(NoteProfile).Assembly, typeof(Hkn.Module.Notes.Profiles.NoteProfile).Assembly);
 
             return services;
         }
