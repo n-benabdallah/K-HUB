@@ -1,11 +1,12 @@
-﻿using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Common.Abstractions;
+using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
-public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>
+public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>, IClaimsPrincipal
 {
     public required ClaimsPrincipal Principal { get; set; }
 

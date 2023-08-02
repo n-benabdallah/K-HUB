@@ -9,6 +9,12 @@ public static class NoteExtensions
 {
     public static AuthorizationOptions AddNoteAuthorizations(this AuthorizationOptions options)
     {
+        options.AddPolicy(NoteEndpointPolicies.GetAll, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(NoteEndpointPolicies.Get, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(NoteEndpointPolicies.Post, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(NoteEndpointPolicies.Update, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(NoteEndpointPolicies.Delete, options => options.RequireAuthenticatedUser());
+
         options.AddPolicy(nameof(CreerNoteCommand), options =>
         {
             options.RequireAuthenticatedUser();

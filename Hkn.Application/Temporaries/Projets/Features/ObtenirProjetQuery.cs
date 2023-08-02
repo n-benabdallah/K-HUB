@@ -1,11 +1,12 @@
-﻿using Hkn.Application.Temporaries.Projets.Interfaces;
+﻿using Hkn.Application.Common.Abstractions;
+using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
 using MediatR;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
-public class ObtenirProjetQuery : IRequest<Projet>
+public class ObtenirProjetQuery : IRequest<Projet>, IClaimsPrincipal
 {
     public required ClaimsPrincipal Principal { get; set; }
 
