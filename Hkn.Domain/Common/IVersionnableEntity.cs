@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface IVersionnable
+internal interface IVersionnableEntity
 {
     int Version { get; set; }
 }

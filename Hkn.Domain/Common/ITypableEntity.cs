@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface ITypable
+internal interface ITypableEntity
 {
     string TypeCode { get; set; }
 }

@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface IStatuable
+internal interface IStatuableEntity
 {
     string StatutCode { get; set; }
 }

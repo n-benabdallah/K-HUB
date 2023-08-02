@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface IBornable
+internal interface IBornableEntity
 {
     DateTime DebutDate { get; set; }
 

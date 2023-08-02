@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface IAuditable
+internal interface IAuditableEntity
 {
     string CreatedBy { get; set; }
 
@@ -8,8 +8,4 @@ internal interface IAuditable
     string LastModifiedBy { get; set; }
 
     DateTime? LastModifiedAt { get; set; }
-
-    string DeletedBy { get; set; }
-
-    DateTime? DeletedAt { get; set; }
 }
