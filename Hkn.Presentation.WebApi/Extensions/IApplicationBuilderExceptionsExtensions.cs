@@ -19,7 +19,12 @@ public static class IApplicationBuilderExceptionsExtensions
                     context.Response.StatusCode = (int)HttpStatusCode.NotFound;
                     await context.Response.WriteAsync(string.Empty);
                 }
-                if (exceptionHandlerFeature?.Error is UnauthorizedAccessResourceException unauthorizedAccessResourceException)
+                if (exceptionHandlerFeature?.Error is UnauthorizedActionAccessException unauthorizedActionAccessException)
+                {
+                    context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                    await context.Response.WriteAsync(string.Empty);
+                }
+                if (exceptionHandlerFeature?.Error is UnauthorizedResourceAccessException unauthorizedAccessResourceException)
                 {
                     context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
                     await context.Response.WriteAsync(string.Empty);

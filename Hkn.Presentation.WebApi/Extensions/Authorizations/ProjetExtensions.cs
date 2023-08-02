@@ -1,4 +1,6 @@
-﻿using Hkn.Core.Authorization;
+﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Temporaries.Projets.Features;
+using Hkn.Core.Authorization;
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
 
@@ -8,50 +10,19 @@ public static class ProjetExtensions
 {
     public static AuthorizationOptions AddProjetAuthorizations(this AuthorizationOptions options)
     {
-        options.AddPolicy(ProjetEndpointPolicies.GetAll, policy =>
+        options.AddPolicy(nameof(ListerProjetNotesQuery), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
-        options.AddPolicy(ProjetEndpointPolicies.Get, policy =>
+        options.AddPolicy(nameof(ListerProjetsQuery), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
-        options.AddPolicy(ProjetEndpointPolicies.Post, policy =>
+        options.AddPolicy(nameof(ObtenirProjetQuery), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(ProjetEndpointPolicies.Update, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(ProjetEndpointPolicies.Delete, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(ProjetResourcePolicies.Read, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(ProjetResourcePolicies.Create, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(ProjetResourcePolicies.Update, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-            _ = policy.RequireAssertion(x => true);
-        });
-
-        options.AddPolicy(ProjetResourcePolicies.Delete, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
         return options;
