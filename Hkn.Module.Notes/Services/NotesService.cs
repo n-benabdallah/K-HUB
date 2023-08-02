@@ -59,7 +59,7 @@ public class NotesService : INotesService
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity is null)
-            throw new NotFoundResourceException();
+            throw new NotFoundResourceException(id);
 
         Note note = _mapper.Map<Note>(entity);
 
@@ -83,7 +83,7 @@ public class NotesService : INotesService
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity == null)
-            throw new NotFoundResourceException();
+            throw new NotFoundResourceException(id);
 
         Note note = _mapper.Map<Note>(entity);
 
@@ -172,7 +172,7 @@ public class NotesService : INotesService
                 .SingleOrDefaultAsync(cancellationToken);
 
             if (entity == null)
-                throw new NotFoundResourceException();
+                throw new NotFoundResourceException(note.Id);
 
             AuthorizationResult authorizeResult = await _authorizationService
                 .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
