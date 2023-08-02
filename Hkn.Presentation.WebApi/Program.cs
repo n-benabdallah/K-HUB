@@ -1,4 +1,5 @@
 using Hkn.Application;
+using Hkn.Application.Common.Behaviors;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Module.Notes;
 using Hkn.Persistence.SqlServer;
@@ -7,6 +8,7 @@ using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
+using System.Diagnostics;
 using System.Text.Json.Serialization;
 
 string appName = "Hoken WebApi";
@@ -36,7 +38,13 @@ builder.Services
 
     ;
 //builder.Services.AddModuleNotes();
-builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>());
+builder.Services.AddMediatR(cfg => {
+    cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
+    cfg.AddOpenBehavior(typeof(PerformanceBehavior<,>));
+    cfg.AddOpenBehavior(typeof(AuthorizationBehavior<,>));
+});
+
+builder.Services.AddScoped<Stopwatch>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
