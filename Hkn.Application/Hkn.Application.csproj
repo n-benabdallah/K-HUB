@@ -25,6 +25,9 @@
     <Folder Include="Modules\Documents\Features\" />
     <Folder Include="Modules\Documents\Models\" />
     <Folder Include="Modules\Documents\Validators\" />
+    <Folder Include="Modules\Courriers\Features\" />
+    <Folder Include="Modules\Courriers\Models\" />
+    <Folder Include="Modules\Courriers\Validators\" />
     <Folder Include="Modules\Signatures\Features\" />
     <Folder Include="Modules\Signatures\Models\" />
     <Folder Include="Modules\Signatures\Validators\" />
