@@ -21,6 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Modules\Documents\Features\" />
+    <Folder Include="Modules\Documents\Models\" />
+    <Folder Include="Modules\Documents\Validators\" />
     <Folder Include="Modules\Justificatifs\Features\" />
     <Folder Include="Modules\Justificatifs\Models\" />
     <Folder Include="Modules\Justificatifs\Validators\" />
