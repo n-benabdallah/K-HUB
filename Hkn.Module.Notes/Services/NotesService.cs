@@ -16,37 +16,24 @@ namespace Hkn.Module.Notes.Services;
 public class NotesService : INotesService
 {
     private readonly ILogger<NotesService> _logger;
-    private readonly IAuthorizationService _authorizationService;
 
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
 
     public NotesService(
         ILogger<NotesService> logger,
-        IAuthorizationService authorizationService,
         IHokenDbContext context,
         IMapper mapper)
     {
         _logger = logger;
-        _authorizationService = authorizationService;
         _context = context;
         _mapper = mapper;
     }
 
     public async Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
     {
-        //_validator.ValidateAndThrow(note);
-
-        AuthorizationResult authorizeResult = await _authorizationService
-            .AuthorizeAsync(principal, note, NoteResourcePolicies.Create);
-
-        if (!authorizeResult.Succeeded)
-            throw new UnauthorizedResourceAccessException();
-
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
-
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
-        //_ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -62,12 +49,6 @@ public class NotesService : INotesService
             throw new NotFoundResourceException(id);
 
         Note note = _mapper.Map<Note>(entity);
-
-        AuthorizationResult authorizeResult = await _authorizationService
-            .AuthorizeAsync(principal, note, NoteResourcePolicies.Delete);
-
-        if (!authorizeResult.Succeeded)
-            throw new UnauthorizedResourceAccessException();
 
         _ = _context.Notes.Remove(entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
@@ -87,11 +68,6 @@ public class NotesService : INotesService
 
         Note note = _mapper.Map<Note>(entity);
 
-        AuthorizationResult authorizeResult = await _authorizationService
-            .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
-
-        if (!authorizeResult.Succeeded)
-            throw new UnauthorizedResourceAccessException();
 
         return note;
     }
@@ -113,18 +89,7 @@ public class NotesService : INotesService
             .AsNoTracking()
             .ToListAsync();
 
-        List<Note> authorizedNotes = new();
-
-        foreach (Note note in _mapper.Map<List<Note>>(entities))
-        {
-            AuthorizationResult authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
-
-            if (authorizeResult.Succeeded)
-                authorizedNotes.Add(note);
-        }
-
-        return authorizedNotes;
+        return _mapper.Map<List<Note>>(entities);
     }
 
     public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(
@@ -146,52 +111,21 @@ public class NotesService : INotesService
             .AsNoTracking()
             .ToListAsync();
 
-        List<Note> authorizedNotes = new();
-
-        foreach (Note note in _mapper.Map<List<Note>>(entities))
-        {
-            AuthorizationResult authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
-
-            if (authorizeResult.Succeeded)
-                authorizedNotes.Add(note);
-        }
-
-        return authorizedNotes;
+        return _mapper.Map<List<Note>>(entities);
     }
 
     public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
     {
-        // Test de transaction
-        //await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+        NoteEntity? entity = await _context.Notes
+            .Where(x => x.Id == note.Id)
+            .SingleOrDefaultAsync(cancellationToken);
 
-        try
-        {
-            NoteEntity? entity = await _context.Notes
-                .Where(x => x.Id == note.Id)
-                .SingleOrDefaultAsync(cancellationToken);
+        if (entity == null)
+            throw new NotFoundResourceException(note.Id);
 
-            if (entity == null)
-                throw new NotFoundResourceException(note.Id);
+        _ = _mapper.Map(note, entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
-            AuthorizationResult authorizeResult = await _authorizationService
-                .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
-
-            if (!authorizeResult.Succeeded)
-                throw new UnauthorizedResourceAccessException();
-
-            _ = _mapper.Map(note, entity);
-            _ = await _context.SaveChangesAsync(cancellationToken);
-
-            //await transaction.CommitAsync(cancellationToken);
-
-            return _mapper.Map<Note>(source: entity);
-        }
-        catch (Exception)
-        {
-            //transaction.Rollback();
-
-            return null;
-        }
+        return _mapper.Map<Note>(source: entity);
     }
 }
