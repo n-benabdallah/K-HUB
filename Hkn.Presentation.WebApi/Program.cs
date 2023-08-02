@@ -6,6 +6,7 @@ using Hkn.Persistence.SqlServer;
 using Hkn.Presentation.WebApi.Extensions;
 using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
+using MediatR;
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
 using System.Diagnostics;
@@ -40,8 +41,8 @@ builder.Services
 //builder.Services.AddModuleNotes();
 builder.Services.AddMediatR(cfg => {
     cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
-    cfg.AddOpenBehavior(typeof(PerformanceBehavior<,>));
-    cfg.AddOpenBehavior(typeof(AuthorizationBehavior<,>));
+    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
+    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(AuthorizationBehavior<,>));
 });
 
 builder.Services.AddScoped<Stopwatch>();
