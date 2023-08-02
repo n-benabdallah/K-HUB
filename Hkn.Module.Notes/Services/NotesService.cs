@@ -46,7 +46,7 @@ public class NotesService : INotesService
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
-        _ = await _context.SaveChangesAsync(cancellationToken);
+        //_ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -163,7 +163,7 @@ public class NotesService : INotesService
     public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
     {
         // Test de transaction
-        await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+        //await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
         try
         {
@@ -183,13 +183,13 @@ public class NotesService : INotesService
             _ = _mapper.Map(note, entity);
             _ = await _context.SaveChangesAsync(cancellationToken);
 
-            await transaction.CommitAsync(cancellationToken);
+            //await transaction.CommitAsync(cancellationToken);
 
             return _mapper.Map<Note>(source: entity);
         }
         catch (Exception)
         {
-            transaction.Rollback();
+            //transaction.Rollback();
 
             return null;
         }

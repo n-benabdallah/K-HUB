@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Common;
+using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using System.Security.Claims;
@@ -14,10 +15,12 @@ public class CreerNoteCommand : IRequest<Note>
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
+        private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesServices)
+        public Handler(INotesService notesServices, IHokenDbContext context)
         {
             _notesServices = notesServices;
+            _context = context;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
@@ -30,6 +33,8 @@ public class CreerNoteCommand : IRequest<Note>
                     request.Principal,
                     request.Note,
                     cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;
         }
