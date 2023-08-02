@@ -21,18 +21,18 @@ public class HokenDbContextSeed
         {
             foreach (Projet projet in GetInitialProjets())
             {
-                if(!await context.Set<ProjetEntity>().AnyAsync(x => x.Nom == projet.Nom))
+                if(!await context.Projets.AnyAsync(x => x.Nom == projet.Nom))
                 {
-                    _ = await context.Set<ProjetEntity>().AddAsync(mapper.Map<ProjetEntity>(projet));
+                    _ = await context.Projets.AddAsync(mapper.Map<ProjetEntity>(projet));
                     _ = await context.SaveChangesAsync();
                 }
             }
 
             foreach (User user in GetInitialUsers())
             {
-                if (!await context.Set<UserEntity>().AnyAsync(x => x.Email == user.Email))
+                if (!await context.Users.AnyAsync(x => x.Email == user.Email))
                 {
-                    _ = await context.Set<UserEntity>().AddAsync(mapper.Map<UserEntity>(user));
+                    _ = await context.Users.AddAsync(mapper.Map<UserEntity>(user));
                     _ = await context.SaveChangesAsync();
                 }
             }

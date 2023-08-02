@@ -45,7 +45,7 @@ public class NotesService : INotesService
 
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
-        _ = await _context.Set<NoteEntity>().AddAsync(entity, cancellationToken);
+        _ = await _context.Notes.AddAsync(entity, cancellationToken);
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
@@ -53,7 +53,7 @@ public class NotesService : INotesService
 
     public async Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Set<NoteEntity>()
+        NoteEntity? entity = await _context.Notes
             .AsNoTracking()
             .Where(x => x.Id == id)
             .SingleOrDefaultAsync(cancellationToken);
@@ -69,7 +69,7 @@ public class NotesService : INotesService
         if (!authorizeResult.Succeeded)
             throw new UnauthorizedAccessResourceException();
 
-        _ = _context.Set<NoteEntity>().Remove(entity);
+        _ = _context.Notes.Remove(entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
@@ -77,7 +77,7 @@ public class NotesService : INotesService
 
     public async Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Set<NoteEntity>()
+        NoteEntity? entity = await _context.Notes
             .AsNoTracking()
             .Where(x => x.Id == id)
             .SingleOrDefaultAsync(cancellationToken);
@@ -101,7 +101,7 @@ public class NotesService : INotesService
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<NoteEntity> query = _context.Set<NoteEntity>()
+        IQueryable<NoteEntity> query = _context.Notes
             .OrderByDescending(x => x.CreatedAt);
 
         if (includeCreatedBy)
@@ -133,7 +133,7 @@ public class NotesService : INotesService
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<NoteEntity> query = _context.Set<NoteEntity>()
+        IQueryable<NoteEntity> query = _context.Notes
             .Where(x => x.Related == id)
             .OrderByDescending(x => x.CreatedAt);
 
@@ -162,22 +162,36 @@ public class NotesService : INotesService
 
     public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Set<NoteEntity>()
-            .Where(x => x.Id == note.Id)
-            .SingleOrDefaultAsync(cancellationToken);
+        // Test de transaction
+        await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
-        if (entity == null)
-            throw new NotFoundResourceException();
+        try
+        {
+            NoteEntity? entity = await _context.Notes
+                .Where(x => x.Id == note.Id)
+                .SingleOrDefaultAsync(cancellationToken);
 
-        AuthorizationResult authorizeResult = await _authorizationService
-            .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
+            if (entity == null)
+                throw new NotFoundResourceException();
 
-        if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            AuthorizationResult authorizeResult = await _authorizationService
+                .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
-        _ = _mapper.Map(note, entity);
-        _ = await _context.SaveChangesAsync(cancellationToken);
+            if (!authorizeResult.Succeeded)
+                throw new UnauthorizedAccessResourceException();
 
-        return _mapper.Map<Note>(source: entity);
+            _ = _mapper.Map(note, entity);
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
+
+            return _mapper.Map<Note>(source: entity);
+        }
+        catch (Exception)
+        {
+            transaction.Rollback();
+
+            return null;
+        }
     }
 }

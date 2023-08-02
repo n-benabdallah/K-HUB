@@ -34,7 +34,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
             StringValues access_token = Request.Query.Where(x => x.Key == "access_token").Single().Value;
             if (MailAddress.TryCreate(access_token, out MailAddress? mail))
             {
-                UserEntity? user = await _context.Set<UserEntity>()
+                UserEntity? user = await _context.Users
                     .Where(x => x.Email == mail.Address)
                     .SingleOrDefaultAsync();
 
@@ -67,7 +67,7 @@ public class DemoAuthHandler : AuthenticationHandler<DemoAuthOptions>
             {
                 if(MailAddress.TryCreate(token?.Replace("Bearer ", string.Empty), out MailAddress? mail))
                 {
-                    UserEntity? user = await _context.Set<UserEntity>()
+                    UserEntity? user = await _context.Users
                         .Where(x => x.Email == mail.Address)
                         .SingleOrDefaultAsync();
 

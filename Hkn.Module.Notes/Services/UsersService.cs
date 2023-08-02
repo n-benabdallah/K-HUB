@@ -21,7 +21,7 @@ public class UsersService : IUsersService
 
     public async Task<User> GetUserAsync(ClaimsPrincipal principal, string email, CancellationToken cancellationToken = default)
     {
-        UserEntity? entity = await _context.Set<UserEntity>()
+        UserEntity? entity = await _context.Users
             .AsNoTracking()
             .Where(x => x.Email == email.ToLowerInvariant())
             .SingleOrDefaultAsync(cancellationToken);

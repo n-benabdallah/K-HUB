@@ -1,10 +1,26 @@
-﻿using Hkn.Domain.Common;
+﻿using Hkn.Domain.Notes;
+using Hkn.Domain.Projet;
+using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Hkn.Application.Common;
+
 public interface IHokenDbContext
 {
-    DbSet<T> Set<T>() where T : class;
+    #region Module.Notes
+    DbSet<NoteEntity> Notes { get; }
+    #endregion
+
+    #region Module.Projets
+    DbSet<ProjetEntity> Projets { get; }
+    #endregion
+
+    #region Module.Users
+    DbSet<UserEntity> Users { get; }
+    #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
+
+    DatabaseFacade DatabaseFacade { get; }
 }
