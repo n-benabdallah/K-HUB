@@ -40,6 +40,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Justificatifs", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Documents", "Hkn.Module.Documents\Hkn.Module.Documents.csproj", "{21C83A81-0C74-40F6-88EA-85582A315116}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Signatures", "Hkn.Module.Signatures\Hkn.Module.Signatures.csproj", "{F149F804-9F29-40CB-B7AF-7212C64C81AD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -100,6 +102,10 @@ Global
 		{21C83A81-0C74-40F6-88EA-85582A315116}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{21C83A81-0C74-40F6-88EA-85582A315116}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{21C83A81-0C74-40F6-88EA-85582A315116}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F149F804-9F29-40CB-B7AF-7212C64C81AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F149F804-9F29-40CB-B7AF-7212C64C81AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F149F804-9F29-40CB-B7AF-7212C64C81AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F149F804-9F29-40CB-B7AF-7212C64C81AD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -118,6 +124,7 @@ Global
 		{AE74D3BA-FD3A-47F9-A150-40514F2F05EB} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{D151438B-7D64-420B-8B75-EC5BE8A9D1B5} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{21C83A81-0C74-40F6-88EA-85582A315116} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{F149F804-9F29-40CB-B7AF-7212C64C81AD} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
