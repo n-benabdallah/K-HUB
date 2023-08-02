@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Hkn.Application.Common.Abstractions
 {
-    public interface IPrincipal
+    public interface IClaimsPrincipal
     {
         public ClaimsPrincipal Principal { get; set; }
     }

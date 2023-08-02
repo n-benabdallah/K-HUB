@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace Hkn.Application.Common.Behaviors
 {
     public class AuthorizationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> 
-        where TRequest : IPrincipal
+        where TRequest : IClaimsPrincipal
     {
         private readonly ILogger<AuthorizationBehavior<TRequest, TResponse>> _logger;
         private readonly IAuthorizationService _authorizationService;
