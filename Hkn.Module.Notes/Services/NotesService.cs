@@ -41,7 +41,7 @@ public class NotesService : INotesService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Create);
 
         if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            throw new UnauthorizedResourceAccessException();
 
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
@@ -67,7 +67,7 @@ public class NotesService : INotesService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Delete);
 
         if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            throw new UnauthorizedResourceAccessException();
 
         _ = _context.Notes.Remove(entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
@@ -91,7 +91,7 @@ public class NotesService : INotesService
             .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
         if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            throw new UnauthorizedResourceAccessException();
 
         return note;
     }
@@ -178,7 +178,7 @@ public class NotesService : INotesService
                 .AuthorizeAsync(principal, note, NoteResourcePolicies.Read);
 
             if (!authorizeResult.Succeeded)
-                throw new UnauthorizedAccessResourceException();
+                throw new UnauthorizedResourceAccessException();
 
             _ = _mapper.Map(note, entity);
             _ = await _context.SaveChangesAsync(cancellationToken);

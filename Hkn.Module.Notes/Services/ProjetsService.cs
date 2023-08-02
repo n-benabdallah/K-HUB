@@ -38,7 +38,7 @@ public class ProjetsService : IProjetsService
         AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Create);
 
-        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+        if (!authorizeResult.Succeeded) throw new UnauthorizedResourceAccessException();
 
         ProjetEntity entity = _mapper.Map<ProjetEntity>(projet);
 
@@ -62,7 +62,7 @@ public class ProjetsService : IProjetsService
         AuthorizationResult authorizeResult = await _authorizationService
             .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Delete);
 
-        if (!authorizeResult.Succeeded) throw new UnauthorizedAccessResourceException();
+        if (!authorizeResult.Succeeded) throw new UnauthorizedResourceAccessException();
 
         _ = _context.Projets.Remove(entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
@@ -86,7 +86,7 @@ public class ProjetsService : IProjetsService
             .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
 
         if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            throw new UnauthorizedResourceAccessException();
 
         return projet;
     }
@@ -126,7 +126,7 @@ public class ProjetsService : IProjetsService
             .AuthorizeAsync(principal, projet, ProjetResourcePolicies.Read);
 
         if (!authorizeResult.Succeeded)
-            throw new UnauthorizedAccessResourceException();
+            throw new UnauthorizedResourceAccessException();
 
         _ = _mapper.Map(projet, entity);
         _ = await _context.SaveChangesAsync(cancellationToken);
