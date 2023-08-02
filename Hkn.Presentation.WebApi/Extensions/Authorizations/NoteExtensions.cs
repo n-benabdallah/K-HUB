@@ -1,4 +1,5 @@
-﻿using Hkn.Core.Authorization;
+﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Core.Authorization;
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
 
@@ -8,49 +9,19 @@ public static class NoteExtensions
 {
     public static AuthorizationOptions AddNoteAuthorizations(this AuthorizationOptions options)
     {
-        options.AddPolicy(NoteEndpointPolicies.GetAll, policy =>
+        options.AddPolicy(nameof(CreerNoteCommand), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
-        options.AddPolicy(NoteEndpointPolicies.Get, policy =>
+        options.AddPolicy(nameof(ListerNotesQuery), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
-        options.AddPolicy(NoteEndpointPolicies.Post, policy =>
+        options.AddPolicy(nameof(ObtenirNoteQuery), options =>
         {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteEndpointPolicies.Update, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteEndpointPolicies.Delete, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteResourcePolicies.Read, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteResourcePolicies.Create, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteResourcePolicies.Update, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
-        });
-
-        options.AddPolicy(NoteResourcePolicies.Delete, policy =>
-        {
-            _ = policy.RequireAuthenticatedUser();
+            options.RequireAuthenticatedUser();
         });
 
         return options;

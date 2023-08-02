@@ -30,7 +30,7 @@ namespace Hkn.Application.Common.Behaviors
             CancellationToken cancellationToken)
         {
             var result = await _authorizationService
-                .AuthorizeAsync(request.Principal, request, "");
+                .AuthorizeAsync(request.Principal, request, request.GetType().Name);
 
             if (!result.Succeeded)
                 throw new UnauthorizedActionAccessException(result.Failure);
