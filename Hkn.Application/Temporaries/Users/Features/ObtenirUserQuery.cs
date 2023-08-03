@@ -1,11 +1,12 @@
-﻿using Hkn.Application.Temporaries.Projets.Models;
+﻿using Hkn.Application.Common.Abstractions;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;
 using MediatR;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Users.Features;
 
-public class ObtenirUserQuery : IRequest<User>
+public class ObtenirUserQuery : IRequest<User>, IClaimsPrincipal
 {
     public required ClaimsPrincipal Principal { get; set; }
 

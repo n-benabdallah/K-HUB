@@ -10,6 +10,7 @@ public static class IServiceCollectionAuthorizationExtensions
         {
             configure.AddNoteAuthorizations();
             configure.AddProjetAuthorizations();
+            configure.AddUserAuthorizations();
         });
 
         return services;
