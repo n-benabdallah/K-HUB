@@ -85,7 +85,6 @@ export default function ProjetPage() {
         {lockUser ? 
           <div className="relative inline-flex items-center justify-center w-10 h-10 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
             <span className="font-medium text-gray-600 dark:text-gray-300">{lockUser.prenom.slice(0,1)}{lockUser.nom.slice(0,1)}</span>
-            <span className="top-0 left-7 absolute z-10 w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
           </div> : null}
         <div className='max-w-xl w-full'>
           <AddNoteToProjetForm projetId={dataProjet!.id} disabled={isPageLocked} />
