@@ -5,7 +5,7 @@ import { INoteDTO } from "../../../models/INoteDTO";
 import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import React from "react";
-import { AuthenticationContext } from "../../../contexts/AuthenticationContext";
+import { useOidcAccessToken, useOidcUser } from "@axa-fr/react-oidc";
 
 interface IProps {
   projetId: string;
@@ -17,7 +17,7 @@ interface Inputs {
 }
 
 export default function AddNoteToProjetForm(props: IProps) {
-  const { email } = React.useContext(AuthenticationContext);
+  const { accessToken } = useOidcAccessToken();
   const { mutate, cache } = useSWRConfig();
   const {
     register,
@@ -34,7 +34,7 @@ export default function AddNoteToProjetForm(props: IProps) {
         accessLevel: AccessLevelEnum.Courtier,
         related: props.projetId,
         createdById:"00000000-0000-0000-0000-000000000000"
-      } as INoteDTO, { headers: { Authorization: email }});
+      } as INoteDTO, { headers: { Authorization: accessToken }});
       mutate(`/projets/${props.projetId}/notes`)
     } catch (err) {
 

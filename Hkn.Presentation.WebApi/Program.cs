@@ -8,6 +8,7 @@ using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
 using MediatR;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.IdentityModel.Logging;
 using Serilog;
 using System.Diagnostics;
 using System.Text.Json.Serialization;
@@ -25,6 +26,11 @@ builder.Host.UseSerilog(configureLogger: (context, configuration) =>
 //builder.Services.AddPersistenceSqlServer(
 //    builder.Configuration.GetConnectionString("Database Connection")!,
 //    builder.Environment.IsDevelopment());
+
+if (builder.Environment.IsDevelopment())
+{
+    IdentityModelEventSource.ShowPII = true;
+}
 
 builder.Services.AddHokenAuthentication();
 builder.Services.AddHokenAuthorization();
@@ -106,8 +112,8 @@ _ = app.UseHealthChecks("/health-checks");
 _ = app.UseAuthorization();
 _ = app.UseHokenExceptionHandler();
 
-_ = app.MapHub<NoteHub>("/noteHub");
-_ = app.MapHub<ProjetHub>("/projetHub");
+_ = app.MapHub<NoteHub>("/hubs/note");
+_ = app.MapHub<ProjetHub>("/hubs/projet");
 _ = app.MapControllers();
 
 app.Run();

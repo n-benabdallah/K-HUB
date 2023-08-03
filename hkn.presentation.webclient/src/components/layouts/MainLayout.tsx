@@ -1,26 +1,38 @@
 import { Outlet } from 'react-router-dom';
-import { useNavigate } from "react-router-dom";
+import { Provider as ProjectSignalRProvider } from '../../contexts/ProjetSignalRContext';
 
 import TopNavbar from "./navbars/TopNavbar";
-import React from 'react';
-import { AuthenticationContext } from '../../contexts/AuthenticationContext';
+import { SWRConfig } from 'swr';
+import axios from 'axios';
+import { API_URL } from '../../environment';
+import { useOidc, useOidcAccessToken, useOidcUser } from '@axa-fr/react-oidc';
 
 export default function MainLayout() {
-	const navigate = useNavigate();
-	const { email } = React.useContext(AuthenticationContext);
-
-	React.useEffect(() => {
-		if(!email) {
-			navigate('/authentification/login')
-		}
-	}, [email])
+	const { isAuthenticated } = useOidc();
+	const { oidcUser } = useOidcUser();
+	const { accessToken } = useOidcAccessToken();
 
 	return (
 		<>
-			<TopNavbar />
-			<main className='p-4'>
-				<Outlet />
-			</main>
+			<SWRConfig value={{
+						refreshInterval: 10000,
+						fetcher: async (path) => {
+							const result = await axios.get(`${API_URL}/api${path}`, { headers: { Authorization: accessToken }});
+							return result.data;
+						}
+					}}>
+						<ProjectSignalRProvider connectEnabled={oidcUser !== undefined}
+                  url={`${API_URL}/hubs/projet`}
+                  accessTokenFactory={() => accessToken}
+                  dependencies={[accessToken]}
+                  automaticReconnect
+                  >
+							<TopNavbar />
+							<main className='p-4'>
+								<Outlet />
+							</main>
+				</ProjectSignalRProvider>
+			</SWRConfig>
 		</>
 	)
 }

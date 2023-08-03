@@ -32,17 +32,19 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{89F3FD84-0A08-418B-ACC5-5435A2A8B9FB}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
+		docker-compose.Development.yaml = docker-compose.Development.yaml
+		realm-export.json = realm-export.json
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Taches", "Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{AE74D3BA-FD3A-47F9-A150-40514F2F05EB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Taches", "Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{AE74D3BA-FD3A-47F9-A150-40514F2F05EB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Justificatifs", "Hkn.Module.Justificatifs\Hkn.Module.Justificatifs.csproj", "{D151438B-7D64-420B-8B75-EC5BE8A9D1B5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Justificatifs", "Hkn.Module.Justificatifs\Hkn.Module.Justificatifs.csproj", "{D151438B-7D64-420B-8B75-EC5BE8A9D1B5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Documents", "Hkn.Module.Documents\Hkn.Module.Documents.csproj", "{21C83A81-0C74-40F6-88EA-85582A315116}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Documents", "Hkn.Module.Documents\Hkn.Module.Documents.csproj", "{21C83A81-0C74-40F6-88EA-85582A315116}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Signatures", "Hkn.Module.Signatures\Hkn.Module.Signatures.csproj", "{F149F804-9F29-40CB-B7AF-7212C64C81AD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Courriers", "Hkn.Module.Courriers\Hkn.Module.Courriers.csproj", "{94ECAFA5-42FB-4C30-AA30-4B8A11A17232}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Courriers", "Hkn.Module.Courriers\Hkn.Module.Courriers.csproj", "{94ECAFA5-42FB-4C30-AA30-4B8A11A17232}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -11,6 +11,7 @@ using System.Security.Claims;
 
 namespace Hkn.Presentation.WebApi.Hubs;
 
+[Authorize]
 public class ProjetHub : Hub
 {
     private readonly IMapper _mapper;
@@ -41,7 +42,7 @@ public class ProjetHub : Hub
     public async Task OpeningProjet(Guid projetId)
     {
         await Groups.AddToGroupAsync(Context.ConnectionId, projetId.ToString());
-        Claim? claim = Context.User!.FindFirst(ClaimTypes.NameIdentifier);
+        Claim? claim = Context.User!.FindFirst(ClaimTypes.Email);
         User user = await _mediator.Send(new ObtenirUserQuery
         {
             Principal = Context.User,
@@ -65,7 +66,7 @@ public class ProjetHub : Hub
     [Authorize(ProjetEndpointPolicies.Get)]
     public async Task LeavingProjet(Guid projetId)
     {
-        Claim? claimId = Context.User!.FindFirst(ClaimTypes.NameIdentifier);
+        Claim? claimId = Context.User!.FindFirst(ClaimTypes.Email);
         Claim? claimEmail = Context.User!.FindFirst(ClaimTypes.Email);
         Dictionary<User, bool> users = GetUserOnProject(projetId);
         users = users.Where(x => x.Key.Email != claimEmail!.Value)
@@ -79,11 +80,11 @@ public class ProjetHub : Hub
     [Authorize(ProjetEndpointPolicies.Update)]
     public async Task AskToLockProjet(Guid projetId)
     {
-        Claim? claimId = Context.User!.FindFirst(ClaimTypes.NameIdentifier);
+        Claim? claimId = Context.User!.FindFirst(ClaimTypes.Email);
         if (!GetUserOnProject(projetId).Any(x => x.Value == true))
         {
             Dictionary<User, bool> users = GetUserOnProject(projetId);
-            KeyValuePair<User, bool> pair = users.Single(x => x.Key.Id == Guid.Parse(claimId!.Value));
+            KeyValuePair<User, bool> pair = users.Single(x => x.Key.Email == claimId!.Value);
             _ = users.Remove(pair.Key);
             users.Add(pair.Key, true);
 
@@ -94,11 +95,11 @@ public class ProjetHub : Hub
     [Authorize(ProjetEndpointPolicies.Update)]
     public async Task UnlockProjet(Guid projetId)
     {
-        Claim? claimId = Context.User!.FindFirst(ClaimTypes.NameIdentifier);
-        if (GetUserOnProject(projetId).Any(x => x.Key.Id == Guid.Parse(claimId!.Value) && x.Value == true))
+        Claim? claimId = Context.User!.FindFirst(ClaimTypes.Email);
+        if (GetUserOnProject(projetId).Any(x => x.Key.Email == claimId!.Value && x.Value == true))
         {
             Dictionary<User, bool> users = GetUserOnProject(projetId);
-            KeyValuePair<User, bool> pair = users.Single(x => x.Key.Id == Guid.Parse(claimId!.Value));
+            KeyValuePair<User, bool> pair = users.Single(x => x.Key.Email == claimId!.Value);
             _ = users.Remove(pair.Key);
             users.Add(pair.Key, false);
 

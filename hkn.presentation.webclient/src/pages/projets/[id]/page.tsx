@@ -8,10 +8,10 @@ import AddNoteToProjetForm from "../../../components/notes/forms/AddNoteToProjet
 import { invoke, useSignalREffect } from "../../../contexts/ProjetSignalRContext";
 import React from "react";
 import { IUserDTO } from "../../../models/IUserDTO";
-import { AuthenticationContext } from "../../../contexts/AuthenticationContext";
+import { useOidcUser } from "@axa-fr/react-oidc";
 
 export default function ProjetPage() {
-  const { email } = React.useContext(AuthenticationContext);
+  const { oidcUser } = useOidcUser();
   const {projetId} = useParams();
   const [users, setUsers] = React.useState<IUserDTO[]>([]);
   const [lockUser, setLockUser] = React.useState<IUserDTO | undefined>(undefined);
@@ -25,7 +25,7 @@ export default function ProjetPage() {
   }, [users])
 
   React.useEffect(() => {
-    if (lockUser?.email == email) {
+    if (lockUser?.email == oidcUser?.email) {
       setIsPageLocked(false);
     } else {
       setIsPageLocked(true);

@@ -12,11 +12,11 @@ import ProjetPage from './pages/projets/[id]/page';
 import axios from 'axios';
 import { API_URL } from './environment';
 import AuthenticationLayout from './components/layouts/AuthenticationLayout';
-import LoginPage from './pages/authentification/login/page';
-import { AuthenticationContext } from './contexts/AuthenticationContext';
 import React from 'react';
 import { SWRConfig } from 'swr';
 import { Provider as ProjectSignalRProvider } from './contexts/ProjetSignalRContext';
+import { OidcProvider, OidcSecure } from '@axa-fr/react-oidc';
+import { configuration } from './configurations/oidcConfiguration';
 
 const router = createBrowserRouter([
   {
@@ -29,15 +29,15 @@ const router = createBrowserRouter([
       },
       {
         path: "/projets",
-        element: <ProjetsPage />
+        element: <OidcSecure><ProjetsPage /></OidcSecure>
       },
       {
         path: "/projets/:projetId",
-        element: <ProjetPage />
+        element: <OidcSecure><ProjetPage /></OidcSecure>
       }
     ]
   },
-  {
+  /* {
     path: '/authentification',
     element: <AuthenticationLayout />,
     children: [
@@ -46,7 +46,7 @@ const router = createBrowserRouter([
         element: <LoginPage />
       }
     ]
-  }
+  } */
 ]);
 
 function App() {
@@ -57,7 +57,7 @@ function App() {
       <Helmet>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.7.0/flowbite.min.js"></script>
       </Helmet>
-      <AuthenticationContext.Provider value={{email, setEmail}}>
+      <OidcProvider configuration={configuration}>
         <SWRConfig value={{
           refreshInterval: 10000,
           fetcher: async (path) => {
@@ -74,7 +74,7 @@ function App() {
             <RouterProvider router={router} />
           </ProjectSignalRProvider>
         </SWRConfig>
-      </AuthenticationContext.Provider>
+      </OidcProvider>
     </div>
   );
 }
