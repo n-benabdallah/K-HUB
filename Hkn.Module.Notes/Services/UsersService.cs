@@ -19,7 +19,7 @@ public class UsersService : IUsersService
         _mapper = mapper;
     }
 
-    public async Task<User> GetUserAsync(ClaimsPrincipal principal, string email, CancellationToken cancellationToken = default)
+    public async Task<User> GetUserAsync(string email, CancellationToken cancellationToken = default)
     {
         UserEntity? entity = await _context.Users
             .AsNoTracking()

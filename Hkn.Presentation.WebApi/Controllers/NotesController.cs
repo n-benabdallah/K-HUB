@@ -32,10 +32,7 @@ public class NotesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAsync()
     {
-        IEnumerable<Note> notes = await _mediator.Send(new ListerNotesQuery
-        {
-            Principal = User
-        });
+        IEnumerable<Note> notes = await _mediator.Send(new ListerNotesQuery());
 
         return Ok(_mapper.Map<List<NoteDTO>>(notes));
     }
@@ -52,7 +49,6 @@ public class NotesController : ControllerBase
         Note note = await _mediator.Send(new ObtenirNoteQuery
         {
             NoteId = id,
-            Principal = User
         });
 
         return Ok(_mapper.Map<NoteDTO>(note));
@@ -70,7 +66,6 @@ public class NotesController : ControllerBase
         note = await _mediator.Send(new CreerNoteCommand
         {
             Note = note,
-            Principal = User
         });
 
         return Ok(_mapper.Map<NoteDTO>(note));

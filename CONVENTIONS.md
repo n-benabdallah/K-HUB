@@ -1,0 +1,1 @@
+# Conventions de code sur Hoken Hub

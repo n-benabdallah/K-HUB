@@ -1,15 +1,13 @@
-﻿using Hkn.Application.Common.Abstractions;
-using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
 namespace Hkn.Application.Modules.Notes.Features;
 
-public class ObtenirNoteQuery : IRequest<Note>, IClaimsPrincipal
+public class ObtenirNoteQuery : IRequest<Note>
 {
-    public required ClaimsPrincipal Principal { get; set; }
-
     public required Guid NoteId { get; set; }
 
     private class Handler : IRequestHandler<ObtenirNoteQuery, Note>
@@ -25,7 +23,6 @@ public class ObtenirNoteQuery : IRequest<Note>, IClaimsPrincipal
         {
             Note note = await _notesServices
                 .GetNoteAsync(
-                    request.Principal,
                     request.NoteId,
                     cancellationToken);
 

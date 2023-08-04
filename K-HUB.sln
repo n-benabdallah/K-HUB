@@ -32,6 +32,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{89F3FD84-0A08-418B-ACC5-5435A2A8B9FB}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
+		CONVENTIONS.md = CONVENTIONS.md
+		DESIGN.md = DESIGN.md
 		docker-compose.Development.yaml = docker-compose.Development.yaml
 		GET_STARTED.md = GET_STARTED.md
 		README.md = README.md

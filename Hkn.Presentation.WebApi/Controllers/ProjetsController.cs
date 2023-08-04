@@ -33,10 +33,7 @@ public class ProjetsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAsync()
     {
-        IEnumerable<Projet> projets = await _mediator.Send(new ListerProjetsQuery
-        {
-            Principal = User
-        });
+        IEnumerable<Projet> projets = await _mediator.Send(new ListerProjetsQuery());
 
         return Ok(_mapper.Map<List<ProjetDTO>>(projets));
     }
@@ -52,7 +49,6 @@ public class ProjetsController : ControllerBase
         IEnumerable<Note> notes = await _mediator.Send(new ListerProjetNotesQuery
         {
             ProjetId = id,
-            Principal = User
         });
 
         return Ok(_mapper.Map<List<NoteDTO>>(notes));
@@ -69,8 +65,7 @@ public class ProjetsController : ControllerBase
     {
         Projet projet = await _mediator.Send(new ObtenirProjetQuery
         {
-            ProjetId = id,
-            Principal = User
+            ProjetId = id
         });
 
         return Ok(_mapper.Map<ProjetDTO>(projet));

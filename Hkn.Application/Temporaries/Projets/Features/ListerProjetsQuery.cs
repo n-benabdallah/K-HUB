@@ -1,15 +1,13 @@
-﻿using Hkn.Application.Common.Abstractions;
-using Hkn.Application.Temporaries.Projets.Interfaces;
+﻿using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
-public class ListerProjetsQuery : IRequest<IEnumerable<Projet>>, IClaimsPrincipal
+public class ListerProjetsQuery : IRequest<IEnumerable<Projet>>
 {
-    public required ClaimsPrincipal Principal { get; set; }
-
     private class Handler : IRequestHandler<ListerProjetsQuery, IEnumerable<Projet>>
     {
         private readonly IProjetsService _projetsServices;
@@ -23,7 +21,6 @@ public class ListerProjetsQuery : IRequest<IEnumerable<Projet>>, IClaimsPrincipa
         {
             IEnumerable<Projet> projet = await _projetsServices
                 .GetProjetsAsync(
-                    request.Principal,
                     cancellationToken);
 
             return projet;

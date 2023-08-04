@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Persistence.SqlServer.Context;
+using Hkn.Persistence.SqlServer.Interceptors;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,15 +14,26 @@ public static class DependencyInjection
             string connectionString,
             bool enableSensitiveDataLogging = false)
     {
-        _ = services.AddDbContext<HokenDbContext>(options =>
+        _ = services.AddDbContext<HokenDbContext>((serviceProvider, options) =>
         {
-            _ = options.UseSqlServer(connectionString, b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
+            _ = options.UseSqlServer(connectionString, 
+                b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
             _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
-        }, ServiceLifetime.Transient);
+
+            /*
+            TODO : Potentiel chaine infini avec le HokenDbCOntext appelé, essayer de synchronier les ids du user (identity provider vs api) pour que ça marche
+            _ = options.AddInterceptors(
+                new SoftDeleteInterceptor(
+                    serviceProvider.GetRequiredService<IHokenDbContext>(),
+                    serviceProvider.GetRequiredService<IHttpContextAccessor>())
+                    );
+            */
+
+        }, ServiceLifetime.Scoped);
 
         _ = services.AddScoped<IHokenDbContext>(provider =>
         {
-            return provider.GetService<HokenDbContext>();
+            return provider.GetRequiredService<HokenDbContext>();
         });
 
         return services;

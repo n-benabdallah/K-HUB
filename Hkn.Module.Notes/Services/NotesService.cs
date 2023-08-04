@@ -9,7 +9,6 @@ using Hkn.Domain.Notes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
 
 namespace Hkn.Module.Notes.Services;
 
@@ -30,7 +29,7 @@ public class NotesService : INotesService
         _mapper = mapper;
     }
 
-    public async Task<Note> CreateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
+    public async Task<Note> CreateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
@@ -38,7 +37,7 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
-    public async Task<Note> DeleteNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    public async Task<Note> DeleteNoteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         NoteEntity? entity = await _context.Notes
             .AsNoTracking()
@@ -56,7 +55,7 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
-    public async Task<Note> GetNoteAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    public async Task<Note> GetNoteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         NoteEntity? entity = await _context.Notes
             .AsNoTracking()
@@ -73,7 +72,6 @@ public class NotesService : INotesService
     }
 
     public async Task<IEnumerable<Note>> GetNotesAsync(
-        ClaimsPrincipal principal,
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default)
     {
@@ -93,7 +91,6 @@ public class NotesService : INotesService
     }
 
     public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(
-        ClaimsPrincipal principal,
         Guid id,
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default)
@@ -114,7 +111,7 @@ public class NotesService : INotesService
         return _mapper.Map<List<Note>>(entities);
     }
 
-    public async Task<Note> UpdateNoteAsync(ClaimsPrincipal principal, Note note, CancellationToken cancellationToken = default)
+    public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         NoteEntity? entity = await _context.Notes
             .Where(x => x.Id == note.Id)

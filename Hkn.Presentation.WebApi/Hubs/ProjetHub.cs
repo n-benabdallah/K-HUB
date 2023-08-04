@@ -43,10 +43,7 @@ public class ProjetHub : Hub
     {
         await Groups.AddToGroupAsync(Context.ConnectionId, projetId.ToString());
         Claim? claim = Context.User!.FindFirst(ClaimTypes.Email);
-        User user = await _mediator.Send(new ObtenirUserQuery
-        {
-            Principal = Context.User,
-        });
+        User user = await _mediator.Send(new ObtenirUserQuery());
 
         Dictionary<User, bool> users = GetUserOnProject(projetId);
         users.Add(user, false);

@@ -30,7 +30,7 @@ public class ProjetsService : IProjetsService
         _mapper = mapper;
     }
 
-    public async Task<Projet> CreateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
+    public async Task<Projet> CreateProjetAsync(Projet projet, CancellationToken cancellationToken = default)
     {
         ProjetEntity entity = _mapper.Map<ProjetEntity>(projet);
 
@@ -40,7 +40,7 @@ public class ProjetsService : IProjetsService
         return _mapper.Map<Projet>(entity);
     }
 
-    public async Task<Projet> DeleteProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    public async Task<Projet> DeleteProjetAsync(Guid id, CancellationToken cancellationToken = default)
     {
         ProjetEntity? entity = await _context.Projets
             .AsNoTracking()
@@ -57,7 +57,7 @@ public class ProjetsService : IProjetsService
         return _mapper.Map<Projet>(entity);
     }
 
-    public async Task<Projet> GetProjetAsync(ClaimsPrincipal principal, Guid id, CancellationToken cancellationToken = default)
+    public async Task<Projet> GetProjetAsync(Guid id, CancellationToken cancellationToken = default)
     {
         ProjetEntity? entity = await _context.Projets
             .AsNoTracking()
@@ -71,7 +71,7 @@ public class ProjetsService : IProjetsService
         return projet;
     }
 
-    public async Task<IEnumerable<Projet>> GetProjetsAsync(ClaimsPrincipal principal, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<Projet>> GetProjetsAsync(CancellationToken cancellationToken = default)
     {
         IEnumerable<ProjetEntity> entities = await _context.Projets
             .AsNoTracking()
@@ -80,7 +80,7 @@ public class ProjetsService : IProjetsService
         return _mapper.Map<List<Projet>>(entities);
     }
 
-    public async Task<Projet> UpdateProjetAsync(ClaimsPrincipal principal, Projet projet, CancellationToken cancellationToken = default)
+    public async Task<Projet> UpdateProjetAsync(Projet projet, CancellationToken cancellationToken = default)
     {
         ProjetEntity? entity = await _context.Projets
             .Where(x => x.Id == projet.Id)

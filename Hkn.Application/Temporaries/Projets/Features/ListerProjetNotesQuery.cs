@@ -1,15 +1,13 @@
-﻿using Hkn.Application.Common.Abstractions;
-using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
-public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>, IClaimsPrincipal
+public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>
 {
-    public required ClaimsPrincipal Principal { get; set; }
-
     public required Guid ProjetId { get; set; }
 
     private class Handler : IRequestHandler<ListerProjetNotesQuery, IEnumerable<Note>>
@@ -25,7 +23,6 @@ public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>, IClaimsPrinci
         {
             IEnumerable<Note> notes = await _notesServices
                 .GetNotesByRelatedAsync(
-                    request.Principal,
                     request.ProjetId,
                     true,
                     cancellationToken);

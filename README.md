@@ -1,3 +1,6 @@
 # Hoken HUB (v2)
 
-[Guide de démarrage du projet](./GET_STARTED.md)
+Lien rapides :
+* [Guide de démarrage du projet](./GET_STARTED.md)
+* [Conventions](./CONVENTIONS.md)
+* [Conceptions visuelles](./DESIGN.md)

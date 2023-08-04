@@ -1,15 +1,13 @@
-﻿using Hkn.Application.Common.Abstractions;
-using Hkn.Application.Temporaries.Projets.Interfaces;
+﻿using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
-public class ObtenirProjetQuery : IRequest<Projet>, IClaimsPrincipal
+public class ObtenirProjetQuery : IRequest<Projet>
 {
-    public required ClaimsPrincipal Principal { get; set; }
-
     public required Guid ProjetId { get; set; }
 
     private class Handler : IRequestHandler<ObtenirProjetQuery, Projet>
@@ -25,7 +23,6 @@ public class ObtenirProjetQuery : IRequest<Projet>, IClaimsPrincipal
         {
             Projet projet = await _projetsServices
                 .GetProjetAsync(
-                    request.Principal,
                     request.ProjetId,
                     cancellationToken);
 

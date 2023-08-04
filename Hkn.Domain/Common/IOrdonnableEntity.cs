@@ -1,5 +1,6 @@
 ﻿namespace Hkn.Domain.Common;
-internal interface IOrdonnableEntity
+
+public interface IOrdonnableEntity
 {
     int Ordre { get; set; }
 }
