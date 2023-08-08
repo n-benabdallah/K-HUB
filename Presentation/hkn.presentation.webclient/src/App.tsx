@@ -30,16 +30,6 @@ const router = createBrowserRouter([
       }
     ]
   },
-  /* {
-    path: '/authentification',
-    element: <AuthenticationLayout />,
-    children: [
-      {
-        path: '/authentification/login',
-        element: <LoginPage />
-      }
-    ]
-  } */
 ]);
 
 function App() {
