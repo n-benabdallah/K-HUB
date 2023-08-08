@@ -31,9 +31,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentatio
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{A2A0E945-C9D9-4152-BC07-57F46FD16203}"
-	ProjectSection(SolutionItems) = preProject
-		Test\TEST.md = Test\TEST.md
-	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application", "Core\Hkn.Application\Hkn.Application.csproj", "{78E1DB5B-96DF-4EDA-BD7D-5F3726B40452}"
 EndProject
@@ -64,6 +61,10 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi.Authorizations", "Presentation\Hkn.Presentation.WebApi.Authorizations\Hkn.Presentation.WebApi.Authorizations.csproj", "{B22CA553-0464-4823-A13A-810B5A423415}"
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.presentation.webclient", "Presentation\hkn.presentation.webclient\hkn.presentation.webclient.esproj", "{9744D319-0AD9-4F8A-970C-088D597B500F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{E159C844-82C1-4684-876D-50EDA9E7D72F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Notes.UnitTests", "Hkn.Module.Notes.UnitTests\Hkn.Module.Notes.UnitTests.csproj", "{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -133,6 +134,10 @@ Global
 		{9744D319-0AD9-4F8A-970C-088D597B500F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9744D319-0AD9-4F8A-970C-088D597B500F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9744D319-0AD9-4F8A-970C-088D597B500F}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -153,6 +158,8 @@ Global
 		{80D36463-A1BA-4683-BBA1-CD3DAAA159B5} = {40975E3F-E9AA-4DA3-872E-0D94FE8D02A7}
 		{B22CA553-0464-4823-A13A-810B5A423415} = {40975E3F-E9AA-4DA3-872E-0D94FE8D02A7}
 		{9744D319-0AD9-4F8A-970C-088D597B500F} = {40975E3F-E9AA-4DA3-872E-0D94FE8D02A7}
+		{E159C844-82C1-4684-876D-50EDA9E7D72F} = {A2A0E945-C9D9-4152-BC07-57F46FD16203}
+		{B3C552E7-CF85-423E-AAA5-F2BD06EDEFAB} = {E159C844-82C1-4684-876D-50EDA9E7D72F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
