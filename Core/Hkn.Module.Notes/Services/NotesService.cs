@@ -50,7 +50,6 @@ public class NotesService : INotesService
         Note note = _mapper.Map<Note>(entity);
 
         _ = _context.Notes.Remove(entity);
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -66,7 +65,6 @@ public class NotesService : INotesService
             throw new NotFoundResourceException(id);
 
         Note note = _mapper.Map<Note>(entity);
-
 
         return note;
     }
