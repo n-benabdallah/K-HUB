@@ -28,7 +28,7 @@ export default function MainLayout() {
                   automaticReconnect
                   >
 							<TopNavbar />
-							<main className='p-4'>
+							<main id='top-navigation-menu' className='p-4'>
 								<Outlet />
 							</main>
 				</ProjectSignalRProvider>
