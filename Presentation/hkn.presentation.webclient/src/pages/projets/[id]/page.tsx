@@ -89,9 +89,11 @@ export default function ProjetPage() {
         <div className='max-w-xl w-full'>
           <AddNoteToProjetForm projetId={dataProjet!.id} disabled={isPageLocked} />
         </div>
-        {dataNotes ? 
-          <NotesList notes={dataNotes} />
-        : null}
+        <div className='pt-5'>
+          {dataNotes ? 
+            <NotesList notes={dataNotes} />
+          : null}
+        </div>
       </div>
     </>
   )

@@ -10,6 +10,8 @@ import ProjetsPage from './pages/projets/page';
 import ProjetPage from './pages/projets/[id]/page';
 import { OidcProvider, OidcSecure } from '@axa-fr/react-oidc';
 import { configuration } from './configurations/oidcConfiguration';
+import TachesPage from './pages/taches/page';
+import React from 'react';
 
 const router = createBrowserRouter([
   {
@@ -27,16 +29,20 @@ const router = createBrowserRouter([
       {
         path: "/projets/:projetId",
         element: <OidcSecure><ProjetPage /></OidcSecure>
-      }
+      },
+      {
+        path: "/taches",
+        element: <OidcSecure><TachesPage /></OidcSecure>
+      },
     ]
   },
 ]);
 
 function App() {
+
   return (
     <div>
       <Helmet>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.7.0/flowbite.min.js"></script>
       </Helmet>
       <OidcProvider configuration={configuration}>
         <RouterProvider router={router} />

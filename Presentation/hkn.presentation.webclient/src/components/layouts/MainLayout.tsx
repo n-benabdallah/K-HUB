@@ -6,6 +6,7 @@ import { SWRConfig } from 'swr';
 import axios from 'axios';
 import { API_URL } from '../../environment';
 import { useOidc, useOidcAccessToken, useOidcUser } from '@axa-fr/react-oidc';
+import MainFooter from './footers/MainFooter';
 
 export default function MainLayout() {
 	const { isAuthenticated } = useOidc();
@@ -28,9 +29,12 @@ export default function MainLayout() {
                   automaticReconnect
                   >
 							<TopNavbar />
-							<main id='top-navigation-menu' className='p-4'>
-								<Outlet />
+							<main id='top-navigation-menu' className='flex flex-col items-center p-4'>
+								<div className='max-w-screen-xl'>
+									<Outlet />
+								</div>
 							</main>
+							<MainFooter />
 				</ProjectSignalRProvider>
 			</SWRConfig>
 		</>

@@ -9,8 +9,12 @@ const buttonStyles = cva(
           primary: [
             "text-white font-medium",
             "bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300",
-            "px-5 py-2.5 mr-2 mb-2",
-            "dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+            "px-5 py-2.5 mr-2 mb-2"
+          ],
+          critical: [
+            "text-white font-medium",
+            "bg-red-700 hover:bg-red-800 focus:ring-4 focus:ring-red-300 focus:outline-none",
+            "px-5 py-2.5 mr-2 mb-2"
           ]
         },
         shape: {

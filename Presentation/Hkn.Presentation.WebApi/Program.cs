@@ -23,9 +23,9 @@ builder.Host.UseSerilog(configureLogger: (context, configuration) =>
         .ReadFrom.Configuration(builder.Configuration);
 });
 
-//builder.Services.AddPersistenceSqlServer(
-//    builder.Configuration.GetConnectionString("Database Connection")!,
-//    builder.Environment.IsDevelopment());
+builder.Services.AddPersistenceSqlServer(
+    builder.Configuration.GetConnectionString("Database Connection")!,
+    builder.Environment.IsDevelopment());
 
 if (builder.Environment.IsDevelopment())
 {
