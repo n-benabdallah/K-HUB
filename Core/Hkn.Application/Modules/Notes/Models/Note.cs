@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Temporaries.Projets.Models;
+﻿using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain.Enums;
 
 namespace Hkn.Application.Modules.Notes.Models;

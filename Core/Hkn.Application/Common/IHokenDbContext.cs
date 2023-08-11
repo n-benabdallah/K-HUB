@@ -1,5 +1,6 @@
 ﻿using Hkn.Domain.Notes;
 using Hkn.Domain.Projet;
+using Hkn.Domain.Taches;
 using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -14,6 +15,10 @@ public interface IHokenDbContext
 
     #region Module.Projets
     DbSet<ProjetEntity> Projets { get; }
+    #endregion
+
+    #region Module.Taches
+    DbSet<TacheEntity> Taches { get; }
     #endregion
 
     #region Module.Users

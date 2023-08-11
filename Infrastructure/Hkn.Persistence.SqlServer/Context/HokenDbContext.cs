@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Domain.Notes;
 using Hkn.Domain.Projet;
+using Hkn.Domain.Taches;
 using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -12,6 +13,8 @@ public class HokenDbContext : DbContext, IHokenDbContext
     public DbSet<NoteEntity> Notes => Set<NoteEntity>();
 
     public DbSet<ProjetEntity> Projets => Set<ProjetEntity>();
+
+    public DbSet<TacheEntity> Taches => Set<TacheEntity>();
 
     public DbSet<UserEntity> Users => Set<UserEntity>();
 

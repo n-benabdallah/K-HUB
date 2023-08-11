@@ -1,0 +1,77 @@
+﻿using AutoMapper;
+using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Features;
+using Hkn.Application.Modules.Taches.Models;
+using Hkn.Presentation.DTOs;
+using Hkn.Presentation.WebApi.Authorizations;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class TachesController : ControllerBase
+    {
+        private readonly IMapper _mapper;
+        private readonly IMediator _mediator;
+
+        public TachesController(
+            IMapper mapper,
+            IMediator mediator)
+        {
+            _mapper = mapper;
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        [Authorize(TacheEndpointPolicies.GetAll)]
+        [ProducesResponseType(typeof(List<TacheDTO>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetAsync()
+        {
+            IEnumerable<Tache> taches = await _mediator.Send(new ListerTachesQuery());
+
+            return Ok(_mapper.Map<List<TacheDTO>>(taches));
+        }
+
+        [HttpGet("{id:Guid}")]
+        [Authorize(TacheEndpointPolicies.Get)]
+        [ProducesResponseType(typeof(TacheDTO), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetAsync([Required][FromRoute] Guid id)
+        {
+            Tache tache = await _mediator.Send(new ObtenirTacheQuery
+            {
+                TacheId = id,
+            });
+
+            return Ok(_mapper.Map<TacheDTO>(tache));
+        }
+
+        [HttpPost]
+        [Authorize(TacheEndpointPolicies.Post)]
+        [ProducesResponseType(typeof(TacheDTO), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> PostAsync([Required][FromBody] TacheDTO tacheDTO)
+        {
+            Tache tache = _mapper.Map<Tache>(tacheDTO);
+            tache = await _mediator.Send(new CreerTacheCommand
+            {
+                Tache = tache,
+            });
+
+            return Ok(_mapper.Map<TacheDTO>(tache));
+        }
+    }
+}

@@ -87,6 +87,44 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.ToTable("Projets");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Taches.TacheEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("Related")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Statut")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.ToTable("Taches");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Users.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -117,6 +155,17 @@ namespace Hkn.Persistence.SqlServer.Migrations
                 {
                     b.HasOne("Hkn.Domain.Users.UserEntity", "CreatedBy")
                         .WithMany("Notes")
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Taches.TacheEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Users.UserEntity", "CreatedBy")
+                        .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

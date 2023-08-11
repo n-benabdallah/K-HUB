@@ -1,4 +1,4 @@
-﻿namespace Hkn.Application.Modules.Notes.Enums;
+﻿namespace Hkn.Application.Common.Enums;
 
 public enum AccessLevelEnum
 {

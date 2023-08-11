@@ -1,0 +1,29 @@
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Temporaries.Projets.Models;
+
+namespace Hkn.Presentation.DTOs;
+
+public class TacheDTO
+{
+    public Guid Id { get; set; }
+
+    public StatusEnum Statut { get; set; } = StatusEnum.Draft;
+
+    public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+
+    public required AccessLevelEnum AccessLevel { get; set; }
+
+    public required Application.Modules.Taches.Enums.TacheTypeEnum Type { get; set; }
+
+    public required Guid Related { get; set; }
+
+    public required string Category { get; set; }
+
+    public required string Text { get; set; }
+
+    public required Guid CreatedById { get; set; }
+
+    public User? CreatedBy { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}

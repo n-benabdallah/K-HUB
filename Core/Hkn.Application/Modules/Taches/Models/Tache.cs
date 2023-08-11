@@ -1,0 +1,33 @@
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Temporaries.Projets.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Hkn.Application.Modules.Taches.Models;
+
+public class Tache
+{
+    public Guid Id { get; set; }
+
+    public StatusEnum Statut { get; set; } = StatusEnum.Draft;
+
+    public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+
+    public required TacheTypeEnum Type { get; set; }
+
+    public required string Titre { get; set; }
+
+    public string? Description { get; set; }
+
+    public required Guid Related { get; set; }
+
+    public required Guid CreatedById { get; set; }
+
+    public User? CreatedBy { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+}

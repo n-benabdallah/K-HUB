@@ -2,6 +2,7 @@ using Hkn.Application;
 using Hkn.Application.Common.Behaviors;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Module.Notes;
+using Hkn.Module.Taches;
 using Hkn.Persistence.SqlServer;
 using Hkn.Presentation.WebApi.Extensions;
 using Hkn.Presentation.WebApi.Hubs;
@@ -35,13 +36,15 @@ if (builder.Environment.IsDevelopment())
 builder.Services.AddHokenAuthentication();
 builder.Services.AddHokenAuthorization();
 
-builder.Services
-    .AddModuleNotes()
-    .AddPersistenceSqlServer(
+builder.Services.AddPersistenceSqlServer(
         builder.Configuration.GetConnectionString("Database Connection")!,
         builder.Environment.IsDevelopment()
-    )
+    );
+
+builder.Services
     .AddApplication()
+    .AddModuleNotes()
+    .AddModuleTaches();
 
     ;
 //builder.Services.AddModuleNotes();

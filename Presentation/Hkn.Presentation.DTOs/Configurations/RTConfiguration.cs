@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Modules.Notes.Enums;
+﻿using Hkn.Application.Common.Enums;
 using Reinforced.Typings.Ast.TypeNames;
 using Reinforced.Typings.Fluent;
 

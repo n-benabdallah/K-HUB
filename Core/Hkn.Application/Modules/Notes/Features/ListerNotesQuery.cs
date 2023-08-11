@@ -23,12 +23,12 @@ public class ListerNotesQuery : IRequest<IEnumerable<Note>>
 
         public async Task<IEnumerable<Note>> Handle(ListerNotesQuery request, CancellationToken cancellationToken)
         {
-            IEnumerable<Note> note = await _notesServices
+            IEnumerable<Note> notes = await _notesServices
                 .GetNotesAsync(
                     true,
                     cancellationToken);
 
-            return note;
+            return notes;
         }
     }
 }
