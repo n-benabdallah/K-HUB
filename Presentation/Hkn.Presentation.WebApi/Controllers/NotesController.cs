@@ -70,4 +70,21 @@ public class NotesController : ControllerBase
 
         return Ok(_mapper.Map<NoteDTO>(note));
     }
+
+    [HttpPut]
+    [Authorize(NoteEndpointPolicies.Update)]
+    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> PutAsync([Required][FromBody] NoteDTO noteDTO)
+    {
+        Note note = _mapper.Map<Note>(noteDTO);
+        note = await _mediator.Send(new ModifierNoteCommand
+        {
+            Note = note,
+        });
+
+        return Ok(_mapper.Map<NoteDTO>(note));
+    }
 }
