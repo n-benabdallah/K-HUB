@@ -6,6 +6,7 @@ import { selectTacheReducer } from "../../reducers/selectTacheReducer";
 
 import { Link } from "react-router-dom";
 import { ITacheDTO } from "../../models/ITacheDTO";
+import TextInputable from "../../controls/inputs/TextInputable";
 
 export default function Page() {
   const { data: dataTaches, error: errortaches } = useSWR<ITacheDTO[]>(`/taches`);
@@ -24,6 +25,7 @@ export default function Page() {
       <Link to='/taches/cree'>Creer une tâche</Link>
       <TachesTable taches={dataTaches!} />
       <TacheModal isOpen={false} />
+      <TextInputable text='test' />
     </>
   )
 }
