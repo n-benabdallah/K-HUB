@@ -20,14 +20,11 @@ public static class DependencyInjection
                 b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
             _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
 
-            /*
-            TODO : Potentiel chaine infini avec le HokenDbCOntext appelé, essayer de synchronier les ids du user (identity provider vs api) pour que ça marche
             _ = options.AddInterceptors(
                 new SoftDeleteInterceptor(
                     serviceProvider.GetRequiredService<IHokenDbContext>(),
                     serviceProvider.GetRequiredService<IHttpContextAccessor>())
                     );
-            */
 
         }, ServiceLifetime.Scoped);
 

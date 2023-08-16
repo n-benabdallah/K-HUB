@@ -87,4 +87,20 @@ public class NotesController : ControllerBase
 
         return Ok(_mapper.Map<NoteDTO>(note));
     }
+
+    [HttpPut("{noteId:Guid}")]
+    [Authorize(NoteEndpointPolicies.Delete)]
+    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> DeleteAsync([Required][FromQuery] Guid noteId)
+    {
+        Note note = await _mediator.Send(new SupprimerNoteCommand
+        {
+            NoteId = noteId,
+        });
+
+        return Ok(_mapper.Map<NoteDTO>(note));
+    }
 }
