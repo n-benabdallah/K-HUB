@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Modules.Taches.Enums;
 using Reinforced.Typings.Ast.TypeNames;
 using Reinforced.Typings.Fluent;
 
@@ -20,6 +21,7 @@ public static class ReinforcedTypingsConfiguration
             {
                 typeof(NoteDTO),
                 typeof(ProjetDTO),
+                typeof(TacheDTO),
                 typeof(UserDTO),
             },
             conf => conf.WithPublicProperties().DontIncludeToNamespace());
@@ -30,6 +32,7 @@ public static class ReinforcedTypingsConfiguration
                 typeof(StatusEnum),
                 typeof(SeverityEnum),
                 typeof(AccessLevelEnum),
+                typeof(TacheTypeEnum),
             },
             conf => conf.DontIncludeToNamespace());
     }

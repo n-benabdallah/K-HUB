@@ -17,9 +17,13 @@ public class TacheDTO
 
     public required Guid Related { get; set; }
 
-    public required string Category { get; set; }
+    public required string Titre { get; set; }
 
-    public required string Text { get; set; }
+    public required string Description { get; set; }
+
+    public Guid? AffectationUtilisateurId { get; set; }
+
+    public User? AffectationUtilisateur { get; set; }
 
     public required Guid CreatedById { get; set; }
 
