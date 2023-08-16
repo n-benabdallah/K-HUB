@@ -104,4 +104,37 @@ public class TachesService : ITachesService
 
         return _mapper.Map<Tache>(entity);
     }
+
+    public async Task<Tache> UpdateTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches
+            .Where(x => x.Id == tache.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity == null)
+            throw new NotFoundResourceException(tache.Id);
+
+        _ = _mapper.Map(tache, entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Tache>(source: entity);
+    }
+
+    public async Task<Tache> DeleteTacheAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches
+            .AsNoTracking()
+            .Where(x => x.Id == id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity is null)
+            throw new NotFoundResourceException(id);
+
+        Tache tache = _mapper.Map<Tache>(entity);
+
+        _ = _context.Taches.Remove(entity);
+
+        return _mapper.Map<Tache>(entity);
+    }
+
 }

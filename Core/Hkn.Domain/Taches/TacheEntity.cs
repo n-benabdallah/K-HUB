@@ -1,16 +1,19 @@
-﻿using Hkn.Domain.Enums;
+﻿using Hkn.Domain.Common;
+using Hkn.Domain.Enums;
 using Hkn.Domain.Enums.Taches;
 using Hkn.Domain.Users;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Hkn.Domain.Taches;
 
-public class TacheEntity
+public class TacheEntity : ISoftDeletableEntity
 {
+    [Key]
     public Guid Id { get; set; }
 
     public StatusEnum Statut { get; set; } = StatusEnum.Draft;
@@ -19,8 +22,14 @@ public class TacheEntity
 
     public required TacheTypeEnum Type { get; set; }
 
+    [Required]
+    [MaxLength(512)]
+    [MinLength(2)]
     public required string Titre { get; set; }
 
+    [Required]
+    [DataType(DataType.MultilineText)]
+    [MinLength(2)]
     public string? Description { get; set; }
 
     public required Guid Related { get; set; }
@@ -34,4 +43,8 @@ public class TacheEntity
     public UserEntity? CreatedBy { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    public bool IsDeleted { get; set; } = false;
+
+    public DateTimeOffset? DeletedAt { get; set; }
 }

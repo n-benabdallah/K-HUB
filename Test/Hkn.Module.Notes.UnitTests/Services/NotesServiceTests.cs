@@ -1,21 +1,14 @@
 ﻿using AutoMapper;
 using Bogus;
-using Castle.Core.Logging;
 using FluentAssertions;
-using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Core.Exceptions;
 using Hkn.Domain.Enums;
-using Hkn.Domain.Notes;
-using Hkn.Module.Notes.Profiles;
 using Hkn.Module.Notes.Services;
-using Hkn.Module.Notes.UnitTests.Fixtures;
 using Hkn.Persistence.SqlServer.Context;
+using Hkn.UnitTests.Common.Fixtures;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.Extensions.Logging;
-using Moq;
-using Xunit;
 
 namespace Hkn.Module.Notes.UnitTests.Services;
 

@@ -30,4 +30,8 @@ public class TacheDTO
     public User? CreatedBy { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    public bool IsDeleted { get; set; } = false;
+
+    public DateTimeOffset? DeletedAt { get; set; }
 }

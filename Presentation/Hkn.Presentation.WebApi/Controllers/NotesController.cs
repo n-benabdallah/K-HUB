@@ -72,7 +72,7 @@ public class NotesController : ControllerBase
     }
 
     [HttpPut]
-    [Authorize(NoteEndpointPolicies.Update)]
+    [Authorize(NoteEndpointPolicies.Put)]
     [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

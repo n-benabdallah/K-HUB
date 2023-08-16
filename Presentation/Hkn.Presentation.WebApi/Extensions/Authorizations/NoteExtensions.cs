@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Taches.Features;
 using Hkn.Core.Authorization;
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
@@ -12,7 +13,7 @@ public static class NoteExtensions
         options.AddPolicy(NoteEndpointPolicies.GetAll, options => options.RequireAuthenticatedUser());
         options.AddPolicy(NoteEndpointPolicies.Get, options => options.RequireAuthenticatedUser());
         options.AddPolicy(NoteEndpointPolicies.Post, options => options.RequireAuthenticatedUser());
-        options.AddPolicy(NoteEndpointPolicies.Update, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(NoteEndpointPolicies.Put, options => options.RequireAuthenticatedUser());
         options.AddPolicy(NoteEndpointPolicies.Delete, options => options.RequireAuthenticatedUser());
 
         options.AddPolicy(nameof(CreerNoteCommand), options =>
@@ -26,6 +27,16 @@ public static class NoteExtensions
         });
 
         options.AddPolicy(nameof(ObtenirNoteQuery), options =>
+        {
+            options.RequireAuthenticatedUser();
+        });
+
+        options.AddPolicy(nameof(ModifierNoteCommand), options =>
+        {
+            options.RequireAuthenticatedUser();
+        });
+
+        options.AddPolicy(nameof(SupprimerNoteCommand), options =>
         {
             options.RequireAuthenticatedUser();
         });

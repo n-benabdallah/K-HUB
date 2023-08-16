@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common;
+using Hkn.Application.Temporaries.Users.Interfaces;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.Persistence.SqlServer.Interceptors;
 using Microsoft.AspNetCore.Http;
@@ -21,10 +22,8 @@ public static class DependencyInjection
             _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
 
             _ = options.AddInterceptors(
-                new SoftDeleteInterceptor(
-                    serviceProvider.GetRequiredService<IHokenDbContext>(),
-                    serviceProvider.GetRequiredService<IHttpContextAccessor>())
-                    );
+                new SoftDeleteSaveChangesInterceptor()
+                );
 
         }, ServiceLifetime.Scoped);
 

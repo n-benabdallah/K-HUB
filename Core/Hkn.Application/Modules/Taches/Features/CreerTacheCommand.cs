@@ -1,18 +1,11 @@
 ﻿using Hkn.Application.Common;
-using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Application.Modules.Taches.Features;
 

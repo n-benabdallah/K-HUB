@@ -22,4 +22,6 @@ export interface ITacheDTO
 	createdById: string;
 	createdBy: any;
 	createdAt: Date;
+	isDeleted: boolean;
+	deletedAt: Date;
 }

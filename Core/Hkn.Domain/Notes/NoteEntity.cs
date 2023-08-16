@@ -1,11 +1,12 @@
-﻿using Hkn.Domain.Enums;
+﻿using Hkn.Domain.Common;
+using Hkn.Domain.Enums;
 using Hkn.Domain.Users;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Hkn.Domain.Notes;
 
-public class NoteEntity
+public class NoteEntity : ISoftDeletableEntity
 {
     [Key]
     public Guid Id { get; set; }
@@ -36,4 +37,8 @@ public class NoteEntity
 
     [Required]
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    public bool IsDeleted { get; set; } = false;
+    
+    public DateTimeOffset? DeletedAt { get; set; }
 }

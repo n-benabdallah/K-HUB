@@ -12,7 +12,7 @@ public static class TacheExtensions
         options.AddPolicy(TacheEndpointPolicies.GetAll, options => options.RequireAuthenticatedUser());
         options.AddPolicy(TacheEndpointPolicies.Get, options => options.RequireAuthenticatedUser());
         options.AddPolicy(TacheEndpointPolicies.Post, options => options.RequireAuthenticatedUser());
-        options.AddPolicy(TacheEndpointPolicies.Update, options => options.RequireAuthenticatedUser());
+        options.AddPolicy(TacheEndpointPolicies.Put, options => options.RequireAuthenticatedUser());
         options.AddPolicy(TacheEndpointPolicies.Delete, options => options.RequireAuthenticatedUser());
 
         options.AddPolicy(nameof(CreerTacheCommand), options =>
@@ -26,6 +26,18 @@ public static class TacheExtensions
         });
 
         options.AddPolicy(nameof(ObtenirTacheQuery), options =>
+        {
+            options.RequireAuthenticatedUser();
+        });
+
+
+
+        options.AddPolicy(nameof(ModifierTacheCommand), options =>
+        {
+            options.RequireAuthenticatedUser();
+        });
+
+        options.AddPolicy(nameof(SupprimerTacheCommand), options =>
         {
             options.RequireAuthenticatedUser();
         });

@@ -23,4 +23,8 @@ public class NoteDTO
     public UserDTO? CreatedBy { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTimeOffset? DeletedAt { get; set; }
 }

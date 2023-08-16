@@ -19,4 +19,6 @@ export interface INoteDTO
 	createdById: string;
 	createdBy: IUserDTO;
 	createdAt: Date;
+	isDeleted: boolean;
+	deletedAt: Date;
 }

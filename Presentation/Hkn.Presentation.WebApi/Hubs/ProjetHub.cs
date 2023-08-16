@@ -74,7 +74,7 @@ public class ProjetHub : Hub
             .SendAsync("ClosedProjet", claimId!.Value);
     }
 
-    [Authorize(ProjetEndpointPolicies.Update)]
+    [Authorize(ProjetEndpointPolicies.Put)]
     public async Task AskToLockProjet(Guid projetId)
     {
         Claim? claimId = Context.User!.FindFirst(ClaimTypes.Email);
@@ -89,7 +89,7 @@ public class ProjetHub : Hub
         }
     }
 
-    [Authorize(ProjetEndpointPolicies.Update)]
+    [Authorize(ProjetEndpointPolicies.Put)]
     public async Task UnlockProjet(Guid projetId)
     {
         Claim? claimId = Context.User!.FindFirst(ClaimTypes.Email);

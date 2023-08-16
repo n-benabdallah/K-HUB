@@ -20,6 +20,7 @@ public static class ReinforcedTypingsConfiguration
             new Type[]
             {
                 typeof(NoteDTO),
+                typeof(ProcedureDTO),
                 typeof(ProjetDTO),
                 typeof(TacheDTO),
                 typeof(UserDTO),

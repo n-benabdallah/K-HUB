@@ -12,6 +12,8 @@ public class HokenDbContext : DbContext, IHokenDbContext
 {
     public DbSet<NoteEntity> Notes => Set<NoteEntity>();
 
+    public DbSet<ProcedureEntity> Procedures => Set<ProcedureEntity>();
+
     public DbSet<ProjetEntity> Projets => Set<ProjetEntity>();
 
     public DbSet<TacheEntity> Taches => Set<TacheEntity>();
@@ -32,6 +34,10 @@ public class HokenDbContext : DbContext, IHokenDbContext
             .HasOne(x => x.AffectationUtilisateur)
             .WithMany(x => x.Taches)
             .HasForeignKey(x => x.AffectationUtilisateurId);
+
+        _ = modelBuilder.Entity<NoteEntity>().HasQueryFilter(x => !x.IsDeleted);
+        _ = modelBuilder.Entity<ProcedureEntity>().HasQueryFilter(x => !x.IsDeleted);
+        _ = modelBuilder.Entity<TacheEntity>().HasQueryFilter(x => !x.IsDeleted);
 
         base.OnModelCreating(modelBuilder);
     }

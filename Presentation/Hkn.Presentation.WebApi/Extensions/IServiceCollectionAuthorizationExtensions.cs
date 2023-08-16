@@ -9,7 +9,9 @@ public static class IServiceCollectionAuthorizationExtensions
         _ = services.AddAuthorization(configure =>
         {
             configure.AddNoteAuthorizations();
+            configure.AddProcedureAuthorizations();
             configure.AddProjetAuthorizations();
+            configure.AddTacheAuthorizations();
             configure.AddUserAuthorizations();
         });
 

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <TachesTable taches={[]} />
-      <TacheModal isOpen={false} />
+      <TacheModal isOpen={true} />
     </>
   )
 }

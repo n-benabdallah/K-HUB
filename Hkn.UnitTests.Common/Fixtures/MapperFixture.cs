@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
 using Hkn.Module.Notes.Profiles;
+using Hkn.Module.Taches.Profiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.Module.Notes.UnitTests.Fixtures
+namespace Hkn.UnitTests.Common.Fixtures
 {
     public class MapperFixture : IDisposable
     {
@@ -18,7 +19,9 @@ namespace Hkn.Module.Notes.UnitTests.Fixtures
             {
                 cfg.AddProfile<NoteProfile>();
                 cfg.AddProfile<UserProfile>();
+                cfg.AddProfile<ProcedureProfile>();
                 cfg.AddProfile<ProjetProfile>();
+                cfg.AddProfile<TacheProfile>();
             });
             Mapper = configuration.CreateMapper();
         }
