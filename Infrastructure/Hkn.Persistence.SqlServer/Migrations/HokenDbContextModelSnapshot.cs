@@ -93,6 +93,9 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("AffectationUtilisateurId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -119,6 +122,8 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AffectationUtilisateurId");
 
                     b.HasIndex("CreatedById");
 
@@ -164,11 +169,17 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
             modelBuilder.Entity("Hkn.Domain.Taches.TacheEntity", b =>
                 {
+                    b.HasOne("Hkn.Domain.Users.UserEntity", "AffectationUtilisateur")
+                        .WithMany("Taches")
+                        .HasForeignKey("AffectationUtilisateurId");
+
                     b.HasOne("Hkn.Domain.Users.UserEntity", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AffectationUtilisateur");
 
                     b.Navigation("CreatedBy");
                 });
@@ -176,6 +187,8 @@ namespace Hkn.Persistence.SqlServer.Migrations
             modelBuilder.Entity("Hkn.Domain.Users.UserEntity", b =>
                 {
                     b.Navigation("Notes");
+
+                    b.Navigation("Taches");
                 });
 #pragma warning restore 612, 618
         }

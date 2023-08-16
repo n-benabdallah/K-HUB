@@ -25,6 +25,10 @@ public class TacheEntity
 
     public required Guid Related { get; set; }
 
+    public Guid? AffectationUtilisateurId { get; set; }
+
+    public UserEntity? AffectationUtilisateur { get; set; }
+
     public required Guid CreatedById { get; set; }
 
     public UserEntity? CreatedBy { get; set; }

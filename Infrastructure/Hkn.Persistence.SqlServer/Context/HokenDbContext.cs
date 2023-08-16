@@ -28,6 +28,11 @@ public class HokenDbContext : DbContext, IHokenDbContext
         _ = modelBuilder.Entity<NoteEntity>().Property(x => x.Severity).HasConversion<string>().HasMaxLength(50);
         _ = modelBuilder.Entity<NoteEntity>().Property(x => x.AccessLevel).HasConversion<string>().HasMaxLength(50);
 
+        _ = modelBuilder.Entity<TacheEntity>()
+            .HasOne(x => x.AffectationUtilisateur)
+            .WithMany(x => x.Taches)
+            .HasForeignKey(x => x.AffectationUtilisateurId);
+
         base.OnModelCreating(modelBuilder);
     }
 
