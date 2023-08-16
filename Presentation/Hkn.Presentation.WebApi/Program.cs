@@ -4,6 +4,8 @@ using Hkn.Application.Modules.Notes.Features;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
 using Hkn.Persistence.SqlServer;
+using Hkn.Persistence.SqlServer.Context;
+using Hkn.Presentation.WebApi.Data;
 using Hkn.Presentation.WebApi.Extensions;
 using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
@@ -84,14 +86,14 @@ WebApplication app = builder.Build();
 
 ILogger<Program> logger = app.Services.GetRequiredService<ILogger<Program>>();
 logger.LogInformation("Applying migrations ({ApplicationContext})...", appName);
-//app.MigrateDbContext<HokenDbContext>((context, services) =>
-//{
-//    var logger = services.GetRequiredService<ILogger<HokenDbContext>>();
+app.MigrateDbContext<HokenDbContext>((context, services) =>
+{
+    var logger = services.GetRequiredService<ILogger<HokenDbContext>>();
 
-//    new HokenDbContextSeed()
-//        .SeedAsync(context, services, logger)
-//        .Wait();
-//});
+    new HokenDbContextSeed()
+        .SeedAsync(context, services, logger)
+        .Wait();
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

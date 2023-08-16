@@ -91,7 +91,7 @@ public class TachesController : ControllerBase
         return Ok(_mapper.Map<TacheDTO>(tache));
     }
 
-    [HttpPut("{tacheId:Guid}")]
+    [HttpDelete("{tacheId:Guid}")]
     [Authorize(NoteEndpointPolicies.Delete)]
     [ProducesResponseType(typeof(TacheDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

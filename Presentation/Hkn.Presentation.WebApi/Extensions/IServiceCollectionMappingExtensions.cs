@@ -1,5 +1,6 @@
 ﻿using ApplicationNotesProfile = Hkn.Presentation.DTOs.Profiles.NoteProfile;
-using DtoNotesProfile = Hkn.Module.Notes.Profiles.NoteProfile;
+using ModelNotesProfile = Hkn.Module.Notes.Profiles.NoteProfile;
+using ModelTachesProfile = Hkn.Module.Taches.Profiles.TacheProfile;
 
 namespace Hkn.Presentation.WebApi.Extensions;
 
@@ -10,7 +11,10 @@ public static class IServiceCollectionMappingExtensions
         _ = services.AddAutoMapper(config =>
         {
             config.AllowNullCollections = true;
-        }, typeof(ApplicationNotesProfile).Assembly, typeof(DtoNotesProfile).Assembly);
+        }, 
+        typeof(ApplicationNotesProfile).Assembly, 
+        typeof(ModelNotesProfile).Assembly,
+        typeof(ModelTachesProfile).Assembly);
 
         return services;
     }

@@ -88,7 +88,7 @@ public class NotesController : ControllerBase
         return Ok(_mapper.Map<NoteDTO>(note));
     }
 
-    [HttpPut("{noteId:Guid}")]
+    [HttpDelete("{noteId:Guid}")]
     [Authorize(NoteEndpointPolicies.Delete)]
     [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

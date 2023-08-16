@@ -88,7 +88,7 @@ public class ProceduresController : ControllerBase
         return Ok(_mapper.Map<ProcedureDTO>(Procedure));
     }
 
-    [HttpPut("{ProcedureId:Guid}")]
+    [HttpDelete("{ProcedureId:Guid}")]
     [Authorize(NoteEndpointPolicies.Delete)]
     [ProducesResponseType(typeof(ProcedureDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
