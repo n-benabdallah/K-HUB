@@ -1,10 +1,14 @@
+import { useReducer } from "react";
 import { ITacheDTO } from "../../../models/ITacheDTO"
+import { selectTacheReducer } from "../../../reducers/selectTacheReducer";
 
 interface IProps {
   taches: ITacheDTO[];
 }
 
 export default function TachesTable(props: IProps) {
+  const [ tache, dispatch ] = useReducer(selectTacheReducer, undefined);
+
   return (
     <>
       <div className="relative overflow-x-auto rounded-lg border">
@@ -18,22 +22,34 @@ export default function TachesTable(props: IProps) {
                 Titre
               </th>
               <th scope="col" className="px-6 py-3">
+                Description
+              </th>
+              <th scope="col" className="px-6 py-3">
                 Type
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
-              <th scope="row" className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                #1
-              </th>
-              <td className="px-6 py-4">
-                My Task
-              </td>
-              <td className="px-6 py-4">
-                Nouvelle affaire
-              </td>
-            </tr>
+            {props.taches.map(tache => {
+              return (
+                <tr key={tache.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                  <th scope="row" className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                    {tache.id}
+                  </th>
+                  <td className="px-6 py-4">
+                    <button onClick={() => dispatch({type: 'selected', tache: tache})}>
+                      {tache.titre}
+                    </button>
+                  </td>
+                  <td className="px-6 py-4">
+                    {tache.description}
+                  </td>
+                  <td className="px-6 py-4">
+                    {tache.type}
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>

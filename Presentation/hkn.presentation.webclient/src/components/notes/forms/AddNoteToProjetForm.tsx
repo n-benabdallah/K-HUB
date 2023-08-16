@@ -6,6 +6,7 @@ import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import React from "react";
 import { useOidcAccessToken, useOidcUser } from "@axa-fr/react-oidc";
+import { TacheTypeEnum } from "../../../models/TacheTypeEnum";
 
 interface IProps {
   projetId: string;

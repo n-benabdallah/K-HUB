@@ -11,6 +11,7 @@ import ProjetPage from './pages/projets/[id]/page';
 import { OidcProvider, OidcSecure } from '@axa-fr/react-oidc';
 import { configuration } from './configurations/oidcConfiguration';
 import TachesPage from './pages/taches/page';
+import CreateTachePage from './pages/taches/create/page';
 import React from 'react';
 
 const router = createBrowserRouter([
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
       {
         path: "/taches",
         element: <OidcSecure><TachesPage /></OidcSecure>
+      },
+      {
+        path: "/taches/cree",
+        element: <OidcSecure><CreateTachePage /></OidcSecure>
       },
     ]
   },
