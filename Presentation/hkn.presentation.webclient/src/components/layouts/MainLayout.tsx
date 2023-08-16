@@ -30,7 +30,7 @@ export default function MainLayout() {
                   >
 							<TopNavbar />
 							<main id='top-navigation-menu' className='flex flex-col items-center p-4'>
-								<div className='max-w-screen-xl'>
+								<div className='max-w-6xl w-full'>
 									<Outlet />
 								</div>
 							</main>
