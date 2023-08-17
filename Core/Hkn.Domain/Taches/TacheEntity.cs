@@ -20,6 +20,9 @@ public class TacheEntity : ISoftDeletableEntity
 
     public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
 
+    [Required]
+    public required AccessLevelEnum AccessLevel { get; set; }
+
     public required TacheTypeEnum Type { get; set; }
 
     [Required]

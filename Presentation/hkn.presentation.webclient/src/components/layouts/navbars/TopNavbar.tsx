@@ -7,7 +7,6 @@ export default function TopNavbar() {
 
   return (
     <>
-
       <nav className="bg-white border-gray-200 dark:bg-gray-900">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
           <Link to="/" className="flex items-center">
@@ -45,6 +44,12 @@ export default function TopNavbar() {
                 <Link to='/taches' 
                   className="block py-2 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 ">
                   Tâches
+                </Link>
+              </li>
+              <li>
+                <Link to='/taches/affectation' 
+                  className="block py-2 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 ">
+                  Affectation
                 </Link>
               </li>
             </ul>

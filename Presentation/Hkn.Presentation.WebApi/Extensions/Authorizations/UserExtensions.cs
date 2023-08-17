@@ -9,7 +9,19 @@ namespace Hkn.Presentation.WebApi.Extensions.Authorizations
     {
         public static AuthorizationOptions AddUserAuthorizations(this AuthorizationOptions options)
         {
+            options.AddPolicy(UserEndpointPolicies.GetAll, options => options.RequireAuthenticatedUser());
+
+            options.AddPolicy(nameof(ObtenirUsersQuery), options =>
+            {
+                options.RequireAuthenticatedUser();
+            });
+
             options.AddPolicy(nameof(ObtenirUserQuery), options =>
+            {
+                options.RequireAuthenticatedUser();
+            });
+
+            options.AddPolicy(nameof(ModifieAffectationTacheCommand), options =>
             {
                 options.RequireAuthenticatedUser();
             });

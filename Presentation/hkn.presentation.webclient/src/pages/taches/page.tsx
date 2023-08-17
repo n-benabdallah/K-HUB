@@ -1,16 +1,16 @@
-import { useReducer } from "react";
 import useSWR from 'swr';
 import TacheModal from "../../components/taches/modals/TacheModal";
 import TachesTable from "../../components/taches/tables/TachesTable";
-import { selectTacheReducer } from "../../reducers/selectTacheReducer";
-
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ITacheDTO } from "../../models/ITacheDTO";
-import TextInputable from "../../controls/inputs/TextInputable";
+import UserDrop from "../../components/taches/dnd/UserDrop";
+import { DndProvider } from 'react-dnd'
+import { HTML5Backend } from 'react-dnd-html5-backend'
+import Button from "../../controls/buttons/Button";
 
 export default function Page() {
   const { data: dataTaches, error: errortaches } = useSWR<ITacheDTO[]>(`/taches`);
-  const [ tache ] = useReducer(selectTacheReducer, undefined);
+  const navigate = useNavigate();
 
   if (!dataTaches && !errortaches) {
     return (
@@ -22,10 +22,13 @@ export default function Page() {
 
   return (
     <>
-      <Link to='/taches/cree'>Creer une tâche</Link>
+    <DndProvider backend={HTML5Backend}>
+      <Button intent='critical' fullwidth onClick={() => navigate('/taches/affectation')}>Affectation des tâches</Button>
+      <Button fullwidth onClick={() => navigate('/taches/cree')}>Creer une tâche</Button>
       <TachesTable taches={dataTaches!} />
-      <TacheModal isOpen={false} />
-      <TextInputable text='test' />
+      <TacheModal isOpen={true} />
+      <UserDrop />
+      </DndProvider>
     </>
   )
 }

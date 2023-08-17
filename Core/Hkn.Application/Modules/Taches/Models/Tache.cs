@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Temporaries.Projets.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +17,9 @@ public class Tache
     public StatusEnum Statut { get; set; } = StatusEnum.Draft;
 
     public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+
+    [Required]
+    public required AccessLevelEnum AccessLevel { get; set; }
 
     public required TacheTypeEnum Type { get; set; }
 

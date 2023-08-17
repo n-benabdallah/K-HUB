@@ -6,6 +6,7 @@ import { StatusEnum } from './StatusEnum';
 import { SeverityEnum } from './SeverityEnum';
 import { AccessLevelEnum } from './AccessLevelEnum';
 import { TacheTypeEnum } from './TacheTypeEnum';
+import { IUserDTO } from './IUserDTO';
 
 export interface ITacheDTO
 {
@@ -20,7 +21,7 @@ export interface ITacheDTO
 	affectationUtilisateurId: string;
 	affectationUtilisateur: any;
 	createdById: string;
-	createdBy: any;
+	createdBy: IUserDTO;
 	createdAt: Date;
 	isDeleted: boolean;
 	deletedAt: Date;

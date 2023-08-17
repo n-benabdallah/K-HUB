@@ -4,6 +4,7 @@
 
 import { StatusEnum } from './StatusEnum';
 import { TacheTypeEnum } from './TacheTypeEnum';
+import { IUserDTO } from './IUserDTO';
 
 export interface IProcedureDTO
 {
@@ -15,7 +16,7 @@ export interface IProcedureDTO
 	corpus: string;
 	relatedTacheType: TacheTypeEnum;
 	createdById: string;
-	createdBy: any;
+	createdBy: IUserDTO;
 	createdAt: Date;
 	isDeleted: boolean;
 	deletedAt: Date;

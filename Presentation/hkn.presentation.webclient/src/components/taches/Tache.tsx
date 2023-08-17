@@ -8,36 +8,23 @@ import { INoteDTO } from '../../models/INoteDTO';
 import NotesList from '../notes/lists/NotesList';
 import ProjetCard from '../projets/cards/ProjetCard';
 import ProcedureCard from '../procedures/cards/ProcedureCard';
+import TacheOverview from './TacheOverview';
+import { ITacheDTO } from '../../models/ITacheDTO';
+import { TacheTypeEnum } from '../../models/TacheTypeEnum';
 
 interface IProps {
-  isModalDispaly?: boolean;
+  isReadOnly?: boolean;
+  isActionable?: boolean;
 }
 
 export default function Tache(props: IProps) {
   const { data: dataNotes, error: errorNotes } = useSWR<INoteDTO[]>(`/projets/17b10dee-16e4-4aa9-64d1-08db8f4c5554/notes`);
+
+  const isReadOnly = props.isReadOnly ?? false;
+  const isActionable = props.isActionable ?? false;
   return (
     <>
-      <div className='border-l-8 border-l-blue-700 rounded-tl p-2 flex flex-flow'>
-        <div className='flex flex-col gap-4'>
-          <span className='text-blue-700 uppercase font-semibold'>Application nouvelle</span>
-          <h1 className='text-2xl font-bold flex flex-row gap-4'><span className='text-gray-400'>#10</span><span>My Task</span></h1>
-          <div className='flex flex-row gap-2 items-center'>
-            <Avatar className='bg-gray-400 w-6 h-6 text-white'>
-              <UserIcon className='w-8 h-8 -left-1' />
-            </Avatar>
-            Rasit Sen
-          </div>
-        </div>
-        <div className='flex-1'>
-          
-        </div>
-        <div className='flex flex-col-reverse'>
-          <div className='flex flex-row items-center'>
-            <Button size='small' intent='primary'>Traité</Button>
-            <Button size='small' intent='critical'>Promouvoir à urgent</Button>
-          </div>
-        </div>
-      </div>
+      <TacheOverview tache={{titre: 'My Task', id: '10', type: TacheTypeEnum.AffaireNouvelle, createdBy: { prenom: 'Rasit', nom: 'Sen' }} as ITacheDTO} />
       <div className='bg-gray-100 p-2 flex flex-row'>
         <div className='grid grid-cols-2 gap-2'>
           <div className='flex flex-row gap-2 items-center'>

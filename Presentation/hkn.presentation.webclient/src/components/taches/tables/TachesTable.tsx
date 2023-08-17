@@ -1,6 +1,9 @@
 import { useReducer } from "react";
 import { ITacheDTO } from "../../../models/ITacheDTO"
 import { selectTacheReducer } from "../../../reducers/selectTacheReducer";
+import TacheRow from "./TacheRow";
+
+import UserDrop from "../dnd/UserDrop";
 
 interface IProps {
   taches: ITacheDTO[];
@@ -32,27 +35,13 @@ export default function TachesTable(props: IProps) {
           <tbody>
             {props.taches.map(tache => {
               return (
-                <tr key={tache.id} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
-                  <th scope="row" className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                    {tache.id}
-                  </th>
-                  <td className="px-6 py-4">
-                    <button onClick={() => dispatch({type: 'selected', tache: tache})}>
-                      {tache.titre}
-                    </button>
-                  </td>
-                  <td className="px-6 py-4">
-                    {tache.description}
-                  </td>
-                  <td className="px-6 py-4">
-                    {tache.type}
-                  </td>
-                </tr>
+                <TacheRow key={tache.id} tache={tache} />
               )
             })}
           </tbody>
         </table>
       </div>
+      <UserDrop />
     </>
   )
 }

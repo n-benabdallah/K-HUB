@@ -37,7 +37,7 @@ public class ProcedureDTO
 
     public required Guid CreatedById { get; set; }
 
-    public UserEntity? CreatedBy { get; set; }
+    public UserDTO? CreatedBy { get; set; }
 
     public required DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 

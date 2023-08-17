@@ -27,7 +27,7 @@ public class TacheDTO
 
     public required Guid CreatedById { get; set; }
 
-    public User? CreatedBy { get; set; }
+    public UserDTO? CreatedBy { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 

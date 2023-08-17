@@ -18,6 +18,11 @@ namespace Hkn.Domain.Taches
 
         public StatusEnum Statut { get; set; } = StatusEnum.Draft;
 
+        public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+
+        [Required]
+        public required AccessLevelEnum AccessLevel { get; set; }
+
         [DataType(DataType.MultilineText)]
         public string? PointClefs { get; set; }
 

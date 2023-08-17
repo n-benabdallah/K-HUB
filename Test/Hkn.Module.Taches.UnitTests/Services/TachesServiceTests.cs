@@ -119,6 +119,7 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
         var initialTache = new Tache
         {
             Titre = new Faker().Lorem.Lines(1),
+            AccessLevel = new Faker().PickRandom<AccessLevelEnum>(),
             Statut = StatusEnum.Published,
             Related = Guid.NewGuid(),
             Description = new Faker().Lorem.Paragraphs(),

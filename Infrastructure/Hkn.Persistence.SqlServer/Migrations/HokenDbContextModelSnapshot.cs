@@ -99,6 +99,11 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AccessLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Corpus")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -121,8 +126,15 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.Property<int>("RelatedTacheType")
                         .HasColumnType("int");
 
-                    b.Property<int>("Statut")
-                        .HasColumnType("int");
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Synopsis")
                         .IsRequired()
@@ -147,6 +159,11 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AccessLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<Guid?>("AffectationUtilisateurId")
                         .HasColumnType("uniqueidentifier");
 
@@ -169,11 +186,15 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.Property<Guid>("Related")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Severity")
-                        .HasColumnType("int");
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("Statut")
-                        .HasColumnType("int");
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Titre")
                         .IsRequired()

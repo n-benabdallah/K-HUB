@@ -24,7 +24,7 @@ export default function TacheModal(props: IProps) {
     <>
       <dialog id='tache_modal' className='border shadow-lg rounded w-10/12 h-5/6'>
         <div className='flex flex-col gap-0'>
-          <Tache />
+          <Tache isActionable />
         </div>
       </dialog>
     </>

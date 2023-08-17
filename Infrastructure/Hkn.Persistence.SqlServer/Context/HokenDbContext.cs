@@ -35,6 +35,14 @@ public class HokenDbContext : DbContext, IHokenDbContext
             .WithMany(x => x.Taches)
             .HasForeignKey(x => x.AffectationUtilisateurId);
 
+        _ = modelBuilder.Entity<TacheEntity>().Property(x => x.Statut).HasConversion<string>().HasMaxLength(50);
+        _ = modelBuilder.Entity<TacheEntity>().Property(x => x.Severity).HasConversion<string>().HasMaxLength(50);
+        _ = modelBuilder.Entity<TacheEntity>().Property(x => x.AccessLevel).HasConversion<string>().HasMaxLength(50);
+
+        _ = modelBuilder.Entity<ProcedureEntity>().Property(x => x.Statut).HasConversion<string>().HasMaxLength(50);
+        _ = modelBuilder.Entity<ProcedureEntity>().Property(x => x.Severity).HasConversion<string>().HasMaxLength(50);
+        _ = modelBuilder.Entity<ProcedureEntity>().Property(x => x.AccessLevel).HasConversion<string>().HasMaxLength(50);
+
         _ = modelBuilder.Entity<NoteEntity>().HasQueryFilter(x => !x.IsDeleted);
         _ = modelBuilder.Entity<ProcedureEntity>().HasQueryFilter(x => !x.IsDeleted);
         _ = modelBuilder.Entity<TacheEntity>().HasQueryFilter(x => !x.IsDeleted);

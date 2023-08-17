@@ -18,7 +18,6 @@ export default function Page() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors, isValid },
   } = useForm<Inputs>({reValidateMode: 'onChange'});
 
