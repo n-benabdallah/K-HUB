@@ -47,6 +47,34 @@ export default function TacheOverview(props: IProps) {
         </span>
       )
   }
+
+  function displayAffectationUtilisateur() {
+    if (size === 'sm') {
+      return (
+        <>
+        {props.tache.affectationUtilisateurId ?
+          `${props.tache.affectationUtilisateur.prenom} ${props.tache.affectationUtilisateur.nom}`
+          :
+          'Non affecté'}
+        </>
+      )
+    }
+
+    return (
+      <select value={props.tache.affectationUtilisateurId} 
+      onChange={(e) => dispatch({type: 'change_affectation', tache: props.tache, userId: e.target.value})} 
+      className='border-0 text-sm'>
+        <option value={undefined}>Non assigné</option>
+        {users.map(user => {
+          return (
+            <option key={user.id} value={user.id}>{`${user.prenom} ${user.nom}`}</option>
+          )
+        })}
+        {props.tache.titre}
+      </select>
+    )
+  }
+
   return (
     <>
       <div ref={overviewRef} className={clsx('border-l-8 border-l-blue-700 rounded-tl p-2 flex flex-flow', { 'rounded-bl': size === 'sm' })} onContextMenu={openContextMenu}>
@@ -62,10 +90,7 @@ export default function TacheOverview(props: IProps) {
             <Avatar className={clsx('bg-gray-400 text-white', {'w-4 h-4': size === 'sm'}, {'w-6 h-6': size === 'lg'})}>
               <UserIcon className={clsx('-left-1', {'w-6 h-6': size === 'sm'}, {'w-8 h-8': size === 'lg'})} />
             </Avatar>
-            {props.tache.affectationUtilisateurId ?
-            `${props.tache.affectationUtilisateur.prenom} ${props.tache.affectationUtilisateur.nom}`
-            :
-            'Non affecté'}
+            {displayAffectationUtilisateur()}
           </div>
         </div>
         <div className='flex-1'>
