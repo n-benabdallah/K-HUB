@@ -1,7 +1,7 @@
 import { useDrag } from 'react-dnd';
 
 import { ITacheDTO } from "../../../models/ITacheDTO"
-import { useSelectedTacheDispatch } from '../../../contexts/SelectedTacheContext';
+import { useTachesDispatch } from '../../../contexts/TachesContext';
 
 interface IProps {
   tache: ITacheDTO;
@@ -12,7 +12,7 @@ interface DropResult {
 }
 
 export default function TacheRow(props: IProps) {
-  const dispatch = useSelectedTacheDispatch();
+  const dispatch = useTachesDispatch();
 
   const [{ isDragging }, drag] = useDrag(() => ({
     type: props.tache.type.toLocaleString(),

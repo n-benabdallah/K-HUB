@@ -5,7 +5,7 @@ interface IProps {
   type: string;
   children: React.ReactNode;
   element: any;
-  onDropped?: (element: unknown) => void;
+  onDropped?: (id: string | undefined, item: unknown) => void;
 }
 
 export default function Element(props: IProps) {
@@ -14,7 +14,7 @@ export default function Element(props: IProps) {
     end: (item, monitor) => {
       const dropResult = monitor.getDropResult<DropResult>()
       if (item && dropResult && props.onDropped) {
-        props.onDropped({id: dropResult.id, element: props.element});
+        props.onDropped(dropResult.id, props.element);
       }
     },
     collect: (monitor) => ({

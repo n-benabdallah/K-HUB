@@ -18,7 +18,7 @@ export interface ITacheDTO
 	related: string;
 	titre: string;
 	description: string;
-	affectationUtilisateurId: string;
+	affectationUtilisateurId?: string;
 	affectationUtilisateur: any;
 	createdById: string;
 	createdBy: IUserDTO;

@@ -1,6 +1,6 @@
 import React from "react";
 import Tache from "../Tache";
-import { useSelectedTache, useSelectedTacheDispatch } from "../../../contexts/SelectedTacheContext";
+import { useTaches, useTachesDispatch } from "../../../contexts/TachesContext";
 import CloseIcon from "../../../icons/CloseIcon";
 
 declare global {
@@ -10,13 +10,13 @@ declare global {
 }
 
 export default function TacheModal() {
-  const tache = useSelectedTache();
-  const dispatch = useSelectedTacheDispatch();
+  const taches = useTaches();
+  const dispatch = useTachesDispatch();
 
   React.useEffect(() => {
-    if (tache) window.tache_modal.showModal();
+    if (taches.selected) window.tache_modal.showModal();
     else window.tache_modal.close();
-  }, [tache]);
+  }, [taches.selected]);
 
   return (
     <>
@@ -26,8 +26,8 @@ export default function TacheModal() {
                   onClick={() => dispatch({type: 'unselected'})}>
             <CloseIcon className="w-3 h-3" />
           </button>
-          {tache ?
-            <Tache tache={tache} isActionable />
+          {taches.selected ?
+            <Tache tache={taches.selected} isActionable />
           :null}
         </div>
       </dialog>

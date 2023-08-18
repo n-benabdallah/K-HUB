@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Temporaries.Projets.Models;
+using Reinforced.Typings.Attributes;
 
 namespace Hkn.Presentation.DTOs;
 
@@ -21,6 +22,8 @@ public class TacheDTO
 
     public required string Description { get; set; }
 
+
+    [TsProperty(ForceNullable = true)]
     public Guid? AffectationUtilisateurId { get; set; }
 
     public User? AffectationUtilisateur { get; set; }

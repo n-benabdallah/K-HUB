@@ -4,7 +4,10 @@ import Button from "../../controls/buttons/Button";
 import UserIcon from "../../icons/UserIcon";
 import { ITacheDTO } from "../../models/ITacheDTO"
 import { getTacheTypeText, getTacheTypeTextColor } from "../../utils/tacheTypeUtils";
-import { useSelectedTacheDispatch } from "../../contexts/SelectedTacheContext";
+import { useTachesDispatch } from "../../contexts/TachesContext";
+import TacheContextMenu from "./menus/TacheContextMenu";
+import React from "react";
+import { useUsers } from "../../contexts/UsersContext";
 
 interface IProps {
   tache: ITacheDTO;
@@ -14,11 +17,20 @@ interface IProps {
 }
 
 export default function TacheOverview(props: IProps) {
-  const dispatch = useSelectedTacheDispatch();
+  const users = useUsers();
+  const dispatch = useTachesDispatch();
+  
+  const [event, setEvent] = React.useState<React.MouseEvent<HTMLDivElement, MouseEvent> | undefined>(undefined);
+  const overviewRef = React.useRef<HTMLDivElement>(null);
 
   const isReadOnly = props.isReadOnly ?? false;
   const isActionable = props.isActionable ?? false;
   const size = props.size ?? 'lg';
+
+  function openContextMenu(e: React.MouseEvent<HTMLDivElement, MouseEvent>) {
+    e.preventDefault();
+    setEvent(e);
+  }
 
   function displayTitle() {
     if(size === 'sm')
@@ -37,7 +49,7 @@ export default function TacheOverview(props: IProps) {
   }
   return (
     <>
-      <div className={clsx('border-l-8 border-l-blue-700 rounded-tl p-2 flex flex-flow', { 'rounded-bl': size === 'sm' })}>
+      <div ref={overviewRef} className={clsx('border-l-8 border-l-blue-700 rounded-tl p-2 flex flex-flow', { 'rounded-bl': size === 'sm' })} onContextMenu={openContextMenu}>
         <div className={clsx('flex flex-col', {'gap-1': size === 'sm'}, {'gap-4': size !== 'sm'})}>
           <span className={clsx('uppercase font-semibold', getTacheTypeTextColor(props.tache.type), {"text-sm": size === 'sm'})}>
             {getTacheTypeText(props.tache.type)}
@@ -67,6 +79,10 @@ export default function TacheOverview(props: IProps) {
             </div>
           </div>}
       </div>
+      <TacheContextMenu
+        callerRef={overviewRef} 
+        event={event}
+        />
     </>
   )
 }
