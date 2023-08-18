@@ -80,6 +80,7 @@ export default function TacheOverview(props: IProps) {
           </div>}
       </div>
       <TacheContextMenu
+        tache={props.tache}
         callerRef={overviewRef} 
         event={event}
         />
