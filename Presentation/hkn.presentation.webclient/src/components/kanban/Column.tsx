@@ -27,7 +27,7 @@ export default function Column(props: IProps) {
 
   return (
     <>
-      <div className={clsx('border border-gray-300 w-72 max-w-full rounded', {'bg-green-100' : canDrop}, {'bg-red-100' : isOver})}>
+      <div className={clsx('border border-gray-300 w-72 max-w-full rounded', {'bg-green-100' : canDrop}, {'bg-green-300' : isActive})}>
         <div className={clsx('p-1 bg-gray-600 h-8 text-white', {'py-1 px-3': props.title})}>
           {props.title ??
             <select 

@@ -1,6 +1,7 @@
 import { useDrag } from 'react-dnd';
 
 import { ITacheDTO } from "../../../models/ITacheDTO"
+import { useSelectedTacheDispatch } from '../../../contexts/SelectedTacheContext';
 
 interface IProps {
   tache: ITacheDTO;
@@ -11,6 +12,8 @@ interface DropResult {
 }
 
 export default function TacheRow(props: IProps) {
+  const dispatch = useSelectedTacheDispatch();
+
   const [{ isDragging }, drag] = useDrag(() => ({
     type: props.tache.type.toLocaleString(),
     end: (item, monitor) => {
@@ -34,7 +37,7 @@ export default function TacheRow(props: IProps) {
           {props.tache.id}
         </th>
         <td className="px-6 py-4">
-          <button>
+          <button onClick={() => dispatch({type: 'selected', tache: props.tache})}>
             {props.tache.titre}
           </button>
         </td>

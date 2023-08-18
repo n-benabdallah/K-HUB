@@ -1,17 +1,11 @@
-import { useReducer } from "react";
 import { ITacheDTO } from "../../../models/ITacheDTO"
-import { selectTacheReducer } from "../../../reducers/selectTacheReducer";
 import TacheRow from "./TacheRow";
-
-import UserDrop from "../dnd/UserDrop";
 
 interface IProps {
   taches: ITacheDTO[];
 }
 
 export default function TachesTable(props: IProps) {
-  const [ tache, dispatch ] = useReducer(selectTacheReducer, undefined);
-
   return (
     <>
       <div className="relative overflow-x-auto rounded-lg border">
@@ -41,7 +35,6 @@ export default function TachesTable(props: IProps) {
           </tbody>
         </table>
       </div>
-      <UserDrop />
     </>
   )
 }

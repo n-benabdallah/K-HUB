@@ -13,6 +13,7 @@ import { ITacheDTO } from '../../models/ITacheDTO';
 import { TacheTypeEnum } from '../../models/TacheTypeEnum';
 
 interface IProps {
+  tache: ITacheDTO;
   isReadOnly?: boolean;
   isActionable?: boolean;
 }
@@ -24,7 +25,7 @@ export default function Tache(props: IProps) {
   const isActionable = props.isActionable ?? false;
   return (
     <>
-      <TacheOverview tache={{titre: 'My Task', id: '10', type: TacheTypeEnum.AffaireNouvelle, createdBy: { prenom: 'Rasit', nom: 'Sen' }} as ITacheDTO} />
+      <TacheOverview tache={props.tache} />
       <div className='bg-gray-100 p-2 flex flex-row'>
         <div className='grid grid-cols-2 gap-2'>
           <div className='flex flex-row gap-2 items-center'>
@@ -43,7 +44,7 @@ export default function Tache(props: IProps) {
           <div className='flex flex-col gap-2'>
             <h2 className='text-xl font-semibold'>Description</h2>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ut eleifend dolor, sed auctor libero. Donec et dignissim leo. Nunc ullamcorper elit justo. Aenean hendrerit sagittis dui id porttitor. Aenean ornare tincidunt euismod. Sed commodo augue convallis congue ultrices. Proin tristique fringilla arcu eget hendrerit. Fusce posuere vitae risus at cursus. Suspendisse potenti. In at sagittis ipsum. Aliquam ut dui tortor. Aliquam ac magna purus. Ut pharetra arcu ante, sollicitudin lacinia magna vehicula at. Maecenas eu purus tristique, porta tortor vitae, porta augue.
+              {props.tache?.description}
             </p>
           </div>
           <div className='flex flex-col gap-2'>

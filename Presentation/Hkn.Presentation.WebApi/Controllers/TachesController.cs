@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Application.Temporaries.Users.Features;
 using Hkn.Presentation.DTOs;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
@@ -102,6 +103,25 @@ public class TachesController : ControllerBase
         Tache tache = await _mediator.Send(new SupprimerTacheCommand
         {
             TacheId = tacheId,
+        });
+
+        return Ok(_mapper.Map<TacheDTO>(tache));
+    }
+
+    [HttpPut("{tacheId:Guid}/affectee/{affectation}")]
+    [Authorize(TacheEndpointPolicies.Put)]
+    [ProducesResponseType(typeof(TacheDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> PutTacheUserAsync(
+    [Required][FromRoute] Guid tacheId,
+    [FromRoute] string affectation = null)
+    {
+        _ = Guid.TryParse(affectation, out Guid userId);
+        Tache tache = await _mediator.Send(new ModifieAffectationTacheCommand
+        {
+            TacheId = tacheId,
+            UserId = userId
         });
 
         return Ok(_mapper.Map<TacheDTO>(tache));

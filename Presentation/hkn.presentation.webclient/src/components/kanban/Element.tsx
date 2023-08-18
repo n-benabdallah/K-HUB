@@ -1,8 +1,5 @@
 import { useDrag, } from "react-dnd"
-
-interface DropResult {
-  id?: string;
-}
+import DropResult from "./models/DropResult";
 
 interface IProps {
   type: string;
@@ -16,7 +13,7 @@ export default function Element(props: IProps) {
     type: props.type,
     end: (item, monitor) => {
       const dropResult = monitor.getDropResult<DropResult>()
-      if (item && dropResult && dropResult.id && props.onDropped) {
+      if (item && dropResult && props.onDropped) {
         props.onDropped({id: dropResult.id, element: props.element});
       }
     },

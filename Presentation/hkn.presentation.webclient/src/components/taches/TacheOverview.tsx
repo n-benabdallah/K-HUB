@@ -4,6 +4,7 @@ import Button from "../../controls/buttons/Button";
 import UserIcon from "../../icons/UserIcon";
 import { ITacheDTO } from "../../models/ITacheDTO"
 import { getTacheTypeText, getTacheTypeTextColor } from "../../utils/tacheTypeUtils";
+import { useSelectedTacheDispatch } from "../../contexts/SelectedTacheContext";
 
 interface IProps {
   tache: ITacheDTO;
@@ -13,10 +14,27 @@ interface IProps {
 }
 
 export default function TacheOverview(props: IProps) {
+  const dispatch = useSelectedTacheDispatch();
 
   const isReadOnly = props.isReadOnly ?? false;
   const isActionable = props.isActionable ?? false;
   const size = props.size ?? 'lg';
+
+  function displayTitle() {
+    if(size === 'sm')
+      return (
+        <button className='hover:underline focus:underline'
+                onClick={() => dispatch({type: 'selected', tache: props.tache})}>
+          {props.tache.titre}
+        </button>
+      )
+    else
+      return (
+        <span>
+          {props.tache.titre}
+        </span>
+      )
+  }
   return (
     <>
       <div className={clsx('border-l-8 border-l-blue-700 rounded-tl p-2 flex flex-flow', { 'rounded-bl': size === 'sm' })}>
@@ -24,13 +42,16 @@ export default function TacheOverview(props: IProps) {
           <span className={clsx('uppercase font-semibold', getTacheTypeTextColor(props.tache.type), {"text-sm": size === 'sm'})}>
             {getTacheTypeText(props.tache.type)}
           </span>
-          <h1 className={clsx('text-2xl font-bold flex flex-row gap-4', { 'text-lg': size === 'sm' })}><span className='text-gray-400'>#10</span><span>{props.tache.titre}</span></h1>
+          <h1 className={clsx('text-2xl font-bold flex flex-row gap-4', { 'text-lg': size === 'sm' })}>
+            <span className='text-gray-400'>#10</span>
+            {displayTitle()}
+          </h1>
           <div className={clsx('flex flex-row gap-2 items-center', { 'text-sm': size === 'sm' })}>
             <Avatar className={clsx('bg-gray-400 text-white', {'w-4 h-4': size === 'sm'}, {'w-6 h-6': size === 'lg'})}>
               <UserIcon className={clsx('-left-1', {'w-6 h-6': size === 'sm'}, {'w-8 h-8': size === 'lg'})} />
             </Avatar>
             {props.tache.affectationUtilisateurId ?
-            `${props.tache.createdBy.prenom} ${props.tache.createdBy.nom}`
+            `${props.tache.affectationUtilisateur.prenom} ${props.tache.affectationUtilisateur.nom}`
             :
             'Non affecté'}
           </div>

@@ -36,7 +36,12 @@ public class ModifieAffectationTacheCommand : IRequest<Tache>
         public async Task<Tache> Handle(ModifieAffectationTacheCommand request, CancellationToken cancellationToken)
         {
             Tache tache = await _tachesService.GetTacheAsync(request.TacheId, cancellationToken);
-            tache.AffectationUtilisateurId = request.UserId;
+
+            if (request.UserId.Equals(Guid.Empty))
+                tache.AffectationUtilisateurId = null;
+            else
+                tache.AffectationUtilisateurId = request.UserId;
+
             tache = await _tachesService.UpdateTacheAsync(tache, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 

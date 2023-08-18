@@ -37,23 +37,5 @@ namespace Hkn.Presentation.WebApi.Controllers
 
             return Ok(_mapper.Map<List<UserDTO>>(users));
         }
-
-        [HttpPut("{userId:Guid}/taches/affectee/{tacheId:Guid}")]
-        [Authorize(TacheEndpointPolicies.Put)]
-        [ProducesResponseType(typeof(TacheDTO), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> PutTacheUserAsync(
-            [Required][FromRoute] Guid tacheId,
-            [Required][FromRoute] Guid userId)
-        {
-            Tache tache = await _mediator.Send(new ModifieAffectationTacheCommand
-            {
-                TacheId = tacheId,
-                UserId = userId
-            });
-
-            return Ok(_mapper.Map<TacheDTO>(tache));
-        }
     }
 }
