@@ -72,7 +72,7 @@ export default function TacheContextMenu(props: IProps) {
     }
   }, [positionY]);
 
-  function onAffectation(userId: string) {
+  function onAffectation(userId: string | undefined) {
     dispatch({type: 'change_affectation', tache: props.tache, userId: userId});
     setIsVisible(false);
   }
@@ -101,6 +101,12 @@ export default function TacheContextMenu(props: IProps) {
                       {`${user.prenom} ${user.nom}`}
                     </button>
           })}
+          {props.tache.affectationUtilisateurId && 
+          <button 
+            className={buttonStyle}
+            onClick={() => onAffectation(undefined)}>
+              Désaffecter
+          </button>}
         </div>
     </div>
   )
