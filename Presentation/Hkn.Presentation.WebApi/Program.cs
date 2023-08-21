@@ -71,7 +71,8 @@ builder.Services.AddApiVersioning(setup =>
     setup.UnsupportedApiVersionStatusCode = 418;
 });
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<HokenDbContext>();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddMemoryCache();
@@ -119,6 +120,7 @@ else
 _ = app.UseCors();
 
 _ = app.UseHealthChecks("/health-checks");
+// TODO : Mapper pour pouvoir autoriser seulement les gens connecter avec un token à accéder au point
 
 _ = app.UseAuthorization();
 _ = app.UseHokenExceptionHandler();
