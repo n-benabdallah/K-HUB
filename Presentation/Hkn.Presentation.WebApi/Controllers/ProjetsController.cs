@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Asp.Versioning;
+using AutoMapper;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Temporaries.Projets.Features;
 using Hkn.Application.Temporaries.Projets.Models;
@@ -11,7 +12,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controllers;
 
-[Route("api/[controller]")]
+[ApiVersion(1.0, "pre-alpha")]
+[Route("api/v{version:apiVersion}/[controller]")]
 [ApiController]
 public class ProjetsController : ControllerBase
 {

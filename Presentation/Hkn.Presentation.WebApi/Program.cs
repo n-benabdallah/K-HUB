@@ -64,7 +64,12 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddSignalR();
 builder.Services.AddHokenMapping();
 
-// TODO : ajouter du versioning ?
+builder.Services.AddApiVersioning(setup =>
+{
+    setup.ReportApiVersions = true;
+    setup.DefaultApiVersion = new Asp.Versioning.ApiVersion(1, 0, "pre-alpha");
+    setup.UnsupportedApiVersionStatusCode = 418;
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddHealthChecks();
 builder.Services.AddSwaggerGen();
