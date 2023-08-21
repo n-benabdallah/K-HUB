@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Persistence.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20230816125701_Petites corrections")]
-    partial class Petitescorrections
+    [Migration("20230821142956_InitialisationSolutionKHUB")]
+    partial class InitialisationSolutionKHUB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -42,7 +42,9 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetimeoffset");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetimeoffset")
+                        .HasDefaultValue(new DateTimeOffset(new DateTime(2023, 8, 21, 14, 29, 56, 758, DateTimeKind.Unspecified).AddTicks(9537), new TimeSpan(0, 0, 0, 0, 0)));
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
@@ -51,7 +53,9 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<Guid>("Related")
                         .HasColumnType("uniqueidentifier");
@@ -74,7 +78,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("Notes");
+                    b.ToTable("Notes", "Notes");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Projet.ProjetEntity", b =>
@@ -93,7 +97,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Projets");
+                    b.ToTable("Projets", "Application");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Taches.ProcedureEntity", b =>
@@ -102,12 +106,19 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AccessLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Corpus")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetimeoffset");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetimeoffset")
+                        .HasDefaultValue(new DateTimeOffset(new DateTime(2023, 8, 21, 14, 29, 56, 759, DateTimeKind.Unspecified).AddTicks(4526), new TimeSpan(0, 0, 0, 0, 0)));
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
@@ -116,13 +127,25 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("PointClefs")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("RelatedTacheType")
                         .HasColumnType("int");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Synopsis")
                         .IsRequired()
@@ -138,7 +161,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("Procedures");
+                    b.ToTable("Procedures", "Taches");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Taches.TacheEntity", b =>
@@ -147,11 +170,18 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AccessLevel")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<Guid?>("AffectationUtilisateurId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetimeoffset");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetimeoffset")
+                        .HasDefaultValue(new DateTimeOffset(new DateTime(2023, 8, 21, 14, 29, 56, 761, DateTimeKind.Unspecified).AddTicks(6866), new TimeSpan(0, 0, 0, 0, 0)));
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
@@ -164,24 +194,32 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<Guid>("Related")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Severity")
-                        .HasColumnType("int");
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("Statut")
-                        .HasColumnType("int");
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Titre")
                         .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("nvarchar(512)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("int");
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
@@ -189,7 +227,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("Taches");
+                    b.ToTable("Taches", "Taches");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Users.UserEntity", b =>
@@ -205,17 +243,17 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.Property<string>("Nom")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("Prenom")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", "Application");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Notes.NoteEntity", b =>

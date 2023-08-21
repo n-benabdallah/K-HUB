@@ -16,7 +16,7 @@ namespace Hkn.Persistence.SqlServer.Configurations.Application
     {
         public void Configure(EntityTypeBuilder<UserEntity> builder)
         {
-            _ = builder.ToTable(nameof(IHokenDbContext.Projets), HokenDbContext._schemaApplication);
+            _ = builder.ToTable(nameof(IHokenDbContext.Users), HokenDbContext._schemaApplication);
 
             _ = builder.HasKey(x => x.Id);
 
