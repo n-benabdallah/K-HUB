@@ -6,23 +6,12 @@ namespace Hkn.Domain.Users;
 
 public class UserEntity
 {
-    [Key]
     public Guid Id { get; set; }
 
-    [Required]
-    [EmailAddress]
-    [MinLength(5)]
-    [MaxLength(320)]
     public required string Email { get; set; }
 
-    [Required]
-    [MinLength(2)]
-    [MaxLength(255)]
     public required string Prenom { get; set; }
 
-    [Required]
-    [MinLength(2)]
-    [MaxLength(255)]
     public required string Nom { get; set; }
 
     public IEnumerable<TacheEntity>? Taches { get; set; }

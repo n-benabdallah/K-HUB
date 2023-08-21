@@ -13,17 +13,14 @@ namespace Hkn.Domain.Taches
 {
     public class ProcedureEntity : ISoftDeletableEntity
     {
-        [Key]
         public Guid Id { get; set; }
 
         public StatusEnum Statut { get; set; } = StatusEnum.Draft;
 
         public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
 
-        [Required]
         public required AccessLevelEnum AccessLevel { get; set; }
 
-        [DataType(DataType.MultilineText)]
         public string? PointClefs { get; set; }
 
         [Required]
@@ -41,8 +38,7 @@ namespace Hkn.Domain.Taches
         [MinLength(2)]
         public required string Corpus { get; set; }
 
-        [Required]
-        public TacheTypeEnum RelatedTacheType { get; set; }
+        public required TacheTypeEnum RelatedTacheType { get; set; }
 
         public required Guid CreatedById { get; set; }
 

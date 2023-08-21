@@ -13,27 +13,19 @@ namespace Hkn.Domain.Taches;
 
 public class TacheEntity : ISoftDeletableEntity
 {
-    [Key]
     public Guid Id { get; set; }
 
     public StatusEnum Statut { get; set; } = StatusEnum.Draft;
 
     public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
 
-    [Required]
     public required AccessLevelEnum AccessLevel { get; set; }
 
     public required TacheTypeEnum Type { get; set; }
 
-    [Required]
-    [MaxLength(512)]
-    [MinLength(2)]
     public required string Titre { get; set; }
 
-    [Required]
-    [DataType(DataType.MultilineText)]
-    [MinLength(2)]
-    public string? Description { get; set; }
+    public required string Description { get; set; }
 
     public required Guid Related { get; set; }
 
