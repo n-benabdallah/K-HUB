@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Hkn.Persistence.SqlServer.Configurations.Extensions
 {
-    public static class ICreatableExtensions
+    public static class BasicEntityExtensions
     {
         public static EntityTypeBuilder<T> ConfigureSoftDelete<T>(
             this EntityTypeBuilder<T> entityTypeBuilder)
