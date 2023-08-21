@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Domain.Taches;
+using Hkn.Persistence.SqlServer.Configurations.Extensions;
 using Hkn.Persistence.SqlServer.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -58,11 +59,7 @@ namespace Hkn.Persistence.SqlServer.Configurations.Modules.Taches
                 .IsRequired()
                 .HasDefaultValue(DateTimeOffset.UtcNow);
 
-            _ = builder.Property(x => x.IsDeleted)
-                .IsRequired()
-                .HasDefaultValue(false);
-
-            _ = builder.HasQueryFilter(x => !x.IsDeleted);
+            _ = builder.ConfigureSoftDelete();
         }
     }
 }
