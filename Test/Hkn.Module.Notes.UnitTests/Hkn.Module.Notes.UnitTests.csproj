@@ -28,8 +28,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
-    <ProjectReference Include="..\..\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
+    <ProjectReference Include="..\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj" />
   </ItemGroup>
 
 </Project>

@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj" />
+    <ProjectReference Include="..\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj" />
   </ItemGroup>
 
 </Project>

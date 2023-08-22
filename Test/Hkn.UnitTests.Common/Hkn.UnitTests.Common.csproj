@@ -15,9 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
-    <ProjectReference Include="..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
-    <ProjectReference Include="..\Infrastructure\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
   </ItemGroup>
 
 </Project>
