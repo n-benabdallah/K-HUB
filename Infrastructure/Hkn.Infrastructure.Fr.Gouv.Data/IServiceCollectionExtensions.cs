@@ -17,7 +17,7 @@ public static class IServiceCollectionExtensions
             .Configure(options)
             .ValidateDataAnnotations();
 
-        var builder = services.AddHttpClient<IAddresseClient, AddressClient>()
+        var builder = services.AddHttpClient<IAddresseService, AddressService>()
             .ConfigureHttpClient((services, client) =>
             {
                 var options = services.GetRequiredService<IOptions<AddressOptions>>();

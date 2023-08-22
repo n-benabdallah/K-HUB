@@ -8,18 +8,18 @@ using Microsoft.Extensions.Logging;
 namespace Hkn.Infrastructure.Fr.Gouv.Data
 {
     public class AddressClientTest : 
-        IClassFixture<LoggerFixture<AddressClient>>,
+        IClassFixture<LoggerFixture<AddressService>>,
         IClassFixture<MapperFixture<AddressProfile>>,
         IClassFixture<HttpClientFixture>
     {
-        private readonly ILogger<AddressClient> _logger;
+        private readonly ILogger<AddressService> _logger;
         private readonly IMapper _mapper;
         private readonly HttpClient _httpClient;
 
-        private readonly AddressClient _addressClient;
+        private readonly AddressService _addressClient;
 
         public AddressClientTest(
-            LoggerFixture<AddressClient> loggerFixture,
+            LoggerFixture<AddressService> loggerFixture,
             MapperFixture<AddressProfile> mapperFixture,
             HttpClientFixture httpClientFixture)
         {
@@ -27,7 +27,7 @@ namespace Hkn.Infrastructure.Fr.Gouv.Data
             _mapper = mapperFixture.Mapper;
             _httpClient = httpClientFixture.HttpClient;
 
-            _addressClient = new AddressClient(
+            _addressClient = new AddressService(
                 _logger,
                 _mapper,
                 _httpClient

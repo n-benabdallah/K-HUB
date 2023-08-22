@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Hkn.Application.Common.Interfaces
 {
-    public interface IAddresseClient
+    public interface IAddresseService
     {
     }
 }

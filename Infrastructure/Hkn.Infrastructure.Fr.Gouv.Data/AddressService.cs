@@ -13,14 +13,14 @@ using System.Threading.Tasks;
 
 namespace Hkn.Infrastructure.Fr.Gouv.Data;
 
-public class AddressClient : IAddresseClient
+public class AddressService : IAddresseService
 {
-    private readonly ILogger<AddressClient> _logger;
+    private readonly ILogger<AddressService> _logger;
     private readonly IMapper _mapper;
     private readonly HttpClient _httpClient;
 
-    public AddressClient(
-        ILogger<AddressClient> logger,
+    public AddressService(
+        ILogger<AddressService> logger,
         IMapper mapper,
         HttpClient httpClient)
     {
