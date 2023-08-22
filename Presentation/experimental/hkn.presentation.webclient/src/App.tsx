@@ -52,6 +52,7 @@ function App() {
   return (
     <div>
       <Helmet>
+        <title>Hoken</title>
       </Helmet>
       <OidcProvider configuration={configuration}>
         <RouterProvider router={router} />

@@ -17,7 +17,7 @@ export default function MainLayout() {
 			<SWRConfig value={{
 						refreshInterval: 10000,
 						fetcher: async (path) => {
-							const result = await axios.get(`${API_URL}/api${path}`, { headers: { Authorization: accessToken }});
+							const result = await axios.get(`${API_URL}/api/v1.0-beta${path}`, { headers: { Authorization: accessToken }});
 							return result.data;
 						}
 					}}>

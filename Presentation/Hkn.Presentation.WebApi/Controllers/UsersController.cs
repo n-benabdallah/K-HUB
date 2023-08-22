@@ -14,7 +14,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controllers;
 
-[ApiVersion(1.0, "pre-alpha")]
+[ApiVersion(1.0, "dev")]
 [Route("api/v{version:apiVersion}/[controller]")]
 [ApiController]
 public class UsersController : ControllerBase
