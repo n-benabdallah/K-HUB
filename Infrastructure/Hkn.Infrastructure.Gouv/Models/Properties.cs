@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+﻿using System.Text.Json.Serialization;
 
-namespace Hkn.Infrastructure.Fr.Gouv.Data.Models;
+namespace Hkn.Infrastructure.Gouv.Models;
 
 public class Properties
 {

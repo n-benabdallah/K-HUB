@@ -1,13 +1,8 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Models.Adresses;
-using Hkn.Infrastructure.Fr.Gouv.Data.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Hkn.Infrastructure.Gouv.Models;
 
-namespace Hkn.Infrastructure.Fr.Gouv.Data;
+namespace Hkn.Infrastructure.Gouv;
 
 public class AddressProfile : Profile
 {

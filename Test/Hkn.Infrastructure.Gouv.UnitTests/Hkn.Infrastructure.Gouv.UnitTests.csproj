@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Fr.Gouv.Data\Hkn.Infrastructure.Fr.Gouv.Data.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Gouv\Hkn.Infrastructure.Gouv.csproj" />
     <ProjectReference Include="..\Hkn.Infrastructure.UnitTests.Common\Hkn.Infrastructure.UnitTests.Common.csproj" />
     <ProjectReference Include="..\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj" />
   </ItemGroup>

@@ -30,7 +30,7 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
     public TachesServiceTests(
         LoggerFixture<TachesService> loggerFixture,
         DatabaseFixture databaseFixture,
-        MapperFixture mapperFixture) 
+        MapperFixture mapperFixture)
     {
         _logger = loggerFixture.Logger;
         _context = databaseFixture.Context;

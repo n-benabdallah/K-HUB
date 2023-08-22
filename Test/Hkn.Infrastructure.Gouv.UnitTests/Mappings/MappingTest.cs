@@ -1,15 +1,10 @@
 ﻿using AutoMapper;
 using FluentAssertions;
 using Hkn.Application.Common.Models.Adresses;
-using Hkn.Infrastructure.Fr.Gouv.Data.Models;
+using Hkn.Infrastructure.Gouv.Models;
 using Hkn.Infrastructure.UnitTests.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Hkn.Infrastructure.Fr.Gouv.Data.UnitTests.Mappings
+namespace Hkn.Infrastructure.Gouv.UnitTests.Mappings
 {
     public class MappingTest : IClassFixture<MapperFixture<AddressProfile>>
     {

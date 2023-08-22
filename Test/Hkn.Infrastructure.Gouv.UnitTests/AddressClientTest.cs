@@ -1,13 +1,13 @@
 using AutoMapper;
 using FluentAssertions;
-using Hkn.Infrastructure.Fr.Gouv.Data.UnitTests.Fixtures;
+using Hkn.Infrastructure.Gouv.UnitTests.Fixtures;
 using Hkn.Infrastructure.UnitTests.Common;
 using Hkn.UnitTests.Common.Fixtures;
 using Microsoft.Extensions.Logging;
 
-namespace Hkn.Infrastructure.Fr.Gouv.Data
+namespace Hkn.Infrastructure.Gouv.UnitTests
 {
-    public class AddressClientTest : 
+    public class AddressClientTest :
         IClassFixture<LoggerFixture<AddressService>>,
         IClassFixture<MapperFixture<AddressProfile>>,
         IClassFixture<HttpClientFixture>
@@ -40,7 +40,7 @@ namespace Hkn.Infrastructure.Fr.Gouv.Data
             // Prepare
             // Act
             var adresses = await _addressClient.GetAddresses(
-                "17 rue sala", 
+                "17 rue sala",
                 limit: 15,
                 cancellationToken: CancellationToken.None);
 

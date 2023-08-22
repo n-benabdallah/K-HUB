@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Text.Json;
-using System.Threading.Tasks;
+﻿using Hkn.Infrastructure.Gouv.Models;
 using RichardSzalay.MockHttp;
-using Hkn.Infrastructure.Fr.Gouv.Data.Models;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
-namespace Hkn.Infrastructure.Fr.Gouv.Data.UnitTests.Fixtures
+namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
 {
     public class HttpClientFixture
     {

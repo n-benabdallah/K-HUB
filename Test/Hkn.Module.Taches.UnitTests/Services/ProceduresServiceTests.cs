@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Bogus;
 using FluentAssertions;
-using Hkn.Application.Common.Enums;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
@@ -30,7 +29,7 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public ProceduresServiceTests(
         LoggerFixture<ProceduresService> loggerFixture,
         DatabaseFixture databaseFixture,
-        MapperFixture mapperFixture) 
+        MapperFixture mapperFixture)
     {
         _logger = loggerFixture.Logger;
         _context = databaseFixture.Context;

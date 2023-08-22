@@ -29,7 +29,7 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public NotesServiceTests(
         LoggerFixture<NotesService> loggerFixture,
         DatabaseFixture databaseFixture,
-        MapperFixture mapperFixture) 
+        MapperFixture mapperFixture)
     {
         _logger = loggerFixture.Logger;
         _context = databaseFixture.Context;

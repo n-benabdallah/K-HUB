@@ -2,7 +2,7 @@
 
 namespace Hkn.Infrastructure.UnitTests.Common;
 
-public class MapperFixture<TProfile> 
+public class MapperFixture<TProfile>
     where TProfile : Profile, new()
 {
     public IMapper Mapper { get; private init; }

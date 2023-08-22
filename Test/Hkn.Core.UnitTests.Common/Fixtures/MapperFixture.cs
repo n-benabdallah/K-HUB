@@ -1,11 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Module.Notes.Profiles;
 using Hkn.Module.Taches.Profiles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Core.UnitTests.Common.Fixtures
 {
