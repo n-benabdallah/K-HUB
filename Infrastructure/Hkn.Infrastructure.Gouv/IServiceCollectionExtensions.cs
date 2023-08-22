@@ -6,13 +6,18 @@ namespace Hkn.Infrastructure.Gouv;
 
 public static class IServiceCollectionExtensions
 {
-    public static IHttpClientBuilder AddDataGouvFrClient(this IServiceCollection services, Action<AddressOptions> options = null)
+    public static IHttpClientBuilder AddGouvClients(this IServiceCollection services, Action<AddressOptions> options = null)
     {
-        services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName)
-            .Configure(options)
-            .ValidateDataAnnotations();
+        var optionsBuilder = services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName);
 
-        var builder = services.AddHttpClient<IAddresseService, AddressService>()
+        if (options is not null)
+        {
+            optionsBuilder = optionsBuilder.Configure(options);
+        }
+
+        optionsBuilder.ValidateDataAnnotations();
+
+        var builder = services.AddHttpClient<IAdresseService, AddressService>()
             .ConfigureHttpClient((services, client) =>
             {
                 var options = services.GetRequiredService<IOptions<AddressOptions>>();

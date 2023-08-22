@@ -67,8 +67,4 @@
 		<ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="Infrastructures\Gouv\Features\" />
-	</ItemGroup>
-
 </Project>

@@ -13,6 +13,7 @@ public static class IServiceCollectionAuthorizationExtensions
             configure.AddProjetAuthorizations();
             configure.AddTacheAuthorizations();
             configure.AddUserAuthorizations();
+            configure.AddAdresseAuthorizations();
         });
 
         return services;

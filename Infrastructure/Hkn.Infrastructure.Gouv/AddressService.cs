@@ -1,14 +1,14 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Common.Models.Adresses;
-using Hkn.Infrastructure.Gouv.Enums;
+using Hkn.Application.Infrastructures.Gouv.Enums;
 using Hkn.Infrastructure.Gouv.Models;
 using Microsoft.Extensions.Logging;
 using System.Net.Http.Json;
 
 namespace Hkn.Infrastructure.Gouv;
 
-public class AddressService : IAddresseService
+public class AddressService : IAdresseService
 {
     private readonly ILogger<AddressService> _logger;
     private readonly IMapper _mapper;
@@ -50,6 +50,31 @@ public class AddressService : IAddresseService
         string paramsString = await new FormUrlEncodedContent(paramsDictionary).ReadAsStringAsync(cancellationToken);
 
         var result = await _httpClient.GetFromJsonAsync<FeatureCollection>($"/search?{paramsString}", cancellationToken);
+        ArgumentNullException.ThrowIfNull(result);
+
+        return _mapper.Map<List<Adresse>>(result.Features);
+    }
+
+    public async Task<IEnumerable<Adresse>> GetAddresses(
+        double longitude,
+        double latitude,
+        int limit = 15,
+        TypeEnum? type = null,
+        CancellationToken cancellationToken = default
+        )
+    {
+        var paramsDictionary = new Dictionary<string, string>
+        {
+            { "lon", longitude.ToString() },
+            { "lat", latitude.ToString() },
+            { "limit", limit.ToString() },
+        };
+
+        if (type.HasValue) paramsDictionary.Add("type", Enum.GetName(type.Value)!.ToLowerInvariant());
+
+        string paramsString = await new FormUrlEncodedContent(paramsDictionary).ReadAsStringAsync(cancellationToken);
+
+        var result = await _httpClient.GetFromJsonAsync<FeatureCollection>($"/reverse?{paramsString}", cancellationToken);
         ArgumentNullException.ThrowIfNull(result);
 
         return _mapper.Map<List<Adresse>>(result.Features);

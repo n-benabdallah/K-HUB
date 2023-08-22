@@ -28,6 +28,7 @@
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Gouv\Hkn.Infrastructure.Gouv.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
     <ProjectReference Include="..\Hkn.Presentation.DTOs\Hkn.Presentation.DTOs.csproj" />
     <ProjectReference Include="..\Hkn.Presentation.WebApi.Authorizations\Hkn.Presentation.WebApi.Authorizations.csproj" />

@@ -17,6 +17,7 @@ using Microsoft.IdentityModel.Logging;
 using Serilog;
 using System.Diagnostics;
 using System.Text.Json.Serialization;
+using Hkn.Infrastructure.Gouv;
 
 string appName = "Hoken WebApi";
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -50,13 +51,15 @@ builder.Services
     .AddModuleNotes()
     .AddModuleTaches();
 
-    ;
+
 //builder.Services.AddModuleNotes();
 builder.Services.AddMediatR(cfg => {
     cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(AuthorizationBehavior<,>));
 });
+
+builder.Services.AddGouvClients();
 
 builder.Services.AddScoped<Stopwatch>();
 

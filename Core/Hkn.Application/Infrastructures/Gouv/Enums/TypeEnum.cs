@@ -1,4 +1,4 @@
-﻿namespace Hkn.Infrastructure.Gouv.Enums
+﻿namespace Hkn.Application.Infrastructures.Gouv.Enums
 {
     public enum TypeEnum
     {
