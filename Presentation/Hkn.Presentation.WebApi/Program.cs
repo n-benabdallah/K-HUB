@@ -7,9 +7,11 @@ using Hkn.Persistence.SqlServer;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.Presentation.WebApi.Data;
 using Hkn.Presentation.WebApi.Extensions;
+using Hkn.Presentation.WebApi.HealthChecks;
 using Hkn.Presentation.WebApi.Hubs;
 using Hkn.Presentation.WebApi.Options;
 using MediatR;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Logging;
 using Serilog;
@@ -119,7 +121,10 @@ else
 
 _ = app.UseCors();
 
-_ = app.UseHealthChecks("/health-checks");
+_ = app.UseHealthChecks("/health-checks", new HealthCheckOptions
+{
+    ResponseWriter = HealthCheckResponse.WriteResponse
+});
 // TODO : Mapper pour pouvoir autoriser seulement les gens connecter avec un token à accéder au point
 
 _ = app.UseAuthorization();
