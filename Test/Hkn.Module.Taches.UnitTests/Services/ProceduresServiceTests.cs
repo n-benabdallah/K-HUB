@@ -5,6 +5,7 @@ using Hkn.Application.Common.Enums;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
+using Hkn.Core.UnitTests.Common.Fixtures;
 using Hkn.Module.Procedures.Services;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.UnitTests.Common.Fixtures;

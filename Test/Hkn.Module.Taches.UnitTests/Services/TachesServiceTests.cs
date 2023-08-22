@@ -5,6 +5,7 @@ using Hkn.Application.Common.Enums;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
+using Hkn.Core.UnitTests.Common.Fixtures;
 using Hkn.Module.Taches.Services;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.UnitTests.Common.Fixtures;
@@ -74,6 +75,8 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
         // Prepare
         var initialTaches = _mapper.Map<List<Tache>>(
             await _context.Taches
+            .Include(x => x.AffectationUtilisateur)
+            .Include(x => x.CreatedBy)
             .AsNoTracking()
             .ToListAsync());
 

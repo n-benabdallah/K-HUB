@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hkn.UnitTests.Common.Fixtures
+namespace Hkn.Core.UnitTests.Common.Fixtures
 {
     public class MapperFixture : IDisposable
     {

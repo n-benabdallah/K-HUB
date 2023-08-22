@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+    <PackageReference Include="Bogus" Version="34.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="7.0.10" />
+    <PackageReference Include="Moq" Version="4.20.69" />
+    <PackageReference Include="xunit.extensibility.core" Version="2.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Persistence.SqlServer\Hkn.Persistence.SqlServer.csproj" />
+  </ItemGroup>
+
+</Project>

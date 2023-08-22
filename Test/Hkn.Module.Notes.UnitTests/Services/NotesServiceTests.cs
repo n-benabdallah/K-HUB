@@ -3,6 +3,7 @@ using Bogus;
 using FluentAssertions;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Core.Exceptions;
+using Hkn.Core.UnitTests.Common.Fixtures;
 using Hkn.Domain.Enums;
 using Hkn.Module.Notes.Services;
 using Hkn.Persistence.SqlServer.Context;

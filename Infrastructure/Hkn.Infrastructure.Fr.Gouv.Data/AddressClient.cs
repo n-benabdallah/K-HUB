@@ -1,0 +1,62 @@
+﻿using AutoMapper;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Common.Models.Adresses;
+using Hkn.Infrastructure.Fr.Gouv.Data.Enums;
+using Hkn.Infrastructure.Fr.Gouv.Data.Models;
+using Microsoft.Extensions.Logging;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Http.Json;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Hkn.Infrastructure.Fr.Gouv.Data;
+
+public class AddressClient : IAddresseClient
+{
+    private readonly ILogger<AddressClient> _logger;
+    private readonly IMapper _mapper;
+    private readonly HttpClient _httpClient;
+
+    public AddressClient(
+        ILogger<AddressClient> logger,
+        IMapper mapper,
+        HttpClient httpClient)
+    {
+        _logger = logger;
+        _mapper = mapper;
+        _httpClient = httpClient;
+    }
+
+    public async Task<IEnumerable<Adresse>> GetAddresses(
+        string query,
+        int limit = 15,
+        bool autocomplete = true,
+        TypeEnum? type = null,
+        int? postcode = null,
+        int? citycode = null,
+        CancellationToken cancellationToken = default
+        )
+    {
+        if (string.IsNullOrWhiteSpace(query)) throw new ArgumentNullException(nameof(query));
+
+        var paramsDictionary = new Dictionary<string, string>
+        {
+            { "q", query.Trim() },
+            { "limit", limit.ToString() },
+            { "autocomplete", autocomplete ? "1" : "0" },
+        };
+
+        if (type.HasValue) paramsDictionary.Add("type", Enum.GetName(type.Value)!.ToLowerInvariant());
+        if (postcode.HasValue) paramsDictionary.Add("postcode", postcode.Value.ToString());
+        if (citycode.HasValue) paramsDictionary.Add("citycode", citycode.Value.ToString());
+
+        string paramsString = await new FormUrlEncodedContent(paramsDictionary).ReadAsStringAsync(cancellationToken);
+
+        var result = await _httpClient.GetFromJsonAsync<FeatureCollection>($"/search?{paramsString}", cancellationToken);
+        ArgumentNullException.ThrowIfNull(result);
+
+        return _mapper.Map<List<Adresse>>(result.Features);
+    }
+}

@@ -1,7 +1,4 @@
-﻿using AutoMapper;
-using Hkn.Module.Notes.Profiles;
-using Hkn.Module.Notes.Services;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
