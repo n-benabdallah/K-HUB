@@ -6,35 +6,19 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{89F3FD84-0A08-418B-ACC5-5435A2A8B9FB}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
-		CONVENTIONS.md = CONVENTIONS.md
-		Documentation\CONVENTIONS.md = Documentation\CONVENTIONS.md
-		DESIGN.md = DESIGN.md
 		docker-compose.Development.yaml = docker-compose.Development.yaml
 		Documentation\Documentation.md = Documentation\Documentation.md
-		GET_STARTED.md = GET_STARTED.md
 		README.md = README.md
 		realm-export.json = realm-export.json
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{2DFDED3C-69CF-4DFC-B429-A4C0B92A66FC}"
-	ProjectSection(SolutionItems) = preProject
-		Core\CORE.md = Core\CORE.md
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{5444FFE3-80C8-424B-8FED-9240ADA9F6C5}"
-	ProjectSection(SolutionItems) = preProject
-		Infrastructure\INFRASTRUCTURE.md = Infrastructure\INFRASTRUCTURE.md
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{40975E3F-E9AA-4DA3-872E-0D94FE8D02A7}"
-	ProjectSection(SolutionItems) = preProject
-		Presentation\PRESENTATION.md = Presentation\PRESENTATION.md
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{A2A0E945-C9D9-4152-BC07-57F46FD16203}"
-	ProjectSection(SolutionItems) = preProject
-		Test\TEST.md = Test\TEST.md
-	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application", "Core\Hkn.Application\Hkn.Application.csproj", "{78E1DB5B-96DF-4EDA-BD7D-5F3726B40452}"
 EndProject
@@ -85,6 +69,12 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Gouv.UnitTests", "Test\Hkn.Infrastructure.Gouv.UnitTests\Hkn.Infrastructure.Gouv.UnitTests.csproj", "{2FF68104-ABA8-4936-9C43-EFD22C54B103}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{F041C66C-66E2-486A-8B38-DCF2EF30FCB3}"
+	ProjectSection(SolutionItems) = preProject
+		Documentation\CONVENTIONS.md = Documentation\CONVENTIONS.md
+		Documentation\DESIGN.md = Documentation\DESIGN.md
+		Documentation\Documentation.md = Documentation\Documentation.md
+		Documentation\GET_STARTED.md = Documentation\GET_STARTED.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
