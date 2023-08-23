@@ -7,7 +7,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
 		docker-compose.Development.yaml = docker-compose.Development.yaml
-		Documentation\Documentation.md = Documentation\Documentation.md
 		README.md = README.md
 		realm-export.json = realm-export.json
 	EndProjectSection
@@ -72,7 +71,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentat
 	ProjectSection(SolutionItems) = preProject
 		Documentation\CONVENTIONS.md = Documentation\CONVENTIONS.md
 		Documentation\DESIGN.md = Documentation\DESIGN.md
-		Documentation\Documentation.md = Documentation\Documentation.md
 		Documentation\GET_STARTED.md = Documentation\GET_STARTED.md
 	EndProjectSection
 EndProject
