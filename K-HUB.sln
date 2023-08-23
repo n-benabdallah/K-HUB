@@ -70,15 +70,19 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes.UnitTests"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{209B6CD8-3D02-46C4-AF6B-7CBAF566E225}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.UnitTests.Common", "Test\Hkn.Infrastructure.UnitTests.Common\Hkn.Infrastructure.UnitTests.Common.csproj", "{99379C7E-DD30-43C4-ACE1-F82371050185}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.UnitTests.Common", "Test\Hkn.Infrastructure.UnitTests.Common\Hkn.Infrastructure.UnitTests.Common.csproj", "{99379C7E-DD30-43C4-ACE1-F82371050185}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Core.UnitTests.Common", "Test\Hkn.Core.UnitTests.Common\Hkn.Core.UnitTests.Common.csproj", "{F143391C-3D48-4FB3-AC4F-B1BEC387DFF9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.UnitTests.Common", "Test\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj", "{AA3C43EE-B5A8-46B2-AD65-8FF5B0827401}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.UnitTests.Common", "Test\Hkn.UnitTests.Common\Hkn.UnitTests.Common.csproj", "{AA3C43EE-B5A8-46B2-AD65-8FF5B0827401}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Gouv", "Infrastructure\Hkn.Infrastructure.Gouv\Hkn.Infrastructure.Gouv.csproj", "{E0122593-69C3-4C42-9653-091E3B1058A7}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Gouv.UnitTests", "Test\Hkn.Infrastructure.Gouv.UnitTests\Hkn.Infrastructure.Gouv.UnitTests.csproj", "{2FF68104-ABA8-4936-9C43-EFD22C54B103}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "experimental", "experimental", "{65AD8768-BF6C-4D70-BA7D-2DFA72B309B5}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.presentation.webclient", "Presentation\experimental\hkn.presentation.webclient\hkn.presentation.webclient.esproj", "{E69AEEED-548E-41A9-85BC-27E9F861D70C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -176,6 +180,12 @@ Global
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -205,6 +215,8 @@ Global
 		{AA3C43EE-B5A8-46B2-AD65-8FF5B0827401} = {A2A0E945-C9D9-4152-BC07-57F46FD16203}
 		{E0122593-69C3-4C42-9653-091E3B1058A7} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103} = {209B6CD8-3D02-46C4-AF6B-7CBAF566E225}
+		{65AD8768-BF6C-4D70-BA7D-2DFA72B309B5} = {40975E3F-E9AA-4DA3-872E-0D94FE8D02A7}
+		{E69AEEED-548E-41A9-85BC-27E9F861D70C} = {65AD8768-BF6C-4D70-BA7D-2DFA72B309B5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

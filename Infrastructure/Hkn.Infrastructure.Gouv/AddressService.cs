@@ -53,6 +53,11 @@ public class AddressService : IAdresseService
         var result = await _httpClient.GetFromJsonAsync<FeatureCollection>($"/search?{paramsString}", cancellationToken);
         ArgumentNullException.ThrowIfNull(result);
 
+        // TODO: Déterminer si on veut retourner de la suggestion moins précise à l'utilisateur
+        // comme un lieu dit ou une rue si aucun numéro n'existe dessus (en tout cas pas trouvé
+        // dans la recherche)
+        result.Features = result.Features.Where(x => x.Properties.Type == "housenumber");
+
         return _mapper.Map<List<Adresse>>(result.Features);
     }
 

@@ -1,4 +1,8 @@
+import { useNetworkState, useBattery } from '@uidotdev/usehooks';
+
 export default function MainFooter() {
+  const network = useNetworkState();
+  const battery = useBattery();
   return (
     <>
       <footer className="bg-white rounded-lg m-4">
@@ -23,6 +27,10 @@ export default function MainFooter() {
           <span className="block text-sm text-gray-500 sm:text-center">
             © {new Date().getFullYear()} <a href="https://hoken.fr/" className="hover:underline">Hoken</a>. Tous droits reservés.
           </span>
+          <span className='block text-sm text-gray-500 sm:text-center'>{`${network.online ? 'L\'utilisateur est connecté' : 'L\'utilisateur est déconnecté'}`}</span>
+          {battery.supported && 
+            <span className='block text-sm text-gray-500 sm:text-center'>{`${battery.level && battery.level *100}% - ${battery.charging ? 'En charge' : 'Batterie'}`}</span>
+          }
         </div>
       </footer>
     </>
