@@ -35,6 +35,7 @@ public class AddressService : IAdresseService
         )
     {
         if (string.IsNullOrWhiteSpace(query)) throw new ArgumentNullException(nameof(query));
+        if (query.Length < 3 || query.Length > 200) throw new ArgumentNullException(nameof(query));
 
         var paramsDictionary = new Dictionary<string, string>
         {
