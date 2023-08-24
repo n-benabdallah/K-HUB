@@ -20,8 +20,6 @@ public class TacheEntity : IAuditableEntity, ISupprimableEntity
 
     public Guid? AffectationUtilisateurId { get; set; }
 
-    public UserEntity? AffectationUtilisateur { get; set; }
-
     /**
      * IAuditableEntity
      */

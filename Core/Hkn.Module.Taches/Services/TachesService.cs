@@ -30,7 +30,7 @@ public class TachesService : ITachesService
         CancellationToken cancellationToken = default)
     {
         List<TacheEntity> taches = await _context.Taches
-            .Include(x => x.AffectationUtilisateur)
+            //.Include(x => x.AffectationUtilisateur)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 

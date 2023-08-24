@@ -71,7 +71,7 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
         // Prepare
         List<Tache> initialTaches = _mapper.Map<List<Tache>>(
             await _context.Taches
-            .Include(x => x.AffectationUtilisateur)
+            //.Include(x => x.AffectationUtilisateur)
             .AsNoTracking()
             .ToListAsync());
 
