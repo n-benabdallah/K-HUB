@@ -24,10 +24,10 @@ namespace Hkn.Persistence.SqlServer.Interceptors
 
             foreach (var entry in eventData.Context.ChangeTracker.Entries())
             {
-                if (entry is not { State: EntityState.Deleted, Entity: ISoftDeletableEntity delete }) continue;
+                if (entry is not { State: EntityState.Deleted, Entity: ISupprimableEntity delete }) continue;
                 entry.State = EntityState.Modified;
-                delete.IsDeleted = true;
-                delete.DeletedAt = DateTimeOffset.UtcNow;
+                delete.EstSupprime = true;
+                delete.SuppressionDate = DateTimeOffset.UtcNow;
             }
 
             return await base.SavingChangesAsync(eventData, result, cancellationToken);

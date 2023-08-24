@@ -1,45 +1,36 @@
-﻿using Hkn.Application.Common.Enums;
+﻿using Hkn.Application.Common.Models;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Temporaries.Projets.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Application.Modules.Taches.Models;
 
-public class Tache
+public class Tache : IAuditable, ISupprimable
 {
     public Guid Id { get; set; }
 
-    public StatusEnum Statut { get; set; } = StatusEnum.Draft;
+    public required Guid Related { get; set; }
 
-    public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+    public required TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
 
-    [Required]
-    public required AccessLevelEnum AccessLevel { get; set; }
-
-    public required TacheTypeEnum Type { get; set; }
+    public required TacheType Type { get; set; }
 
     public required string Titre { get; set; }
 
-    public string? Description { get; set; }
-
-    public required Guid Related { get; set; }
+    public required string Description { get; set; }
 
     public Guid? AffectationUtilisateurId { get; set; }
 
     public User? AffectationUtilisateur { get; set; }
 
-    public required Guid CreatedById { get; set; }
+    /**
+     * IAuditable
+     */
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? DerniereModificationDate { get; set; }
 
-    public User? CreatedBy { get; set; }
-
-    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
-
-    public bool IsDeleted { get; set; } = false;
-
-    public DateTimeOffset? DeletedAt { get; set; }
+    /**
+     * ISupprimable
+     */
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
 }

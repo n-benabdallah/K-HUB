@@ -37,7 +37,7 @@ public class CreerNoteCommand : IRequest<Note>
             Claim? claim = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.Email);
             User user = await _usersServices.GetUserAsync(claim!.Value, cancellationToken);
 
-            request.Note.CreatedById = Guid.Parse(user.Email);
+            //request.Note.CreatedById = Guid.Parse(user.Email);
 
             Note note = await _notesServices
                 .CreateNoteAsync(

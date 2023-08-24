@@ -10,27 +10,19 @@ public class NoteValidator : AbstractValidator<Note>
         _ = RuleFor(x => x.Statut)
             .IsInEnum();
 
-        _ = RuleFor(x => x.Severity)
+        _ = RuleFor(x => x.Criticite)
             .IsInEnum();
 
-        _ = RuleFor(x => x.AccessLevel)
+        _ = RuleFor(x => x.Visibilite)
             .IsInEnum();
 
         _ = RuleFor(x => x.Related)
             .NotEmpty();
 
-        _ = RuleFor(x => x.Category)
-            .NotEmpty()
-            .MinimumLength(2)
-            .MaximumLength(20);
-
-        _ = RuleFor(x => x.Text)
+        _ = RuleFor(x => x.Commentaire)
             .NotEmpty();
 
-        _ = RuleFor(x => x.CreatedById)
-            .NotEmpty();
-
-        _ = RuleFor(x => x.CreatedAt)
+        _ = RuleFor(x => x.CreationDate)
             .NotEmpty()
             .GreaterThan(DateTimeOffset.UtcNow.AddMinutes(-10))
             .LessThan(DateTimeOffset.UtcNow.AddHours(10));

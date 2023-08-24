@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common.Enums;
+﻿using Hkn.Application.Modules.Notes.Enums;
 
 namespace Hkn.Presentation.DTOs;
 
@@ -6,25 +6,19 @@ public class NoteDTO
 {
     public Guid Id { get; set; }
 
-    public StatusEnum Statut { get; set; }
-
-    public SeverityEnum Severity { get; set; }
-
-    public required AccessLevelEnum AccessLevel { get; set; }
-
     public required Guid Related { get; set; }
 
-    public required string Category { get; set; }
+    public required NoteStatut Statut { get; set; } = NoteStatut.Brouillon;
 
-    public required string Text { get; set; }
+    public required NoteCriticite Criticite { get; set; } = NoteCriticite.Information;
 
-    public required Guid CreatedById { get; set; }
+    public required NoteVisibilite Visibilite { get; set; }
 
-    public UserDTO? CreatedBy { get; set; }
+    public required string Commentaire { get; set; }
 
-    public DateTimeOffset CreatedAt { get; set; }
-
-    public bool IsDeleted { get; set; }
-
-    public DateTimeOffset? DeletedAt { get; set; }
+    /**
+     * IAuditableEntity
+     */
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? DerniereModificationDate { get; set; }
 }

@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common.Enums;
+﻿using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Taches.Enums;
 using Reinforced.Typings.Ast.TypeNames;
 using Reinforced.Typings.Fluent;
@@ -31,10 +31,11 @@ public static class ReinforcedTypingsConfiguration
         builder.ExportAsEnums(
             new Type[]
             {
-                typeof(StatusEnum),
-                typeof(SeverityEnum),
-                typeof(AccessLevelEnum),
-                typeof(TacheTypeEnum),
+                typeof(NoteStatut),
+                typeof(NoteCriticite),
+                typeof(NoteVisibilite),
+                typeof(TacheType),
+                typeof(TacheStatut),
             },
             conf => conf.DontIncludeToNamespace());
     }

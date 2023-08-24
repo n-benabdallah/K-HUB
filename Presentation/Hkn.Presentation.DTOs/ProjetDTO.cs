@@ -6,5 +6,7 @@ public class ProjetDTO
 
     public required string Nom { get; set; }
 
-    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    // IAuditableEntity
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? DerniereModificationDate { get; set; }
 }

@@ -1,14 +1,11 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
-using Hkn.Domain.Notes;
-using Hkn.Domain.Taches;
+using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Threading;
 
 namespace Hkn.Module.Taches.Services;
 
@@ -34,7 +31,6 @@ public class TachesService : ITachesService
     {
         List<TacheEntity> taches = await _context.Taches
             .Include(x => x.AffectationUtilisateur)
-            .Include(x => x.CreatedBy)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
@@ -42,7 +38,7 @@ public class TachesService : ITachesService
     }
 
     public async Task<Tache> GetTacheAsync(
-        Guid id, 
+        Guid id,
         CancellationToken cancellationToken = default)
     {
         TacheEntity? tache = await _context.Taches
@@ -57,11 +53,11 @@ public class TachesService : ITachesService
     }
 
     public async Task<IEnumerable<Tache>> GetTachesByUtilisateurAffecteAsync(
-        Guid userId, 
+        Guid userId,
         CancellationToken cancellationToken = default)
     {
         List<TacheEntity> taches = await _context.Taches
-            .Where(x => x.CreatedById == userId)
+            .Where(x => x.AffectationUtilisateurId == userId)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
@@ -77,8 +73,8 @@ public class TachesService : ITachesService
 
         List<TacheEntity> taches = await _context.Taches
             .Where(
-                x => x.CreatedAt.Ticks > startDateTime.Ticks 
-                    && x.CreatedAt.Ticks < endDateTime.Ticks)
+                x => x.CreationDate.Ticks > startDateTime.Ticks
+                    && x.CreationDate.Ticks < endDateTime.Ticks)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
@@ -86,7 +82,7 @@ public class TachesService : ITachesService
     }
 
     public async Task<IEnumerable<Tache>> GetTachesByRelatedAsync(
-        Guid relatedId, 
+        Guid relatedId,
         CancellationToken cancellationToken = default)
     {
         List<TacheEntity> taches = await _context.Taches
@@ -98,7 +94,7 @@ public class TachesService : ITachesService
     }
 
     public async Task<Tache> CreateTacheAsync(
-        Tache tache, 
+        Tache tache,
         CancellationToken cancellationToken = default)
     {
         TacheEntity entity = _mapper.Map<TacheEntity>(tache);
@@ -138,5 +134,4 @@ public class TachesService : ITachesService
 
         return _mapper.Map<Tache>(entity);
     }
-
 }

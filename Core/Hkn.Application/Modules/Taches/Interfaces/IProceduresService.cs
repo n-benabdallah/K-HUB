@@ -20,7 +20,7 @@ public interface IProceduresService
         CancellationToken cancellationToken = default);
 
     Task<IEnumerable<Procedure>> GetProceduresByRelatedTacheTypeAsync(
-            Taches.Enums.TacheTypeEnum tacheType,
+            Taches.Enums.TacheType tacheType,
             CancellationToken cancellationToken = default);
 
     Task<Procedure> CreateProcedureAsync(

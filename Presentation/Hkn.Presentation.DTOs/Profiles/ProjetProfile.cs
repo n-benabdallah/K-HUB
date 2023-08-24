@@ -8,7 +8,7 @@ public class ProjetProfile : Profile
     public ProjetProfile()
     {
         _ = CreateMap<ProjetDTO, Projet>()
-            .ForMember(m => m.CreatedAt, dto => dto.Ignore())
+            .ForMember(m => m.CreationDate, dto => dto.Ignore())
             .ReverseMap();
     }
 }

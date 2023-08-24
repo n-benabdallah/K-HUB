@@ -8,19 +8,19 @@ public static class IServiceCollectionExtensions
 {
     public static IHttpClientBuilder AddGouvClients(this IServiceCollection services, Action<AddressOptions> options = null)
     {
-        var optionsBuilder = services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName);
+        OptionsBuilder<AddressOptions> optionsBuilder = services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName);
 
         if (options is not null)
         {
             optionsBuilder = optionsBuilder.Configure(options);
         }
 
-        optionsBuilder.ValidateDataAnnotations();
+        _ = optionsBuilder.ValidateDataAnnotations();
 
-        var builder = services.AddHttpClient<IAdresseService, AddressService>()
+        IHttpClientBuilder builder = services.AddHttpClient<IAdresseService, AddressService>()
             .ConfigureHttpClient((services, client) =>
             {
-                var options = services.GetRequiredService<IOptions<AddressOptions>>();
+                IOptions<AddressOptions> options = services.GetRequiredService<IOptions<AddressOptions>>();
                 client.BaseAddress = new Uri(options.Value.BaseAddress.ToString());
             });
 

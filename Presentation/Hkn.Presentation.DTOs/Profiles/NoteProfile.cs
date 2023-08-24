@@ -8,9 +8,7 @@ public class NoteProfile : Profile
     public NoteProfile()
     {
         _ = CreateMap<NoteDTO, Note>()
-            .ForMember(m => m.CreatedAt, dto => dto.Ignore())
-            .ForMember(m => m.CreatedBy, dto => dto.Ignore())
-            .ForMember(m => m.CreatedById, dto => dto.Ignore())
+            .ForMember(m => m.CreationDate, dto => dto.Ignore())
             .ReverseMap();
     }
 }

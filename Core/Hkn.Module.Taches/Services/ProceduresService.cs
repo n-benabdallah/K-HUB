@@ -3,142 +3,135 @@ using Hkn.Application.Common;
 using Hkn.Application.Modules.Procedures.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
-using Hkn.Domain.Enums.Taches;
-using Hkn.Domain.Taches;
+using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Hkn.Module.Procedures.Services
+namespace Hkn.Module.Procedures.Services;
+
+public class ProceduresService : IProceduresService
 {
-    public class ProceduresService : IProceduresService
+    private readonly ILogger<ProceduresService> _logger;
+
+    private readonly IHokenDbContext _context;
+    private readonly IMapper _mapper;
+
+    public ProceduresService(
+        ILogger<ProceduresService> logger,
+        IHokenDbContext context,
+        IMapper mapper)
     {
-        private readonly ILogger<ProceduresService> _logger;
+        _logger = logger;
+        _context = context;
+        _mapper = mapper;
+    }
 
-        private readonly IHokenDbContext _context;
-        private readonly IMapper _mapper;
+    public async Task<IEnumerable<Procedure>> GetProceduresAsync(
+        CancellationToken cancellationToken = default)
+    {
+        List<ProcedureEntity> Procedures = await _context.Procedures
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
 
-        public ProceduresService(
-            ILogger<ProceduresService> logger,
-            IHokenDbContext context,
-            IMapper mapper)
-        {
-            _logger = logger;
-            _context = context;
-            _mapper = mapper;
-        }
+        return _mapper.Map<List<Procedure>>(Procedures);
+    }
 
-        public async Task<IEnumerable<Procedure>> GetProceduresAsync(
-            CancellationToken cancellationToken = default)
-        {
-            List<ProcedureEntity> Procedures = await _context.Procedures
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
+    public async Task<Procedure> GetProcedureAsync(
+        Guid id,
+        CancellationToken cancellationToken = default)
+    {
+        ProcedureEntity? Procedure = await _context.Procedures
+            .AsNoTracking()
+            .Where(x => x.Id == id)
+            .SingleOrDefaultAsync(cancellationToken);
 
-            return _mapper.Map<List<Procedure>>(Procedures);
-        }
+        if (Procedure is null)
+            throw new NotFoundResourceException(id);
 
-        public async Task<Procedure> GetProcedureAsync(
-            Guid id,
-            CancellationToken cancellationToken = default)
-        {
-            ProcedureEntity? Procedure = await _context.Procedures
-                .AsNoTracking()
-                .Where(x => x.Id == id)
-                .SingleOrDefaultAsync(cancellationToken);
+        return _mapper.Map<Procedure>(Procedure);
+    }
 
-            if (Procedure is null)
-                throw new NotFoundResourceException(id);
+    public async Task<IEnumerable<Procedure>> GetProceduresByUtilisateurAffecteAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        List<ProcedureEntity> Procedures = await _context.Procedures
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
 
-            return _mapper.Map<Procedure>(Procedure);
-        }
+        return _mapper.Map<List<Procedure>>(Procedures);
+    }
 
-        public async Task<IEnumerable<Procedure>> GetProceduresByUtilisateurAffecteAsync(
-            Guid userId,
-            CancellationToken cancellationToken = default)
-        {
-            List<ProcedureEntity> Procedures = await _context.Procedures
-                .Where(x => x.CreatedById == userId)
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
+    public async Task<IEnumerable<Procedure>> GetProceduresByDateAsync(
+        DateOnly date,
+        CancellationToken cancellationToken = default)
+    {
+        DateTimeOffset startDateTime = new DateTimeOffset(date.ToDateTime(TimeOnly.MinValue));
+        DateTimeOffset endDateTime = new DateTimeOffset(date.ToDateTime(TimeOnly.MaxValue));
 
-            return _mapper.Map<List<Procedure>>(Procedures);
-        }
+        List<ProcedureEntity> Procedures = await _context.Procedures
+            .Where(
+                x => x.CreationDate.Ticks > startDateTime.Ticks
+                    && x.CreationDate.Ticks < endDateTime.Ticks)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
 
-        public async Task<IEnumerable<Procedure>> GetProceduresByDateAsync(
-            DateOnly date,
-            CancellationToken cancellationToken = default)
-        {
-            DateTimeOffset startDateTime = new DateTimeOffset(date.ToDateTime(TimeOnly.MinValue));
-            DateTimeOffset endDateTime = new DateTimeOffset(date.ToDateTime(TimeOnly.MaxValue));
+        return _mapper.Map<List<Procedure>>(Procedures);
+    }
 
-            List<ProcedureEntity> Procedures = await _context.Procedures
-                .Where(
-                    x => x.CreatedAt.Ticks > startDateTime.Ticks
-                        && x.CreatedAt.Ticks < endDateTime.Ticks)
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
+    public async Task<IEnumerable<Procedure>> GetProceduresByRelatedTacheTypeAsync(
+        Hkn.Application.Modules.Taches.Enums.TacheType tacheType,
+        CancellationToken cancellationToken = default)
+    {
+        TacheTypeEnum domainTacheType = _mapper.Map<TacheTypeEnum>(tacheType);
+        List<ProcedureEntity> Procedures = await _context.Procedures
+            .Where(x => x.RelatedTacheType == domainTacheType)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
 
-            return _mapper.Map<List<Procedure>>(Procedures);
-        }
+        return _mapper.Map<List<Procedure>>(Procedures);
+    }
 
-        public async Task<IEnumerable<Procedure>> GetProceduresByRelatedTacheTypeAsync(
-            Hkn.Application.Modules.Taches.Enums.TacheTypeEnum tacheType,
-            CancellationToken cancellationToken = default)
-        {
-            TacheTypeEnum domainTacheType = _mapper.Map<TacheTypeEnum>(tacheType);
-            List<ProcedureEntity> Procedures = await _context.Procedures
-                .Where(x => x.RelatedTacheType == domainTacheType)
-                .AsNoTracking()
-                .ToListAsync(cancellationToken);
+    public async Task<Procedure> CreateProcedureAsync(
+        Procedure Procedure,
+        CancellationToken cancellationToken = default)
+    {
+        ProcedureEntity entity = _mapper.Map<ProcedureEntity>(Procedure);
+        _ = await _context.Procedures.AddAsync(entity, cancellationToken);
 
-            return _mapper.Map<List<Procedure>>(Procedures);
-        }
+        return _mapper.Map<Procedure>(entity);
+    }
 
-        public async Task<Procedure> CreateProcedureAsync(
-            Procedure Procedure,
-            CancellationToken cancellationToken = default)
-        {
-            ProcedureEntity entity = _mapper.Map<ProcedureEntity>(Procedure);
-            _ = await _context.Procedures.AddAsync(entity, cancellationToken);
+    public async Task<Procedure> UpdateProcedureAsync(Procedure Procedure, CancellationToken cancellationToken = default)
+    {
+        ProcedureEntity? entity = await _context.Procedures
+            .Where(x => x.Id == Procedure.Id)
+            .SingleOrDefaultAsync(cancellationToken);
 
-            return _mapper.Map<Procedure>(entity);
-        }
+        if (entity == null)
+            throw new NotFoundResourceException(Procedure.Id);
 
-        public async Task<Procedure> UpdateProcedureAsync(Procedure Procedure, CancellationToken cancellationToken = default)
-        {
-            ProcedureEntity? entity = await _context.Procedures
-                .Where(x => x.Id == Procedure.Id)
-                .SingleOrDefaultAsync(cancellationToken);
+        _ = _mapper.Map(Procedure, entity);
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
-            if (entity == null)
-                throw new NotFoundResourceException(Procedure.Id);
+        return _mapper.Map<Procedure>(source: entity);
+    }
 
-            _ = _mapper.Map(Procedure, entity);
-            _ = await _context.SaveChangesAsync(cancellationToken);
+    public async Task<Procedure> DeleteProcedureAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        ProcedureEntity? entity = await _context.Procedures
+            .AsNoTracking()
+            .Where(x => x.Id == id)
+            .SingleOrDefaultAsync(cancellationToken);
 
-            return _mapper.Map<Procedure>(source: entity);
-        }
+        if (entity is null)
+            throw new NotFoundResourceException(id);
 
-        public async Task<Procedure> DeleteProcedureAsync(Guid id, CancellationToken cancellationToken = default)
-        {
-            ProcedureEntity? entity = await _context.Procedures
-                .AsNoTracking()
-                .Where(x => x.Id == id)
-                .SingleOrDefaultAsync(cancellationToken);
+        Procedure Procedure = _mapper.Map<Procedure>(entity);
 
-            if (entity is null)
-                throw new NotFoundResourceException(id);
+        _ = _context.Procedures.Remove(entity);
 
-            Procedure Procedure = _mapper.Map<Procedure>(entity);
-
-            _ = _context.Procedures.Remove(entity);
-
-            return _mapper.Map<Procedure>(entity);
-        }
+        return _mapper.Map<Procedure>(entity);
     }
 }

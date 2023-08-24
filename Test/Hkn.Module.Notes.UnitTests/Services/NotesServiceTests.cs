@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
 using Bogus;
 using FluentAssertions;
+using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Core.Exceptions;
 using Hkn.Core.UnitTests.Common.Fixtures;
-using Hkn.Domain.Enums;
 using Hkn.Module.Notes.Services;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.UnitTests.Common.Fixtures;
@@ -15,7 +15,7 @@ namespace Hkn.Module.Notes.UnitTests.Services;
 
 // README
 // https://learn.microsoft.com/fr-fr/dotnet/core/testing/unit-testing-best-practices
-// 
+//
 
 [Collection("Database collection")]
 public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, IClassFixture<MapperFixture>
@@ -44,19 +44,19 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task GetNotesAsync_RelatedId_ReturnsRelatedNotes()
     {
         // Prepare
-        var relatedId = (await _context.Notes
+        Guid relatedId = (await _context.Notes
             .AsNoTracking()
             .FirstAsync())
             .Related;
 
-        var initialNotes = _mapper.Map<List<Note>>(
+        List<Note> initialNotes = _mapper.Map<List<Note>>(
             await _context.Notes
             .Where(x => x.Related == relatedId)
             .AsNoTracking()
             .ToListAsync());
 
         // Act
-        var queriedNotes = await _notesService.GetNotesByRelatedAsync(relatedId);
+        IEnumerable<Note> queriedNotes = await _notesService.GetNotesByRelatedAsync(relatedId);
 
         // Assert
         queriedNotes.Should()
@@ -72,13 +72,13 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task GetNotesAsync_ReturnsNotes()
     {
         // Prepare
-        var initialNotes = _mapper.Map<List<Note>>(
+        List<Note> initialNotes = _mapper.Map<List<Note>>(
             await _context.Notes
             .AsNoTracking()
             .ToListAsync());
 
         // Act
-        var queriedNotes = await _notesService.GetNotesAsync();
+        IEnumerable<Note> queriedNotes = await _notesService.GetNotesAsync();
 
         // Assert
         queriedNotes.Should()
@@ -94,13 +94,13 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task GetNoteAsync_Note_ReturnsNote()
     {
         // Prepare
-        var initialNote = _mapper.Map<Note>(
+        Note initialNote = _mapper.Map<Note>(
             await _context.Notes
             .AsNoTracking()
             .FirstAsync());
 
         // Act
-        var queriedNote = await _notesService.GetNoteAsync(initialNote.Id);
+        Note queriedNote = await _notesService.GetNoteAsync(initialNote.Id);
 
         // Assert
         queriedNote.Should()
@@ -116,24 +116,24 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task CreateNoteAsync_Note_ReturnsNote()
     {
         // Prepare
-        var initialNote = new Note
+        Note initialNote = new Note
         {
-            AccessLevel = AccessLevelEnum.Courtier,
+            Statut = NoteStatut.Brouillon,
+            Criticite = NoteCriticite.Information,
+            Visibilite = NoteVisibilite.Courtier,
             Related = Guid.NewGuid(),
-            Text = new Faker().Lorem.Paragraphs(),
-            Category = "Test category",
-            CreatedById = Guid.NewGuid(),
+            Commentaire = new Faker().Lorem.Paragraphs(),
         };
 
         // Act
-        var createdNote = await _notesService.CreateNoteAsync(initialNote);
+        Note createdNote = await _notesService.CreateNoteAsync(initialNote);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert
         createdNote.Should()
             .BeEquivalentTo(initialNote, config => config.Excluding(x => x.Id));
 
-        var queriedNote = await _notesService.GetNoteAsync(createdNote.Id);
+        Note queriedNote = await _notesService.GetNoteAsync(createdNote.Id);
         createdNote.Should()
             .BeEquivalentTo(queriedNote);
     }
@@ -142,18 +142,18 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task UpdateNoteAsync_Note_ReturnsNote()
     {
         // Prepare
-        var initialNote = _mapper.Map<Note>(await _context.Notes.FirstAsync());
+        Note initialNote = _mapper.Map<Note>(await _context.Notes.FirstAsync());
 
         // Act
-        initialNote.Text = new Faker().Lorem.Paragraphs(4);
-        var updatedNote = await _notesService.UpdateNoteAsync(initialNote);
+        initialNote.Commentaire = new Faker().Lorem.Paragraphs(4);
+        Note updatedNote = await _notesService.UpdateNoteAsync(initialNote);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert
         updatedNote.Should()
             .BeEquivalentTo(initialNote);
 
-        var queriedNote = await _notesService.GetNoteAsync(updatedNote.Id);
+        Note queriedNote = await _notesService.GetNoteAsync(updatedNote.Id);
         updatedNote.Should()
             .BeEquivalentTo(queriedNote);
     }
@@ -162,12 +162,12 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
     public async Task DeleteNoteAsync_Note_ReturnsNote()
     {
         // Prepare
-        var initialNote = _mapper.Map<Note>(await _context.Notes
+        Note initialNote = _mapper.Map<Note>(await _context.Notes
             .AsNoTracking()
             .FirstAsync());
 
         // Act
-        var deletedNote = await _notesService.DeleteNoteAsync(initialNote.Id);
+        Note deletedNote = await _notesService.DeleteNoteAsync(initialNote.Id);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert

@@ -21,9 +21,9 @@ public class CreerTacheCommand : IRequest<Tache>
         private readonly IHokenDbContext _context;
 
         public Handler(
-            IHttpContextAccessor httpContextAccessor, 
-            ITachesService tachesServices, 
-            IUsersService usersService, 
+            IHttpContextAccessor httpContextAccessor,
+            ITachesService tachesServices,
+            IUsersService usersService,
             IHokenDbContext context)
         {
             _httpContextAccessor = httpContextAccessor;
@@ -33,13 +33,13 @@ public class CreerTacheCommand : IRequest<Tache>
         }
 
         public async Task<Tache> Handle(
-            CreerTacheCommand request, 
+            CreerTacheCommand request,
             CancellationToken cancellationToken)
         {
             Claim? claim = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.Email);
             User user = await _usersService.GetUserAsync(claim!.Value, cancellationToken);
 
-            request.Tache.CreatedById = user.Id;
+            //request.Tache.CreatedById = user.Id;
 
             Tache tache = await _tachesServices.CreateTacheAsync(request.Tache, cancellationToken);
             _ = await _context.SaveChangesAsync(cancellationToken);

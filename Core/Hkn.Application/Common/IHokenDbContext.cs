@@ -1,6 +1,6 @@
-﻿using Hkn.Domain.Notes;
+﻿using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Projet;
-using Hkn.Domain.Taches;
 using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;

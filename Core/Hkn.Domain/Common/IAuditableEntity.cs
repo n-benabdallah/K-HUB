@@ -2,11 +2,7 @@
 
 public interface IAuditableEntity
 {
-    string CreatedBy { get; set; }
+    DateTimeOffset CreationDate { get; set; }
 
-    DateTimeOffset CreatedAt { get; set; }
-
-    string LastModifiedBy { get; set; }
-
-    DateTimeOffset? LastModifiedAt { get; set; }
+    DateTimeOffset? DerniereModificationDate { get; set; }
 }

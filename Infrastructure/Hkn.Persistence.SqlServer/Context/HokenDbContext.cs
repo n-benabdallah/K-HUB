@@ -1,8 +1,4 @@
 ﻿using Hkn.Application.Common;
-using Hkn.Domain.Notes;
-using Hkn.Domain.Projet;
-using Hkn.Domain.Taches;
-using Hkn.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using System.Reflection;

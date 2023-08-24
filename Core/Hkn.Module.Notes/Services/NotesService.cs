@@ -3,10 +3,8 @@ using FluentValidation;
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Core.Authorization;
 using Hkn.Core.Exceptions;
-using Hkn.Domain.Notes;
-using Microsoft.AspNetCore.Authorization;
+using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -74,11 +72,11 @@ public class NotesService : INotesService
         CancellationToken cancellationToken = default)
     {
         IQueryable<NoteEntity> query = _context.Notes
-            .OrderByDescending(x => x.CreatedAt);
+            .OrderByDescending(x => x.CreationDate);
 
         if (includeCreatedBy)
         {
-            _ = query.Include(x => x.CreatedBy);
+            //_ = query.Include(x => x.CreatedBy);
         }
 
         IEnumerable<NoteEntity> entities = await query
@@ -95,11 +93,11 @@ public class NotesService : INotesService
     {
         IQueryable<NoteEntity> query = _context.Notes
             .Where(x => x.Related == id)
-            .OrderByDescending(x => x.CreatedAt);
+            .OrderByDescending(x => x.CreationDate);
 
         if (includeCreatedBy)
         {
-            query = query.Include(x => x.CreatedBy);
+            //query = query.Include(x => x.CreatedBy);
         }
 
         IEnumerable<NoteEntity> entities = await query

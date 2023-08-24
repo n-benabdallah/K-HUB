@@ -5,6 +5,7 @@ using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Core.Exceptions;
 using Hkn.Core.UnitTests.Common.Fixtures;
+using Hkn.Domain.Modules.Taches.Enums;
 using Hkn.Module.Procedures.Services;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.UnitTests.Common.Fixtures;
@@ -15,7 +16,7 @@ namespace Hkn.Module.Procedures.UnitTests.Services;
 
 // README
 // https://learn.microsoft.com/fr-fr/dotnet/core/testing/unit-testing-best-practices
-// 
+//
 
 [Collection("Database collection")]
 public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresService>>, IClassFixture<MapperFixture>
@@ -44,20 +45,20 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task GetProceduresAsync_RelatedTacheType_ReturnsRelatedProcedures()
     {
         // Prepare
-        var relatedType = (await _context.Procedures
+        TacheTypeEnum relatedType = (await _context.Procedures
             .AsNoTracking()
             .FirstAsync())
             .RelatedTacheType;
 
-        var initialProcedures = _mapper.Map<List<Procedure>>(
+        List<Procedure> initialProcedures = _mapper.Map<List<Procedure>>(
             await _context.Procedures
-            .Where(x => x.RelatedTacheType == Domain.Enums.Taches.TacheTypeEnum.AffaireNouvelle)
+            .Where(x => x.RelatedTacheType == Domain.Modules.Taches.Enums.TacheTypeEnum.AffaireNouvelle)
             .AsNoTracking()
             .ToListAsync());
 
         // Act
-        var queriedProcedures = await _proceduresService.GetProceduresByRelatedTacheTypeAsync(
-            _mapper.Map<TacheTypeEnum>(relatedType));
+        IEnumerable<Procedure> queriedProcedures = await _proceduresService.GetProceduresByRelatedTacheTypeAsync(
+            _mapper.Map<TacheType>(relatedType));
 
         // Assert
         queriedProcedures.Should()
@@ -73,19 +74,19 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task GetProceduresAsync_ReturnsProcedures()
     {
         // Prepare
-        var initialProcedures = _mapper.Map<List<Procedure>>(
+        List<Procedure> initialProcedures = _mapper.Map<List<Procedure>>(
             await _context.Procedures
             .AsNoTracking()
             .ToListAsync());
 
         // Act
-        var queriedProcedures = await _proceduresService.GetProceduresAsync();
+        IEnumerable<Procedure> queriedProcedures = await _proceduresService.GetProceduresAsync();
 
         // Assert
-        queriedProcedures.Should()
+        _ = queriedProcedures.Should()
             .BeEquivalentTo(initialProcedures);
 
-        _context.ChangeTracker
+        _ = _context.ChangeTracker
             .Entries()
             .Should()
             .BeEmpty();
@@ -95,19 +96,19 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task GetProcedureAsync_Procedure_ReturnsProcedure()
     {
         // Prepare
-        var initialProcedure = _mapper.Map<Procedure>(
+        Procedure initialProcedure = _mapper.Map<Procedure>(
             await _context.Procedures
             .AsNoTracking()
             .FirstAsync());
 
         // Act
-        var queriedProcedure = await _proceduresService.GetProcedureAsync(initialProcedure.Id);
+        Procedure queriedProcedure = await _proceduresService.GetProcedureAsync(initialProcedure.Id);
 
         // Assert
-        queriedProcedure.Should()
+        _ = queriedProcedure.Should()
             .BeEquivalentTo(initialProcedure);
 
-        _context.ChangeTracker
+        _ = _context.ChangeTracker
             .Entries()
             .Should()
             .BeEmpty();
@@ -117,24 +118,24 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task CreateProcedureAsync_Procedure_ReturnsProcedure()
     {
         // Prepare
-        var initialProcedure = new Procedure
+        Procedure initialProcedure = new Procedure
         {
+            RelatedTacheType = TacheType.AffaireNouvelle,
             Synopsis = new Faker().Lorem.Lines(4),
             Corpus = new Faker().Lorem.Paragraph(8),
             Titre = new Faker().Lorem.Lines(1),
-            CreatedById = Guid.NewGuid(),
-            CreatedAt = DateTime.UtcNow,
+            CreationDate = DateTime.UtcNow,
         };
 
         // Act
-        var createdProcedure = await _proceduresService.CreateProcedureAsync(initialProcedure);
+        Procedure createdProcedure = await _proceduresService.CreateProcedureAsync(initialProcedure);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert
         createdProcedure.Should()
             .BeEquivalentTo(initialProcedure, config => config.Excluding(x => x.Id));
 
-        var queriedProcedure = await _proceduresService.GetProcedureAsync(createdProcedure.Id);
+        Procedure queriedProcedure = await _proceduresService.GetProcedureAsync(createdProcedure.Id);
         createdProcedure.Should()
             .BeEquivalentTo(queriedProcedure);
     }
@@ -143,18 +144,18 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task UpdateProcedureAsync_Procedure_ReturnsProcedure()
     {
         // Prepare
-        var initialProcedure = _mapper.Map<Procedure>(await _context.Procedures.FirstAsync());
+        Procedure initialProcedure = _mapper.Map<Procedure>(await _context.Procedures.FirstAsync());
 
         // Act
         initialProcedure.Corpus = new Faker().Lorem.Paragraphs(4);
-        var updatedProcedure = await _proceduresService.UpdateProcedureAsync(initialProcedure);
+        Procedure updatedProcedure = await _proceduresService.UpdateProcedureAsync(initialProcedure);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert
         updatedProcedure.Should()
             .BeEquivalentTo(initialProcedure);
 
-        var queriedProcedure = await _proceduresService.GetProcedureAsync(updatedProcedure.Id);
+        Procedure queriedProcedure = await _proceduresService.GetProcedureAsync(updatedProcedure.Id);
         updatedProcedure.Should()
             .BeEquivalentTo(queriedProcedure);
     }
@@ -163,12 +164,12 @@ public class ProceduresServiceTests : IClassFixture<LoggerFixture<ProceduresServ
     public async Task DeleteProcedureAsync_Procedure_ReturnsProcedure()
     {
         // Prepare
-        var initialProcedure = _mapper.Map<Procedure>(await _context.Procedures
+        Procedure initialProcedure = _mapper.Map<Procedure>(await _context.Procedures
             .AsNoTracking()
             .FirstAsync());
 
         // Act
-        var deletedProcedure = await _proceduresService.DeleteProcedureAsync(initialProcedure.Id);
+        Procedure deletedProcedure = await _proceduresService.DeleteProcedureAsync(initialProcedure.Id);
         await _context.SaveChangesAsync(); // Service are not allowed to persist the transaction
 
         // Assert

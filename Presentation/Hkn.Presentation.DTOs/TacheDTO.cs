@@ -1,6 +1,4 @@
-﻿using Hkn.Application.Common.Enums;
-using Hkn.Application.Temporaries.Projets.Models;
-using Reinforced.Typings.Attributes;
+﻿using Hkn.Application.Modules.Taches.Enums;
 
 namespace Hkn.Presentation.DTOs;
 
@@ -8,33 +6,21 @@ public class TacheDTO
 {
     public Guid Id { get; set; }
 
-    public StatusEnum Statut { get; set; } = StatusEnum.Draft;
+    public required TacheType RelatedTacheType { get; set; }
 
-    public SeverityEnum Severity { get; set; } = SeverityEnum.Information;
+    public TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
 
-    public required AccessLevelEnum AccessLevel { get; set; }
-
-    public required Application.Modules.Taches.Enums.TacheTypeEnum Type { get; set; }
-
-    public required Guid Related { get; set; }
+    public string? PointClefs { get; set; }
 
     public required string Titre { get; set; }
 
-    public required string Description { get; set; }
+    public required string Synopsis { get; set; }
 
+    public required string Corpus { get; set; }
 
-    [TsProperty(ForceNullable = true)]
-    public Guid? AffectationUtilisateurId { get; set; }
-
-    public User? AffectationUtilisateur { get; set; }
-
-    public required Guid CreatedById { get; set; }
-
-    public UserDTO? CreatedBy { get; set; }
-
-    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
-
-    public bool IsDeleted { get; set; } = false;
-
-    public DateTimeOffset? DeletedAt { get; set; }
+    /**
+     * IAuditable
+     */
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? DerniereModificationDate { get; set; }
 }

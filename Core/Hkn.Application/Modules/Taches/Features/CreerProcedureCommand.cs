@@ -23,8 +23,8 @@ public class CreerProcedureCommand : IRequest<Procedure>
 
         public Handler(
             IHttpContextAccessor httpContextAccessor,
-            IProceduresService proceduresService, 
-            IUsersService usersService, 
+            IProceduresService proceduresService,
+            IUsersService usersService,
             IHokenDbContext context)
         {
             _httpContextAccessor = httpContextAccessor;
@@ -34,13 +34,13 @@ public class CreerProcedureCommand : IRequest<Procedure>
         }
 
         public async Task<Procedure> Handle(
-            CreerProcedureCommand request, 
+            CreerProcedureCommand request,
             CancellationToken cancellationToken)
         {
             Claim? claim = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.Email);
             User user = await _usersService.GetUserAsync(claim!.Value, cancellationToken);
 
-            request.Procedure.CreatedById = user.Id;
+            //request.Procedure.CreatedById = user.Id;
 
             Procedure procedure = await _proceduresService.CreateProcedureAsync(request.Procedure, cancellationToken);
             _ = await _context.SaveChangesAsync(cancellationToken);

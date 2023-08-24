@@ -1,48 +1,42 @@
-﻿using Hkn.Application.Common.Enums;
+﻿using Hkn.Application.Common.Models;
 using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Domain.Users;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Hkn.Application.Modules.Taches.Models
+namespace Hkn.Application.Modules.Taches.Models;
+
+public class Procedure : IAuditable, ISupprimable
 {
-    public class Procedure
-    {
-        public Guid Id { get; set; }
+    public Guid Id { get; set; }
 
-        public StatusEnum Statut { get; set; } = StatusEnum.Draft;
+    public required TacheType RelatedTacheType { get; set; }
 
-        public string? PointClefs { get; set; }
+    public TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
 
-        [Required]
-        [MaxLength(512)]
-        [MinLength(2)]
-        public required string Titre { get; set; }
+    public string? PointClefs { get; set; }
 
-        [Required]
-        [MaxLength(4096)]
-        [MinLength(2)]
-        public required string Synopsis { get; set; }
+    [Required]
+    [MaxLength(512)]
+    [MinLength(2)]
+    public required string Titre { get; set; }
 
-        [Required]
-        [MinLength(2)]
-        public required string Corpus { get; set; }
+    [Required]
+    [MaxLength(4096)]
+    [MinLength(2)]
+    public required string Synopsis { get; set; }
 
-        [Required]
-        public TacheTypeEnum RelatedTacheType { get; set; }
+    [Required]
+    [MinLength(2)]
+    public required string Corpus { get; set; }
 
-        public required Guid CreatedById { get; set; }
+    /**
+     * IAuditable
+     */
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? DerniereModificationDate { get; set; }
 
-        public UserEntity? CreatedBy { get; set; }
-
-        public required DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
-
-        public bool IsDeleted { get; set; } = false;
-
-        public DateTimeOffset? DeletedAt { get; set; }
-    }
+    /**
+     * ISupprimable
+     */
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
 }
