@@ -48,8 +48,7 @@ namespace Hkn.Persistence.SqlServer.Configurations.Modules.Notes
                 .IsRequired(); // Pas sûr que je rend seulement CreatedById required et pas CreatedBy aussi
 
             _ = builder.Property(x => x.CreatedAt)
-                .IsRequired()
-                .HasDefaultValue(DateTimeOffset.UtcNow);
+                .IsRequired();
 
             _ = builder.ConfigureSoftDelete();
         }
