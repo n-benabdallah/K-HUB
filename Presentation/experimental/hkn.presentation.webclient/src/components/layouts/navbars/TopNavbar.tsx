@@ -52,6 +52,12 @@ export default function TopNavbar() {
                   Affectation
                 </Link>
               </li>
+              <li>
+                <Link to='/adresses' 
+                  className="block py-2 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 ">
+                  Adresses
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

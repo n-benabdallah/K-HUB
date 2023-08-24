@@ -19,6 +19,7 @@ public static class ReinforcedTypingsConfiguration
         builder.ExportAsInterfaces(
             new Type[]
             {
+                typeof(AdresseDTO),
                 typeof(NoteDTO),
                 typeof(ProcedureDTO),
                 typeof(ProjetDTO),
