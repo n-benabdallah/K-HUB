@@ -17,7 +17,7 @@ public static class DependencyInjection
     {
         _ = services.AddDbContext<HokenDbContext>((serviceProvider, options) =>
         {
-            _ = options.UseSqlServer(connectionString, 
+            _ = options.UseSqlServer(connectionString,
                 b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
             _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
 
