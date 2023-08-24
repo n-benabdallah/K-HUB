@@ -2,7 +2,7 @@
 
 public enum TacheStatut
 {
-    Publie,
     Brouillon,
+    Publie,
     Supprime
 }
