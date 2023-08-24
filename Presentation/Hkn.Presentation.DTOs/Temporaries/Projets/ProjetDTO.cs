@@ -1,4 +1,4 @@
-﻿namespace Hkn.Presentation.DTOs;
+﻿namespace Hkn.Presentation.DTOs.Temporaries.Projets;
 
 public class ProjetDTO
 {

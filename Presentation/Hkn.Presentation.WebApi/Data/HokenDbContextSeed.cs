@@ -2,8 +2,8 @@
 using Hkn.Application.Common;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain;
-using Hkn.Domain.Projet;
-using Hkn.Domain.Users;
+using Hkn.Domain.Temporaries.Projets;
+using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Presentation.WebApi.Data;

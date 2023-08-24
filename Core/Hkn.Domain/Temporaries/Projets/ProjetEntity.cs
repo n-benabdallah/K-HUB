@@ -1,6 +1,6 @@
 ﻿using Hkn.Domain.Common;
 
-namespace Hkn.Domain.Projet;
+namespace Hkn.Domain.Temporaries.Projets;
 
 public class ProjetEntity : IAuditableEntity, ISupprimableEntity
 {

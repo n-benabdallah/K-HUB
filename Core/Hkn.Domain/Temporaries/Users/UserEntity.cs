@@ -1,6 +1,6 @@
-﻿namespace Hkn.Presentation.DTOs;
+﻿namespace Hkn.Domain.Temporaries.Users;
 
-public class UserDTO
+public class UserEntity
 {
     public Guid Id { get; set; }
 
@@ -9,6 +9,4 @@ public class UserDTO
     public required string Prenom { get; set; }
 
     public required string Nom { get; set; }
-
-    public List<NoteDTO>? Notes { get; set; }
 }

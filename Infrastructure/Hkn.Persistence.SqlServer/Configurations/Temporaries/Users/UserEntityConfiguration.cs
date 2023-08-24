@@ -1,10 +1,10 @@
 ﻿using Hkn.Application.Common;
-using Hkn.Domain.Users;
+using Hkn.Domain.Temporaries.Users;
 using Hkn.Persistence.SqlServer.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Hkn.Persistence.SqlServer.Configurations.Application;
+namespace Hkn.Persistence.SqlServer.Configurations.Temporaries.Users;
 
 public class UserEntityConfiguration : IEntityTypeConfiguration<UserEntity>
 {

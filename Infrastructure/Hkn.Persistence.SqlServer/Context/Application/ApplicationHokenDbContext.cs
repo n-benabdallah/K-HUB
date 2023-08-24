@@ -1,5 +1,5 @@
-﻿using Hkn.Domain.Projet;
-using Hkn.Domain.Users;
+﻿using Hkn.Domain.Temporaries.Projets;
+using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Persistence.SqlServer.Context;

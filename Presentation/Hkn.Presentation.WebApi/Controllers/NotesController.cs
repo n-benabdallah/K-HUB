@@ -2,7 +2,7 @@
 using AutoMapper;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Presentation.DTOs;
+using Hkn.Presentation.DTOs.Modules.Notes;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

@@ -1,11 +1,11 @@
 ﻿using Hkn.Application.Common;
-using Hkn.Domain.Projet;
+using Hkn.Domain.Temporaries.Projets;
 using Hkn.Persistence.SqlServer.Configurations.Extensions;
 using Hkn.Persistence.SqlServer.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Hkn.Persistence.SqlServer.Configurations.Application;
+namespace Hkn.Persistence.SqlServer.Configurations.Temporaries.Projets;
 
 public class ProjetEntityConfiguration : IEntityTypeConfiguration<ProjetEntity>
 {

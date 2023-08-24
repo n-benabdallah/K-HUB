@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Temporaries.Projets.Models;
+using Hkn.Presentation.DTOs.Temporaries.Projets;
 
 namespace Hkn.Presentation.DTOs.Profiles;
 

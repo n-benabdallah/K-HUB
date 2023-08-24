@@ -1,6 +1,6 @@
 ﻿using Hkn.Domain.Common;
 using Hkn.Domain.Modules.Taches.Enums;
-using Hkn.Domain.Users;
+using Hkn.Domain.Temporaries.Users;
 
 namespace Hkn.Domain.Modules.Taches.Entities;
 

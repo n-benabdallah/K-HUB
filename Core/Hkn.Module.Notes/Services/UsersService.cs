@@ -2,7 +2,7 @@
 using Hkn.Application.Common;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;
-using Hkn.Domain.Users;
+using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 

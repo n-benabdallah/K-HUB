@@ -5,7 +5,7 @@ using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Core.Authorization;
 using Hkn.Core.Exceptions;
-using Hkn.Domain.Projet;
+using Hkn.Domain.Temporaries.Projets;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;

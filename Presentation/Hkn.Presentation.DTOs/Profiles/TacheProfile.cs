@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Presentation.DTOs.Modules.Taches;
 
 namespace Hkn.Presentation.DTOs.Profiles;
 

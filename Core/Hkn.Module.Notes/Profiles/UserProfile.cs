@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Temporaries.Projets.Models;
-using Hkn.Domain.Users;
+using Hkn.Domain.Temporaries.Users;
 
 namespace Hkn.Module.Notes.Profiles;
 

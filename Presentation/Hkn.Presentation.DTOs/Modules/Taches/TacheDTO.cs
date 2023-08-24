@@ -1,8 +1,8 @@
 ﻿using Hkn.Application.Modules.Taches.Enums;
 
-namespace Hkn.Presentation.DTOs;
+namespace Hkn.Presentation.DTOs.Modules.Taches;
 
-public class ProcedureDTO
+public class TacheDTO
 {
     public Guid Id { get; set; }
 

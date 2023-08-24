@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Features;
-using Hkn.Presentation.DTOs;
+using Hkn.Presentation.DTOs.Temporaries.Users;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

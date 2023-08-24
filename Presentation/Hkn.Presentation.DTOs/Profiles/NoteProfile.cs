@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Presentation.DTOs.Modules.Notes;
 
 namespace Hkn.Presentation.DTOs.Profiles;
 

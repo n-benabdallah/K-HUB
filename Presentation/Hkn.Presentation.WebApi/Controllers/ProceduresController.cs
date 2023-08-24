@@ -2,7 +2,7 @@
 using AutoMapper;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Presentation.DTOs;
+using Hkn.Presentation.DTOs.Modules.Taches;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

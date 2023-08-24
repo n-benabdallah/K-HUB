@@ -1,6 +1,6 @@
 ﻿using Hkn.Application.Modules.Notes.Enums;
 
-namespace Hkn.Presentation.DTOs;
+namespace Hkn.Presentation.DTOs.Modules.Notes;
 
 public class NoteDTO
 {
