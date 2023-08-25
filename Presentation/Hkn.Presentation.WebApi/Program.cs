@@ -59,7 +59,7 @@ builder.Services.AddMediatR(cfg => {
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(AuthorizationBehavior<,>));
 });
 
-builder.Services.AddGouvClients();
+//builder.Services.AddGouvClients();
 
 builder.Services.AddScoped<Stopwatch>();
 

@@ -1,4 +1,5 @@
-﻿using ApplicationNotesProfile = Hkn.Presentation.DTOs.Profiles.NoteProfile;
+﻿using Hkn.Infrastructure.Gouv.Profiles;
+using ApplicationNotesProfile = Hkn.Presentation.DTOs.Profiles.NoteProfile;
 using ModelNotesProfile = Hkn.Module.Notes.Profiles.NoteProfile;
 using ModelTachesProfile = Hkn.Module.Taches.Profiles.TacheProfile;
 
@@ -15,7 +16,7 @@ public static class IServiceCollectionMappingExtensions
         typeof(ApplicationNotesProfile).Assembly, 
         typeof(ModelNotesProfile).Assembly,
         typeof(ModelTachesProfile).Assembly,
-        typeof(Infrastructure.Gouv.AddressProfile).Assembly);
+        typeof(AdresseProfile).Assembly);
 
         return services;
     }

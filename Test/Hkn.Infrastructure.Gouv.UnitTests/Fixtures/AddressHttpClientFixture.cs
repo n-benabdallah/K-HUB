@@ -1,15 +1,16 @@
 ﻿using Hkn.Infrastructure.Gouv.Models;
+using Hkn.Infrastructure.Gouv.Models.Adresse;
 using RichardSzalay.MockHttp;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
 {
-    public class HttpClientFixture
+    public class AddressHttpClientFixture
     {
         public required HttpClient HttpClient { get; set; }
 
-        public HttpClientFixture()
+        public AddressHttpClientFixture()
         {
             var mockHttpMessageHandler = new MockHttpMessageHandler();
 
@@ -27,7 +28,7 @@ namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
             HttpClient = httpClient;
         }
 
-        private FeatureCollection GetResponseSample()
+        internal static FeatureCollection GetResponseSample()
         {
             return new FeatureCollection
             {

@@ -10,7 +10,7 @@ namespace Hkn.Application.Common.Interfaces
 {
     public interface IAdresseService
     {
-        Task<IEnumerable<Adresse>> GetAddresses(
+        Task<IEnumerable<Adresse>> GetAddressesAsync(
             string query,
             int limit = 15,
             bool autocomplete = true,
@@ -20,7 +20,7 @@ namespace Hkn.Application.Common.Interfaces
             CancellationToken cancellationToken = default
             );
 
-        Task<IEnumerable<Adresse>> GetAddresses(
+        Task<IEnumerable<Adresse>> GetAddressesAsync(
         double longitude,
         double latitude,
         int limit = 15,

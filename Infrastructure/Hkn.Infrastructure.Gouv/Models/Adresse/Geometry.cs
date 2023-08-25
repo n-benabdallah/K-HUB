@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Hkn.Infrastructure.Gouv.Models;
+namespace Hkn.Infrastructure.Gouv.Models.Adresse;
 
 public class Geometry
 {

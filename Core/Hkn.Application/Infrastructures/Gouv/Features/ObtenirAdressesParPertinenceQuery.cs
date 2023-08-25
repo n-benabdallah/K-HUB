@@ -29,7 +29,7 @@ public class ObtenirAdressesParPertinenceQuery : IRequest<IEnumerable<Adresse>>
             CancellationToken cancellationToken)
         {
             var results = await _adresseService
-                .GetAddresses(request.Recherche, limit: 10);
+                .GetAddressesAsync(request.Recherche, limit: 10);
 
             return results;
         }

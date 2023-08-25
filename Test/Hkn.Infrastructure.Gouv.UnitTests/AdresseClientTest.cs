@@ -1,5 +1,7 @@
 using AutoMapper;
 using FluentAssertions;
+using Hkn.Infrastructure.Gouv.Profiles;
+using Hkn.Infrastructure.Gouv.Services;
 using Hkn.Infrastructure.Gouv.UnitTests.Fixtures;
 using Hkn.Infrastructure.UnitTests.Common;
 using Hkn.UnitTests.Common.Fixtures;
@@ -7,10 +9,10 @@ using Microsoft.Extensions.Logging;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests
 {
-    public class AddressClientTest :
+    public class AdresseClientTest :
         IClassFixture<LoggerFixture<AddressService>>,
-        IClassFixture<MapperFixture<AddressProfile>>,
-        IClassFixture<HttpClientFixture>
+        IClassFixture<MapperFixture<AdresseProfile>>,
+        IClassFixture<AddressHttpClientFixture>
     {
         private readonly ILogger<AddressService> _logger;
         private readonly IMapper _mapper;
@@ -18,10 +20,10 @@ namespace Hkn.Infrastructure.Gouv.UnitTests
 
         private readonly AddressService _addressClient;
 
-        public AddressClientTest(
+        public AdresseClientTest(
             LoggerFixture<AddressService> loggerFixture,
-            MapperFixture<AddressProfile> mapperFixture,
-            HttpClientFixture httpClientFixture)
+            MapperFixture<AdresseProfile> mapperFixture,
+            AddressHttpClientFixture httpClientFixture)
         {
             _logger = loggerFixture.Logger;
             _mapper = mapperFixture.Mapper;
@@ -34,12 +36,12 @@ namespace Hkn.Infrastructure.Gouv.UnitTests
                 );
         }
 
-        [Fact]
-        public async Task Test1()
+        [Fact(DisplayName = "Appelle GetAddressesAsync avec une adresse, retourne les adresses qui correspondent")]
+        public async Task GetAddresses_Query_ReturnsAddresses()
         {
             // Prepare
             // Act
-            var adresses = await _addressClient.GetAddresses(
+            var adresses = await _addressClient.GetAddressesAsync(
                 "17 rue sala",
                 limit: 15,
                 cancellationToken: CancellationToken.None);

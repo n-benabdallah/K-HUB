@@ -1,12 +1,13 @@
-﻿using AutoMapper;
+﻿using Ardalis.GuardClauses;
+using AutoMapper;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Common.Models.Adresses;
 using Hkn.Application.Infrastructures.Gouv.Enums;
-using Hkn.Infrastructure.Gouv.Models;
+using Hkn.Infrastructure.Gouv.Models.Adresse;
 using Microsoft.Extensions.Logging;
 using System.Net.Http.Json;
 
-namespace Hkn.Infrastructure.Gouv;
+namespace Hkn.Infrastructure.Gouv.Services;
 
 public class AddressService : IAdresseService
 {
@@ -24,7 +25,7 @@ public class AddressService : IAdresseService
         _httpClient = httpClient;
     }
 
-    public async Task<IEnumerable<Adresse>> GetAddresses(
+    public async Task<IEnumerable<Adresse>> GetAddressesAsync(
         string query,
         int limit = 15,
         bool autocomplete = true,
@@ -34,8 +35,8 @@ public class AddressService : IAdresseService
         CancellationToken cancellationToken = default
         )
     {
-        if (string.IsNullOrWhiteSpace(query)) throw new ArgumentNullException(nameof(query));
-        if (query.Length < 3 || query.Length > 200) throw new ArgumentNullException(nameof(query));
+        Guard.Against.NullOrWhiteSpace(query);
+        Guard.Against.OutOfRange(query.Length, nameof(query), 3, 200);
 
         var paramsDictionary = new Dictionary<string, string>
         {
@@ -61,7 +62,7 @@ public class AddressService : IAdresseService
         return _mapper.Map<List<Adresse>>(result.Features);
     }
 
-    public async Task<IEnumerable<Adresse>> GetAddresses(
+    public async Task<IEnumerable<Adresse>> GetAddressesAsync(
         double longitude,
         double latitude,
         int limit = 15,

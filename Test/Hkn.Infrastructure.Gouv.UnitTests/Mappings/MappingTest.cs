@@ -1,54 +1,40 @@
 ﻿using AutoMapper;
 using FluentAssertions;
+using Hkn.Application.Common.Enums.Siren;
 using Hkn.Application.Common.Models.Adresses;
+using Hkn.Application.Common.Models.Sirene;
 using Hkn.Infrastructure.Gouv.Models;
+using Hkn.Infrastructure.Gouv.Models.Adresse;
+using Hkn.Infrastructure.Gouv.Profiles;
+using Hkn.Infrastructure.Gouv.UnitTests.Fixtures;
 using Hkn.Infrastructure.UnitTests.Common;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests.Mappings
 {
-    public class MappingTest : IClassFixture<MapperFixture<AddressProfile>>
+    public class MappingTest : 
+        IClassFixture<MapperFixture<AdresseProfile>>,
+        IClassFixture<MapperFixture<SirenProfile>>
     {
-        private readonly IMapper _mapper;
+        private readonly IMapper _adresseMapper;
+        private readonly IMapper _sirenMapper;
 
-        public MappingTest(MapperFixture<AddressProfile> mapperFixture)
+        public MappingTest(
+            MapperFixture<AdresseProfile> adresseMapperFixture,
+            MapperFixture<SirenProfile> sirenMapperFixture
+            )
         {
-            _mapper = mapperFixture.Mapper;
+            _adresseMapper = adresseMapperFixture.Mapper;
+            _sirenMapper = sirenMapperFixture.Mapper;
         }
 
         [Fact(DisplayName = "Mappe une adresse retourné par data.gouv.fr à une adresse du domaine applicatif")]
         public void MapClientFeature_Feature_Adresse()
         {
             // Prepare
-            var feature = new Feature
-            {
-                Type = "Feature",
-                Geometry = new Geometry
-                {
-                    Type = "Point",
-                    Coordinates = new double[] { 4.828632, 45.756189 }
-                },
-                Properties = new Properties
-                {
-                    Label = "17 Rue Sala 69002 Lyon",
-                    Score = 0.9682054545454545,
-                    HouseNumber = "17",
-                    Id = "69382_6655_00017",
-                    Name = "17 Rue Sala",
-                    PostCode = "69002",
-                    CityCode = "69382",
-                    X = 842137.53,
-                    Y = 6519044.44,
-                    City = "Lyon",
-                    District = "Lyon 2e Arrondissement",
-                    Context = "69, Rhône, Auvergne-Rhône-Alpes",
-                    Type = "housenumber",
-                    Importance = 0.65026,
-                    Street = "Rue Sala"
-                }
-            };
+            var feature = AddressHttpClientFixture.GetResponseSample().Features.First();
 
             // Act
-            Adresse adresse = _mapper.Map<Adresse>(feature);
+            Adresse adresse = _adresseMapper.Map<Adresse>(feature);
 
             // Assert
             adresse.Should()
@@ -59,6 +45,24 @@ namespace Hkn.Infrastructure.Gouv.UnitTests.Mappings
             feature.Properties.City.Should().Be(adresse.Ville);
             feature.Properties.CityCode.Should().Be(adresse.CodeVille.ToString());
             feature.Properties.PostCode.Should().Be(adresse.CodePostal.ToString());
+        }
+
+        [Fact(DisplayName = "Mappe des informations retourné par api.insee.fr à des informations légales")]
+        public void MapClientResponse_Response_InformationsLegales()
+        {
+            // Prepare
+            var response = InseeHttpClientFixture.GetResponseSample();
+
+            // Act
+            InformationsLegales informationsLegales = _sirenMapper.Map<InformationsLegales>(response.UniteLegale);
+
+            // Assert
+            informationsLegales.Should()
+                .NotBeNull();
+
+            informationsLegales.Siren.Should().Be(response.UniteLegale.Siren);
+            informationsLegales.DiffusionLegale.Should().Be(
+                StatutDiffusionLegaleEnum.DiffusionTotale);
         }
     }
 }

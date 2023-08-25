@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Models.Adresses;
-using Hkn.Infrastructure.Gouv.Models;
+using Hkn.Infrastructure.Gouv.Models.Adresse;
 
-namespace Hkn.Infrastructure.Gouv;
+namespace Hkn.Infrastructure.Gouv.Profiles;
 
-public class AddressProfile : Profile
+public class AdresseProfile : Profile
 {
-    public AddressProfile()
+    public AdresseProfile()
     {
         CreateMap<Feature, Adresse>()
             .ForMember(adresse => adresse.Numero, opt => opt.MapFrom(feature => feature.Properties.HouseNumber))

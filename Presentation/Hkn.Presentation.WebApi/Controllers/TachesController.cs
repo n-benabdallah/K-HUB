@@ -1,4 +1,5 @@
-﻿using Asp.Versioning;
+﻿using Ardalis.GuardClauses;
+using Asp.Versioning;
 using AutoMapper;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
@@ -52,6 +53,9 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAsync([Required][FromRoute] Guid id)
     {
+        Guard.Against.Null(id);
+        Guard.Against.Default(id);
+
         Tache tache = await _mediator.Send(new ObtenirTacheQuery
         {
             TacheId = id,

@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Hkn.Infrastructure.Gouv;
+namespace Hkn.Infrastructure.Gouv.Options;
 
-public class AddressOptions
+public class ApiAdresseOptions
 {
     public const string ConfigurationName = "data.gouv.fr";
 
@@ -11,5 +11,5 @@ public class AddressOptions
     /// </summary>
     [Required]
     [Url]
-    public Uri BaseAddress { get; set; } = new Uri("https://api-adresse.data.gouv.fr");
+    public required Uri BaseAddress { get; set; } = new Uri("https://api-adresse.data.gouv.fr");
 }
