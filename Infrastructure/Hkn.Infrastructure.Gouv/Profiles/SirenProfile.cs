@@ -2,12 +2,6 @@
 using Hkn.Application.Common.Enums.Siren;
 using Hkn.Application.Common.Models.Sirene;
 using Hkn.Infrastructure.Gouv.Models.Sirene;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper.Extensions.EnumMapping;
 
 namespace Hkn.Infrastructure.Gouv.Profiles
 {
@@ -28,8 +22,8 @@ namespace Hkn.Infrastructure.Gouv.Profiles
     internal class StatutDiffusionLegaleEnumConverter : ITypeConverter<string, StatutDiffusionLegaleEnum>
     {
         public StatutDiffusionLegaleEnum Convert(
-            string source, 
-            StatutDiffusionLegaleEnum destination, 
+            string source,
+            StatutDiffusionLegaleEnum destination,
             ResolutionContext context)
         {
             if (source == "O") return StatutDiffusionLegaleEnum.DiffusionTotale;

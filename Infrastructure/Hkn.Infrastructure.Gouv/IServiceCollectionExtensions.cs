@@ -4,8 +4,11 @@ using Hkn.Infrastructure.Gouv.Options;
 using Hkn.Infrastructure.Gouv.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using System.Runtime.CompilerServices;
 
+[assembly: InternalsVisibleToAttribute("Hkn.Infrastructure.Gouv.UnitTests")]
 namespace Hkn.Infrastructure.Gouv;
+
 
 public static class IServiceCollectionExtensions
 {
@@ -13,7 +16,7 @@ public static class IServiceCollectionExtensions
     internal static readonly string InseeClientName = "gouv_client_insee";
 
     public static IHttpClientBuilder AddGouvAddressClient(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         Action<ApiAdresseOptions>? options = null)
     {
         OptionsBuilder<AddressOptions> optionsBuilder = services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName);

@@ -65,8 +65,8 @@ namespace Hkn.Infrastructure.Gouv.Providers
         private bool TryGetAuthenticationFromCacheAsync(
             out AuthenticationResponse? response)
         {
-            if(_memoryCache.TryGetValue(
-                $"{IServiceCollectionExtensions.InseeClientName}_token", 
+            if (_memoryCache.TryGetValue(
+                $"{IServiceCollectionExtensions.InseeClientName}_token",
                 out AuthenticationResponse? authenticationResponse))
             {
                 response = authenticationResponse;
@@ -79,9 +79,9 @@ namespace Hkn.Infrastructure.Gouv.Providers
 
         private void SetAccessTokenInCacheAsync(AuthenticationResponse response)
         {
-           _memoryCache.Set(
-               $"{IServiceCollectionExtensions.InseeClientName}_token", 
-               response);
+            _memoryCache.Set(
+                $"{IServiceCollectionExtensions.InseeClientName}_token",
+                response);
         }
     }
 }

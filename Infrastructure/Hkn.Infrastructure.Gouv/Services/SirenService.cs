@@ -1,17 +1,10 @@
 ﻿using Ardalis.GuardClauses;
 using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Common.Models.Adresses;
 using Hkn.Application.Common.Models.Sirene;
-using Hkn.Application.Infrastructures.Gouv.Enums;
 using Hkn.Infrastructure.Gouv.Models.Sirene;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http.Json;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Infrastructure.Gouv.Services
 {
