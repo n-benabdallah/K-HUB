@@ -54,5 +54,14 @@ public class GeoRisquesClientTest :
 
         // Assert
         risques.Should().NotBeNull();
+
+        risques.Data.First().Code_insee.Should()
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().CodeInsee);
+        risques.Data.First().Libelle_commune.Should()
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().LibelleCommune);
+        risques.Data.First().Code_zone.Should()
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().CodeZone);
+        risques.Data.First().Zone_sismicite.Should()
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().ZoneSismicite);
     }
 }
