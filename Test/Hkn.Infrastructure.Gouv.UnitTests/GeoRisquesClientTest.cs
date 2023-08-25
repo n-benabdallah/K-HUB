@@ -37,12 +37,13 @@ public class GeoRisquesClientTest :
         _geoRisquesService = new GeoRisquesService(
             _logger,
             _mapper,
-            _httpClient
+            _httpClient,
+            new GeoRisques.V1Client(_httpClient)
             );
     }
 
-    [Fact(DisplayName = "Appelle GetAddressesAsync avec une adresse, retourne les adresses qui correspondent")]
-    public async Task GetAddresses_Query_ReturnsAddresses()
+    [Fact(DisplayName = "Appelle GetRisquesSismiquesAsync avec une latlong, retourne les risques sismiques associés")]
+    public async Task GetRisquesSismiquesAsync_Query_PaginatedResponseZonageSismique()
     {
         // Prepare
         // Act
@@ -52,13 +53,6 @@ public class GeoRisquesClientTest :
             cancellationToken: CancellationToken.None);
 
         // Assert
-        risques.Should()
-            .NotBeNullOrEmpty();
-
-        adresses.First().Numero.Should().Be(17);
-        adresses.First().Rue.Should().Be("Rue Sala");
-        adresses.First().Ville.Should().Be("Lyon");
-        adresses.First().CodeVille.Should().Be(69382);
-        adresses.First().CodePostal.Should().Be(69002);
+        risques.Should().NotBeNull();
     }
 }

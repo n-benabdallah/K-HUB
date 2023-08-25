@@ -19,7 +19,7 @@ namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
                 ReferenceHandler = ReferenceHandler.IgnoreCycles
             });
 
-            mockHttpMessageHandler.When(HttpMethod.Get, "https://www.georisques.gouv.fr/api/v1/zonage_sismique?latlon=4.8287033569842714%2C45.75631529193423&page=1&page_size=10&rayon=1000")
+            mockHttpMessageHandler.When(HttpMethod.Get, "https://www.georisques.gouv.fr/api/v1/zonage_sismique?latlon=4.8287033569842714%2C45.75631529193423&page=1&page_size=10&rayon=50")
             .Respond("application/json", jsonResponseContent);
 
             var httpClient = new HttpClient(mockHttpMessageHandler);
