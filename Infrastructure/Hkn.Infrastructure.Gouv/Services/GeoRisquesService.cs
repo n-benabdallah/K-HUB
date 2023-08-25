@@ -11,17 +11,20 @@ namespace Hkn.Infrastructure.Gouv.Services
         private readonly IMapper _mapper;
         private readonly HttpClient _httpClient;
         private readonly V1Client _client;
+        private readonly GasparClient _gasparClient;
 
         public GeoRisquesService(
             ILogger<GeoRisquesService> logger,
             IMapper mapper,
             HttpClient httpClient,
-            V1Client client)
+            V1Client client,
+            GasparClient gasparClient)
         {
             _logger = logger;
             _mapper = mapper;
             _httpClient = httpClient;
             _client = client;
+            _gasparClient = gasparClient;
         }
     }
 }
