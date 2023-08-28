@@ -22,7 +22,7 @@ public static class IServiceCollectionExtensions
         this IServiceCollection services,
         Action<ApiAdresseOptions>? options = null)
     {
-        OptionsBuilder<AddressOptions> optionsBuilder = services.AddOptions<AddressOptions>(AddressOptions.ConfigurationName);
+        OptionsBuilder<ApiAdresseOptions> optionsBuilder = services.AddOptions<ApiAdresseOptions>(ApiAdresseOptions.ConfigurationName);
 
         if (options is not null)
         {
@@ -34,7 +34,7 @@ public static class IServiceCollectionExtensions
         IHttpClientBuilder builder = services.AddHttpClient<IAdresseService, AddressService>()
             .ConfigureHttpClient((services, client) =>
             {
-                IOptions<AddressOptions> options = services.GetRequiredService<IOptions<AddressOptions>>();
+                IOptions<ApiAdresseOptions> options = services.GetRequiredService<IOptions<ApiAdresseOptions>>();
                 client.BaseAddress = new Uri(options.Value.BaseAddress.ToString());
             });
 
