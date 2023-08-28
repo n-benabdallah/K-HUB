@@ -8,5 +8,6 @@ namespace Hkn.Application.Common.Interfaces
 {
     public interface IRisquesGeographiquesService
     {
+
     }
 }

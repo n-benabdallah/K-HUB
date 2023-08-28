@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using FluentAssertions;
+using GeoRisques;
 using Hkn.Infrastructure.Gouv.Profiles;
 using Hkn.Infrastructure.Gouv.Services;
 using Hkn.Infrastructure.Gouv.UnitTests.Fixtures;
@@ -22,6 +23,8 @@ public class GeoRisquesClientTest :
     private readonly ILogger<GeoRisquesService> _logger;
     private readonly IMapper _mapper;
     private readonly HttpClient _httpClient;
+    private readonly V1Client _v1Client;
+    private readonly GasparClient _gasparClient;
 
     private readonly GeoRisquesService _geoRisquesService;
 
@@ -38,7 +41,8 @@ public class GeoRisquesClientTest :
             _logger,
             _mapper,
             _httpClient,
-            new GeoRisques.V1Client(_httpClient)
+            new V1Client(_httpClient),
+            new GasparClient(_httpClient)
             );
     }
 
@@ -56,12 +60,12 @@ public class GeoRisquesClientTest :
         risques.Should().NotBeNull();
 
         risques.Data.First().Code_insee.Should()
-            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().CodeInsee);
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Code_insee);
         risques.Data.First().Libelle_commune.Should()
-            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().LibelleCommune);
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Libelle_commune);
         risques.Data.First().Code_zone.Should()
-            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().CodeZone);
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Code_zone);
         risques.Data.First().Zone_sismicite.Should()
-            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().ZoneSismicite);
+            .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Zone_sismicite);
     }
 }

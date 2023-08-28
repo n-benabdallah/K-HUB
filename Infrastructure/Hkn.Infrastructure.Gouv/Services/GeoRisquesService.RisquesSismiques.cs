@@ -1,9 +1,6 @@
 ﻿using Ardalis.GuardClauses;
 using GeoRisques;
-using Hkn.Application.Common.Models.Sirene;
-using Hkn.Infrastructure.Gouv.Models.GeoRisques;
 using System.Globalization;
-using System.Net.Http.Json;
 
 namespace Hkn.Infrastructure.Gouv.Services
 {

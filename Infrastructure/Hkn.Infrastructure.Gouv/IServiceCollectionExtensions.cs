@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using GeoRisques;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Infrastructure.Gouv.HttpMessageHandlers;
 using Hkn.Infrastructure.Gouv.Options;
 using Hkn.Infrastructure.Gouv.Services;
@@ -14,6 +15,8 @@ public static class IServiceCollectionExtensions
 {
     internal static readonly string AddressClientName = "gouv_client_address";
     internal static readonly string InseeClientName = "gouv_client_insee";
+    internal static readonly string GasparGeoRisquesClientName = "gouv_client_georisques_gaspard";
+    internal static readonly string GeoRisquesClientName = "gouv_client_georisques";
 
     public static IHttpClientBuilder AddGouvAddressClient(
         this IServiceCollection services,
@@ -66,5 +69,39 @@ public static class IServiceCollectionExtensions
         services.AddTransient<ISireneService, SirenService>();
 
         return builder;
+    }
+
+    public static IServiceCollection AddGouvGeoRisquesClient(
+        this IServiceCollection services,
+        Action<ApiGeoRisquesOptions>? options = null)
+    {
+        var optionsBuilder = services.AddOptions<ApiGeoRisquesOptions>(ApiGeoRisquesOptions.ConfigurationName);
+
+        if (options is not null)
+        {
+            optionsBuilder = optionsBuilder.Configure(options);
+        }
+
+        optionsBuilder.ValidateDataAnnotations();
+
+        services.AddHttpClient<V1Client>(GeoRisquesClientName)
+            .ConfigureHttpClient((services, client) =>
+            {
+                var options = services.GetRequiredService<IOptions<ApiGeoRisquesOptions>>();
+                client.BaseAddress = new Uri(options.Value.BaseAddress.ToString());
+            });
+
+        services.AddHttpClient<GasparClient>(GasparGeoRisquesClientName)
+            .ConfigureHttpClient((services, client) =>
+            {
+                var options = services.GetRequiredService<IOptions<ApiGeoRisquesOptions>>();
+                client.BaseAddress = new Uri(options.Value.BaseAddress.ToString());
+            });
+
+        services.AddTransient<GasparClient>();
+        services.AddTransient<V1Client>();
+        services.AddTransient<IRisquesGeographiquesService, GeoRisquesService>();
+
+        return services;
     }
 }

@@ -1,7 +1,7 @@
 ﻿using RichardSzalay.MockHttp;
 using System.Text.Json.Serialization;
 using System.Text.Json;
-using Hkn.Infrastructure.Gouv.Models.GeoRisques;
+using GeoRisques;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
 {
@@ -20,28 +20,28 @@ namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
             });
 
             mockHttpMessageHandler.When(HttpMethod.Get, "https://www.georisques.gouv.fr/api/v1/zonage_sismique?latlon=4.8287033569842714%2C45.75631529193423&page=1&page_size=10&rayon=50")
-            .Respond("application/json", jsonResponseContent);
+                .Respond("application/json", jsonResponseContent);
 
             var httpClient = new HttpClient(mockHttpMessageHandler);
             httpClient.BaseAddress = new Uri("https://www.georisques.gouv.fr");
             HttpClient = httpClient;
         }
 
-        internal static Response<List<Risque>> GetResponseSample()
+        internal static PaginatedResponse_ZonageSismique GetResponseSample()
         {
-            return new Response<List<Risque>>
+            return new PaginatedResponse_ZonageSismique
             {
                 Results = 1,
                 Page = 1,
-                TotalPages = 1,
-                Data = new List<Risque>
+                Total_pages = 1,
+                Data = new List<ZonageSismique>
                 {
-                    new Risque
+                    new ZonageSismique
                     {
-                        CodeInsee = "69123",
-                        CodeZone = "2",
-                        LibelleCommune = "Lyon",
-                        ZoneSismicite = "2 - FAIBLE"
+                        Code_insee = "69123",
+                        Code_zone = "2",
+                        Libelle_commune = "Lyon",
+                        Zone_sismicite = "2 - FAIBLE"
                     }
                 }
             };
