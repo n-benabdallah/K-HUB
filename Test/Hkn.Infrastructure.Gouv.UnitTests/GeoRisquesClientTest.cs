@@ -17,7 +17,7 @@ namespace Hkn.Infrastructure.Gouv.UnitTests;
 
 public class GeoRisquesClientTest :
     IClassFixture<LoggerFixture<GeoRisquesService>>,
-    IClassFixture<MapperFixture<AdresseProfile>>,
+    IClassFixture<MapperFixture<GeoRisquesProfile>>,
     IClassFixture<GeoRisquesHttpClientFixture>
 {
     private readonly ILogger<GeoRisquesService> _logger;
@@ -30,7 +30,7 @@ public class GeoRisquesClientTest :
 
     public GeoRisquesClientTest(
         LoggerFixture<GeoRisquesService> loggerFixture,
-        MapperFixture<AdresseProfile> mapperFixture,
+        MapperFixture<GeoRisquesProfile> mapperFixture,
         GeoRisquesHttpClientFixture httpClientFixture)
     {
         _logger = loggerFixture.Logger;
@@ -59,13 +59,13 @@ public class GeoRisquesClientTest :
         // Assert
         risques.Should().NotBeNull();
 
-        risques.Data.First().Code_insee.Should()
+        risques.First().CodeInsee.Should()
             .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Code_insee);
-        risques.Data.First().Libelle_commune.Should()
+        risques.First().LibelleCommune.Should()
             .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Libelle_commune);
-        risques.Data.First().Code_zone.Should()
+        risques.First().CodeZone.Should()
             .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Code_zone);
-        risques.Data.First().Zone_sismicite.Should()
+        risques.First().ZoneSismisite.Should()
             .Be(GeoRisquesHttpClientFixture.GetResponseSample().Data.First().Zone_sismicite);
     }
 }
