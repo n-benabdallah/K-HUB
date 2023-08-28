@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 const colors = require('tailwindcss/colors')
 
-module.exports = {
+export default {
   content: [
     "./src/**/*.{html,js,ts,tsx}",
     "./node_modules/flowbite/**/*.js"

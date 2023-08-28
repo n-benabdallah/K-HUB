@@ -12,6 +12,7 @@ const TokenRenewMode = {
   id_token_invalid: "id_token_invalid"
 };
 const openidWellknownUrlEndWith = "/.well-known/openid-configuration";
+const version = "7.3.3";
 function checkDomain(domains, endpoint) {
   if (!endpoint) {
     return;
@@ -138,18 +139,18 @@ const isTokensOidcValid = (tokens, nonce, oidcServerConfiguration) => {
   if (tokens.idTokenPayload) {
     const idTokenPayload = tokens.idTokenPayload;
     if (oidcServerConfiguration.issuer !== idTokenPayload.iss) {
-      return { isValid: false, reason: "Issuer does not match" };
+      return { isValid: false, reason: `Issuer does not match (oidcServerConfiguration issuer) ${oidcServerConfiguration.issuer} !== (idTokenPayload issuer) ${idTokenPayload.iss}` };
     }
     const currentTimeUnixSecond = (/* @__PURE__ */ new Date()).getTime() / 1e3;
     if (idTokenPayload.exp && idTokenPayload.exp < currentTimeUnixSecond) {
-      return { isValid: false, reason: "Token expired" };
+      return { isValid: false, reason: `Token expired at (idTokenPayload exp) ${idTokenPayload.exp} < (currentTimeUnixSecond) ${currentTimeUnixSecond}` };
     }
     const timeInSevenDays = 60 * 60 * 24 * 7;
     if (idTokenPayload.iat && idTokenPayload.iat + timeInSevenDays < currentTimeUnixSecond) {
-      return { isValid: false, reason: "Token is used from too long time" };
+      return { isValid: false, reason: `Token is used from too long time (idTokenPayload iat + timeInSevenDays) ${idTokenPayload.iat + timeInSevenDays} < (currentTimeUnixSecond) ${currentTimeUnixSecond}` };
     }
     if (nonce && idTokenPayload.nonce && idTokenPayload.nonce !== nonce) {
-      return { isValid: false, reason: "Nonce does not match" };
+      return { isValid: false, reason: `Nonce does not match (nonce) ${nonce} !== (idTokenPayload nonce) ${idTokenPayload.nonce}` };
     }
   }
   return { isValid: true, reason: "" };
@@ -158,6 +159,8 @@ function _hideTokens(tokens, currentDatabaseElement, configurationName) {
   if (!tokens.issued_at) {
     const currentTimeUnixSecond = (/* @__PURE__ */ new Date()).getTime() / 1e3;
     tokens.issued_at = currentTimeUnixSecond;
+  } else if (typeof tokens.issued_at == "string") {
+    tokens.issued_at = parseInt(tokens.issued_at, 10);
   }
   const accessTokenPayload = extractTokenPayload(tokens.access_token);
   const secureTokens = {
@@ -181,8 +184,9 @@ function _hideTokens(tokens, currentDatabaseElement, configurationName) {
   if (tokens.refresh_token) {
     secureTokens.refresh_token = TOKEN.REFRESH_TOKEN + "_" + configurationName;
   }
+  const expireIn = typeof tokens.expires_in == "string" ? parseInt(tokens.expires_in, 10) : tokens.expires_in;
   const idTokenExpiresAt = _idTokenPayload && _idTokenPayload.exp ? _idTokenPayload.exp : Number.MAX_VALUE;
-  const accessTokenExpiresAt = accessTokenPayload && accessTokenPayload.exp ? accessTokenPayload.exp : tokens.issued_at + tokens.expires_in;
+  const accessTokenExpiresAt = accessTokenPayload && accessTokenPayload.exp ? accessTokenPayload.exp : tokens.issued_at + expireIn;
   let expiresAt;
   const tokenRenewMode = currentDatabaseElement.oidcConfiguration.token_renew_mode;
   if (tokenRenewMode === TokenRenewMode.access_token_invalid) {
@@ -245,18 +249,7 @@ const handleActivate = (event) => {
   event.waitUntil(_self.clients.claim());
 };
 let currentLoginCallbackConfigurationName = null;
-const database = {
-  default: {
-    configurationName: "default",
-    tokens: null,
-    status: null,
-    state: null,
-    codeVerifier: null,
-    nonce: null,
-    oidcServerConfiguration: null,
-    hideAccessToken: true
-  }
-};
+const database = {};
 const getCurrentDatabasesTokenEndpoint = (database2, url) => {
   const databases = [];
   for (const [, value] of Object.entries(database2)) {
@@ -300,18 +293,33 @@ const handleFetch = async (event) => {
     while (currentDatabaseForRequestAccessToken.tokens && !isTokensValid(currentDatabaseForRequestAccessToken.tokens)) {
       await sleep(200);
     }
-    const newRequest = originalRequest.mode === "navigate" ? new Request(originalRequest, {
-      headers: {
+    let requestMode = originalRequest.mode;
+    if (originalRequest.mode !== "navigate" && currentDatabaseForRequestAccessToken.convertAllRequestsToCorsExceptNavigate) {
+      requestMode = "cors";
+    }
+    let headers;
+    if (originalRequest.mode == "navigate" && !currentDatabaseForRequestAccessToken.setAccessTokenToNavigateRequests) {
+      headers = {
+        ...serializeHeaders(originalRequest.headers)
+      };
+    } else {
+      headers = {
         ...serializeHeaders(originalRequest.headers),
         authorization: "Bearer " + currentDatabaseForRequestAccessToken.tokens.access_token
-      }
-    }) : new Request(originalRequest, {
-      headers: {
-        ...serializeHeaders(originalRequest.headers),
-        authorization: "Bearer " + currentDatabaseForRequestAccessToken.tokens.access_token
-      },
-      mode: currentDatabaseForRequestAccessToken.oidcConfiguration.service_worker_convert_all_requests_to_cors ? "cors" : originalRequest.mode
-    });
+      };
+    }
+    let init;
+    if (originalRequest.mode === "navigate") {
+      init = {
+        headers
+      };
+    } else {
+      init = {
+        headers,
+        mode: requestMode
+      };
+    }
+    const newRequest = new Request(originalRequest, init);
     event.waitUntil(event.respondWith(fetch(newRequest)));
     return;
   }
@@ -419,7 +427,6 @@ const handleFetch = async (event) => {
     event.waitUntil(event.respondWith(maPromesse));
   }
 };
-const trustedDomainsShowAccessToken = {};
 const handleMessage = (event) => {
   const port = event.ports[0];
   const data = event.data;
@@ -429,10 +436,10 @@ const handleMessage = (event) => {
     trustedDomains = {};
   }
   if (!currentDatabase) {
-    if (trustedDomainsShowAccessToken[configurationName] === void 0) {
-      const trustedDomain = trustedDomains[configurationName];
-      trustedDomainsShowAccessToken[configurationName] = Array.isArray(trustedDomain) ? false : trustedDomain.showAccessToken;
-    }
+    const trustedDomain = trustedDomains[configurationName];
+    const showAccessToken = Array.isArray(trustedDomain) ? false : trustedDomain.showAccessToken;
+    const doNotSetAccessTokenToNavigateRequests = Array.isArray(trustedDomain) ? true : trustedDomain.setAccessTokenToNavigateRequests;
+    const convertAllRequestsToCorsExceptNavigate = Array.isArray(trustedDomain) ? false : trustedDomain.convertAllRequestsToCorsExceptNavigate;
     database[configurationName] = {
       tokens: null,
       state: null,
@@ -442,7 +449,9 @@ const handleMessage = (event) => {
       nonce: null,
       status: null,
       configurationName,
-      hideAccessToken: !trustedDomainsShowAccessToken[configurationName]
+      hideAccessToken: !showAccessToken,
+      setAccessTokenToNavigateRequests: doNotSetAccessTokenToNavigateRequests || true,
+      convertAllRequestsToCorsExceptNavigate: convertAllRequestsToCorsExceptNavigate || false
     };
     currentDatabase = database[configurationName];
     if (!trustedDomains[configurationName]) {
@@ -483,7 +492,8 @@ const handleMessage = (event) => {
         port.postMessage({
           tokens: null,
           status: currentDatabase.status,
-          configurationName
+          configurationName,
+          version
         });
       } else {
         const tokens = {
@@ -501,7 +511,8 @@ const handleMessage = (event) => {
         port.postMessage({
           tokens,
           status: currentDatabase.status,
-          configurationName
+          configurationName,
+          version
         });
       }
       return;

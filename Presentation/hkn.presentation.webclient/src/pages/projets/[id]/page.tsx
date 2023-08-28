@@ -18,7 +18,7 @@ export default function ProjetPage() {
   const [isPageLocked, setIsPageLocked] = React.useState<boolean>(true);
 
   const { data: dataProjet, error: errorProjet } = useSWR<IProjetDTO>(`/projets/${projetId}`);
-  const { data: dataNotes, error: errorNotes } = useSWR<INoteDTO[]>(dataProjet ? `/projets/${projetId}/notes` : null);
+  const { data: dataNotes } = useSWR<INoteDTO[]>(dataProjet ? `/projets/${projetId}/notes` : null);
 
   React.useEffect(() => {
     if(users.length > 0 && !lockUser) invoke('AskToLockProjet', projetId);
@@ -49,7 +49,6 @@ export default function ProjetPage() {
   }, [users]);
 
   useSignalREffect("ClosedProjet", (id: string) => {
-    console.log("closed project", id)
     const newUsers = users.filter(user => user.id !== id);
     setUsers([...newUsers]);
   }, [users]);
@@ -58,7 +57,7 @@ export default function ProjetPage() {
     setLockUser(user);
   }, [lockUser]);
 
-  useSignalREffect("UserUnlockedProjet", (user: IUserDTO) => {
+  useSignalREffect("UserUnlockedProjet", (_user: IUserDTO) => {
     setLockUser(undefined);
   }, [lockUser]);
 

@@ -22,7 +22,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(({
 } : AvatarProps, ref) => {
   return (
       <>
-        <div className={avatarStyles({className})} {...props}>
+        <div ref={ref} className={avatarStyles({className})} {...props}>
             {children}
         </div>
       </>

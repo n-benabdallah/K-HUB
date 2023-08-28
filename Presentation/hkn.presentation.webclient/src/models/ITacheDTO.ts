@@ -2,27 +2,18 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-import { StatusEnum } from './StatusEnum';
-import { SeverityEnum } from './SeverityEnum';
-import { AccessLevelEnum } from './AccessLevelEnum';
-import { TacheTypeEnum } from './TacheTypeEnum';
-import { IUserDTO } from './IUserDTO';
+import { TacheType } from './TacheType';
+import { TacheStatut } from './TacheStatut';
 
 export interface ITacheDTO
 {
 	id: string;
-	statut: StatusEnum;
-	severity: SeverityEnum;
-	accessLevel: AccessLevelEnum;
-	type: TacheTypeEnum;
-	related: string;
+	relatedTacheType: TacheType;
+	statut: TacheStatut;
+	pointClefs: string;
 	titre: string;
-	description: string;
-	affectationUtilisateurId?: string;
-	affectationUtilisateur: any;
-	createdById: string;
-	createdBy: IUserDTO;
-	createdAt: Date;
-	isDeleted: boolean;
-	deletedAt: Date;
+	synopsis: string;
+	corpus: string;
+	creationDate: Date;
+	derniereModificationDate: Date;
 }

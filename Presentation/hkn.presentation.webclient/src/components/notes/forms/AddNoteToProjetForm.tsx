@@ -1,12 +1,10 @@
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useSWRConfig } from "swr";
 import axios from 'axios';
 import { INoteDTO } from "../../../models/INoteDTO";
 import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
-import React from "react";
-import { useOidcAccessToken, useOidcUser } from "@axa-fr/react-oidc";
-import { TacheTypeEnum } from "../../../models/TacheTypeEnum";
+import { useOidcAccessToken } from "@axa-fr/react-oidc";
 
 interface IProps {
   projetId: string;
@@ -19,17 +17,16 @@ interface Inputs {
 
 export default function AddNoteToProjetForm(props: IProps) {
   const { accessToken } = useOidcAccessToken();
-  const { mutate, cache } = useSWRConfig();
+  const { mutate } = useSWRConfig();
   const {
     register,
     handleSubmit,
-    watch,
-    formState: { errors, isValid },
+    formState: { isValid },
   } = useForm<Inputs>({reValidateMode: 'onChange'});
 
   async function onSubmit(data: Inputs) {
     try {
-      const note = await axios.post<INoteDTO>(`${API_URL}/api/notes`, {
+      await axios.post<INoteDTO>(`${API_URL}/api/notes`, {
         text: data.text,
         category: 'Person',
         accessLevel: AccessLevelEnum.Courtier,

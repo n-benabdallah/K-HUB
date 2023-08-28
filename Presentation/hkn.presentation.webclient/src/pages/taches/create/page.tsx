@@ -18,12 +18,11 @@ export default function Page() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid },
   } = useForm<Inputs>({reValidateMode: 'onChange'});
 
   async function onSubmit(data: Inputs) {
     try {
-      const note = await axios.post<ITacheDTO>(`${API_URL}/api/taches`, {
+      await axios.post<ITacheDTO>(`${API_URL}/api/taches`, {
         statut: StatusEnum.Published,
         severity: SeverityEnum.Important,
         type: TacheTypeEnum.AffaireNouvelle,

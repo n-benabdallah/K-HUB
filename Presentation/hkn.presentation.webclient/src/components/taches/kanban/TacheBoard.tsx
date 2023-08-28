@@ -6,15 +6,10 @@ import { AccessLevelEnum } from "../../../models/AccessLevelEnum"
 import { ITacheDTO } from "../../../models/ITacheDTO"
 import Element from "../../kanban/Element"
 import TacheOverview from "../TacheOverview"
-import { API_URL } from "../../../environment"
-import axios from "axios"
 import { useTaches, useTachesDispatch } from "../../../contexts/TachesContext"
 import { useUsers } from "../../../contexts/UsersContext"
 
-interface IProps {
-}
-
-export default function TacheBoard(props: IProps) {
+export default function TacheBoard() {
   const { taches } = useTaches();
   const dispatch = useTachesDispatch();
   const users = useUsers();
@@ -46,7 +41,11 @@ export default function TacheBoard(props: IProps) {
             <div className='flex-1 grid grid-cols-3 gap-2'>
               {users?.map(user => {
                 return (
-                  <Column key={user.id} id={user.id} title={`${user.prenom} ${user.nom}`} acceptTypes={[AccessLevelEnum.Interne.toLocaleString()]}>
+                  <Column key={user.id} id={user.id} title={`${user.prenom} ${user.nom}`} acceptTypes={[
+                    AccessLevelEnum.Interne.toLocaleString(),
+                    AccessLevelEnum.Courtier.toLocaleString(),
+                    AccessLevelEnum.Client.toLocaleString(),
+                  ]}>
                     {taches?.filter(x => x.affectationUtilisateurId === user.id)?.map(tache => {
                       return (
                         <Element element={tache} key={tache.id} type={tache.accessLevel.toLocaleString()} onDropped={onDropped}>

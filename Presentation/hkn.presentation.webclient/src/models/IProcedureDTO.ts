@@ -2,22 +2,18 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-import { StatusEnum } from './StatusEnum';
-import { TacheTypeEnum } from './TacheTypeEnum';
-import { IUserDTO } from './IUserDTO';
+import { TacheType } from './TacheType';
+import { TacheStatut } from './TacheStatut';
 
 export interface IProcedureDTO
 {
 	id: string;
-	statut: StatusEnum;
+	relatedTacheType: TacheType;
+	statut: TacheStatut;
 	pointClefs: string;
 	titre: string;
 	synopsis: string;
 	corpus: string;
-	relatedTacheType: TacheTypeEnum;
-	createdById: string;
-	createdBy: IUserDTO;
-	createdAt: Date;
-	isDeleted: boolean;
-	deletedAt: Date;
+	creationDate: Date;
+	derniereModificationDate: Date;
 }

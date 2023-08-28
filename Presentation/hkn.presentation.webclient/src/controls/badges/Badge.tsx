@@ -11,18 +11,18 @@ const badgeStyles = cva(
   }
 );
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeStyles> { 
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeStyles> { 
   children?: React.ReactNode | React.ReactNode[];
 }
 
-export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(({
+export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(({
   children,
   className,
   ...props
 } : BadgeProps, ref) => {
   return (
       <>
-        <span className={badgeStyles({className})} {...props}>
+        <span ref={ref} className={badgeStyles({className})} {...props}>
           {children}
         </span>
       </>

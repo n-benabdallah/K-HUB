@@ -10,7 +10,6 @@ import ProjetCard from '../projets/cards/ProjetCard';
 import ProcedureCard from '../procedures/cards/ProcedureCard';
 import TacheOverview from './TacheOverview';
 import { ITacheDTO } from '../../models/ITacheDTO';
-import { TacheTypeEnum } from '../../models/TacheTypeEnum';
 
 interface IProps {
   tache: ITacheDTO;
@@ -19,10 +18,10 @@ interface IProps {
 }
 
 export default function Tache(props: IProps) {
-  const { data: dataNotes, error: errorNotes } = useSWR<INoteDTO[]>(`/projets/17b10dee-16e4-4aa9-64d1-08db8f4c5554/notes`);
+  const { data: dataNotes } = useSWR<INoteDTO[]>(`/projets/17b10dee-16e4-4aa9-64d1-08db8f4c5554/notes`);
 
-  const isReadOnly = props.isReadOnly ?? false;
-  const isActionable = props.isActionable ?? false;
+  //const isReadOnly = props.isReadOnly ?? false;
+  //const isActionable = props.isActionable ?? false;
   return (
     <>
       <TacheOverview tache={props.tache} />

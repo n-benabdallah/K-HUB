@@ -14,7 +14,6 @@ export default function TacheWrapper(props: IProps) {
   const dispatch = useTachesDispatch();
 
   React.useEffect(() => {
-    console.log(changeAffectationQueue);
     changeAffectationQueue.forEach((tache) => {
       changeAffectation(tache);
     })

@@ -14,7 +14,7 @@ interface DropResult {
 export default function TacheRow(props: IProps) {
   const dispatch = useTachesDispatch();
 
-  const [{ isDragging }, drag] = useDrag(() => ({
+  const [{ isDragging: _isDragging }, drag] = useDrag(() => ({
     type: props.tache.type.toLocaleString(),
     end: (item, monitor) => {
       const dropResult = monitor.getDropResult<DropResult>()
@@ -27,8 +27,6 @@ export default function TacheRow(props: IProps) {
       handlerId: monitor.getHandlerId(),
     }),
   }))
-
-  const opacity = isDragging ? 0.4 : 1
 
   return (
     <>

@@ -23,7 +23,7 @@ export default function TacheOverview(props: IProps) {
   const [event, setEvent] = React.useState<React.MouseEvent<HTMLDivElement, MouseEvent> | undefined>(undefined);
   const overviewRef = React.useRef<HTMLDivElement>(null);
 
-  const isReadOnly = props.isReadOnly ?? false;
+  //const isReadOnly = props.isReadOnly ?? false;
   const isActionable = props.isActionable ?? false;
   const size = props.size ?? 'lg';
 
@@ -61,7 +61,7 @@ export default function TacheOverview(props: IProps) {
     }
 
     return (
-      <select value={props.tache.affectationUtilisateurId} 
+      <select value={props.tache.affectationUtilisateurId ?? undefined} 
       onChange={(e) => dispatch({type: 'change_affectation', tache: props.tache, userId: e.target.value})} 
       className='border-0 text-sm'>
         <option value={undefined}>Non assigné</option>

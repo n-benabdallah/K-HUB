@@ -20,7 +20,7 @@ export default function TacheContextMenu(props: IProps) {
 
   React.useEffect(() => {
 
-    const offHandler = (event: Event) => {
+    const offHandler = () => {
       if(menuRef.current){
         setIsVisible(false);
       }
@@ -33,8 +33,6 @@ export default function TacheContextMenu(props: IProps) {
     }
 
     const offContextMenuHandler = (event: MouseEvent) => {
-      console.log(props.event);
-      console.log(props.event?.currentTarget);
       if(menuRef.current && !props.callerRef?.current?.contains(event.target as Node | null)){
         setIsVisible(false);
       }

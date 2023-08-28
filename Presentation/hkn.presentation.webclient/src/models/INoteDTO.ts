@@ -2,23 +2,18 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-import { StatusEnum } from './StatusEnum';
-import { SeverityEnum } from './SeverityEnum';
-import { AccessLevelEnum } from './AccessLevelEnum';
-import { IUserDTO } from './IUserDTO';
+import { NoteStatut } from './NoteStatut';
+import { NoteCriticite } from './NoteCriticite';
+import { NoteVisibilite } from './NoteVisibilite';
 
 export interface INoteDTO
 {
 	id: string;
-	statut: StatusEnum;
-	severity: SeverityEnum;
-	accessLevel: AccessLevelEnum;
 	related: string;
-	category: string;
-	text: string;
-	createdById: string;
-	createdBy: IUserDTO;
-	createdAt: Date;
-	isDeleted: boolean;
-	deletedAt: Date;
+	statut: NoteStatut;
+	criticite: NoteCriticite;
+	visibilite: NoteVisibilite;
+	commentaire: string;
+	creationDate: Date;
+	derniereModificationDate: Date;
 }

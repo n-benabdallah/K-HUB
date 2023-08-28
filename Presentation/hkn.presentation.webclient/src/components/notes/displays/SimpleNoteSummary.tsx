@@ -1,12 +1,9 @@
-import Badge from "../../../controls/badges/Badge";
 import AccessLevelBadge from "../../badges/AccessLevelBadge";
-import DocumentIcon from "../../../icons/DocumentIcon";
 import TextIcon from "../../../icons/TextIcon";
 import { INoteDTO } from "../../../models/INoteDTO"
 import { getAccessLevelBackgroundColor, getAccessLevelTextColor } from "../../../utils/accessLevelUtils";
 import { getSeverityBackgroundColor, getSeverityTextColor } from "../../../utils/severityUtils";
 import { SeverityEnum } from "../../../models/SeverityEnum";
-import VisibilityIcon from "../../../icons/VisibilityIcon";
 
 interface IProps {
   note: INoteDTO;

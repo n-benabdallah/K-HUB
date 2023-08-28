@@ -6,4 +6,4 @@ declare namespace NodeJS {
   }
 }
 
-export const API_URL: string | undefined = process.env.REACT_APP_API;
+export const API_URL: string | undefined = import.meta.env.VITE_REACT_APP_API;

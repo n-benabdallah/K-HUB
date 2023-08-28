@@ -1,7 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react';
 
 import { Button } from '../Button';
-import { withArgs } from 'swr/_internal';
 
 const meta: Meta<typeof Button> = {
   title: 'Actions/Button',

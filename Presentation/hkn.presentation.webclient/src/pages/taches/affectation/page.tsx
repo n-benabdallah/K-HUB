@@ -9,8 +9,8 @@ import React from "react";
 import TacheWrapper from "../../../components/taches/wrappers/TacheWrapper";
 
 export default function Page() {
-  const { data: dataUsers, error: errorUsers } = useSWR<IUserDTO[]>(`/users`);
-  const { data: dataTaches, error: errorTaches, mutate } = useSWR<ITacheDTO[]>(`/taches`);
+  const { data: dataUsers } = useSWR<IUserDTO[]>(`/users`);
+  const { data: dataTaches, error: errorTaches } = useSWR<ITacheDTO[]>(`/taches`);
 
   React.useEffect(() => {
     

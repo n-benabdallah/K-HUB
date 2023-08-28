@@ -13,7 +13,7 @@ import { configuration } from './configurations/oidcConfiguration';
 import TachesPage from './pages/taches/page';
 import CreateTachePage from './pages/taches/create/page';
 import AffectationTachePage from './pages/taches/affectation/page';
-import React from 'react';
+import AdressesPage from './pages/adresses/page';
 
 const router = createBrowserRouter([
   {
@@ -44,6 +44,10 @@ const router = createBrowserRouter([
         path: "/taches/affectation",
         element: <OidcSecure><AffectationTachePage /></OidcSecure>
       },
+      {
+        path: "/adresses",
+        element: <OidcSecure><AdressesPage /></OidcSecure>
+      },
     ]
   },
 ]);
@@ -53,6 +57,7 @@ function App() {
   return (
     <div>
       <Helmet>
+        <title>Hoken</title>
       </Helmet>
       <OidcProvider configuration={configuration}>
         <RouterProvider router={router} />

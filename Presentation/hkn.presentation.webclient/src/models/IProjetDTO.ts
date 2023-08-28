@@ -6,5 +6,6 @@ export interface IProjetDTO
 {
 	id: string;
 	nom: string;
-	createdAt: Date;
+	creationDate: Date;
+	derniereModificationDate: Date;
 }

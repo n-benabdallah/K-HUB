@@ -52,7 +52,6 @@ export function useTachesDispatch() {
 }
 
 function tachesReducer(state: ITacheContext, action: TachesActions) {
-  console.log(state);
   switch (action.type) {
     case 'selected': {
       return {...state, selected: action.tache};
