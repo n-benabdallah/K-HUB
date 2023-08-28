@@ -58,6 +58,9 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Gouv", "Infrastructure\Hkn.Infrastructure.Gouv\Hkn.Infrastructure.Gouv.csproj", "{E0122593-69C3-4C42-9653-091E3B1058A7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{F041C66C-66E2-486A-8B38-DCF2EF30FCB3}"
+	ProjectSection(SolutionItems) = preProject
+		Documentation\_Documentation.md = Documentation\_Documentation.md
+	EndProjectSection
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.presentation.webclient", "Presentation\experimental\hkn.presentation.webclient\hkn.presentation.webclient.esproj", "{A87403EB-DE54-4F88-AA28-5600BE1426DD}"
 EndProject
