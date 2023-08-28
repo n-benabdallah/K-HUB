@@ -7,15 +7,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
 		docker-compose.Development.yaml = docker-compose.Development.yaml
-		Documentation.md = Documentation.md
 		README.md = README.md
 		realm-export.json = realm-export.json
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{2DFDED3C-69CF-4DFC-B429-A4C0B92A66FC}"
-	ProjectSection(SolutionItems) = preProject
-		Core\Core.md = Core\Core.md
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{5444FFE3-80C8-424B-8FED-9240ADA9F6C5}"
 EndProject
