@@ -7,7 +7,7 @@ export function getTacheTypeTextColor(tacheType: TacheType) {
     case TacheType.Impaye:
       return 'text-red-700';
     default:
-      throw new Error('Not supported');
+      throw new Error(`Not supported: ${tacheType}`);
   }
 }
 

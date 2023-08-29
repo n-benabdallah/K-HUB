@@ -66,7 +66,14 @@ function tachesReducer(state: ITacheContext, action: TachesActions) {
       return {...state, taches: [...state.taches, action.tache]};
     }
     case 'change_affectation': {
-      return {...state, changeAffectationQueue: [...state.changeAffectationQueue, { ...action.tache, affectationMembreId: action.userId }]};
+      let selected = undefined;
+      if (state.selected) {
+        selected = {...state.selected, affectationMembreId: action.userId }
+      }
+      return {...state, 
+        changeAffectationQueue: [...state.changeAffectationQueue, { ...action.tache, affectationMembreId: action.userId }],
+        selected: selected
+      };
     }
     case 'dequeue_change_affectation': {
       return {...state, changeAffectationQueue: [...state.changeAffectationQueue.filter(tache => tache.id !== action.tache.id)]};
