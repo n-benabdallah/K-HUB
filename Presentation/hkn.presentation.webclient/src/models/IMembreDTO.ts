@@ -3,6 +3,7 @@
 //     the code is regenerated.
 
 import { MembreRole } from './MembreRole';
+import { IUserDTO } from './IUserDTO';
 
 export interface IMembreDTO
 {
@@ -13,4 +14,5 @@ export interface IMembreDTO
 	derniereModificationDate: Date;
 	estSupprime: boolean;
 	suppressionDate: Date;
+	user: IUserDTO;
 }

@@ -12,6 +12,7 @@ public static class DependencyInjection
     {
         _ = services.AddScoped<ITachesService, TachesService>();
         _ = services.AddScoped<IProceduresService, ProceduresService>();
+        _ = services.AddScoped<IMembresService, MembresService>();
 
         return services;
     }

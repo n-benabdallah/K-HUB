@@ -7,7 +7,7 @@ import { getTacheTypeText, getTacheTypeTextColor } from "../../utils/tacheTypeUt
 import { useTachesDispatch } from "../../contexts/TachesContext";
 import TacheContextMenu from "./menus/TacheContextMenu";
 import React from "react";
-import { useUsers } from "../../contexts/UsersContext";
+import { useMembres } from "../../contexts/MembresTacheContext";
 
 interface IProps {
   tache: ITacheDTO;
@@ -17,7 +17,7 @@ interface IProps {
 }
 
 export default function TacheOverview(props: IProps) {
-  const users = useUsers();
+  const membres = useMembres();
   const dispatch = useTachesDispatch();
   
   const [event, setEvent] = React.useState<React.MouseEvent<HTMLDivElement, MouseEvent> | undefined>(undefined);
@@ -65,9 +65,9 @@ export default function TacheOverview(props: IProps) {
       onChange={(e) => dispatch({type: 'change_affectation', tache: props.tache, userId: e.target.value})} 
       className='border-0 text-sm'>
         <option value={undefined}>Non assigné</option>
-        {users.map(user => {
+        {membres.map(membre => {
           return (
-            <option key={user.id} value={user.id}>{`${user.prenom} ${user.nom}`}</option>
+            <option key={membre.id} value={membre.id}>{`${membre.user.prenom} ${membre.user.nom}`}</option>
           )
         })}
         {props.tache.titre}

@@ -20,8 +20,7 @@ export default function Page() {
 
   async function onSubmit(data: Inputs) {
     try {
-      await axios.post<ITacheDTO>(`${API_URL}/api/taches`, {
-        id: "hello",
+      await axios.post<ITacheDTO>(`${API_URL}/api/v1.0-dev/taches`, {
         relatedType: "projet",
         statut: TacheStatut.Publie,
         type: TacheType.AffaireNouvelle,

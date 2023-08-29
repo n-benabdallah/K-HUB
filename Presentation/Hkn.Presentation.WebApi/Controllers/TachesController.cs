@@ -132,4 +132,16 @@ public class TachesController : ControllerBase
 
         return Ok(_mapper.Map<TacheDTO>(tache));
     }
+
+    [HttpGet("membres")]
+    [Authorize(TacheEndpointPolicies.GetAll)]
+    [ProducesResponseType(typeof(List<MembreDTO>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetMembresAsync()
+    {
+        IEnumerable<Membre> membres = await _mediator.Send(new ListerMembresQuery());
+
+        return Ok(_mapper.Map<List<MembreDTO>>(membres));
+    }
 }

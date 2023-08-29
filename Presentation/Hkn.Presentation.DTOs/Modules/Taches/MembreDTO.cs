@@ -1,4 +1,6 @@
 ﻿using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Temporaries.Projets.Models;
+using Hkn.Presentation.DTOs.Temporaries.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,4 +24,6 @@ public class MembreDTO
     public bool EstSupprime { get; set; }
 
     public DateTimeOffset? SuppressionDate { get; set; }
+
+    public UserDTO? User { get; set; }
 }

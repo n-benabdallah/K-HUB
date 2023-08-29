@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain;
+using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Temporaries.Projets;
 using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
@@ -28,13 +30,54 @@ public class HokenDbContextSeed
                 }
             }
 
+            List<UserEntity> users = new List<UserEntity>();
             foreach (User user in GetInitialUsers())
             {
-                if (!await context.Users.AnyAsync(x => x.Email == user.Email))
+                var existingUser = await context.Users
+                    .Where(x => x.Email == user.Email)
+                    .SingleOrDefaultAsync();
+                if (existingUser is null)
                 {
-                    _ = await context.Users.AddAsync(mapper.Map<UserEntity>(user));
+                    var result = await context.Users
+                        .AddAsync(mapper.Map<UserEntity>(user));
                     _ = await context.SaveChangesAsync();
+                    users.Add(result.Entity);
                 }
+                else
+                {
+                    users.Add(existingUser);
+                }
+            }
+
+            foreach (Equipe equipe in GetInitialEquipes())
+            {
+                var exisitingEquipe = await context.Equipes
+                    .Include(x => x.Membres)
+                    .Where(x => x.Nom == equipe.Nom)
+                    .SingleOrDefaultAsync();
+
+                if (exisitingEquipe is null)
+                {
+                    var result = await context.Equipes.AddAsync(mapper.Map<EquipeEntity>(equipe));
+                    _ = await context.SaveChangesAsync();
+                    result.Entity.Membres = new List<MembreEntity>();
+                    exisitingEquipe = result.Entity;
+                }
+
+                List<MembreEntity> membres = new List<MembreEntity>();
+                foreach (UserEntity user in users)
+                {
+                    if (!exisitingEquipe.Membres!.Any(x => x.UserId == user.Id))
+                    {
+                        membres.Add(new MembreEntity
+                        {
+                            UserId = user.Id
+                        });
+                    }
+                }
+
+                exisitingEquipe.Membres = membres;
+                _ = await context.SaveChangesAsync();
             }
         }
         catch (Exception ex)
@@ -65,6 +108,17 @@ public class HokenDbContextSeed
                 Email = "r.sen@hoken.fr",
                 Prenom = "Rasit",
                 Nom = "Sen"
+            }
+        };
+    }
+
+    private IEnumerable<Equipe> GetInitialEquipes()
+    {
+        return new List<Equipe>
+        {
+            new Equipe
+            {
+                Nom = "Team Blue"
             }
         };
     }

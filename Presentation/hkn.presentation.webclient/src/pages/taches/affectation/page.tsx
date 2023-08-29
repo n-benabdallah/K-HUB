@@ -5,11 +5,14 @@ import TacheBoard from "../../../components/taches/kanban/TacheBoard";
 import TacheModal from "../../../components/taches/modals/TacheModal";
 import { TachesProvider } from "../../../contexts/TachesContext";
 import { UsersProvider } from "../../../contexts/UsersContext";
+import { MembresProvider } from "../../../contexts/MembresTacheContext";
 import React from "react";
 import TacheWrapper from "../../../components/taches/wrappers/TacheWrapper";
+import { IMembreDTO } from "../../../models/IMembreDTO";
 
 export default function Page() {
   const { data: dataUsers } = useSWR<IUserDTO[]>(`/users`);
+  const { data: dataMembres } = useSWR<IMembreDTO[]>(`/taches/membres`);
   const { data: dataTaches, error: errorTaches } = useSWR<ITacheDTO[]>(`/taches`);
 
   React.useEffect(() => {
@@ -27,12 +30,14 @@ export default function Page() {
   return (
     <>
       <UsersProvider users={dataUsers!}>
-        <TachesProvider taches={dataTaches!}>
-          <TacheWrapper>
-            <TacheBoard />
-            <TacheModal />
-          </TacheWrapper>
-        </TachesProvider>
+        <MembresProvider membres={dataMembres!}>
+          <TachesProvider taches={dataTaches!}>
+            <TacheWrapper>
+              <TacheBoard />
+              <TacheModal />
+            </TacheWrapper>
+          </TachesProvider>
+        </MembresProvider>
       </UsersProvider>
     </>
   )

@@ -28,6 +28,18 @@ public class UsersService : IUsersService
         return _mapper.Map<List<User>>(entities);
     }
 
+    public async Task<IEnumerable<User>> GetUsersAsync(
+        IEnumerable<Guid> ids,
+        CancellationToken cancellationToken = default)
+    {
+        List<UserEntity> entities = await _context.Users
+            .Where(x => ids.Contains(x.Id))
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return _mapper.Map<List<User>>(entities);
+    }
+
     public async Task<User> GetUserAsync(string email, CancellationToken cancellationToken = default)
     {
         UserEntity? entity = await _context.Users

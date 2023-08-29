@@ -73,8 +73,8 @@ public class TachesService : ITachesService
 
         List<TacheEntity> taches = await _context.Taches
             .Where(
-                x => x.CreationDate.Ticks > startDateTime.Ticks
-                    && x.CreationDate.Ticks < endDateTime.Ticks)
+                x => x.CreationDate > startDateTime
+                    && x.CreationDate < endDateTime)
             .Include(x => x.AffectationMembre)
                 .ThenInclude(y => y!.Equipe)
             .AsNoTracking()
