@@ -8,6 +8,7 @@ import Element from "../../kanban/Element"
 import TacheOverview from "../TacheOverview"
 import { useTaches, useTachesDispatch } from "../../../contexts/TachesContext"
 import { useMembres } from "../../../contexts/MembresTacheContext"
+import { TacheType } from "../../../models/TacheType"
 
 export default function TacheBoard() {
   const { taches } = useTaches();
@@ -24,9 +25,8 @@ export default function TacheBoard() {
         <Board title='Affectations'>
           <div className='flex flex-row gap-2'>
             <Column acceptTypes={[
-              AccessLevelEnum.Courtier.toLocaleString(),
-              AccessLevelEnum.Interne.toLocaleString(),
-              AccessLevelEnum.Manager.toLocaleString(),
+              TacheType.AffaireNouvelle.toLocaleString(),
+              TacheType.Impaye.toLocaleString(),
             ]}>
               {taches?.filter(x => x.affectationMembreId === null)?.map(tache => {
                 return (
@@ -42,9 +42,8 @@ export default function TacheBoard() {
               {membres?.map(membre => {
                 return (
                   <Column key={membre.id} id={membre.id} title={`${membre.user.prenom} ${membre.user.nom}`} acceptTypes={[
-                    AccessLevelEnum.Interne.toLocaleString(),
-                    AccessLevelEnum.Courtier.toLocaleString(),
-                    AccessLevelEnum.Client.toLocaleString(),
+                    TacheType.AffaireNouvelle.toLocaleString(),
+                    TacheType.Impaye.toLocaleString(),
                   ]}>
                     {taches?.filter(x => x.affectationMembreId === membre.id)?.map(tache => {
                       tache.affectationMembre.user = membre.user
