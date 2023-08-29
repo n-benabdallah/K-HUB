@@ -7,12 +7,12 @@ import { ITacheDTO } from "../../../models/ITacheDTO"
 import Element from "../../kanban/Element"
 import TacheOverview from "../TacheOverview"
 import { useTaches, useTachesDispatch } from "../../../contexts/TachesContext"
-import { useUsers } from "../../../contexts/UsersContext"
+import { useMembres } from "../../../contexts/MembresTacheContext"
 
 export default function TacheBoard() {
   const { taches } = useTaches();
   const dispatch = useTachesDispatch();
-  const users = useUsers();
+  const membres = useMembres();
 
   function onDropped(id: string | undefined, item: unknown) {
     dispatch({type: 'change_affectation', tache: item as ITacheDTO, userId: id});
@@ -39,14 +39,15 @@ export default function TacheBoard() {
               })}
             </Column>
             <div className='flex-1 grid grid-cols-3 gap-2'>
-              {users?.map(user => {
+              {membres?.map(membre => {
                 return (
-                  <Column key={user.id} id={user.id} title={`${user.prenom} ${user.nom}`} acceptTypes={[
+                  <Column key={membre.id} id={membre.id} title={`${membre.user.prenom} ${membre.user.nom}`} acceptTypes={[
                     AccessLevelEnum.Interne.toLocaleString(),
                     AccessLevelEnum.Courtier.toLocaleString(),
                     AccessLevelEnum.Client.toLocaleString(),
                   ]}>
-                    {taches?.filter(x => x.affectationMembreId === user.id)?.map(tache => {
+                    {taches?.filter(x => x.affectationMembreId === membre.id)?.map(tache => {
+                      tache.affectationMembre.user = membre.user
                       return (
                         <Element element={tache} key={tache.id} type={tache.type.toLocaleString()} onDropped={onDropped}>
                           <div className='rounded-md border border-gray-400'>
