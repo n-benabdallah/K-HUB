@@ -18,7 +18,7 @@ public static class IServiceCollectionMappingExtensions
         typeof(ModelNotesProfile).Assembly,
         typeof(ModelTachesProfile).Assembly,
         typeof(ProjetProfile).Assembly,
-        typeof(Infrastructure.Gouv.AddressProfile).Assembly);
+        typeof(AdresseProfile).Assembly);
 
         return services;
     }
