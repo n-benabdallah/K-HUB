@@ -1,10 +1,22 @@
 # Conventions de codage
 
-## Soft delete
-L'application utilise le soft delete sur la plupart de ces entiti"s
-à travers l'interface `ISoftDeletableEntity`.
-Par la suite, des filtres sont implémenter aux niveau du `modelBuilder` de EF Core
-pour retirer tous les éléments supprimer des requêtes.
+## Nommage d'objets
+Les objets doivent être nommés en français.
 
-Pour les ignorer lors d'une requête spécifique, simplement utiliser la
-m�thode `.IgnoreQueryFilters()`.
+Le pluriel sera utilisé en cas de liste d'objets.
+Dans le cas de noms composés, le pluriel devra être mis sur chacun des nom.
+
+
+_Exemple :_
+
+`public class SignatureElectronique`
+
+`public class ListeSignaturesElectroniques`
+
+## Suppression logique
+L'application utilise la suppression logique pour la totalité des entités supprimables à travers l'interface `ISupprimableEntity`.
+
+
+Un intercepteur est utilisé pour surcharger la méthode `remove`, au niveau du `modelBuilder` de EF Core, pour remplacer l'état de l'entité par `modified` et y renseigner la date de suppression.
+
+Pour inclure les éléments supprimés dans une requête, il suffit d'utiliser la méthode `IgnoreQueryFilters()`.
