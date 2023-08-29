@@ -15,6 +15,8 @@ public class NoteEntity : IAuditableEntity, ISupprimableEntity
 
     public required NoteVisibiliteEnum Visibilite { get; set; }
 
+    public required string RelatedType { get; set; }
+
     public required string Commentaire { get; set; }
 
     /**

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
-namespace Hkn.Module.Notes.Services;
+namespace Hkn.Application.Temporaries.Projets.Services;
 
 public class ProjetsService : IProjetsService
 {
@@ -74,6 +74,18 @@ public class ProjetsService : IProjetsService
     public async Task<IEnumerable<Projet>> GetProjetsAsync(CancellationToken cancellationToken = default)
     {
         IEnumerable<ProjetEntity> entities = await _context.Projets
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return _mapper.Map<List<Projet>>(entities);
+    }
+
+    public async Task<IEnumerable<Projet>> GetProjetsAsync(
+        IEnumerable<Guid> projetIds, 
+        CancellationToken cancellationToken = default)
+    {
+        IEnumerable<ProjetEntity> entities = await _context.Projets
+            .Where(x => projetIds.Contains(x.Id))
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 

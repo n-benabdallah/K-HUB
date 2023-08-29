@@ -10,6 +10,7 @@ public interface INotesService
 
     Task<IEnumerable<Note>> GetNotesByRelatedAsync(
         Guid projetId,
+        string? relatedTypes = null,
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default);
 

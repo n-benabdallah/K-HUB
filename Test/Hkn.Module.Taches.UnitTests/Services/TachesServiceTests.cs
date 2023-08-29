@@ -113,6 +113,7 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
             Related = Guid.NewGuid(),
             Description = new Faker().Lorem.Paragraphs(),
             Type = TacheType.AffaireNouvelle,
+            RelatedType = "Projet"
         };
 
         // Act
@@ -124,6 +125,8 @@ public class TachesServiceTests : IClassFixture<LoggerFixture<TachesService>>, I
 
         Tache queriedTache = await _tachesService.GetTacheAsync(createdTache.Id);
         _ = createdTache.Should().BeEquivalentTo(queriedTache);
+
+        _ = createdTache.RelatedType.Should().Be(initialTache.RelatedType);
     }
 
     [Fact(DisplayName = "Appelle UpdateTacheAsync avec Tache, retourne la Tache mise à jour")]

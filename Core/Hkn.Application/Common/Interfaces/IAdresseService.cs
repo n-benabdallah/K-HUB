@@ -1,10 +1,5 @@
 ﻿using Hkn.Application.Common.Models.Adresses;
 using Hkn.Application.Infrastructures.Gouv.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Application.Common.Interfaces
 {

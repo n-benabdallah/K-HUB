@@ -10,4 +10,8 @@ public partial class HokenDbContext
     public DbSet<TacheEntity> Taches => Set<TacheEntity>();
 
     public DbSet<ProcedureEntity> Procedures => Set<ProcedureEntity>();
+
+    public DbSet<MembreEntity> Membres => Set<MembreEntity>();
+
+    public DbSet<EquipeEntity> Equipes => Set<EquipeEntity>();
 }

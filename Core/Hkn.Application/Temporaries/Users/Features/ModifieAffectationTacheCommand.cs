@@ -1,16 +1,7 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Application.Temporaries.Projets.Models;
-using Hkn.Application.Temporaries.Users.Interfaces;
 using MediatR;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Application.Temporaries.Users.Features;
 
@@ -38,9 +29,9 @@ public class ModifieAffectationTacheCommand : IRequest<Tache>
             Tache tache = await _tachesService.GetTacheAsync(request.TacheId, cancellationToken);
 
             if (request.UserId.Equals(Guid.Empty))
-                tache.AffectationUtilisateurId = null;
+                tache.AffectationMembreId = null;
             else
-                tache.AffectationUtilisateurId = request.UserId;
+                tache.AffectationMembreId = request.UserId;
 
             tache = await _tachesService.UpdateTacheAsync(tache, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);

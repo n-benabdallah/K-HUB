@@ -6,7 +6,7 @@ using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
-namespace Hkn.Module.Notes.Services;
+namespace Hkn.Application.Temporaries.Users.Services;
 
 public class UsersService : IUsersService
 {

@@ -1,8 +1,6 @@
 ﻿using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;
 using MediatR;
-using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Users.Features;
 

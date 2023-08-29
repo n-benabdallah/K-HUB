@@ -123,6 +123,7 @@ public class NotesServiceTests : IClassFixture<LoggerFixture<NotesService>>, ICl
             Visibilite = NoteVisibilite.Courtier,
             Related = Guid.NewGuid(),
             Commentaire = new Faker().Lorem.Paragraphs(),
+            RelatedType = "Projet"
         };
 
         // Act

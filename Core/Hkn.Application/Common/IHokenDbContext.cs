@@ -13,16 +13,19 @@ public interface IHokenDbContext
     DbSet<NoteEntity> Notes { get; }
     #endregion
 
-    #region Module.Procedures
-    DbSet<ProcedureEntity> Procedures { get; }
-    #endregion
-
     #region Module.Projets
     DbSet<ProjetEntity> Projets { get; }
+
+    DbSet<ProjetNoteEntity> ProjetNotes { get; }
+
+    DbSet<ProjetTacheEntity> ProjetTaches { get; }
     #endregion
 
     #region Module.Taches
     DbSet<TacheEntity> Taches { get; }
+    DbSet<ProcedureEntity> Procedures { get; }
+    DbSet<EquipeEntity> Equipes { get; }
+    DbSet<MembreEntity> Membres { get; }
     #endregion
 
     #region Module.Users

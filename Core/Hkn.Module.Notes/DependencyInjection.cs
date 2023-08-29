@@ -1,6 +1,8 @@
 ﻿using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Temporaries.Projets.Interfaces;
+using Hkn.Application.Temporaries.Projets.Services;
 using Hkn.Application.Temporaries.Users.Interfaces;
+using Hkn.Application.Temporaries.Users.Services;
 using Hkn.Module.Notes.Services;
 using Microsoft.Extensions.DependencyInjection;
 

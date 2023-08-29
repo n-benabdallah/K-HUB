@@ -1,56 +1,57 @@
 import { AccessLevelEnum } from "../models/AccessLevelEnum";
+import { NoteVisibilite } from "../models/NoteVisibilite";
 
-export function getAccessLevelBackgroundColor(accessLevel: AccessLevelEnum) {
+export function getAccessLevelBackgroundColor(accessLevel: NoteVisibilite) {
   switch (accessLevel){
-    case AccessLevelEnum.Manager:
+    case NoteVisibilite.Manager:
       return 'bg-red-100';
-    case AccessLevelEnum.Interne:
+    case NoteVisibilite.Interne:
       return 'bg-blue-100';
-    case AccessLevelEnum.Courtier:
+    case NoteVisibilite.Courtier:
       return 'bg-teal-100';
-    case AccessLevelEnum.Client:
+    case NoteVisibilite.Client:
       return 'bg-orange-100';
-    case AccessLevelEnum.General:
+    case NoteVisibilite.General:
       return 'bg-grey-100';
-    case AccessLevelEnum.Assureur:
+    case NoteVisibilite.Assureur:
       return 'bg-purple-100';
     default:
       throw new Error('Not supported');
   }
 }
 
-export function getAccessLevelTextColor(accessLevel: AccessLevelEnum) {
+export function getAccessLevelTextColor(accessLevel: NoteVisibilite) {
   switch (accessLevel){
-    case AccessLevelEnum.Manager:
+    case NoteVisibilite.Manager:
       return 'text-red-800';
-    case AccessLevelEnum.Interne:
+    case NoteVisibilite.Interne:
       return 'text-blue-800';
-    case AccessLevelEnum.Courtier:
+    case NoteVisibilite.Courtier:
       return 'text-teal-800';
-    case AccessLevelEnum.Client:
+    case NoteVisibilite.Client:
       return 'text-orange-800';
-    case AccessLevelEnum.General:
+    case NoteVisibilite.General:
       return 'bg-grey-800';
-    case AccessLevelEnum.Assureur:
+    case NoteVisibilite.Assureur:
       return 'bg-purple-800';
     default:
       throw new Error('Not supported');
   }
 }
 
-export function getAccessLevelText(accessLevel: AccessLevelEnum) {
+export function getAccessLevelText(accessLevel: NoteVisibilite) {
   switch (accessLevel){
-    case AccessLevelEnum.Manager:
+    case NoteVisibilite.Manager:
       return 'Manager';
-    case AccessLevelEnum.Interne:
+    case NoteVisibilite.Interne:
       return 'Interne';
-    case AccessLevelEnum.Courtier:
+    case NoteVisibilite.Courtier:
       return 'Courtier';
-    case AccessLevelEnum.Client:
+    case NoteVisibilite.Client:
       return 'Client';
-    case AccessLevelEnum.General:
+    case NoteVisibilite.General:
       return 'Général';
-    case AccessLevelEnum.Assureur:
+    case NoteVisibilite.Assureur:
       return 'Assureur';
     default:
       throw new Error('Not supported');

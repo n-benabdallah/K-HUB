@@ -51,6 +51,11 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.Property<Guid>("Related")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("RelatedType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<string>("Statut")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -67,6 +72,72 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Notes", "Notes");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.EquipeEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("DerniereModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Equipes", "Taches");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.MembreEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("DerniereModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("EquipeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EquipeId");
+
+                    b.ToTable("Membres", "Taches");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.ProcedureEntity", b =>
@@ -125,7 +196,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AffectationUtilisateurId")
+                    b.Property<Guid?>("AffectationMembreId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("CreationDate")
@@ -146,6 +217,11 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.Property<Guid>("Related")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("RelatedType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<string>("Statut")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -165,6 +241,8 @@ namespace Hkn.Persistence.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AffectationMembreId");
 
                     b.ToTable("Taches", "Taches");
                 });
@@ -199,6 +277,58 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.ToTable("Projets", "Application");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Temporaries.Projets.ProjetNoteEntity", b =>
+                {
+                    b.Property<Guid>("ParentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RelationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AuteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("ParentId", "RelationId");
+
+                    b.HasIndex("AuteurId");
+
+                    b.ToTable("ProjetNotes");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Temporaries.Projets.ProjetTacheEntity", b =>
+                {
+                    b.Property<Guid>("ParentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RelationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AuteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("ParentId", "RelationId");
+
+                    b.HasIndex("AuteurId");
+
+                    b.ToTable("ProjetTaches");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Temporaries.Users.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -223,6 +353,67 @@ namespace Hkn.Persistence.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users", "Application");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.MembreEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Taches.Entities.EquipeEntity", "Equipe")
+                        .WithMany("Membres")
+                        .HasForeignKey("EquipeId");
+
+                    b.Navigation("Equipe");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.TacheEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Taches.Entities.MembreEntity", "AffectationMembre")
+                        .WithMany()
+                        .HasForeignKey("AffectationMembreId");
+
+                    b.Navigation("AffectationMembre");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Temporaries.Projets.ProjetNoteEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Temporaries.Users.UserEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Hkn.Domain.Temporaries.Projets.ProjetEntity", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Temporaries.Projets.ProjetTacheEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Temporaries.Users.UserEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Hkn.Domain.Temporaries.Projets.ProjetEntity", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.EquipeEntity", b =>
+                {
+                    b.Navigation("Membres");
                 });
 #pragma warning restore 612, 618
         }

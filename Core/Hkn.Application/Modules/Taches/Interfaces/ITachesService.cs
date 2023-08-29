@@ -28,10 +28,10 @@ public interface ITachesService
         CancellationToken cancellationToken = default);
 
     Task<Tache> UpdateTacheAsync(
-        Tache tache, 
+        Tache tache,
         CancellationToken cancellationToken = default);
 
     Task<Tache> DeleteTacheAsync(
-        Guid id, 
+        Guid id,
         CancellationToken cancellationToken = default);
 }

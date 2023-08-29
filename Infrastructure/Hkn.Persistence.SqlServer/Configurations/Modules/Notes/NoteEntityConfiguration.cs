@@ -19,6 +19,9 @@ public class NoteEntityConfiguration : IEntityTypeConfiguration<NoteEntity>
             // Vérifier si il a pas la valeur par défault d'un GUID (empty)
             .IsRequired();
 
+        _ = builder.Property(x => x.RelatedType)
+            .HasMaxLength(64);
+
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
             .IsRequired()

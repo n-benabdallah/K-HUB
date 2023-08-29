@@ -57,7 +57,7 @@ public class TachesService : ITachesService
         CancellationToken cancellationToken = default)
     {
         List<TacheEntity> taches = await _context.Taches
-            .Where(x => x.AffectationUtilisateurId == userId)
+            .Where(x => x.AffectationMembre!.UserId == userId)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
@@ -75,6 +75,8 @@ public class TachesService : ITachesService
             .Where(
                 x => x.CreationDate.Ticks > startDateTime.Ticks
                     && x.CreationDate.Ticks < endDateTime.Ticks)
+            .Include(x => x.AffectationMembre)
+                .ThenInclude(y => y!.Equipe)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 

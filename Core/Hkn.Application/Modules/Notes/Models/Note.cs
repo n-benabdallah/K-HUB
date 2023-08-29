@@ -15,6 +15,8 @@ public class Note : IAuditable, ISupprimable
 
     public required NoteVisibilite Visibilite { get; set; }
 
+    public required string RelatedType { get; set; }
+
     public required string Commentaire { get; set; }
 
     /**

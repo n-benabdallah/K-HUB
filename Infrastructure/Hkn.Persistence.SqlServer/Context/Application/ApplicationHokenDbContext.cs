@@ -11,4 +11,8 @@ public partial class HokenDbContext
     public DbSet<UserEntity> Users => Set<UserEntity>();
 
     public DbSet<ProjetEntity> Projets => Set<ProjetEntity>();
+
+    public DbSet<ProjetNoteEntity> ProjetNotes => Set<ProjetNoteEntity>();
+
+    public DbSet<ProjetTacheEntity> ProjetTaches => Set<ProjetTacheEntity>();
 }

@@ -1,8 +1,6 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Procedures.Interfaces;
-using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Application.Temporaries.Users.Interfaces;
 using MediatR;
 
 namespace Hkn.Application.Modules.Taches.Features;
@@ -30,7 +28,7 @@ public class SupprimerProcedureCommand : IRequest<Procedure>
             CancellationToken cancellationToken)
         {
             Procedure procedure = await _proceduresService.DeleteProcedureAsync(
-                request.ProcedureId, 
+                request.ProcedureId,
                 cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

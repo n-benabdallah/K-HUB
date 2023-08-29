@@ -1,8 +1,6 @@
 ﻿using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
-using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Features;
 
@@ -24,6 +22,7 @@ public class ListerProjetNotesQuery : IRequest<IEnumerable<Note>>
             IEnumerable<Note> notes = await _notesServices
                 .GetNotesByRelatedAsync(
                     request.ProjetId,
+                    null,
                     true,
                     cancellationToken);
 

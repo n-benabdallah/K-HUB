@@ -2,7 +2,6 @@
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-using System.Security.Claims;
 
 namespace Hkn.Application.Modules.Notes.Features;
 

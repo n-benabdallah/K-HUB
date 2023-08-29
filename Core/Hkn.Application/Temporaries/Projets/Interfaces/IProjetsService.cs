@@ -7,6 +7,10 @@ public interface IProjetsService
     Task<IEnumerable<Projet>> GetProjetsAsync(
         CancellationToken cancellationToken = default);
 
+    Task<IEnumerable<Projet>> GetProjetsAsync(
+        IEnumerable<Guid> projetIds,
+        CancellationToken cancellationToken = default);
+
     Task<Projet> GetProjetAsync(
         Guid id,
         CancellationToken cancellationToken = default);

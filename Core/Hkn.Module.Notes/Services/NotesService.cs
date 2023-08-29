@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Ardalis.GuardClauses;
+using AutoMapper;
 using FluentValidation;
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Interfaces;
@@ -88,19 +89,22 @@ public class NotesService : INotesService
 
     public async Task<IEnumerable<Note>> GetNotesByRelatedAsync(
         Guid id,
+        string? relatedTypes = null,
         bool includeCreatedBy = false,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<NoteEntity> query = _context.Notes
-            .Where(x => x.Related == id)
-            .OrderByDescending(x => x.CreationDate);
+        Guard.Against.Default(id);
 
-        if (includeCreatedBy)
+        IQueryable<NoteEntity> query = _context.Notes
+            .Where(x => x.Related == id);
+
+        if (relatedTypes is not null)
         {
-            //query = query.Include(x => x.CreatedBy);
+            query = query.Where(x =>  relatedTypes.Equals(x.RelatedType));
         }
 
         IEnumerable<NoteEntity> entities = await query
+            .OrderByDescending(x => x.CreationDate)
             .AsNoTracking()
             .ToListAsync();
 

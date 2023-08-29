@@ -19,6 +19,9 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
             .IsRequired();
         // Vérifier qu'il n'est pas sa valeur par défaut aussi (empty).
 
+        _ = builder.Property(x => x.RelatedType)
+            .HasMaxLength(64);
+
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
             .IsRequired()

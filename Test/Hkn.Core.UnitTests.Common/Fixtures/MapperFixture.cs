@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Hkn.Application.Temporaries.Projets.Profiles;
+using Hkn.Application.Temporaries.Users.Profiles;
 using Hkn.Module.Notes.Profiles;
 using Hkn.Module.Taches.Profiles;
 

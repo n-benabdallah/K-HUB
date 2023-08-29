@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Procedures.Interfaces;
-using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;

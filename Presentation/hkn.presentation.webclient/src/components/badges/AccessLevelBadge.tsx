@@ -1,4 +1,3 @@
-import { AccessLevelEnum } from "../../models/AccessLevelEnum";
 import { 
   getAccessLevelBackgroundColor, 
   getAccessLevelTextColor, 
@@ -6,9 +5,10 @@ import {
 } from "../../utils/accessLevelUtils";
 import Badge from "../../controls/badges/Badge";
 import VisibilityIcon from "../../icons/VisibilityIcon";
+import { NoteVisibilite } from "../../models/NoteVisibilite";
 
 interface IProps {
-  accessLevel: AccessLevelEnum;
+  accessLevel: NoteVisibilite;
 }
 
 export default function AccessLevelBadge(props: IProps) {

@@ -14,13 +14,15 @@ public class Tache : IAuditable, ISupprimable
 
     public required TacheType Type { get; set; }
 
+    public required string RelatedType { get; set; }
+
     public required string Titre { get; set; }
 
     public required string Description { get; set; }
 
-    public Guid? AffectationUtilisateurId { get; set; }
+    public Guid? AffectationMembreId { get; set; }
 
-    public User? AffectationUtilisateur { get; set; }
+    public Membre? AffectationMembre { get; set; }
 
     /**
      * IAuditable

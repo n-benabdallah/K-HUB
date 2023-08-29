@@ -2,7 +2,7 @@
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Domain.Temporaries.Users;
 
-namespace Hkn.Module.Notes.Profiles;
+namespace Hkn.Application.Temporaries.Users.Profiles;
 
 public class UserProfile : Profile
 {

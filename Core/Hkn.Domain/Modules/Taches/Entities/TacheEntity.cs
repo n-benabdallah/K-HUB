@@ -1,6 +1,5 @@
 ﻿using Hkn.Domain.Common;
 using Hkn.Domain.Modules.Taches.Enums;
-using Hkn.Domain.Temporaries.Users;
 
 namespace Hkn.Domain.Modules.Taches.Entities;
 
@@ -14,11 +13,15 @@ public class TacheEntity : IAuditableEntity, ISupprimableEntity
 
     public required TacheTypeEnum Type { get; set; }
 
+    public required string RelatedType { get; set; }
+
     public required string Titre { get; set; }
 
     public required string Description { get; set; }
 
-    public Guid? AffectationUtilisateurId { get; set; }
+    public Guid? AffectationMembreId { get; set; }
+
+    public MembreEntity? AffectationMembre { get; set; }
 
     /**
      * IAuditableEntity

@@ -5,6 +5,7 @@ import { INoteDTO } from "../../../models/INoteDTO";
 import { API_URL } from "../../../environment";
 import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import { useOidcAccessToken } from "@axa-fr/react-oidc";
+import { NoteVisibilite } from "../../../models/NoteVisibilite";
 
 interface IProps {
   projetId: string;
@@ -27,11 +28,9 @@ export default function AddNoteToProjetForm(props: IProps) {
   async function onSubmit(data: Inputs) {
     try {
       await axios.post<INoteDTO>(`${API_URL}/api/notes`, {
-        text: data.text,
-        category: 'Person',
-        accessLevel: AccessLevelEnum.Courtier,
+        commentaire: data.text,
+        visibilite: NoteVisibilite.Courtier,
         related: props.projetId,
-        createdById:"00000000-0000-0000-0000-000000000000"
       } as INoteDTO, { headers: { Authorization: accessToken }});
       mutate(`/projets/${props.projetId}/notes`)
     } catch (err) {
