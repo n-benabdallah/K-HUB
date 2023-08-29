@@ -42,6 +42,11 @@ public static class TacheExtensions
             options.RequireAuthenticatedUser();
         });
 
+        options.AddPolicy(nameof(ListerMembresQuery), options =>
+        {
+            options.RequireAuthenticatedUser();
+        });
+
         return options;
     }
 }

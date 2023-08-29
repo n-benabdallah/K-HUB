@@ -60,14 +60,13 @@ public class HokenDbContextSeed
                 {
                     var result = await context.Equipes.AddAsync(mapper.Map<EquipeEntity>(equipe));
                     _ = await context.SaveChangesAsync();
-                    result.Entity.Membres = new List<MembreEntity>();
                     exisitingEquipe = result.Entity;
                 }
 
                 List<MembreEntity> membres = new List<MembreEntity>();
                 foreach (UserEntity user in users)
                 {
-                    if (!exisitingEquipe.Membres!.Any(x => x.UserId == user.Id))
+                    if (exisitingEquipe.Membres?.Any(x => x.UserId == user.Id) == false)
                     {
                         membres.Add(new MembreEntity
                         {
@@ -76,7 +75,16 @@ public class HokenDbContextSeed
                     }
                 }
 
-                exisitingEquipe.Membres = membres;
+                if (exisitingEquipe.Membres is null)
+                {
+                    exisitingEquipe.Membres = new List<MembreEntity>(membres);
+                }
+                else
+                {
+                    var membres_temp = new List<MembreEntity>(exisitingEquipe.Membres);
+                    membres_temp.AddRange(membres);
+                    exisitingEquipe.Membres = membres_temp;
+                }
                 _ = await context.SaveChangesAsync();
             }
         }

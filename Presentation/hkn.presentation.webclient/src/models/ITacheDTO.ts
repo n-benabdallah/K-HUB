@@ -4,6 +4,7 @@
 
 import { TacheStatut } from './TacheStatut';
 import { TacheType } from './TacheType';
+import { IMembreDTO } from './IMembreDTO';
 
 export interface ITacheDTO
 {
@@ -14,8 +15,8 @@ export interface ITacheDTO
 	relatedType: string;
 	titre: string;
 	description: string;
-	affectationMembreId: string;
-	affectationMembre: any;
+	affectationMembreId?: string;
+	affectationMembre: IMembreDTO;
 	creationDate: Date;
 	derniereModificationDate: Date;
 	estSupprime: boolean;

@@ -21,7 +21,7 @@ export default function TacheWrapper(props: IProps) {
 
   async function changeAffectation(tache: ITacheDTO) {
     const userId = tache.affectationMembreId || null;
-    await axios.put(`${API_URL}/api/taches/${tache.id}/affectee/${userId}`);
+    await axios.put(`${API_URL}/api/v1.0-dev/taches/${tache.id}/affectee/${userId}`);
     handleAfterChange(tache);
   }
 

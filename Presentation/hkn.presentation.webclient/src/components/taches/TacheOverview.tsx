@@ -53,7 +53,7 @@ export default function TacheOverview(props: IProps) {
       return (
         <>
         {props.tache.affectationMembreId ?
-          `${props.tache.affectationMembre.prenom} ${props.tache.affectationMembre.nom}`
+          `${props.tache.affectationMembre.user.prenom} ${props.tache.affectationMembre.user.nom}`
           :
           'Non affecté'}
         </>
@@ -62,8 +62,8 @@ export default function TacheOverview(props: IProps) {
 
     return (
       <select value={props.tache.affectationMembreId ?? undefined} 
-      onChange={(e) => dispatch({type: 'change_affectation', tache: props.tache, userId: e.target.value})} 
-      className='border-0 text-sm'>
+              onChange={(e) => dispatch({type: 'change_affectation', tache: props.tache, userId: e.target.value})} 
+              className='border-0 text-sm'>
         <option value={undefined}>Non assigné</option>
         {membres.map(membre => {
           return (

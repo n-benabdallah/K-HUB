@@ -21,7 +21,7 @@ public class TacheDTO
 
     public Guid? AffectationMembreId { get; set; }
 
-    public Membre? AffectationMembre { get; set; }
+    public MembreDTO? AffectationMembre { get; set; }
 
     /**
      * IAuditable
