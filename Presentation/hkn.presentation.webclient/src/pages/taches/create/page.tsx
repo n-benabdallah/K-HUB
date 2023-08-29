@@ -3,10 +3,8 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { ITacheDTO } from "../../../models/ITacheDTO";
 import { API_URL } from "../../../environment";
-import { StatusEnum } from "../../../models/StatusEnum";
-import { SeverityEnum } from "../../../models/SeverityEnum";
-import { TacheTypeEnum } from "../../../models/TacheTypeEnum";
-import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
+import { TacheStatut } from "../../../models/TacheStatut";
+import { TacheType } from "../../../models/TacheType";
 
 interface Inputs {
   titre: string;
@@ -23,14 +21,13 @@ export default function Page() {
   async function onSubmit(data: Inputs) {
     try {
       await axios.post<ITacheDTO>(`${API_URL}/api/taches`, {
-        statut: StatusEnum.Published,
-        severity: SeverityEnum.Important,
-        type: TacheTypeEnum.AffaireNouvelle,
-        accessLevel: AccessLevelEnum.Courtier,
+        id: "hello",
+        relatedType: "projet",
+        statut: TacheStatut.Publie,
+        type: TacheType.AffaireNouvelle,
         titre: data.titre,
         description: data.text,
         related: "00000000-0000-0000-0000-000000000000",
-        createdById: "00000000-0000-0000-0000-000000000000"
       } as ITacheDTO, { headers: { Authorization: accessToken }});
     } catch (err) {
 

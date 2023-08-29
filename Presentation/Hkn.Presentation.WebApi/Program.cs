@@ -51,6 +51,9 @@ builder.Services
     .AddModuleNotes()
     .AddModuleTaches();
 
+builder.Services.AddGouvAddressClient();
+builder.Services.AddGouvSirenClient();
+builder.Services.AddGouvGeoRisquesClient();
 
 //builder.Services.AddModuleNotes();
 builder.Services.AddMediatR(cfg => {

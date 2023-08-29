@@ -20,6 +20,7 @@ export default function AutoComplete(props: IProps) {
   const [searchResults, setSearchResults] = useState<IAdresseDTO[]>([]);
 
   const [debouncedText] = useDebounce(search, 1000, { maxWait: 2000 });
+  console.log(error);
 
   const ref = useClickAway<HTMLDivElement>(() => {
     setAreSearchResultsDisplayed(false);

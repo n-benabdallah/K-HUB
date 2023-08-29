@@ -3,9 +3,10 @@ import { useSWRConfig } from "swr";
 import axios from 'axios';
 import { INoteDTO } from "../../../models/INoteDTO";
 import { API_URL } from "../../../environment";
-import { AccessLevelEnum } from "../../../models/AccessLevelEnum";
 import { useOidcAccessToken } from "@axa-fr/react-oidc";
 import { NoteVisibilite } from "../../../models/NoteVisibilite";
+import { NoteStatut } from "../../../models/NoteStatut";
+import { NoteCriticite } from "../../../models/NoteCriticite";
 
 interface IProps {
   projetId: string;
@@ -27,10 +28,13 @@ export default function AddNoteToProjetForm(props: IProps) {
 
   async function onSubmit(data: Inputs) {
     try {
-      await axios.post<INoteDTO>(`${API_URL}/api/notes`, {
+      await axios.post<INoteDTO>(`${API_URL}/api/v1.0-dev/notes`, {
         commentaire: data.text,
         visibilite: NoteVisibilite.Courtier,
+        statut: NoteStatut.Publie,
+        criticite: NoteCriticite.Information,
         related: props.projetId,
+        relatedType: 'projet',
       } as INoteDTO, { headers: { Authorization: accessToken }});
       mutate(`/projets/${props.projetId}/notes`)
     } catch (err) {

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Presentation.DTOs.Modules.Taches;
 
@@ -6,21 +7,31 @@ public class TacheDTO
 {
     public Guid Id { get; set; }
 
-    public required TacheType RelatedTacheType { get; set; }
+    public required Guid Related { get; set; }
 
-    public TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
+    public required TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
 
-    public string? PointClefs { get; set; }
+    public required TacheType Type { get; set; }
+
+    public required string RelatedType { get; set; }
 
     public required string Titre { get; set; }
 
-    public required string Synopsis { get; set; }
+    public required string Description { get; set; }
 
-    public required string Corpus { get; set; }
+    public Guid? AffectationMembreId { get; set; }
+
+    public Membre? AffectationMembre { get; set; }
 
     /**
      * IAuditable
      */
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset? DerniereModificationDate { get; set; }
+
+    /**
+     * ISupprimable
+     */
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
 }

@@ -70,7 +70,7 @@ export default function ProjetPage() {
     <>
       <div className='flex flex-col gap-4 items-center'>
         <h1 className='text-3xl uppercase font-bold text-center'>{dataProjet!.nom}</h1>
-        <caption>{new Date(dataProjet!.createdAt).toLocaleDateString('fr')}</caption>
+        <caption>{new Date(dataProjet!.creationDate).toLocaleDateString('fr')}</caption>
         <div className="flex mb-5 -space-x-4">
           {users.map(user => {
             return (

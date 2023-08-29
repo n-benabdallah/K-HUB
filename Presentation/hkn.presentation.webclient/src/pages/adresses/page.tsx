@@ -2,7 +2,7 @@ import { useState } from "react";
 import AutoComplete from "../../controls/inputs/AutoComplete";
 
 export default function Page() {
-  const [error, setError] = useState<string | undefined>(undefined);
+  const [error] = useState<string | undefined>(undefined);
 
   return (
     <>

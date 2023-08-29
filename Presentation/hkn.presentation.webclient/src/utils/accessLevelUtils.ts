@@ -1,4 +1,3 @@
-import { AccessLevelEnum } from "../models/AccessLevelEnum";
 import { NoteVisibilite } from "../models/NoteVisibilite";
 
 export function getAccessLevelBackgroundColor(accessLevel: NoteVisibilite) {

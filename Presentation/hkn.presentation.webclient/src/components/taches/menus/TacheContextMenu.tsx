@@ -92,14 +92,14 @@ export default function TacheContextMenu(props: IProps) {
               <hr className="w-full h-px my-3 bg-gray-900 border-0" />
               <span className="absolute px-3 font-medium text-gray-900 -translate-x-1/2 bg-gray-200 left-1/2 text-sm">Affecté à</span>
           </div>
-          {users.filter(x => x.id !== props.tache.affectationUtilisateurId).map(user => {
+          {users.filter(x => x.id !== props.tache.affectationMembreId).map(user => {
             return <button key={user.id} 
                             className={buttonStyle}
                             onClick={() => onAffectation(user.id)}>
                       {`${user.prenom} ${user.nom}`}
                     </button>
           })}
-          {props.tache.affectationUtilisateurId && 
+          {props.tache.affectationMembreId && 
           <button 
             className={buttonStyle}
             onClick={() => onAffectation(undefined)}>

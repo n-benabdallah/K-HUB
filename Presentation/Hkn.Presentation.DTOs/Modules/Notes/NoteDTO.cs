@@ -14,6 +14,8 @@ public class NoteDTO
 
     public required NoteVisibilite Visibilite { get; set; }
 
+    public required string RelatedType { get; set; }
+
     public required string Commentaire { get; set; }
 
     /**

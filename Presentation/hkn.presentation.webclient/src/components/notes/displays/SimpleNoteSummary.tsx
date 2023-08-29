@@ -3,7 +3,6 @@ import TextIcon from "../../../icons/TextIcon";
 import { INoteDTO } from "../../../models/INoteDTO"
 import { getAccessLevelBackgroundColor, getAccessLevelTextColor } from "../../../utils/accessLevelUtils";
 import { getSeverityBackgroundColor, getSeverityTextColor } from "../../../utils/severityUtils";
-import { SeverityEnum } from "../../../models/SeverityEnum";
 import { NoteCriticite } from "../../../models/NoteCriticite";
 
 interface IProps {

@@ -1,5 +1,4 @@
 import { NoteCriticite } from "../models/NoteCriticite";
-import { SeverityEnum } from "../models/SeverityEnum";
 
 export function getSeverityBackgroundColor(severity: NoteCriticite) {
   switch (severity){

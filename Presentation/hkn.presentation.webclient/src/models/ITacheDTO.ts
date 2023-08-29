@@ -2,18 +2,22 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-import { TacheType } from './TacheType';
 import { TacheStatut } from './TacheStatut';
+import { TacheType } from './TacheType';
 
 export interface ITacheDTO
 {
 	id: string;
-	relatedTacheType: TacheType;
+	related: string;
 	statut: TacheStatut;
-	pointClefs: string;
+	type: TacheType;
+	relatedType: string;
 	titre: string;
-	synopsis: string;
-	corpus: string;
+	description: string;
+	affectationMembreId: string;
+	affectationMembre: any;
 	creationDate: Date;
 	derniereModificationDate: Date;
+	estSupprime: boolean;
+	suppressionDate: Date;
 }

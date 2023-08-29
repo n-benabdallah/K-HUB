@@ -1,21 +1,21 @@
-import { TacheTypeEnum } from "../models/TacheTypeEnum";
+import { TacheType } from "../models/TacheType";
 
-export function getTacheTypeTextColor(tacheType: TacheTypeEnum) {
+export function getTacheTypeTextColor(tacheType: TacheType) {
   switch (tacheType){
-    case TacheTypeEnum.AffaireNouvelle:
+    case TacheType.AffaireNouvelle:
       return 'text-blue-700';
-    case TacheTypeEnum.Impayé:
+    case TacheType.Impaye:
       return 'text-red-700';
     default:
       throw new Error('Not supported');
   }
 }
 
-export function getTacheTypeText(tacheType: TacheTypeEnum) {
+export function getTacheTypeText(tacheType: TacheType) {
   switch (tacheType){
-    case TacheTypeEnum.AffaireNouvelle:
+    case TacheType.AffaireNouvelle:
       return 'Affaire nouvelle';
-    case TacheTypeEnum.Impayé:
+    case TacheType.Impaye:
       return 'Impayé';
     default:
       throw new Error('Not supported');

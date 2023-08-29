@@ -28,9 +28,9 @@ export default function TacheBoard() {
               AccessLevelEnum.Interne.toLocaleString(),
               AccessLevelEnum.Manager.toLocaleString(),
             ]}>
-              {taches?.filter(x => x.affectationUtilisateurId === null)?.map(tache => {
+              {taches?.filter(x => x.affectationMembreId === null)?.map(tache => {
                 return (
-                  <Element key={tache.id} element={tache} type={tache.accessLevel.toLocaleString()} onDropped={onDropped}>
+                  <Element key={tache.id} element={tache} type={tache.type.toLocaleString()} onDropped={onDropped}>
                     <div className='rounded-md border border-gray-400'>
                       <TacheOverview tache={tache} size='sm' />
                     </div>
@@ -46,9 +46,9 @@ export default function TacheBoard() {
                     AccessLevelEnum.Courtier.toLocaleString(),
                     AccessLevelEnum.Client.toLocaleString(),
                   ]}>
-                    {taches?.filter(x => x.affectationUtilisateurId === user.id)?.map(tache => {
+                    {taches?.filter(x => x.affectationMembreId === user.id)?.map(tache => {
                       return (
-                        <Element element={tache} key={tache.id} type={tache.accessLevel.toLocaleString()} onDropped={onDropped}>
+                        <Element element={tache} key={tache.id} type={tache.type.toLocaleString()} onDropped={onDropped}>
                           <div className='rounded-md border border-gray-400'>
                             <TacheOverview tache={tache} size='sm' />
                           </div>

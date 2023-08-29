@@ -13,6 +13,7 @@ export interface INoteDTO
 	statut: NoteStatut;
 	criticite: NoteCriticite;
 	visibilite: NoteVisibilite;
+	relatedType: string;
 	commentaire: string;
 	creationDate: Date;
 	derniereModificationDate: Date;

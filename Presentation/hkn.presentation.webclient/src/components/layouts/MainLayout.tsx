@@ -17,7 +17,7 @@ export default function MainLayout() {
 			<SWRConfig value={{
 						refreshInterval: 10000,
 						fetcher: async (path: string, abortController: AbortController | undefined) => {
-							const result = await axios.get(`${API_URL}/api/v1.0-beta${path}`, { signal: abortController?.signal, headers: { Authorization: accessToken }});
+							const result = await axios.get(`${API_URL}/api/v1.0-dev${path}`, { signal: abortController?.signal, headers: { Authorization: accessToken }});
 							return result.data;
 						}
 					}}>

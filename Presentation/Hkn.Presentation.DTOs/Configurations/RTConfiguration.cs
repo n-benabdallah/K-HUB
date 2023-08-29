@@ -25,10 +25,18 @@ public static class ReinforcedTypingsConfiguration
             {
                 typeof(AdresseDTO),
                 typeof(NoteDTO),
-                typeof(ProcedureDTO),
                 typeof(ProjetDTO),
-                typeof(TacheDTO),
                 typeof(UserDTO),
+            },
+            conf => conf.WithPublicProperties().DontIncludeToNamespace());
+
+        builder.ExportAsInterfaces(
+            new Type[]
+            {
+                typeof(TacheDTO),
+                typeof(ProcedureDTO),
+                typeof(EquipeDTO),
+                typeof(MembreDTO),
             },
             conf => conf.WithPublicProperties().DontIncludeToNamespace());
 
@@ -40,6 +48,7 @@ public static class ReinforcedTypingsConfiguration
                 typeof(NoteVisibilite),
                 typeof(TacheType),
                 typeof(TacheStatut),
+                typeof(MembreRole)
             },
             conf => conf.DontIncludeToNamespace());
     }
