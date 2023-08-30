@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Modules.Notes.Enums;
-using Hkn.Application.Modules.Taches.Enums;
+﻿using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Presentation.DTOs.Modules.Taches;
 using Reinforced.Typings.Fluent;
 

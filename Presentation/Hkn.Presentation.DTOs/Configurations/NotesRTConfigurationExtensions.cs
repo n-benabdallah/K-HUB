@@ -1,13 +1,6 @@
 ﻿using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Presentation.DTOs.Modules.Notes;
-using Hkn.Presentation.DTOs.Temporaries.Projets;
-using Hkn.Presentation.DTOs.Temporaries.Users;
 using Reinforced.Typings.Fluent;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Presentation.DTOs.Configurations;
 
