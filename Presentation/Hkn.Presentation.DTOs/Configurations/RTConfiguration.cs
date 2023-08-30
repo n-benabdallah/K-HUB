@@ -9,7 +9,7 @@ using Reinforced.Typings.Fluent;
 
 namespace Hkn.Presentation.DTOs.Configurations;
 
-public static class ReinforcedTypingsConfiguration
+public static partial class ReinforcedTypingsConfiguration
 {
     public static void Configure(ConfigurationBuilder builder)
     {
@@ -24,32 +24,12 @@ public static class ReinforcedTypingsConfiguration
             new Type[]
             {
                 typeof(AdresseDTO),
-                typeof(NoteDTO),
                 typeof(ProjetDTO),
                 typeof(UserDTO),
             },
             conf => conf.WithPublicProperties().DontIncludeToNamespace());
 
-        builder.ExportAsInterfaces(
-            new Type[]
-            {
-                typeof(TacheDTO),
-                typeof(ProcedureDTO),
-                typeof(EquipeDTO),
-                typeof(MembreDTO),
-            },
-            conf => conf.WithPublicProperties().DontIncludeToNamespace());
-
-        builder.ExportAsEnums(
-            new Type[]
-            {
-                typeof(NoteStatut),
-                typeof(NoteCriticite),
-                typeof(NoteVisibilite),
-                typeof(TacheType),
-                typeof(TacheStatut),
-                typeof(MembreRole)
-            },
-            conf => conf.DontIncludeToNamespace());
+        builder.ConfigureNotes();
+        builder.ConfigureTaches();
     }
 }
