@@ -1,6 +1,4 @@
-﻿using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Temporaries.Projets.Features;
-using Hkn.Core.Authorization;
+﻿using Hkn.Application.Temporaries.Projets.Features;
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
 

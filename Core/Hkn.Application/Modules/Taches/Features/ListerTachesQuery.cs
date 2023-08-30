@@ -1,7 +1,6 @@
 ﻿using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Interfaces;
-using Hkn.Application.Temporaries.Projets.Models;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 
@@ -28,8 +27,8 @@ public class ListerTachesQuery : IRequest<IEnumerable<Tache>>
         public async Task<IEnumerable<Tache>> Handle(ListerTachesQuery request, CancellationToken cancellationToken)
         {
             var today = new DateOnly(
-                DateTime.Today.Year, 
-                DateTime.Today.Month, 
+                DateTime.Today.Year,
+                DateTime.Today.Month,
                 DateTime.Today.Day);
 
             IEnumerable<Tache> taches = await _tachesService

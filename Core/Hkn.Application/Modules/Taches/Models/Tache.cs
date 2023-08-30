@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Common.Models;
 using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Temporaries.Projets.Models;
 
 namespace Hkn.Application.Modules.Taches.Models;
 

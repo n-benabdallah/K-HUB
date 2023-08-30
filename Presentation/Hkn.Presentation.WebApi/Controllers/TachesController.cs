@@ -1,8 +1,6 @@
 ﻿using Ardalis.GuardClauses;
 using Asp.Versioning;
 using AutoMapper;
-using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Users.Features;
@@ -10,7 +8,6 @@ using Hkn.Presentation.DTOs.Modules.Taches;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 

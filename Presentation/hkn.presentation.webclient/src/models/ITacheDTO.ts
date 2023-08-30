@@ -11,11 +11,13 @@ export interface ITacheDTO
 	id: string;
 	related: string;
 	statut: TacheStatut;
+	criticite: number;
+	visibilite: number;
 	type: TacheType;
 	relatedType: string;
 	titre: string;
 	description: string;
-	affectationMembreId?: string;
+	affectationMembreId: string;
 	affectationMembre: IMembreDTO;
 	creationDate: Date;
 	derniereModificationDate: Date;

@@ -1,6 +1,4 @@
-﻿using Hkn.Infrastructure.Gouv.Models;
-using Hkn.Infrastructure.Gouv.Models.Adresse;
-using Hkn.Infrastructure.Gouv.Models.Sirene;
+﻿using Hkn.Infrastructure.Gouv.Models.Sirene;
 using RichardSzalay.MockHttp;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -45,7 +43,7 @@ namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
                     DateCreationUniteLegale = new DateOnly(2019, 08, 10),
                     TrancheEffectifsUniteLegale = "00",
                     AnneeEffectifsUniteLegale = "2020",
-                    DateDernierTraitementUniteLegale = 
+                    DateDernierTraitementUniteLegale =
                     new DateTimeOffset(2022, 08, 29, 10, 36, 35, TimeSpan.FromHours(1)),
                     NombrePeriodesUniteLegale = 7,
                     CategorieEntreprise = "PME",

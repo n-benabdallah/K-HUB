@@ -1,11 +1,5 @@
 ﻿using Hkn.Domain.Abstractions;
-using Hkn.Domain.Common;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Persistence.SqlServer.Configurations.Extensions
 {
@@ -15,7 +9,7 @@ namespace Hkn.Persistence.SqlServer.Configurations.Extensions
         this EntityTypeBuilder<T> entityTypeBuilder)
             where U : class
             where V : class
-            where T :  RelationEntity<U, V>
+            where T : RelationEntity<U, V>
         {
             entityTypeBuilder.HasKey(x => new { x.ParentId, x.RelationId });
 

@@ -1,7 +1,7 @@
-﻿using RichardSzalay.MockHttp;
-using System.Text.Json.Serialization;
+﻿using GeoRisques;
+using RichardSzalay.MockHttp;
 using System.Text.Json;
-using GeoRisques;
+using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests.Fixtures
 {

@@ -1,12 +1,4 @@
-﻿using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Taches.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Hkn.Presentation.DTOs.Modules.Taches;
+﻿namespace Hkn.Presentation.DTOs.Modules.Taches;
 
 public class EquipeDTO
 {

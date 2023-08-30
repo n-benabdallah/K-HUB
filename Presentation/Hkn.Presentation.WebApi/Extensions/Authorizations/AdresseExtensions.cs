@@ -1,7 +1,4 @@
 ﻿using Hkn.Application.Infrastructures.Gouv.Features;
-using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Modules.Taches.Features;
-using Hkn.Core.Authorization;
 using Hkn.Presentation.WebApi.Authorizations;
 using Microsoft.AspNetCore.Authorization;
 

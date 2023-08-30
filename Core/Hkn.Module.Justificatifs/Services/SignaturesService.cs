@@ -2,11 +2,6 @@
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Justificatifs.Interfaces;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Module.Justificatifs.Services;
 

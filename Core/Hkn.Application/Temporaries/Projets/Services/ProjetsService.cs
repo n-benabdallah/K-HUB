@@ -3,13 +3,10 @@ using FluentValidation;
 using Hkn.Application.Common;
 using Hkn.Application.Temporaries.Projets.Interfaces;
 using Hkn.Application.Temporaries.Projets.Models;
-using Hkn.Core.Authorization;
 using Hkn.Core.Exceptions;
 using Hkn.Domain.Temporaries.Projets;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Projets.Services;
 
@@ -81,7 +78,7 @@ public class ProjetsService : IProjetsService
     }
 
     public async Task<IEnumerable<Projet>> GetProjetsAsync(
-        IEnumerable<Guid> projetIds, 
+        IEnumerable<Guid> projetIds,
         CancellationToken cancellationToken = default)
     {
         IEnumerable<ProjetEntity> entities = await _context.Projets

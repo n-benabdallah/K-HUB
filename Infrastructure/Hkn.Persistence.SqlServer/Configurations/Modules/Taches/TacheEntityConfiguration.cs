@@ -27,6 +27,16 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
             .IsRequired()
             .HasMaxLength(50);
 
+        _ = builder.Property(x => x.Criticite)
+            .HasConversion<string>()
+            .IsRequired()
+            .HasMaxLength(50);
+
+        _ = builder.Property(x => x.Visibilite)
+            .HasConversion<string>()
+            .IsRequired()
+            .HasMaxLength(50);
+
         _ = builder.Property(x => x.Type)
             .HasConversion<string>()
             .IsRequired()

@@ -3,15 +3,13 @@ using FluentAssertions;
 using Hkn.Application.Common.Enums.Siren;
 using Hkn.Application.Common.Models.Adresses;
 using Hkn.Application.Common.Models.Sirene;
-using Hkn.Infrastructure.Gouv.Models;
-using Hkn.Infrastructure.Gouv.Models.Adresse;
 using Hkn.Infrastructure.Gouv.Profiles;
 using Hkn.Infrastructure.Gouv.UnitTests.Fixtures;
 using Hkn.Infrastructure.UnitTests.Common;
 
 namespace Hkn.Infrastructure.Gouv.UnitTests.Mappings
 {
-    public class MappingTest : 
+    public class MappingTest :
         IClassFixture<MapperFixture<AdresseProfile>>,
         IClassFixture<MapperFixture<SirenProfile>>
     {

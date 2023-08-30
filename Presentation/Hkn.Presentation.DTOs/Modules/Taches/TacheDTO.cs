@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Presentation.DTOs.Modules.Taches;
 
@@ -10,6 +9,10 @@ public class TacheDTO
     public required Guid Related { get; set; }
 
     public required TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
+
+    public required TacheCriticite Criticite { get; set; } = TacheCriticite.Information;
+
+    public required TacheVisibilite Visibilite { get; set; }
 
     public required TacheType Type { get; set; }
 

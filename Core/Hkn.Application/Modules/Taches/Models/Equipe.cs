@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Common.Models;
-using Hkn.Domain.Modules.Taches.Entities;
 
 namespace Hkn.Application.Modules.Taches.Models;
 

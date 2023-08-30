@@ -1,6 +1,7 @@
 using Hkn.Application;
 using Hkn.Application.Common.Behaviors;
 using Hkn.Application.Modules.Notes.Features;
+using Hkn.Infrastructure.Gouv;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
 using Hkn.Persistence.SqlServer;
@@ -17,7 +18,6 @@ using Microsoft.IdentityModel.Logging;
 using Serilog;
 using System.Diagnostics;
 using System.Text.Json.Serialization;
-using Hkn.Infrastructure.Gouv;
 
 string appName = "Hoken WebApi";
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -56,7 +56,8 @@ builder.Services.AddGouvSirenClient();
 builder.Services.AddGouvGeoRisquesClient();
 
 //builder.Services.AddModuleNotes();
-builder.Services.AddMediatR(cfg => {
+builder.Services.AddMediatR(cfg =>
+{
     cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(AuthorizationBehavior<,>));

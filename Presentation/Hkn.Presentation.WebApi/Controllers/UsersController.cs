@@ -1,16 +1,12 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
-using Hkn.Application.Modules.Taches.Features;
-using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Features;
 using Hkn.Presentation.DTOs.Temporaries.Users;
 using Hkn.Presentation.WebApi.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controllers;
 

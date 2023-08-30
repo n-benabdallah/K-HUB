@@ -1,8 +1,6 @@
 ﻿using Hkn.Application.Common;
-using Hkn.Application.Temporaries.Users.Interfaces;
 using Hkn.Persistence.SqlServer.Context;
 using Hkn.Persistence.SqlServer.Interceptors;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

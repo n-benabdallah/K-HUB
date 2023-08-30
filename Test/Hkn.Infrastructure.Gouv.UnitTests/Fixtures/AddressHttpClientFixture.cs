@@ -1,5 +1,4 @@
-﻿using Hkn.Infrastructure.Gouv.Models;
-using Hkn.Infrastructure.Gouv.Models.Adresse;
+﻿using Hkn.Infrastructure.Gouv.Models.Adresse;
 using RichardSzalay.MockHttp;
 using System.Text.Json;
 using System.Text.Json.Serialization;

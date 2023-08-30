@@ -2,7 +2,6 @@
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Temporaries.Projets.Models;
-using Hkn.Domain;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Temporaries.Projets;
 using Hkn.Domain.Temporaries.Users;
@@ -23,7 +22,7 @@ public class HokenDbContextSeed
         {
             foreach (Projet projet in GetInitialProjets())
             {
-                if(!await context.Projets.AnyAsync(x => x.Nom == projet.Nom))
+                if (!await context.Projets.AnyAsync(x => x.Nom == projet.Nom))
                 {
                     _ = await context.Projets.AddAsync(mapper.Map<ProjetEntity>(projet));
                     _ = await context.SaveChangesAsync();

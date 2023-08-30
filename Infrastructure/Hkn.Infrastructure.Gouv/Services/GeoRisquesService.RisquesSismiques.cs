@@ -1,5 +1,4 @@
 ﻿using Ardalis.GuardClauses;
-using GeoRisques;
 using Hkn.Application.Common.Models.RisquesGeographiques;
 using System.Globalization;
 

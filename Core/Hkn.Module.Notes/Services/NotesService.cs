@@ -100,7 +100,7 @@ public class NotesService : INotesService
 
         if (relatedTypes is not null)
         {
-            query = query.Where(x =>  relatedTypes.Equals(x.RelatedType));
+            query = query.Where(x => relatedTypes.Equals(x.RelatedType));
         }
 
         IEnumerable<NoteEntity> entities = await query

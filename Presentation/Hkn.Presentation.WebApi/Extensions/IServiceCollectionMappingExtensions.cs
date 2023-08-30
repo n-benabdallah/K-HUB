@@ -13,8 +13,8 @@ public static class IServiceCollectionMappingExtensions
         _ = services.AddAutoMapper(config =>
         {
             config.AllowNullCollections = true;
-        }, 
-        typeof(ApplicationNotesProfile).Assembly, 
+        },
+        typeof(ApplicationNotesProfile).Assembly,
         typeof(ModelNotesProfile).Assembly,
         typeof(ModelTachesProfile).Assembly,
         typeof(ProjetProfile).Assembly,

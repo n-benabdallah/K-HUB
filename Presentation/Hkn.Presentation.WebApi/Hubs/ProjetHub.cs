@@ -53,7 +53,7 @@ public class ProjetHub : Hub
             .SendAsync("OpenedProjet", _mapper.Map<UserDTO>(user));
         await Clients.Client(Context.ConnectionId).SendAsync("UsersOnProjet", _mapper.Map<List<UserDTO>>(users.Keys));
 
-        if(users.Where(x => x.Value).Any())
+        if (users.Where(x => x.Value).Any())
         {
             KeyValuePair<User, bool> lockUser = users.Where(x => x.Value).Single();
             await Clients.Group(projetId.ToString()).SendAsync("UserLockedProjet", _mapper.Map<UserDTO>(lockUser.Key));

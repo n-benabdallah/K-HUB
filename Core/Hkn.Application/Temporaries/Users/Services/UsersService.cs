@@ -4,7 +4,6 @@ using Hkn.Application.Temporaries.Projets.Models;
 using Hkn.Application.Temporaries.Users.Interfaces;
 using Hkn.Domain.Temporaries.Users;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace Hkn.Application.Temporaries.Users.Services;
 

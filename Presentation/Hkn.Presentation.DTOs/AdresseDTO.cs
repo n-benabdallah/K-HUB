@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Hkn.Presentation.DTOs;
+﻿namespace Hkn.Presentation.DTOs;
 
 public class AdresseDTO
 {
