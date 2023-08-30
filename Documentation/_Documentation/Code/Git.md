@@ -3,7 +3,7 @@
 	- Utilisation de git flow
 	- Branche master = production
 		○ Merge sur la branche depuis la branche release lors qu'une mise en production est validée
-	- Branche develop = recette
+	- Branche dev = recette
 	- Branches features/ pour les développements de nouvelles fonctionnalités
 		○ Pull request sur la branche develop
 	- Branches hotfix/ pour les corrections urgentes pour la production
