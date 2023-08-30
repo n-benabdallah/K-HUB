@@ -3,6 +3,8 @@
 //     the code is regenerated.
 
 import { TacheStatut } from './TacheStatut';
+import { TacheCriticite } from './TacheCriticite';
+import { TacheVisibilite } from './TacheVisibilite';
 import { TacheType } from './TacheType';
 import { IMembreDTO } from './IMembreDTO';
 
@@ -11,8 +13,8 @@ export interface ITacheDTO
 	id: string;
 	related: string;
 	statut: TacheStatut;
-	criticite: number;
-	visibilite: number;
+	criticite: TacheCriticite;
+	visibilite: TacheVisibilite;
 	type: TacheType;
 	relatedType: string;
 	titre: string;

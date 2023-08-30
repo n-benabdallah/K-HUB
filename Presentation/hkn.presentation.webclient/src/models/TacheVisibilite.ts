@@ -2,11 +2,11 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-export enum AccessLevelEnum {
-	General = 0,
-	Courtier = 1,
-	Client = 2,
+export enum TacheVisibilite {
+	Manager = 0,
+	Interne = 1,
+	Courtier = 2,
 	Assureur = 3,
-	Interne = 4,
-	Manager = 5
+	Client = 4,
+	General = 5
 }

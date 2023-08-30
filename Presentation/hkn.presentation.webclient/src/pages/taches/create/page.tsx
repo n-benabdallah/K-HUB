@@ -5,6 +5,8 @@ import { ITacheDTO } from "../../../models/ITacheDTO";
 import { API_URL } from "../../../environment";
 import { TacheStatut } from "../../../models/TacheStatut";
 import { TacheType } from "../../../models/TacheType";
+import { TacheVisibilite } from "../../../models/TacheVisibilite";
+import { TacheCriticite } from "../../../models/TacheCriticite";
 
 interface Inputs {
   titre: string;
@@ -24,6 +26,8 @@ export default function Page() {
         relatedType: "projet",
         statut: TacheStatut.Publie,
         type: TacheType.AffaireNouvelle,
+        visibilite: TacheVisibilite.Interne,
+        criticite: TacheCriticite.Information,
         titre: data.titre,
         description: data.text,
         related: "00000000-0000-0000-0000-000000000000",

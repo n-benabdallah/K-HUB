@@ -2,7 +2,9 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-export enum TacheTypeEnum {
-	AffaireNouvelle = 0,
-	Impayé = 1
+export enum TacheCriticite {
+	Critique = 0,
+	Important = 1,
+	Alerte = 2,
+	Information = 3
 }

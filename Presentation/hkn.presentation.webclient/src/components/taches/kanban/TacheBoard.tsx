@@ -8,6 +8,7 @@ import TacheOverview from "../TacheOverview"
 import { useTaches, useTachesDispatch } from "../../../contexts/TachesContext"
 import { useMembres } from "../../../contexts/MembresTacheContext"
 import { TacheType } from "../../../models/TacheType"
+import { TacheVisibilite } from "../../../models/TacheVisibilite"
 
 export default function TacheBoard() {
   const { taches } = useTaches();
@@ -24,8 +25,9 @@ export default function TacheBoard() {
         <Board title='Affectations'>
           <div className='flex flex-row gap-2'>
             <Column acceptTypes={[
-              TacheType.AffaireNouvelle.toLocaleString(),
-              TacheType.Impaye.toLocaleString(),
+              TacheVisibilite.Manager.toLocaleString(),
+              TacheVisibilite.Interne.toLocaleString(),
+              TacheVisibilite.Courtier.toLocaleString()
             ]}>
               {taches?.filter(x => x.affectationMembreId === null)?.map(tache => {
                 return (
@@ -41,8 +43,9 @@ export default function TacheBoard() {
               {membres?.map(membre => {
                 return (
                   <Column key={membre.id} id={membre.id} title={`${membre.user.prenom} ${membre.user.nom}`} acceptTypes={[
-                    TacheType.AffaireNouvelle.toLocaleString(),
-                    TacheType.Impaye.toLocaleString(),
+                    TacheVisibilite.Manager.toLocaleString(),
+                    TacheVisibilite.Interne.toLocaleString(),
+                    TacheVisibilite.Courtier.toLocaleString()
                   ]}>
                     {taches?.filter(x => x.affectationMembreId === membre.id)?.map(tache => {
                       tache.affectationMembre.user = membre.user
