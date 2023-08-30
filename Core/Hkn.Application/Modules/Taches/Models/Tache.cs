@@ -12,6 +12,10 @@ public class Tache : IAuditable, ISupprimable
 
     public required TacheStatut Statut { get; set; } = TacheStatut.Brouillon;
 
+    public required TacheCriticite Criticite { get; set; } = TacheCriticite.Information;
+
+    public required TacheVisibilite Visibilite { get; set; }
+
     public required TacheType Type { get; set; }
 
     public required string RelatedType { get; set; }

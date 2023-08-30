@@ -11,6 +11,10 @@ public class TacheEntity : IAuditableEntity, ISupprimableEntity
 
     public required TacheStatutEnum Statut { get; set; } = TacheStatutEnum.Brouillon;
 
+    public required TacheCriticiteEnum Criticite { get; set; } = TacheCriticiteEnum.Information;
+
+    public required TacheVisibiliteEnum Visibilite { get; set; }
+
     public required TacheTypeEnum Type { get; set; }
 
     public required string RelatedType { get; set; }
