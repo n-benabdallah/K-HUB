@@ -75,6 +75,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentat
 		Documentation\GET_STARTED.md = Documentation\GET_STARTED.md
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Word", "Infrastructure\Hkn.Infrastructure.Word\Hkn.Infrastructure.Word.csproj", "{0678B3EA-8A15-4659-B8A4-49B887585F16}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -171,6 +173,10 @@ Global
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0678B3EA-8A15-4659-B8A4-49B887585F16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0678B3EA-8A15-4659-B8A4-49B887585F16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0678B3EA-8A15-4659-B8A4-49B887585F16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0678B3EA-8A15-4659-B8A4-49B887585F16}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -200,6 +206,7 @@ Global
 		{AA3C43EE-B5A8-46B2-AD65-8FF5B0827401} = {A2A0E945-C9D9-4152-BC07-57F46FD16203}
 		{E0122593-69C3-4C42-9653-091E3B1058A7} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 		{2FF68104-ABA8-4936-9C43-EFD22C54B103} = {209B6CD8-3D02-46C4-AF6B-7CBAF566E225}
+		{0678B3EA-8A15-4659-B8A4-49B887585F16} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
