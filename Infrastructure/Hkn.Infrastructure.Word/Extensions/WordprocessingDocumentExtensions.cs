@@ -18,24 +18,21 @@ internal static class WordprocessingDocumentExtensions
         Guard.Against.NullOrWhiteSpace(documentValue.Key);
         Guard.Against.NullOrWhiteSpace(documentValue.Value);
 
-        foreach (var child in document.MainDocumentPart!.Document.Body!)
+        foreach (var paragraph in document.MainDocumentPart!.Document.Body!.Descendants<Paragraph>())
         {
-            if (child is Paragraph paragraph)
+            if (paragraph.InnerText.Contains($"{{{{{documentValue.Key}}}}}"))
             {
-                if (child.InnerText.Contains($"{{{{{documentValue.Key}}}}}"))
+                foreach (var element in paragraph.ChildElements.ToList())
                 {
-                    foreach (var element in child.ChildElements.ToList())
+                    if (element.InnerText == "{{" || element.InnerText == "}}")
                     {
-                        if (element.InnerText == "{{" || element.InnerText == "}}")
-                        {
-                            child.RemoveChild(element);
-                        }
+                        paragraph.RemoveChild(element);
+                    }
 
-                        if (element.InnerText == documentValue.Key)
-                        {
-                            element.ReplaceChild(new Text(documentValue.Value),
-                                element.Elements<Text>().First());
-                        }
+                    if (element.InnerText == documentValue.Key)
+                    {
+                        element.ReplaceChild(new Text(documentValue.Value),
+                            element.Elements<Text>().First());
                     }
                 }
             }
@@ -83,15 +80,27 @@ internal static class WordprocessingDocumentExtensions
                     xmlElement.AppendChild(new Text(value));
                     xmlElement.AppendChild(new Break());
                 }
-
-                //for (int i = count * (pair.Key.Item2 - 1); i <= (step * pair.Key.Item2) -1; i++)
-                //{
-                //    xmlElement.AppendChild(new Text(documentlist.Values.ElementAt(i)));
-                //    xmlElement.AppendChild(new Break());
-                //}
             }
 
             pair.Value.Item1.ReplaceChild(new Paragraph(xmlElement), pair.Value.Item2);
+        }
+
+        return document;
+    }
+
+    internal static WordprocessingDocument DeleteBlock(
+        this WordprocessingDocument document,
+        string startTag,
+        string endTag)
+    {
+        var body = document.MainDocumentPart!.Document.Body!;
+        var paragraphs = body.Descendants<Paragraph>().ToList();
+        var beginIndex = paragraphs.FindIndex(par => par.InnerText.Equals(startTag));
+        var endIndex = paragraphs.FindIndex(par => par.InnerText.Equals(endTag));
+
+        for (var i = beginIndex + 1; i < endIndex; i++)
+        {
+            paragraphs[i].Remove();
         }
 
         return document;
@@ -111,7 +120,7 @@ internal static class WordprocessingDocumentExtensions
                         new Tuple<int, int>(0, 0),
                         new Tuple<OpenXmlElement, Paragraph>(openXmlElement, paragraph));
                 }
-                else if (Regex.IsMatch(child.InnerText, "{\\[[\\w]+(\\(pareil\\)).([1-9])+\\]}"))
+                else if (Regex.IsMatch(child.InnerText, """{\[[\w]+(\(pareil\)).[1-9]([0-9]*)\]}"""))
                 {
                     var key = child.InnerText.Split('.').Last().TrimEnd('}').TrimEnd(']');
                     var paras = paragraphs.Keys.Where(x => x.Item1 == int.Parse(key)).ToList();
