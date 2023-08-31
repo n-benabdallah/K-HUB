@@ -50,9 +50,7 @@ internal static class WordprocessingDocumentExtensions
         Guard.Against.NullOrWhiteSpace(documentlist.Key);
         Guard.Against.NullOrEmpty(documentlist.Values);
 
-        Dictionary<Tuple<int, int>, Tuple<OpenXmlElement, Paragraph>> paragraphs = new();
-
-        paragraphs = Retreive(paragraphs, document.MainDocumentPart!.Document.Body!);
+        var paragraphs = Retreive(document.MainDocumentPart!.Document.Body!);
 
         foreach (var pair in paragraphs)
         {
@@ -82,7 +80,7 @@ internal static class WordprocessingDocumentExtensions
                 }
             }
 
-            pair.Value.Item1.ReplaceChild(new Paragraph(xmlElement), pair.Value.Item2);
+            pair.Value.Parent!.ReplaceChild(new Paragraph(xmlElement), pair.Value);
         }
 
         return document;
@@ -106,32 +104,25 @@ internal static class WordprocessingDocumentExtensions
         return document;
     }
 
-    private static Dictionary<Tuple<int, int>, Tuple<OpenXmlElement, Paragraph>> Retreive(
-        Dictionary<Tuple<int, int>, Tuple<OpenXmlElement, Paragraph>> paragraphs,
+    private static Dictionary<Tuple<int, int>, Paragraph> Retreive(
         OpenXmlElement openXmlElement)
     {
-        foreach (var child in openXmlElement)
+        Dictionary<Tuple<int, int>, Paragraph> paragraphs = new();
+        foreach (var paragraph in openXmlElement.Descendants<Paragraph>())
         {
-            if (child is Paragraph paragraph)
+            if (Regex.IsMatch(paragraph.InnerText, "{\\[[\\w]+\\]}"))
             {
-                if (Regex.IsMatch(child.InnerText, "{\\[[\\w]+\\]}"))
-                {
-                    paragraphs.Add(
-                        new Tuple<int, int>(0, 0),
-                        new Tuple<OpenXmlElement, Paragraph>(openXmlElement, paragraph));
-                }
-                else if (Regex.IsMatch(child.InnerText, """{\[[\w]+(\(pareil\)).[1-9]([0-9]*)\]}"""))
-                {
-                    var key = child.InnerText.Split('.').Last().TrimEnd('}').TrimEnd(']');
-                    var paras = paragraphs.Keys.Where(x => x.Item1 == int.Parse(key)).ToList();
-                    paragraphs.Add(
-                        new Tuple<int, int>(int.Parse(key), paras.Count + 1),
-                        new Tuple<OpenXmlElement, Paragraph>(openXmlElement, paragraph));
-                }
+                paragraphs.Add(
+                    new Tuple<int, int>(0, 0),
+                    paragraph);
             }
-            else
+            else if (Regex.IsMatch(paragraph.InnerText, """{\[[\w]+(\(pareil\)).[1-9]([0-9]*)\]}"""))
             {
-                Retreive(paragraphs, child);
+                var key = paragraph.InnerText.Split('.').Last().TrimEnd('}').TrimEnd(']');
+                var paras = paragraphs.Keys.Where(x => x.Item1 == int.Parse(key)).ToList();
+                paragraphs.Add(
+                    new Tuple<int, int>(int.Parse(key), paras.Count + 1),
+                    paragraph);
             }
         }
 
