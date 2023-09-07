@@ -72,6 +72,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Gouv.Uni
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.UnitTests.Common", "Test\Infrastructure\Hkn.Infrastructure.UnitTests.Common\Hkn.Infrastructure.UnitTests.Common.csproj", "{268F9AF2-0F96-473B-9303-3BE25E0EF8B6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Pdf", "Infrastructure\Hkn.Infrastructure.Pdf\Hkn.Infrastructure.Pdf.csproj", "{EBCDB857-E771-4B54-9030-7E55A33316E8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -168,6 +170,10 @@ Global
 		{268F9AF2-0F96-473B-9303-3BE25E0EF8B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{268F9AF2-0F96-473B-9303-3BE25E0EF8B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{268F9AF2-0F96-473B-9303-3BE25E0EF8B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBCDB857-E771-4B54-9030-7E55A33316E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBCDB857-E771-4B54-9030-7E55A33316E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBCDB857-E771-4B54-9030-7E55A33316E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBCDB857-E771-4B54-9030-7E55A33316E8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -197,6 +203,7 @@ Global
 		{1C004D09-84A0-446B-929A-0C49AC40A047} = {E159C844-82C1-4684-876D-50EDA9E7D72F}
 		{C8D65D12-F886-4432-BF7D-8F94F3FC54AE} = {209B6CD8-3D02-46C4-AF6B-7CBAF566E225}
 		{268F9AF2-0F96-473B-9303-3BE25E0EF8B6} = {209B6CD8-3D02-46C4-AF6B-7CBAF566E225}
+		{EBCDB857-E771-4B54-9030-7E55A33316E8} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
