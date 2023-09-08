@@ -88,7 +88,7 @@ public class PdfService
             {
                 for (int j = 0; j < page.ClientRectangle.Height; j += 50)
                 {
-                    PdfImageElement img = new PdfImageElement(i, j, "../Images/hoken.png");
+                    PdfImageElement img = new PdfImageElement(i, j, 30, "../Images/hoken.png");
                     img.Transparency = 50;
                     template.Add(img);
                 }
@@ -113,6 +113,7 @@ public class PdfService
         return memoryStream;
     }
 
+    // https://datatracker.ietf.org/doc/html/rfc7995#section-3.3
     // Il faut vérifier la validitier de la démarche, ce sur quoi il faut apposer la signature.
     public async Task<MemoryStream> ElectronicallySignAsync(
         Stream stream)
