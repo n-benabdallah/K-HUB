@@ -84,12 +84,13 @@ public class PdfService
 
         foreach (PdfPage page in document.Pages)
         {
-            for (int i = 0; i < page.ClientRectangle.Width; i += 50)
+            for (int i = 0; i < page.ClientRectangle.Width * 2; i += 50)
             {
-                for (int j = 0; j < page.ClientRectangle.Height; j += 50)
+                for (int j = -(int)page.ClientRectangle.Height; j < page.ClientRectangle.Height; j += 50)
                 {
                     PdfImageElement img = new PdfImageElement(i, j, 30, "../Images/hoken.png");
                     img.Transparency = 50;
+                    img.Rotate(45);
                     template.Add(img);
                 }
             }
@@ -114,6 +115,7 @@ public class PdfService
     }
 
     // https://datatracker.ietf.org/doc/html/rfc7995#section-3.3
+    // https://helpx.adobe.com/fr/acrobat/kb/certificate-signatures.html
     // Il faut vérifier la validitier de la démarche, ce sur quoi il faut apposer la signature.
     public async Task<MemoryStream> ElectronicallySignAsync(
         Stream stream)
@@ -133,7 +135,7 @@ public class PdfService
             certificate);
         signature.Reason = "Security";
         signature.ContactInfo = _options.Value.Signature.ContactInfo;
-        signature.Location = "SelectPdf";
+        signature.Location = "Lyon";
 
         pdfDocument.Pages[pdfDocument.Pages.Count - 1].Add(signature);
 

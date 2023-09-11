@@ -7,3 +7,12 @@ services:
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=admin
     command: start-dev
+  nexus:
+    image: sonatype/nexus3:3.60.0
+    ports:
+      - 8081:8081
+    volumes:
+      - nexus-data:/nexus-data
+
+volumes:
+  nexus-data:    

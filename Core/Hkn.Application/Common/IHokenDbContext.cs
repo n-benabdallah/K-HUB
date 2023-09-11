@@ -1,4 +1,5 @@
-﻿using Hkn.Domain.Modules.Notes.Entities;
+﻿using Hkn.Domain.Modules.Documents.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Temporaries.Projets;
 using Hkn.Domain.Temporaries.Users;
@@ -9,6 +10,10 @@ namespace Hkn.Application.Common;
 
 public interface IHokenDbContext
 {
+    #region Module.Documents
+    DbSet<DocumentEntity> Documents { get; }
+    #endregion
+
     #region Module.Notes
     DbSet<NoteEntity> Notes { get; }
     #endregion

@@ -6,7 +6,8 @@ namespace Hkn.Module.Documents;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddModuleDocuments(this IServiceCollection services)
+    public static IServiceCollection AddModuleDocuments(
+        this IServiceCollection services)
     {
         _ = services.AddScoped<IDocumentsService, DocumentsService>();
 

@@ -10,8 +10,6 @@
 		<Compile Remove="Modules\Courriers\Features\**" />
 		<Compile Remove="Modules\Courriers\Models\**" />
 		<Compile Remove="Modules\Courriers\Validators\**" />
-		<Compile Remove="Modules\Documents\Features\**" />
-		<Compile Remove="Modules\Documents\Models\**" />
 		<Compile Remove="Modules\Documents\Validators\**" />
 		<Compile Remove="Modules\Justificatifs\Features\**" />
 		<Compile Remove="Modules\Justificatifs\Models\**" />
@@ -23,8 +21,6 @@
 		<EmbeddedResource Remove="Modules\Courriers\Features\**" />
 		<EmbeddedResource Remove="Modules\Courriers\Models\**" />
 		<EmbeddedResource Remove="Modules\Courriers\Validators\**" />
-		<EmbeddedResource Remove="Modules\Documents\Features\**" />
-		<EmbeddedResource Remove="Modules\Documents\Models\**" />
 		<EmbeddedResource Remove="Modules\Documents\Validators\**" />
 		<EmbeddedResource Remove="Modules\Justificatifs\Features\**" />
 		<EmbeddedResource Remove="Modules\Justificatifs\Models\**" />
@@ -36,8 +32,6 @@
 		<None Remove="Modules\Courriers\Features\**" />
 		<None Remove="Modules\Courriers\Models\**" />
 		<None Remove="Modules\Courriers\Validators\**" />
-		<None Remove="Modules\Documents\Features\**" />
-		<None Remove="Modules\Documents\Models\**" />
 		<None Remove="Modules\Documents\Validators\**" />
 		<None Remove="Modules\Justificatifs\Features\**" />
 		<None Remove="Modules\Justificatifs\Models\**" />

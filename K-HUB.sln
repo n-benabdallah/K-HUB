@@ -74,7 +74,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.UnitTest
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Cloud", "Infrastructure\Hkn.Infrastructure.Cloud\Hkn.Infrastructure.Cloud.csproj", "{EC7C414F-AA15-4BBD-9AE6-53E99EDBEA67}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Pdf", "Infrastructure\Hkn.Infrastructure.Pdf\Hkn.Infrastructure.Pdf.csproj", "{4821E5D8-E932-4644-9907-0988ECC7CD37}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Pdf", "Infrastructure\Hkn.Infrastructure.Pdf\Hkn.Infrastructure.Pdf.csproj", "{4821E5D8-E932-4644-9907-0988ECC7CD37}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Nexus", "Infrastructure\Hkn.Infrastructure.Nexus\Hkn.Infrastructure.Nexus.csproj", "{ADD152D3-9456-40D5-9751-B713F5A7CF6E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -180,6 +182,10 @@ Global
 		{4821E5D8-E932-4644-9907-0988ECC7CD37}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4821E5D8-E932-4644-9907-0988ECC7CD37}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4821E5D8-E932-4644-9907-0988ECC7CD37}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -211,6 +217,7 @@ Global
 		{268F9AF2-0F96-473B-9303-3BE25E0EF8B6} = {209B6CD8-3D02-46C4-AF6B-7CBAF566E225}
 		{EC7C414F-AA15-4BBD-9AE6-53E99EDBEA67} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 		{4821E5D8-E932-4644-9907-0988ECC7CD37} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
+		{ADD152D3-9456-40D5-9751-B713F5A7CF6E} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
