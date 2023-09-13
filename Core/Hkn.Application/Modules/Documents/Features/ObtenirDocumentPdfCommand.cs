@@ -34,7 +34,7 @@ public class ObtenirDocumentPdfCommand : IRequest<Tuple<Document, Stream?>>
                 .GetDocumentAsync(request.Id, cancellationToken);
 
             if (document is null)
-                return default;
+                throw new FileNotFoundException();
 
             var stream = await _blobStorageService
                 .GetAsync(document.BlobStoragePath, document.Sha512, cancellationToken);
