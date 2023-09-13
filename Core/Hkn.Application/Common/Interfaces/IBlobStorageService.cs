@@ -9,7 +9,7 @@ namespace Hkn.Application.Common.Interfaces;
 public interface IBlobStorageService
 {
     Task<Stream> GetAsync(
-        string id,
+        string path,
         string sha512,
         CancellationToken cancellationToken = default);
 

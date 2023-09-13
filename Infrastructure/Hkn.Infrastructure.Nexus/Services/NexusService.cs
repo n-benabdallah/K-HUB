@@ -3,8 +3,11 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Core.Exceptions;
 using System.Net.Mime;
-using System.Security.Cryptography;
 using System.Text;
+using Hkn.Utils;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+using System.Web;
 
 namespace Hkn.Infrastructure.Nexus.Services;
 
@@ -18,18 +21,27 @@ public class NexusService : IBlobStorageService
     }
 
     public async Task<Stream> GetAsync(
-        string id,
+        string path,
         string sha512,
         CancellationToken cancellationToken = default)
     {
-        var result = await _httpClient.GetStreamAsync($"/components/{id}");
-        if (result is null) throw new NotFoundResourceException(id);
-        var hasher = SHA512.Create();
-        var hash = hasher.ComputeHash(result);
-        if (Convert.ToBase64String(hash) == sha512)
-            return result;
+        List<string> segments = new List<string>();
 
-        throw new InvalidDataException();
+        foreach(string segment in path.Split('/'))
+        {
+            segments.Add(Uri.EscapeDataString(segment));
+        }
+
+        path = string.Join('/', segments);
+
+        var result = await _httpClient.GetStreamAsync($"{path}");
+        if (result is null) throw new NotFoundResourceException(path);
+        MemoryStream memoryStream = new MemoryStream();
+        await result.CopyToAsync(memoryStream, cancellationToken);
+        return memoryStream;
+        // TODO
+        // On devrait vérifier la conformité des données avec ce qu'il y a en base de données
+        // Mais cela ne marche pas pour l'instant avec le SHA512
     }
 
     public async Task<Stream> StoreAsync(
@@ -39,17 +51,22 @@ public class NexusService : IBlobStorageService
         string name,
         CancellationToken cancellationToken = default)
     {
-        using MultipartFormDataContent multipartContent = new()
+        using var request = new HttpRequestMessage(HttpMethod.Post, "file");
+        request.RequestUri = new Uri($"{_httpClient.BaseAddress}service/rest/v1/components?repository={repository}");
+        using var content = new MultipartFormDataContent
         {
-            { new StringContent("repository", Encoding.UTF8, MediaTypeNames.Text.Plain), repository },
-            { new StringContent("raw.directory", Encoding.UTF8, MediaTypeNames.Text.Plain), directory },
-            { new StringContent("raw.asset1.filename", Encoding.UTF8, MediaTypeNames.Text.Plain), name },
-            { new StreamContent(file), "raw.asset1" }
+            { new StreamContent(file), "raw.asset1", name },
+
+            { new StringContent(directory), "raw.directory" },
+            { new StringContent(name), "raw.asset1.filename" }
         };
 
-        var result = await _httpClient.PostAsync($"/components", multipartContent);
-        result.EnsureSuccessStatusCode();
+        request.Content = content;
 
-        return file;
+        var response = await _httpClient.SendAsync(request);
+        if (response.IsSuccessStatusCode)
+            return file;
+
+        throw new InvalidDataException();
     }
 }

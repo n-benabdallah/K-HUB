@@ -11,7 +11,7 @@ public static class NotesRTConfigurationExtensions
         builder.ExportAsInterfaces(
             new Type[]
             {
-                typeof(NoteDTO),
+                typeof(DocumentDTO),
             },
             conf => conf.WithPublicProperties().DontIncludeToNamespace());
 

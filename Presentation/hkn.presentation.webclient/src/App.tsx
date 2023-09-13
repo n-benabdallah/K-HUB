@@ -14,6 +14,7 @@ import TachesPage from './pages/taches/page';
 import CreateTachePage from './pages/taches/create/page';
 import AffectationTachePage from './pages/taches/affectation/page';
 import AdressesPage from './pages/adresses/page';
+import DocumentsPage from './pages/documents/pdf/page';
 
 const router = createBrowserRouter([
   {
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "/adresses",
         element: <OidcSecure><AdressesPage /></OidcSecure>
+      },
+      {
+        path: "/documents",
+        element: <OidcSecure><DocumentsPage /></OidcSecure>
       },
     ]
   },

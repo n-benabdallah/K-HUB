@@ -29,19 +29,19 @@ public class NotesController : ControllerBase
 
     [HttpGet]
     [Authorize(NoteEndpointPolicies.GetAll)]
-    [ProducesResponseType(typeof(List<NoteDTO>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<DocumentDTO>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAsync()
     {
         IEnumerable<Note> notes = await _mediator.Send(new ListerNotesQuery());
 
-        return Ok(_mapper.Map<List<NoteDTO>>(notes));
+        return Ok(_mapper.Map<List<DocumentDTO>>(notes));
     }
 
     [HttpGet("{id:Guid}")]
     [Authorize(NoteEndpointPolicies.Get)]
-    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DocumentDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -53,16 +53,16 @@ public class NotesController : ControllerBase
             NoteId = id,
         });
 
-        return Ok(_mapper.Map<NoteDTO>(note));
+        return Ok(_mapper.Map<DocumentDTO>(note));
     }
 
     [HttpPost]
     [Authorize(NoteEndpointPolicies.Post)]
-    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DocumentDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> PostAsync([Required][FromBody] NoteDTO noteDTO)
+    public async Task<IActionResult> PostAsync([Required][FromBody] DocumentDTO noteDTO)
     {
         Note note = _mapper.Map<Note>(noteDTO);
         note = await _mediator.Send(new CreerNoteCommand
@@ -70,16 +70,16 @@ public class NotesController : ControllerBase
             Note = note,
         });
 
-        return Ok(_mapper.Map<NoteDTO>(note));
+        return Ok(_mapper.Map<DocumentDTO>(note));
     }
 
     [HttpPut]
     [Authorize(NoteEndpointPolicies.Put)]
-    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DocumentDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> PutAsync([Required][FromBody] NoteDTO noteDTO)
+    public async Task<IActionResult> PutAsync([Required][FromBody] DocumentDTO noteDTO)
     {
         Note note = _mapper.Map<Note>(noteDTO);
         note = await _mediator.Send(new ModifierNoteCommand
@@ -87,12 +87,12 @@ public class NotesController : ControllerBase
             Note = note,
         });
 
-        return Ok(_mapper.Map<NoteDTO>(note));
+        return Ok(_mapper.Map<DocumentDTO>(note));
     }
 
     [HttpDelete("{noteId:Guid}")]
     [Authorize(NoteEndpointPolicies.Delete)]
-    [ProducesResponseType(typeof(NoteDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DocumentDTO), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -103,6 +103,6 @@ public class NotesController : ControllerBase
             NoteId = noteId,
         });
 
-        return Ok(_mapper.Map<NoteDTO>(note));
+        return Ok(_mapper.Map<DocumentDTO>(note));
     }
 }

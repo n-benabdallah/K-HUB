@@ -9,7 +9,7 @@ public class NoteProfile : Profile
 {
     public NoteProfile()
     {
-        _ = CreateMap<NoteDTO, Note>()
+        _ = CreateMap<DocumentDTO, Note>()
             .ForMember(m => m.Id, dto => dto.Ignore())
             .ConfigureAuditable()
             .ConfigureSupprimable()

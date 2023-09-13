@@ -15,12 +15,6 @@ public class PdfOptions
     public required Certificate Certificate { get; set; }
 
     [Required]
-    public required string Key { get; set; }
-
-    [Required]
-    public required string Secret { get; set; }
-
-    [Required]
     public required Signature Signature { get; set; }
 }
 

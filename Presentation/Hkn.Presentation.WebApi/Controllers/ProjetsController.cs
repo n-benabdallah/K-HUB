@@ -43,7 +43,7 @@ public class ProjetsController : ControllerBase
 
     [HttpGet("{id:Guid}/notes")]
     [Authorize(ProjetEndpointPolicies.Get)]
-    [ProducesResponseType(typeof(List<NoteDTO>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<DocumentDTO>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -54,7 +54,7 @@ public class ProjetsController : ControllerBase
             ProjetId = id,
         });
 
-        return Ok(_mapper.Map<List<NoteDTO>>(notes));
+        return Ok(_mapper.Map<List<DocumentDTO>>(notes));
     }
 
     [HttpGet("{id:Guid}")]

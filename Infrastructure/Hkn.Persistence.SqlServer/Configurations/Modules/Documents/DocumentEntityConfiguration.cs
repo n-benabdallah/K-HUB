@@ -17,6 +17,10 @@ public class DocumentEntityConfiguration : IEntityTypeConfiguration<DocumentEnti
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.Related)
+            .IsRequired()
+            .HasMaxLength(4096);
+
+        _ = builder.Property(x => x.Related)
             // Vérifier si il a pas la valeur par défault d'un GUID (empty)
             .IsRequired();
 

@@ -12,6 +12,8 @@ public class DocumentEntity : IAuditableEntity, ISupprimableEntity
 {
     public Guid Id { get; set; }
 
+    public required string BlobStoragePath { get; set; }
+
     public required string Name { get; set; }
 
     public required string MimeType { get; set; }

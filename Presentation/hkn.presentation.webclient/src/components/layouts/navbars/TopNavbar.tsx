@@ -58,6 +58,12 @@ export default function TopNavbar() {
                   Adresses
                 </Link>
               </li>
+              <li>
+                <Link to='/documents' 
+                  className="block py-2 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 ">
+                  Documents
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

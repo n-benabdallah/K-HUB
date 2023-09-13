@@ -14,6 +14,7 @@ public static class IServiceCollectionAuthorizationExtensions
             configure.AddTacheAuthorizations();
             configure.AddUserAuthorizations();
             configure.AddAdresseAuthorizations();
+            configure.AddDocumentAuthorizations();
         });
 
         return services;

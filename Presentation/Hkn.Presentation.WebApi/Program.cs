@@ -2,6 +2,9 @@ using Hkn.Application;
 using Hkn.Application.Common.Behaviors;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Infrastructure.Gouv;
+using Hkn.Infrastructure.Pdf.Config;
+using Hkn.Infrastructure.Nexus.Config;
+using Hkn.Module.Documents;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
 using Hkn.Persistence.SqlServer;
@@ -49,13 +52,15 @@ builder.Services.AddPersistenceSqlServer(
 builder.Services
     .AddApplication()
     .AddModuleNotes()
-    .AddModuleTaches();
+    .AddModuleTaches()
+    .AddModuleDocuments();
 
 builder.Services.AddGouvAddressClient();
 builder.Services.AddGouvSirenClient();
 builder.Services.AddGouvGeoRisquesClient();
+builder.Services.AddPdf(builder.Configuration);
+builder.Services.AddNexus();
 
-//builder.Services.AddModuleNotes();
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();

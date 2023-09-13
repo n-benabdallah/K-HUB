@@ -32,7 +32,7 @@ public class AdressesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAsync([Required][FromQuery] string query)
     {
-        IEnumerable<Adresse> adresses = await _mediator.Send(new ObtenirAdressesParPertinenceQuery
+       IEnumerable<Adresse> adresses = await _mediator.Send(new ObtenirAdressesParPertinenceQuery
         {
             Recherche = query
         });

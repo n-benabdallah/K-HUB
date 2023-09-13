@@ -12,5 +12,5 @@ public class UserDTO
 
     public required string Nom { get; set; }
 
-    public List<NoteDTO>? Notes { get; set; }
+    public List<DocumentDTO>? Notes { get; set; }
 }

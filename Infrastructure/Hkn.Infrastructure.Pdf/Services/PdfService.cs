@@ -1,4 +1,6 @@
-﻿using Hkn.Infrastructure.Pdf.Options;
+﻿using Hkn.Application.Common.Enums.Pdf;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Infrastructure.Pdf.Options;
 using Microsoft.Extensions.Options;
 using SelectPdf;
 using System;
@@ -13,7 +15,7 @@ namespace Hkn.Infrastructure.Pdf.Services;
 // Meme sinon le prix est plutot raisonnable, genre 500 dollars
 // https://selectpdf.com/community-edition/
 
-public class PdfService
+public class PdfService : IPdfService
 {
     private readonly IOptions<PdfOptions> _options;
 
@@ -78,6 +80,7 @@ public class PdfService
     public async Task<MemoryStream> WatermarkAsync(
         Stream stream)
     {
+        stream.Position = 0;
         PdfDocument document = new PdfDocument(stream);
         PdfTemplate template = document.AddTemplate(document.Pages[0].ClientRectangle);
         template.Background = true;
@@ -88,7 +91,8 @@ public class PdfService
             {
                 for (int j = -(int)page.ClientRectangle.Height; j < page.ClientRectangle.Height; j += 50)
                 {
-                    PdfImageElement img = new PdfImageElement(i, j, 30, "../Images/hoken.png");
+                    PdfImageElement img = new PdfImageElement(i, j, 30,
+                        $"../../Infrastructure/Hkn.Infrastructure.Pdf/Images/hoken.png");
                     img.Transparency = 50;
                     img.Rotate(45);
                     template.Add(img);
@@ -104,10 +108,10 @@ public class PdfService
 
     public async Task<MemoryStream> CompressAsync(
         Stream stream, 
-        PdfCompressionLevel pdfCompressionLevel)
+        CompressionLevel pdfCompressionLevel)
     {
         PdfDocument pdfDocument = new PdfDocument();
-        pdfDocument.CompressionLevel = pdfCompressionLevel;
+        pdfDocument.CompressionLevel = (PdfCompressionLevel)pdfCompressionLevel;
 
         MemoryStream memoryStream = new MemoryStream();
         pdfDocument.Save(memoryStream);
@@ -130,8 +134,7 @@ public class PdfService
 
         PdfDigitalSignatureElement signature =
     new PdfDigitalSignatureElement(
-            pdfDocument.Pages[
-            pdfDocument.Pages.Count - 1].ClientRectangle, 
+            pdfDocument.Pages[pdfDocument.Pages.Count - 1].ClientRectangle,
             certificate);
         signature.Reason = "Security";
         signature.ContactInfo = _options.Value.Signature.ContactInfo;

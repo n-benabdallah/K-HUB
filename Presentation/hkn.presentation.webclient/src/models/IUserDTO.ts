@@ -2,7 +2,7 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 
-import { INoteDTO } from './INoteDTO';
+import { IDocumentDTO } from './IDocumentDTO';
 
 export interface IUserDTO
 {
@@ -10,5 +10,5 @@ export interface IUserDTO
 	email: string;
 	prenom: string;
 	nom: string;
-	notes: INoteDTO[];
+	notes: IDocumentDTO[];
 }

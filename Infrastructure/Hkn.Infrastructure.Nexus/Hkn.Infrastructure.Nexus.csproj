@@ -7,7 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="IdentityModel" Version="6.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Utils\Hkn.Utils.csproj" />
   </ItemGroup>
 
 </Project>

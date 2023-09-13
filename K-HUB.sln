@@ -76,7 +76,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Cloud", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Pdf", "Infrastructure\Hkn.Infrastructure.Pdf\Hkn.Infrastructure.Pdf.csproj", "{4821E5D8-E932-4644-9907-0988ECC7CD37}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Nexus", "Infrastructure\Hkn.Infrastructure.Nexus\Hkn.Infrastructure.Nexus.csproj", "{ADD152D3-9456-40D5-9751-B713F5A7CF6E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Nexus", "Infrastructure\Hkn.Infrastructure.Nexus\Hkn.Infrastructure.Nexus.csproj", "{ADD152D3-9456-40D5-9751-B713F5A7CF6E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Utils", "Core\Hkn.Utils\Hkn.Utils.csproj", "{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -186,6 +188,10 @@ Global
 		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ADD152D3-9456-40D5-9751-B713F5A7CF6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -218,6 +224,7 @@ Global
 		{EC7C414F-AA15-4BBD-9AE6-53E99EDBEA67} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 		{4821E5D8-E932-4644-9907-0988ECC7CD37} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
 		{ADD152D3-9456-40D5-9751-B713F5A7CF6E} = {5444FFE3-80C8-424B-8FED-9240ADA9F6C5}
+		{82EBE4E1-2A1F-4E08-AF4F-916DE04A353F} = {2DFDED3C-69CF-4DFC-B429-A4C0B92A66FC}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
