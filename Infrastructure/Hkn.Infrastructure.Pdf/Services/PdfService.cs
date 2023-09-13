@@ -146,4 +146,40 @@ public class PdfService : IPdfService
         pdfDocument.Save(memoryStream);
         return memoryStream;
     }
+
+    public async Task<Stream> Secure(Stream stream)
+    {
+        //PdfSecurityManager security = new PdfSecurityManager();
+        //security.Load(stream);
+
+        //security.EncryptionAlgorithm = PdfEncryptionAlgorithm.AES;
+        //security.EncryptionKeySize = PdfEncryptionKeySize.EncryptKey256Bit;
+
+        //// set document passwords
+        //security.OwnerPassword = "test1";
+        //security.UserPassword = "test2";
+
+        //set document permissions
+        //security.CanAssembleDocument = false;
+        //security.CanCopyContent = false;
+        //security.CanEditAnnotations = false;
+        //security.CanEditContent = false;
+        //security.CanFillFields = false;
+        //security.CanPrint = true;
+
+        // add the digital signature
+        //security.Sign(
+        //    _options.Value.Certificate.Path,
+        //    _options.Value.Certificate.Password
+        //    );
+
+        // save pdf document
+        //stream.Position = 0;
+        //security.Save(stream);
+
+        //// close pdf document
+        //security.Close();
+
+        return stream;
+    }
 }

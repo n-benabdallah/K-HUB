@@ -46,6 +46,8 @@ public class ObtenirDocumentPdfCommand : IRequest<Tuple<Document, Stream?>>
                 stream.Position = 0;
                 stream = await _pdfService.ElectronicallySignAsync(stream);
                 stream.Position = 0;
+                stream = await _pdfService.Secure(stream);
+                stream.Position = 0;
                 //stream = await _pdfService.CompressAsync(
                 //    stream,
                 //    CompressionLevel.Meilleure);

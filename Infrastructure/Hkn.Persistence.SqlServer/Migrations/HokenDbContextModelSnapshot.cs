@@ -67,7 +67,7 @@ namespace Hkn.Persistence.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Notes", "Documents");
+                    b.ToTable("Documents", "Documents");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.NoteEntity", b =>

@@ -12,7 +12,7 @@ public class DocumentEntityConfiguration : IEntityTypeConfiguration<DocumentEnti
 {
     public void Configure(EntityTypeBuilder<DocumentEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.Notes), HokenDbContext._schemaModuleDocuments);
+        _ = builder.ToTable(nameof(IHokenDbContext.Documents), HokenDbContext._schemaModuleDocuments);
 
         _ = builder.HasKey(x => x.Id);
 

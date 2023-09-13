@@ -25,4 +25,6 @@ public interface IPdfService
 
     Task<MemoryStream> ElectronicallySignAsync(
         Stream stream);
+
+    Task<Stream> Secure(Stream stream);
 }
