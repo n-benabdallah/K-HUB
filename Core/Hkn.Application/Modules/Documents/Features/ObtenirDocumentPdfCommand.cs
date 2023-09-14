@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Common.Enums.Pdf;
-using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Documents.Interfaces;
 using Hkn.Application.Modules.Documents.Models;
 using MediatR;

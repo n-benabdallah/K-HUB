@@ -3,11 +3,6 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Infrastructure.Pdf.Options;
 using Microsoft.Extensions.Options;
 using SelectPdf;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Infrastructure.Pdf.Services;
 
@@ -33,7 +28,7 @@ public class PdfService : IPdfService
         List<PdfDocument> pdfDocuments = new List<PdfDocument>();
         int currentStartPage = 1;
 
-        foreach(int separation in separations.OrderBy(x => x))
+        foreach (int separation in separations.OrderBy(x => x))
         {
             PdfDocument splitedDocument = new PdfDocument();
             int lastPage = 0;
@@ -107,7 +102,7 @@ public class PdfService : IPdfService
     }
 
     public async Task<MemoryStream> CompressAsync(
-        Stream stream, 
+        Stream stream,
         CompressionLevel pdfCompressionLevel)
     {
         PdfDocument pdfDocument = new PdfDocument();

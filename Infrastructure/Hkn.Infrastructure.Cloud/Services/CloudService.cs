@@ -69,8 +69,8 @@ public class CloudService
         {
             Console.WriteLine($"Uploaded {prog} bytes of {stream.Length} bytes");
         });
-            
-        UploadResult<DriveItem>? uploadResult = await fileUploadTask.UploadAsync(progress,3, cancellationToken);
+
+        UploadResult<DriveItem>? uploadResult = await fileUploadTask.UploadAsync(progress, 3, cancellationToken);
 
         return stream;
     }

@@ -3,7 +3,6 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Documents.Interfaces;
 using Hkn.Application.Modules.Documents.Models;
 using MediatR;
-using Hkn.Utils;
 
 namespace Hkn.Application.Modules.Documents.Features;
 
@@ -22,7 +21,7 @@ public class CreerDocumentCommand : IRequest<Document>
         private readonly IDocumentsService _documentsService;
 
         public Handler(
-            IBlobStorageService blobStorageService, 
+            IBlobStorageService blobStorageService,
             IDocumentsService documentsService,
             IHokenDbContext context)
         {
@@ -38,7 +37,7 @@ public class CreerDocumentCommand : IRequest<Document>
                 request.Document,
                 "documents-test",
                 "/tests",
-                request.Name, 
+                request.Name,
                 cancellationToken);
 
             string blobPath = Path.Combine("/repository", "documents-test", "tests", request.Name)

@@ -1,11 +1,6 @@
 ﻿using Hkn.Application.Modules.Documents.Interfaces;
 using Hkn.Application.Modules.Documents.Models;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Application.Modules.Documents.Features;
 
@@ -21,7 +16,7 @@ public class ListerDocumentsQuery : IRequest<IEnumerable<Document>>
         }
 
         public async Task<IEnumerable<Document>> Handle(
-            ListerDocumentsQuery request, 
+            ListerDocumentsQuery request,
             CancellationToken cancellationToken)
         {
             var documents = await _documentsService

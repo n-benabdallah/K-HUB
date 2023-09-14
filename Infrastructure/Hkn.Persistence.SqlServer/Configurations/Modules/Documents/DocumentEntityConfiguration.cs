@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Common;
 using Hkn.Domain.Modules.Documents.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Persistence.SqlServer.Configurations.Extensions;
 using Hkn.Persistence.SqlServer.Context;
 using Microsoft.EntityFrameworkCore;

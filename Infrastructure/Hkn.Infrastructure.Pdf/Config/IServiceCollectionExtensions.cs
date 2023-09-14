@@ -3,7 +3,6 @@ using Hkn.Infrastructure.Pdf.Options;
 using Hkn.Infrastructure.Pdf.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 namespace Hkn.Infrastructure.Pdf.Config;
 

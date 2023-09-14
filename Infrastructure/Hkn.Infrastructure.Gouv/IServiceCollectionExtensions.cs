@@ -22,7 +22,7 @@ public static class IServiceCollectionExtensions
         this IServiceCollection services,
         Action<ApiAdresseOptions>? options = null)
     {
-        OptionsBuilder<ApiAdresseOptions> optionsBuilder = 
+        OptionsBuilder<ApiAdresseOptions> optionsBuilder =
             services.AddOptions<ApiAdresseOptions>(ApiAdresseOptions.ConfigurationName);
 
         if (options is not null)

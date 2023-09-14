@@ -4,7 +4,6 @@ using Hkn.Infrastructure.Nexus.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using System.Net.Http;
 
 namespace Hkn.Infrastructure.Nexus.Config;
 

@@ -3,12 +3,6 @@ using Hkn.Infrastructure.Cloud.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Graph;
-using Microsoft.Identity.Client;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hkn.Infrastructure.Cloud.Config;
 
@@ -32,13 +26,13 @@ public static class IServiceCollectionExtensions
         {
             IOptions<MicrosoftGraphOptions> options = serviceProvider
             .GetRequiredService<IOptions<MicrosoftGraphOptions>>();
-            var clientOptions = 
+            var clientOptions =
                 new ClientSecretCredentialOptions
                 {
                     AuthorityHost = AzureAuthorityHosts.AzurePublicCloud
                 };
 
-            var clientSecretCredential = 
+            var clientSecretCredential =
                 new ClientSecretCredential(
                     options.Value.TenantId,
                     options.Value.ClientId,
@@ -47,7 +41,7 @@ public static class IServiceCollectionExtensions
                 );
 
             return new GraphServiceClient(
-                clientSecretCredential, 
+                clientSecretCredential,
                 options.Value.Scopes);
         });
 

@@ -2,12 +2,6 @@
 
 using Hkn.Application.Common.Interfaces;
 using Hkn.Core.Exceptions;
-using System.Net.Mime;
-using System.Text;
-using Hkn.Utils;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
-using System.Web;
 
 namespace Hkn.Infrastructure.Nexus.Services;
 
@@ -27,7 +21,7 @@ public class NexusService : IBlobStorageService
     {
         List<string> segments = new List<string>();
 
-        foreach(string segment in path.Split('/'))
+        foreach (string segment in path.Split('/'))
         {
             segments.Add(Uri.EscapeDataString(segment));
         }

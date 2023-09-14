@@ -2,10 +2,8 @@
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Documents.Interfaces;
 using Hkn.Application.Modules.Documents.Models;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Core.Exceptions;
 using Hkn.Domain.Modules.Documents.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -29,7 +27,7 @@ public class DocumentsService : IDocumentsService
     }
 
     public async Task<Document> CreateDocumentAsync(
-        Document document, 
+        Document document,
         CancellationToken cancellationToken = default)
     {
         DocumentEntity entity = _mapper.Map<DocumentEntity>(document);

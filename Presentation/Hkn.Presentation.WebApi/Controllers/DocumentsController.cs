@@ -60,8 +60,8 @@ public class DocumentsController : ControllerBase
             return NotFound(documentId);
 
         return File(
-            result.Item2, 
-            result.Item1.MimeType, 
+            result.Item2,
+            result.Item1.MimeType,
             result.Item1.Name);
     }
 }
