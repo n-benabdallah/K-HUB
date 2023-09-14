@@ -16,6 +16,7 @@ public class WordService
             = new HokenOpenXmlDocumentWriter(templatePath);
 
         writer.Identify(viewModel);
+        writer.Write();
         writer.Save(stream);
 
         return stream;
