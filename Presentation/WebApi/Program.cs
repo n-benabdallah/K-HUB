@@ -1,6 +1,8 @@
 using Hkn.Application;
 using Hkn.Module.Notes;
 using Hkn.Infrastructure.SqlServer;
+using Hkn.Application.Modules.Notes.Features;
+using MediatR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +20,11 @@ builder.Services.AddInfrastructureSqlServer(
 builder.Services
     .AddApplication()
     .AddModuleNotes();
+
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
+});
 
 var app = builder.Build();
 
