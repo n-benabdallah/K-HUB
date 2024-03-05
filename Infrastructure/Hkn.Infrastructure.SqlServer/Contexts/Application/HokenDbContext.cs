@@ -1,0 +1,21 @@
+﻿using Hkn.Application.Common;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using System.Reflection;
+
+namespace Hkn.Infrastructure.SqlServer;
+public partial class HokenDbContext : DbContext, IHokenDbContext
+{
+    public DatabaseFacade DatabaseFacade => Database;
+
+    public HokenDbContext(DbContextOptions<HokenDbContext> options) : base(options) { }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        _ = modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        base.OnModelCreating(modelBuilder);
+    }
+
+    Task<int> IHokenDbContext.SaveChangesAsync(CancellationToken ct) => base.SaveChangesAsync(ct);
+}
+

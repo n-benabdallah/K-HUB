@@ -1,0 +1,15 @@
+﻿using Hkn.Domain.Modules.Notes.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+
+namespace Hkn.Application.Common;
+public interface IHokenDbContext
+{
+    #region Module.Notes
+    DbSet<NoteEntity> Notes { get; }
+    #endregion
+
+    Task<int> SaveChangesAsync(CancellationToken ct = default);
+
+    DatabaseFacade DatabaseFacade { get; }
+}
