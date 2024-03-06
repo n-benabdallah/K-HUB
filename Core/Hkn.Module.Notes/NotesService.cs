@@ -44,10 +44,11 @@ public class NotesService : INotesService
 
         if (entity.Statut == NoteStatutEnum.Brouillon && !entity.EstSupprime)
         {
+            // Pour l'instant je considère uniquement le cas brouillon => publication
             NoteStatutEnum statutEnum = _mapper.Map<NoteStatutEnum>(nouveauStatut);
 
             entity.Statut = statutEnum;
-
+            entity.PublicationDate = DateTime.Now;
             _ = await _context.SaveChangesAsync(cancellationToken);
         } else
         {
@@ -117,4 +118,25 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
+    public async Task<List<Note>> GetNotesAsync(Filtre filtre, CancellationToken cancellationToken = default)
+    {   
+        var liste =  await _context.Notes
+            .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
+            .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
+            .Where(x => (filtre.InclureSupprime == null || filtre.InclureSupprime == false) ? x.EstSupprime == false : true)
+            .Where(x => filtre.Statut != null ? x.Statut == (NoteStatutEnum) filtre.Statut : true)
+            .Where(x => filtre.Criticite != null ? x.Criticite == (NoteCriticiteEnum)filtre.Criticite : true)
+            .Where(x => filtre.Visibilite != null ? x.Visibilite == (NoteVisibiliteEnum)filtre.Visibilite : true)
+            .Where(x => filtre.Commentaire != null ? x.Commentaire != null ? x.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false : true)
+            .Where(x => filtre.CreationDate != null ? x.CreationDate.Date == filtre.CreationDate.Value.Date : true)
+            .Where(x => filtre.ModificationDate != null ? x.ModificationDate.HasValue ? x.ModificationDate.Value.Date == filtre.ModificationDate.Value.Date : false : true)
+            .Where(x => filtre.SuppressionDate != null ? x.SuppressionDate.HasValue ? x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date : false : true)
+            .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
+            // On met pour l'instant l'intervalle uniquement sur la date de publication
+            .Where(x => filtre.IntervalleDateDebut != null ? x.PublicationDate >= filtre.IntervalleDateDebut : true)
+            .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate <= filtre.IntervalleDateFin : true)
+            .ToListAsync();
+
+        return _mapper.Map<List<Note>>(liste);
+    }
 }

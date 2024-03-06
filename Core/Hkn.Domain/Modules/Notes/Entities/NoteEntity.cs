@@ -11,6 +11,7 @@ public class NoteEntity : IAuditableEntity, ISupprimableEntity
     public NoteVisibiliteEnum Visibilite { get; set; }
     public string? Commentaire { get; set; }
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset? PublicationDate { get; set; }
     public DateTimeOffset? ModificationDate { get; set; }
     public bool EstSupprime { get; set; } = false;
     public DateTimeOffset? SuppressionDate { get; set; }

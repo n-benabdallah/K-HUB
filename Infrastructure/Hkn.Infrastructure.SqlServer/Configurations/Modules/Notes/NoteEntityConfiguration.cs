@@ -33,6 +33,8 @@ public class NoteEntityConfiguration : IEntityTypeConfiguration<NoteEntity>
 
         _ = builder.Property(x => x.Commentaire)
             .IsRequired();
+
+        _ = builder.Property(x => x.PublicationDate);
         // Définir le datatype à multiline aussi.
 
         //_ = builder.ConfigureAuditable();

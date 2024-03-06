@@ -49,6 +49,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset?>("ModificationDate")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset?>("PublicationDate")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<string>("Statut")
                         .IsRequired()
                         .HasMaxLength(50)
