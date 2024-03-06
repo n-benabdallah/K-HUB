@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebApi.Controller;
 
-[Route("api/[controller]")]
+
 [ApiController]
 public class NotesController : ControllerBase
 {
@@ -17,20 +17,60 @@ public class NotesController : ControllerBase
     {
         _mediator = mediator;
     }
-
+    [Route("api/[controller]/CreerNote")]
     [HttpPost]
     //[Authorize(NoteEndpointPolicies.Post)]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> PostAsync([Required][FromBody] Note note)
+    public async Task<IActionResult> CreerNote([Required][FromBody] CreerNoteCommand command)
     {
-        Note result = await _mediator.Send(new CreerNoteCommand
-        {
-            Note = note,
-        });
+        Note result = await _mediator.Send(command);
 
-        return Ok(note);
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/PublierNote")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> PublierNote([Required][FromBody] PublierNoteCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/RestituerNote")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestituerNote([Required][FromBody] RestituerNoteCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/SupprimerNote")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerNote([Required][FromBody] SupprimerNoteCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        return Ok(result);
     }
 }
+
+
+    
+
