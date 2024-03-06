@@ -95,6 +95,19 @@ public class NotesController : ControllerBase
 
         return Ok(result);
     }
+
+    [Route("api/[controller]/RecupererNote/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererNote([FromRoute] Guid id)
+    {
+        var result = await _mediator.Send(new RecupererNoteCommand() { Id = id});
+
+        return Ok(result);
+    }
 }
 
 
