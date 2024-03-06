@@ -8,4 +8,5 @@ public interface INotesService
     Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default);
     Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default);
     Task<Note> UpdateNoteStatutAsync(Note note, NoteStatut statut, CancellationToken cancellationToken = default);
+    Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default);
 }

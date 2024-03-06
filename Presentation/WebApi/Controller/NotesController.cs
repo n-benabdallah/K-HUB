@@ -44,6 +44,19 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    [Route("api/[controller]/ModifierNote")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierNote([Required][FromBody] ModifierNoteCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
     [Route("api/[controller]/RestituerNote")]
     [HttpPut]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]

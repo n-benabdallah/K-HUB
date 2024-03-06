@@ -37,6 +37,7 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
     // TODO TASK : mise à jour automatique de la ModificationDate pour toutes les actions ci dessous
+    // TODO TASK : vérifier que la personne voulant modifier la note est son auteure ou une personne ayant des droits pour
     public async Task<Note> UpdateNoteStatutAsync(Note note, NoteStatut nouveauStatut, CancellationToken cancellationToken = default)
     {
         var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
@@ -56,7 +57,28 @@ public class NotesService : INotesService
         
         return _mapper.Map<Note>(entity);
     }
-    
+
+    public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
+    {
+        var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
+
+        if (!entity.EstSupprime)
+        {
+            entity.Commentaire = note.Commentaire;
+            entity.Criticite = (NoteCriticiteEnum)note.Criticite;
+            entity.Visibilite = (NoteVisibiliteEnum)note.Visibilite;
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+        }
+        else
+        {
+            throw new ArgumentException(
+                "Cette note a été supprimée.");
+        }
+
+        return _mapper.Map<Note>(entity);
+    }
+
     public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
