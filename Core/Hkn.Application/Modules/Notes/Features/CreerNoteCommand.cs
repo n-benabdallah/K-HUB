@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using FluentValidation;
+using Hkn.Application.Common.Interfaces;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>

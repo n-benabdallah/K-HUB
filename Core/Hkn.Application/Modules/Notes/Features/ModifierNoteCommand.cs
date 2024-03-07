@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using Hkn.Application.Common;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
@@ -26,7 +26,7 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            _validator.ValidateAndThrow(request);
+            //_validator.ValidateAndThrow(request);
 
             Note dto = request.Note;
 

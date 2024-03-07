@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Infrastructure.SqlServer.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Interfaces;

@@ -1,40 +1,29 @@
 using Hkn.Application;
-using Hkn.Module.Notes;
 using Hkn.Infrastructure.SqlServer;
-using Hkn.Application.Modules.Notes.Features;
-using MediatR;
+using Hkn.Module.Notes;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+using WebApi;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-builder.Services.AddInfrastructureSqlServer(
-    builder.Configuration.GetConnectionString("Database Connection")!,
-    builder.Environment.IsDevelopment());
-
 builder.Services
     .AddApplication()
-    .AddModuleNotes();
+    .AddModuleNotes()
+    .AddInfrastructureSqlServer(
+    builder.Configuration.GetConnectionString("Database Connection")!,
+    builder.Environment.IsDevelopment())
+    .AddWepApi();
 
-builder.Services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssemblyContaining<CreerNoteCommand>();
-});
-
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    _ = app.UseSwagger();
+    _ = app.UseSwaggerUI();
 }
 
 using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope())
@@ -54,10 +43,10 @@ using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScop
     }
 }
 
-app.UseHttpsRedirection();
+_ = app.UseHttpsRedirection();
 
-app.UseAuthorization();
+_ = app.UseAuthorization();
 
-app.MapControllers();
+_ = app.MapControllers();
 
 app.Run();

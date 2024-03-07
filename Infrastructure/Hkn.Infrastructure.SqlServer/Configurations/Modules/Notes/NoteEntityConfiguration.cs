@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

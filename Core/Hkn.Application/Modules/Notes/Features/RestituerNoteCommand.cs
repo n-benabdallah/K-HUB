@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;

@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
-namespace Hkn.Application.Common;
+namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext
 {
     #region Module.Notes
