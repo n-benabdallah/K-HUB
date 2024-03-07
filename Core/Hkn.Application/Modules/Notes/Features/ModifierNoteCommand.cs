@@ -15,19 +15,15 @@ public class ModifierNoteCommand : IRequest<Note>
     {
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
-        private readonly IValidator<ModifierNoteCommand> _validator;
 
-        public Handler(INotesService notesService, IHokenDbContext context, IValidator<ModifierNoteCommand> validator)
+        public Handler(INotesService notesService, IHokenDbContext context)
         {
             _notesServices = notesService;
             _context = context;
-            _validator = validator;
         }
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            //_validator.ValidateAndThrow(request);
-
             Note dto = request.Note;
 
             if(dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
