@@ -2,13 +2,18 @@
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Modules.Notes.Enums;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>
 {
-    public required Note Note { get; set; }
-
+    //public required Note Note { get; set; }
+    public required NoteStatutEnum Statut { get; set; } = NoteStatutEnum.Brouillon;
+    public required NoteCriticiteEnum Criticite { get; set; } = NoteCriticiteEnum.Normal;
+    public required NoteVisibiliteEnum Visibilite { get; set; } = NoteVisibiliteEnum.General;
+    public required string? Commentaire { get; set; }
+ 
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
@@ -24,10 +29,8 @@ public class CreerNoteCommand : IRequest<Note>
         {
             Note note = await _notesServices
                 .CreateNoteAsync(
-                    request.Note,
+                    request,
                     cancellationToken);
-
-            //_ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;
         }

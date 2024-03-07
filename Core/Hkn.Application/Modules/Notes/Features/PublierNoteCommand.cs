@@ -27,11 +27,11 @@ public class PublierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
+            request.Note.Statut = NoteStatut.Publie;
 
             Note note = await _notesServices
-                .UpdateNoteStatutAsync(
+                .UpdateNoteAsync(
                     request.Note,
-                    NoteStatut.Publie,
                     cancellationToken);
 
             //_ = await _context.SaveChangesAsync(cancellationToken);

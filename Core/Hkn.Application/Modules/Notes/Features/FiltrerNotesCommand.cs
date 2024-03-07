@@ -9,12 +9,12 @@ using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
-public class RecupererNotesCommand : IRequest<List<Note>>
+public class FiltrerNotesCommand : IRequest<List<Note>>
 {
     public required Filtre Filtre { get; set; } 
     //public required Note Note { get; set; }
 
-    public class Handler : IRequestHandler<RecupererNotesCommand, List<Note>>
+    public class Handler : IRequestHandler<FiltrerNotesCommand, List<Note>>
     {
         
 
@@ -27,11 +27,11 @@ public class RecupererNotesCommand : IRequest<List<Note>>
             _context = context;
         }
 
-        public async Task<List<Note>> Handle (RecupererNotesCommand request, CancellationToken cancellationToken)
+        public async Task<List<Note>> Handle (FiltrerNotesCommand request, CancellationToken cancellationToken)
         {
 
             List<Note> liste = await _notesServices
-                .GetNotesAsync(
+                .FilterNotesAsync(
                     request.Filtre,
                     cancellationToken); ;
 

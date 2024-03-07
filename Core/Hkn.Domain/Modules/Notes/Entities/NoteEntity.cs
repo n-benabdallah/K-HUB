@@ -8,7 +8,7 @@ public class NoteEntity : IAuditableEntity, ISupprimableEntity
     public Guid ExterneId { get; set; }
     public NoteStatutEnum Statut { get; set; } = NoteStatutEnum.Brouillon;
     public NoteCriticiteEnum Criticite { get; set; } = NoteCriticiteEnum.Normal;
-    public NoteVisibiliteEnum Visibilite { get; set; }
+    public NoteVisibiliteEnum Visibilite { get; set; } = NoteVisibiliteEnum.General;
     public string? Commentaire { get; set; }
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset? PublicationDate { get; set; }

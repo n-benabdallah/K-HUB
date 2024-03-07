@@ -28,11 +28,9 @@ public class RecupererNoteCommand : IRequest<Note>
         {
 
             List<Note> notes = await _notesServices
-                .GetNotesAsync(
+                .FilterNotesAsync(
                     new Filtre() { Id = request.Id },
                     cancellationToken); ;
-
-            Console.WriteLine(notes);
 
             if (notes.Count == 0)
             {

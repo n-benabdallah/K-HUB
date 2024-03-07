@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.Notes.Entities;
@@ -26,39 +27,25 @@ public class NotesService : INotesService
         _context = context;
         _mapper = mapper;
     }
-
-    public async Task<Note> CreateNoteAsync(Note note, CancellationToken cancellationToken = default)
+    //TODO TASK : déplacer la mise à jour de ModificationDate
+    public async Task<Note> CreateNoteAsync(CreerNoteCommand noteCommand, CancellationToken cancellationToken = default)
     {
-        NoteEntity entity = _mapper.Map<NoteEntity>(note);
+        Note nouvelleNote = new Note() { Statut = (NoteStatut)noteCommand.Statut, Criticite = (NoteCriticite)noteCommand.Criticite, Visibilite = (NoteVisibilite)noteCommand.Visibilite, Commentaire = noteCommand.Commentaire };
+        
+        NoteEntity entity = _mapper.Map<NoteEntity>(nouvelleNote);
+        if (nouvelleNote.Statut == NoteStatut.Publie)
+        {
+            entity.PublicationDate = DateTime.Now;
+        }
+        entity.ModificationDate= DateTime.Now;
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
-
+        
         return _mapper.Map<Note>(entity);
     }
     // TODO TASK : mise à jour automatique de la ModificationDate pour toutes les actions ci dessous
     // TODO TASK : vérifier que la personne voulant modifier la note est son auteure ou une personne ayant des droits pour
-    public async Task<Note> UpdateNoteStatutAsync(Note note, NoteStatut nouveauStatut, CancellationToken cancellationToken = default)
-    {
-        var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
-
-        if (entity.Statut == NoteStatutEnum.Brouillon && !entity.EstSupprime)
-        {
-            // Pour l'instant je considère uniquement le cas brouillon => publication
-            NoteStatutEnum statutEnum = _mapper.Map<NoteStatutEnum>(nouveauStatut);
-
-            entity.Statut = statutEnum;
-            entity.PublicationDate = DateTime.Now;
-            _ = await _context.SaveChangesAsync(cancellationToken);
-        } else
-        {
-            throw new ArgumentException(
-                "Cette note a déjà été publiée ou a été supprimée.");
-        }
-        
-        return _mapper.Map<Note>(entity);
-    }
-
     public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
@@ -67,8 +54,13 @@ public class NotesService : INotesService
         {
             entity.Commentaire = note.Commentaire;
             entity.Criticite = (NoteCriticiteEnum)note.Criticite;
-            entity.Visibilite = (NoteVisibiliteEnum)note.Visibilite;
-
+            entity.Visibilite = (NoteVisibiliteEnum)note.Visibilite;       
+            if (entity.Statut == NoteStatutEnum.Brouillon && note.Statut == NoteStatut.Publie)
+            {
+                entity.PublicationDate = DateTime.Now;
+            }
+            entity.Statut = (NoteStatutEnum)note.Statut;
+            entity.ModificationDate = DateTime.Now;
             _ = await _context.SaveChangesAsync(cancellationToken);
         }
         else
@@ -88,7 +80,7 @@ public class NotesService : INotesService
             //entity.Statut = NoteStatutEnum.Supprime;
             entity.EstSupprime = true;
             entity.SuppressionDate = DateTime.Now;
-
+            entity.ModificationDate = DateTime.Now;
             _ = await _context.SaveChangesAsync(cancellationToken);
         }
         else
@@ -112,13 +104,13 @@ public class NotesService : INotesService
             //entity.Statut = NoteStatutEnum.Supprime;
             entity.EstSupprime = false;
             entity.SuppressionDate = null;
-
+            entity.ModificationDate = DateTime.Now;
             _ = await _context.SaveChangesAsync(cancellationToken);
         }
         return _mapper.Map<Note>(entity);
     }
 
-    public async Task<List<Note>> GetNotesAsync(Filtre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<Note>> FilterNotesAsync(Filtre filtre, CancellationToken cancellationToken = default)
     {   
         var liste =  await _context.Notes
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
@@ -133,8 +125,8 @@ public class NotesService : INotesService
             .Where(x => filtre.SuppressionDate != null ? x.SuppressionDate.HasValue ? x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date : false : true)
             .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
             // On met pour l'instant l'intervalle uniquement sur la date de publication
-            .Where(x => filtre.IntervalleDateDebut != null ? x.PublicationDate >= filtre.IntervalleDateDebut : true)
-            .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate <= filtre.IntervalleDateFin : true)
+            .Where(x => filtre.IntervalleDateDebut != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date : false : true)
+            .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date : false : true)
             .ToListAsync();
 
         return _mapper.Map<List<Note>>(liste);
