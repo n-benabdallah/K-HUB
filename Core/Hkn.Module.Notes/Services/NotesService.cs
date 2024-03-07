@@ -31,9 +31,6 @@ public class NotesService : INotesService
     {
         NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
-        // TODO TASK : déplacer la mise à jour de ModificationDate
-        entity.ModificationDate = DateTime.Now;
-
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
@@ -60,8 +57,6 @@ public class NotesService : INotesService
 
         entity = _mapper.Map<NoteEntity>(note);
 
-        entity.ModificationDate = DateTime.Now;
-
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
@@ -83,15 +78,13 @@ public class NotesService : INotesService
                 "Cette note a déjà été supprimée.");
         }
 
-        //entity.Statut = NoteStatutEnum.Supprime;
-        entity.EstSupprime = true;
-        entity.SuppressionDate = DateTime.Now;
-        entity.ModificationDate = DateTime.Now;
+        _ = _context.Notes.Remove(entity);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
+
     // TODO TASK : ajouter les restrictions selon les droits
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
@@ -112,7 +105,7 @@ public class NotesService : INotesService
         //entity.Statut = NoteStatutEnum.Supprime;
         entity.EstSupprime = false;
         entity.SuppressionDate = null;
-        entity.ModificationDate = DateTime.Now;
+
         _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
