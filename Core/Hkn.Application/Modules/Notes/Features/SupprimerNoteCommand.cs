@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Hkn.Application.Common;
-using Hkn.Application.Modules.Notes.Enums;
+﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
@@ -12,7 +6,7 @@ using MediatR;
 namespace Hkn.Application.Modules.Notes.Features;
 public class SupprimerNoteCommand : IRequest<Note>
 {
-    public required Note Note { get; set; }
+    public required Guid Id { get; set; }
 
     private class Handler : IRequestHandler<SupprimerNoteCommand, Note>
     {
@@ -27,10 +21,11 @@ public class SupprimerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(SupprimerNoteCommand request, CancellationToken cancellationToken)
         {
+            Note dto = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
 
             Note note = await _notesServices
                 .DeleteNoteAsync(
-                    request.Note,
+                    dto,
                     cancellationToken);
 
             return note;

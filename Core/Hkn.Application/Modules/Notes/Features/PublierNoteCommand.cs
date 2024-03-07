@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Common;
+﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class PublierNoteCommand : IRequest<Note>
 {
-    public required Note Note { get; set; }
+    public required Guid Id { get; set; }
 
     private class Handler : IRequestHandler<PublierNoteCommand, Note>
     {
@@ -27,11 +22,14 @@ public class PublierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
-            request.Note.Statut = NoteStatut.Publie;
+            Note dto = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
+
+            dto.Statut = NoteStatut.Publie;
+            dto.PublicationDate = DateTime.Now;
 
             Note note = await _notesServices
                 .UpdateNoteAsync(
-                    request.Note,
+                    dto,
                     cancellationToken);
 
             //_ = await _context.SaveChangesAsync(cancellationToken);

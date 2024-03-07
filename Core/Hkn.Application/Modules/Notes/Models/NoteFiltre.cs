@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Modules.Notes.Enums;
 
 namespace Hkn.Application.Modules.Notes.Models;
-public class Filtre
+public class NoteFiltre
 {
     public Guid? Id { get; set; }
     public Guid? ExterneId { get; set; }
@@ -16,5 +16,4 @@ public class Filtre
     public DateTimeOffset? PublicationDate { get; set; }
     public DateTimeOffset? IntervalleDateDebut { get; set; }
     public DateTimeOffset? IntervalleDateFin { get; set; }
-
 }

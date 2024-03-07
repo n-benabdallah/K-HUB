@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Hkn.Application.Common;
+﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
@@ -11,7 +6,7 @@ using MediatR;
 namespace Hkn.Application.Modules.Notes.Features;
 public class RestituerNoteCommand : IRequest<Note>
 {
-    public required Note Note { get; set; }
+    public required Guid Id { get; set; }
 
     private class Handler : IRequestHandler<RestituerNoteCommand, Note>
     {
@@ -26,10 +21,11 @@ public class RestituerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(RestituerNoteCommand request, CancellationToken cancellationToken)
         {
+            Note dto = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
 
             Note note = await _notesServices
                 .RestoreNoteAsync(
-                    request.Note,
+                    dto,
                     cancellationToken);
 
             return note;

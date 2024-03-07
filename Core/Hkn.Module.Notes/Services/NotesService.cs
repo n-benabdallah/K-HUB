@@ -10,7 +10,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Hkn.Module.Notes;
+namespace Hkn.Module.Notes.Services;
 public class NotesService : INotesService
 {
     private readonly ILogger<NotesService> _logger;
@@ -27,96 +27,119 @@ public class NotesService : INotesService
         _context = context;
         _mapper = mapper;
     }
-    //TODO TASK : déplacer la mise à jour de ModificationDate
-    public async Task<Note> CreateNoteAsync(CreerNoteCommand noteCommand, CancellationToken cancellationToken = default)
+    public async Task<Note> CreateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        Note nouvelleNote = new Note() { Statut = (NoteStatut)noteCommand.Statut, Criticite = (NoteCriticite)noteCommand.Criticite, Visibilite = (NoteVisibilite)noteCommand.Visibilite, Commentaire = noteCommand.Commentaire };
-        
-        NoteEntity entity = _mapper.Map<NoteEntity>(nouvelleNote);
-        if (nouvelleNote.Statut == NoteStatut.Publie)
-        {
-            entity.PublicationDate = DateTime.Now;
-        }
-        entity.ModificationDate= DateTime.Now;
+        NoteEntity entity = _mapper.Map<NoteEntity>(note);
+
+        // TODO TASK : déplacer la mise à jour de ModificationDate
+        entity.ModificationDate = DateTime.Now;
+
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
-        
+
         return _mapper.Map<Note>(entity);
     }
-    // TODO TASK : mise à jour automatique de la ModificationDate pour toutes les actions ci dessous
+
     // TODO TASK : vérifier que la personne voulant modifier la note est son auteure ou une personne ayant des droits pour
     public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
+        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-        if (!entity.EstSupprime)
+        if (entity == null)
         {
-            entity.Commentaire = note.Commentaire;
-            entity.Criticite = (NoteCriticiteEnum)note.Criticite;
-            entity.Visibilite = (NoteVisibiliteEnum)note.Visibilite;       
-            if (entity.Statut == NoteStatutEnum.Brouillon && note.Statut == NoteStatut.Publie)
-            {
-                entity.PublicationDate = DateTime.Now;
-            }
-            entity.Statut = (NoteStatutEnum)note.Statut;
-            entity.ModificationDate = DateTime.Now;
-            _ = await _context.SaveChangesAsync(cancellationToken);
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
         }
-        else
+
+        if (entity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette note a été supprimée.");
         }
+
+        entity = _mapper.Map<NoteEntity>(note);
+
+        entity.ModificationDate = DateTime.Now;
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
 
     public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
-        if (!entity.EstSupprime)
+        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
         {
-            //entity.Statut = NoteStatutEnum.Supprime;
-            entity.EstSupprime = true;
-            entity.SuppressionDate = DateTime.Now;
-            entity.ModificationDate = DateTime.Now;
-            _ = await _context.SaveChangesAsync(cancellationToken);
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
         }
-        else
+
+        if (entity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette note a déjà été supprimée.");
         }
+
+        //entity.Statut = NoteStatutEnum.Supprime;
+        entity.EstSupprime = true;
+        entity.SuppressionDate = DateTime.Now;
+        entity.ModificationDate = DateTime.Now;
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
         return _mapper.Map<Note>(entity);
     }
     // TODO TASK : ajouter les restrictions selon les droits
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        var entity = await _context.Notes.FirstAsync(q => q.Id == note.Id);
+        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
+        }
+
         if (!entity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette note n'a pas été supprimée.");
         }
-        else
-        {
-            //entity.Statut = NoteStatutEnum.Supprime;
-            entity.EstSupprime = false;
-            entity.SuppressionDate = null;
-            entity.ModificationDate = DateTime.Now;
-            _ = await _context.SaveChangesAsync(cancellationToken);
-        }
+
+        //entity.Statut = NoteStatutEnum.Supprime;
+        entity.EstSupprime = false;
+        entity.SuppressionDate = null;
+        entity.ModificationDate = DateTime.Now;
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
         return _mapper.Map<Note>(entity);
     }
 
-    public async Task<List<Note>> FilterNotesAsync(Filtre filtre, CancellationToken cancellationToken = default)
-    {   
-        var liste =  await _context.Notes
+    public async Task<Note> GetNoteAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        NoteEntity? entity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
+        }
+
+        return _mapper.Map<Note>(entity);
+    }
+
+
+    // TODO voir comment on filtre proprement
+    public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        List<NoteEntity> liste = await _context.Notes
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
             .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
-            .Where(x => (filtre.InclureSupprime == null || filtre.InclureSupprime == false) ? x.EstSupprime == false : true)
-            .Where(x => filtre.Statut != null ? x.Statut == (NoteStatutEnum) filtre.Statut : true)
+            .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
+            .Where(x => filtre.Statut != null ? x.Statut == (NoteStatutEnum)filtre.Statut : true)
             .Where(x => filtre.Criticite != null ? x.Criticite == (NoteCriticiteEnum)filtre.Criticite : true)
             .Where(x => filtre.Visibilite != null ? x.Visibilite == (NoteVisibiliteEnum)filtre.Visibilite : true)
             .Where(x => filtre.Commentaire != null ? x.Commentaire != null ? x.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false : true)

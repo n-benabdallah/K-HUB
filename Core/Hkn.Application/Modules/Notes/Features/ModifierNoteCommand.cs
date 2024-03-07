@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Hkn.Application.Common;
+﻿using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
@@ -27,10 +22,16 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
+            Note dto = request.Note;
+
+            if(dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
+            {
+                dto.PublicationDate = DateTime.UtcNow;
+            }
 
             Note note = await _notesServices
                 .UpdateNoteAsync(
-                    request.Note,
+                    dto,
                     cancellationToken);
 
             return note;

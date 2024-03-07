@@ -1,35 +1,44 @@
-﻿using Hkn.Application.Common;
+﻿using AutoMapper;
+using Hkn.Application.Common;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.Notes.Enums;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>
 {
     //public required Note Note { get; set; }
-    public required NoteStatutEnum Statut { get; set; } = NoteStatutEnum.Brouillon;
-    public required NoteCriticiteEnum Criticite { get; set; } = NoteCriticiteEnum.Normal;
-    public required NoteVisibiliteEnum Visibilite { get; set; } = NoteVisibiliteEnum.General;
+    public required NoteStatut Statut { get; set; } = NoteStatut.Brouillon;
+    public required NoteCriticite Criticite { get; set; } = NoteCriticite.Normal;
+    public required NoteVisibilite Visibilite { get; set; } = NoteVisibilite.General;
     public required string? Commentaire { get; set; }
- 
+
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
+        private readonly IMapper _mapper;
 
-        public Handler(INotesService notesService, IHokenDbContext context)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper)
         {
             _notesServices = notesService;
             _context = context;
+            _mapper = mapper;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
+            Note dto = _mapper.Map<Note>(request);
+
+            if (dto.Statut == NoteStatut.Publie)
+            {
+                dto.PublicationDate = DateTime.Now;
+            }
+
             Note note = await _notesServices
                 .CreateNoteAsync(
-                    request,
+                    dto,
                     cancellationToken);
 
             return note;
