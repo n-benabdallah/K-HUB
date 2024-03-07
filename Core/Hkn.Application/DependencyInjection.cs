@@ -1,5 +1,6 @@
-﻿using Hkn.Application.Modules.Notes.Mappings;
+﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Hkn.Application;
 public static class DependencyInjection
@@ -9,8 +10,10 @@ public static class DependencyInjection
         _ = services.AddAutoMapper(config =>
         {
             config.AllowNullCollections = true;
-        },
-        typeof(NoteProfile).Assembly);
+        }, Assembly.GetExecutingAssembly());
+
+        _ = services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
         return services;
     }
 }

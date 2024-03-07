@@ -4,6 +4,7 @@ using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
+using FluentValidation;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>
@@ -20,6 +21,7 @@ public class CreerNoteCommand : IRequest<Note>
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
+
         public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper)
         {
             _notesServices = notesService;
@@ -29,7 +31,12 @@ public class CreerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
+            // test Model.Is
+
+
             Note dto = _mapper.Map<Note>(request);
+
+
 
             if (dto.Statut == NoteStatut.Publie)
             {
