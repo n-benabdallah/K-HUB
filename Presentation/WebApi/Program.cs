@@ -3,6 +3,8 @@ using Hkn.Module.Notes;
 using Hkn.Infrastructure.SqlServer;
 using Hkn.Application.Modules.Notes.Features;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +35,23 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
+
+using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope())
+{
+    HokenDbContext? contextHoken = serviceScope.ServiceProvider.GetService<HokenDbContext>();
+    if (!contextHoken.Database.EnsureCreated())
+    {
+        try
+        {
+            contextHoken.Database.Migrate();
+        }
+        catch
+        {
+            // Log errors or do anything you think it's needed
+            throw;
+        }
+    }
 }
 
 app.UseHttpsRedirection();
