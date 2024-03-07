@@ -2,7 +2,7 @@
 using Hkn.Domain.Modules.Notes.Enums;
 
 namespace Hkn.Domain.Modules.Notes.Entities;
-public class NoteEntity : IAuditableEntity, ISupprimableEntity
+public class NoteEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
     public Guid ExterneId { get; set; }
@@ -15,8 +15,6 @@ public class NoteEntity : IAuditableEntity, ISupprimableEntity
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset ModificationDate { get; set; }
-
-    // ISupprimableEntity
     public bool EstSupprime { get; set; } = false;
     public DateTimeOffset? SuppressionDate { get; set; }
 }

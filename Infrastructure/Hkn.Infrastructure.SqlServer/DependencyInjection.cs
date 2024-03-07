@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common;
+using Hkn.Infrastructure.SqlServer.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,9 +17,10 @@ public static class DependencyInjection
                 b => b.MigrationsAssembly(typeof(HokenDbContext).Assembly.FullName));
             _ = options.EnableSensitiveDataLogging(enableSensitiveDataLogging);
 
-            //_ = options.AddInterceptors(
-            //    new SoftDeleteSaveChangesInterceptor()
-            //    );
+            _ = options.AddInterceptors(
+                new AuditableInterceptor(),
+                new TrimInterceptor()
+                );
 
         }, ServiceLifetime.Scoped);
 
