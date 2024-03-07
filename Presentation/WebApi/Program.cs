@@ -39,12 +39,12 @@ if (app.Environment.IsDevelopment())
 
 using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope())
 {
-    HokenDbContext? contextHoken = serviceScope.ServiceProvider.GetService<HokenDbContext>();
-    if (!contextHoken.Database.EnsureCreated())
+    HokenDbContext? context = serviceScope.ServiceProvider.GetService<HokenDbContext>();
+    if (context != null && !context.Database.EnsureCreated())
     {
         try
         {
-            contextHoken.Database.Migrate();
+            context.Database.Migrate();
         }
         catch
         {
