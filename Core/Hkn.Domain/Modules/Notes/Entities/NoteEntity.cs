@@ -14,7 +14,7 @@ public class NoteEntity : IAuditableEntity, ISupprimableEntity
 
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset? ModificationDate { get; set; }
+    public DateTimeOffset ModificationDate { get; set; }
 
     // ISupprimableEntity
     public bool EstSupprime { get; set; } = false;

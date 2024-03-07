@@ -46,7 +46,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("ExterneId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset?>("ModificationDate")
+                    b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<DateTimeOffset?>("PublicationDate")

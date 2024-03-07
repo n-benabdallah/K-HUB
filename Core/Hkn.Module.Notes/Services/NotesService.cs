@@ -137,7 +137,7 @@ public class NotesService : INotesService
             .Where(x => filtre.Visibilite != null ? x.Visibilite == (NoteVisibiliteEnum)filtre.Visibilite : true)
             .Where(x => filtre.Commentaire != null ? x.Commentaire != null ? x.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false : true)
             .Where(x => filtre.CreationDate != null ? x.CreationDate.Date == filtre.CreationDate.Value.Date : true)
-            .Where(x => filtre.ModificationDate != null ? x.ModificationDate.HasValue ? x.ModificationDate.Value.Date == filtre.ModificationDate.Value.Date : false : true)
+            .Where(x => filtre.ModificationDate != null ? x.ModificationDate.Date == filtre.ModificationDate.Value.Date : true)
             .Where(x => filtre.SuppressionDate != null ? x.SuppressionDate.HasValue ? x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date : false : true)
             .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
             // On met pour l'instant l'intervalle uniquement sur la date de publication
