@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 
 namespace Hkn.Application.Modules.Notes.Validators;
@@ -11,13 +10,16 @@ public class ModifierNoteCommandValidator : AbstractValidator<ModifierNoteComman
             .NotEmpty()
             .WithMessage("L'Id n'est pas renseigné.");
 
-        RuleFor(command => command)
-            .Must(c => c.Note.PublicationDate != null)
-            .When(c => c.Note.Statut == NoteStatut.Publie)
-            .WithMessage("Impossible de passer en publier sans date de publication.");
+        RuleFor(command => command.Note.Statut)
+            .IsInEnum()
+            .WithMessage("Ce statut n'existe pas."); ;
 
-        //RuleFor(command => command.Statut)
-        //    .Equal(NoteStatut.Brouillon)
-        //    .WithMessage("Impossible de modifier une note brouillon.");
+        RuleFor(command => command.Note.Criticite)
+            .IsInEnum()
+            .WithMessage("Ce niveau de criticité n'existe pas.");
+
+        RuleFor(command => command.Note.Visibilite)
+            .IsInEnum()
+            .WithMessage("La date de début de l'intervalle doit être inférieure à la date de fin.");
     }
 }

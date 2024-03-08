@@ -18,19 +18,31 @@ public class NotesController : ControllerBase
         _mediator = mediator;
     }
 
-    [Route("api/[controller]/RecupererNote/{id}")]
+    [Route("api/[controller]/RecupererNoteId/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererNote([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererNoteId([FromRoute] Guid id)
     {
-        Note result = await _mediator.Send(new RecupererNoteQuery() { Id = id });
+        Note result = await _mediator.Send(new RecupererNoteIdQuery() { Id = id });
 
         return Ok(result);
     }
 
+    [Route("api/[controller]/RecupererNoteExterneId/{externeId}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererNoteExterneId([FromRoute] Guid externeId)
+    {
+        Note result = await _mediator.Send(new RecupererNoteExterneIdQuery() { ExterneId = externeId });
+
+        return Ok(result);
+    }
 
     [Route("api/[controller]/FiltrerNotes")]
     [HttpPost]
@@ -93,7 +105,7 @@ public class NotesController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerNote([Required][FromBody] Guid id)
+    public async Task<IActionResult> RestituerNoteId([Required][FromBody] Guid id)
     {
         RestituerNoteCommand command = new() { Id = id };
 

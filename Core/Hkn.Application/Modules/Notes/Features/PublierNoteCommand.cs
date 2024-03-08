@@ -22,7 +22,7 @@ public class PublierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
-            Note dto = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(request.Id, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
             dto.PublicationDate = DateTime.Now;

@@ -21,7 +21,7 @@ public class SupprimerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(SupprimerNoteCommand request, CancellationToken cancellationToken)
         {
-            Note dto = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(request.Id, cancellationToken);
 
             Note note = await _notesServices
                 .DeleteNoteAsync(

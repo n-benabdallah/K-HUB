@@ -3,11 +3,11 @@ using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
-public class RecupererNoteQuery : IRequest<Note>
+public class RecupererNoteIdQuery : IRequest<Note>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererNoteQuery, Note>
+    public class Handler : IRequestHandler<RecupererNoteIdQuery, Note>
     {
         private readonly INotesService _notesServices;
 
@@ -16,9 +16,9 @@ public class RecupererNoteQuery : IRequest<Note>
             _notesServices = notesService;
         }
 
-        public async Task<Note> Handle(RecupererNoteQuery request, CancellationToken cancellationToken)
+        public async Task<Note> Handle(RecupererNoteIdQuery request, CancellationToken cancellationToken)
         {
-            Note note = await _notesServices.GetNoteAsync(request.Id, cancellationToken);
+            Note note = await _notesServices.GetNoteIdAsync(request.Id, cancellationToken);
 
             return note;
         }

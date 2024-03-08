@@ -3,7 +3,6 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Modules.Notes.Validators;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;

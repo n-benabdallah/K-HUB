@@ -111,7 +111,7 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
-    public async Task<Note> GetNoteAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         NoteEntity? entity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
 
@@ -124,6 +124,18 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
+    public async Task<Note> GetNoteExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
+    {
+        NoteEntity? entity = await _context.Notes.FindAsync([externeId], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
+        }
+
+        return _mapper.Map<Note>(entity);
+    }
 
     // TODO voir comment on filtre proprement
     public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
