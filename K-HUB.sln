@@ -13,15 +13,17 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Web.Hub", "Hkn.Web.Hub\
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.web.client", "Hkn.Web.Client\hkn.web.client.esproj", "{3A48722F-9762-4819-A64B-22B482497204}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Domain", "Core\Hkn.Domain\Hkn.Domain.csproj", "{DCBC9005-0E4B-4344-B542-3E1317AB650A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Domain", "Core\Hkn.Domain\Hkn.Domain.csproj", "{DCBC9005-0E4B-4344-B542-3E1317AB650A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Application", "Core\Hkn.Application\Hkn.Application.csproj", "{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application", "Core\Hkn.Application\Hkn.Application.csproj", "{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Notes", "Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj", "{CAF3F0F3-8CD7-497B-B555-B7FD2A26050C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes", "Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj", "{CAF3F0F3-8CD7-497B-B555-B7FD2A26050C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.SqlServer", "Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj", "{F5F965F1-6E07-460A-A64E-C61429211CE2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.SqlServer", "Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj", "{F5F965F1-6E07-460A-A64E-C61429211CE2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "Presentation\WebApi\WebApi.csproj", "{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebApi", "Presentation\WebApi\WebApi.csproj", "{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Taches", "Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -59,6 +61,10 @@ Global
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -70,6 +76,7 @@ Global
 		{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{CAF3F0F3-8CD7-497B-B555-B7FD2A26050C} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{F5F965F1-6E07-460A-A64E-C61429211CE2} = {472C7B60-7032-4187-8741-AE7EDF711A95}
+		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

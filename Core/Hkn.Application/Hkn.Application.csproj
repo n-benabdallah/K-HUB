@@ -21,4 +21,10 @@
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Modules\Taches\Features\" />
+    <Folder Include="Modules\Taches\Mappings\" />
+    <Folder Include="Modules\Taches\Validators\" />
+  </ItemGroup>
+
 </Project>

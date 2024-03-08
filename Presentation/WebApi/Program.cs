@@ -1,6 +1,7 @@
 using Hkn.Application;
 using Hkn.Infrastructure.SqlServer;
 using Hkn.Module.Notes;
+using Hkn.Module.Taches;
 using Microsoft.EntityFrameworkCore;
 using WebApi;
 
@@ -11,6 +12,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddApplication()
     .AddModuleNotes()
+    .AddModuleTaches()
     .AddInfrastructureSqlServer(
     builder.Configuration.GetConnectionString("Database Connection")!,
     builder.Environment.IsDevelopment())

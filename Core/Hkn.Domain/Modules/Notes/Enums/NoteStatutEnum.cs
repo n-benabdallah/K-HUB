@@ -2,6 +2,6 @@
 public enum NoteStatutEnum
 {
     Brouillon,
-    Publie,
-    Supprime
+    Publie
+    //Supprime
 }
