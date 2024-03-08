@@ -9,6 +9,8 @@ using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Modules.Notes.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -32,6 +34,28 @@ public class TachesService : ITachesService
         TacheEntity entity = _mapper.Map<TacheEntity>(tache);
 
         _ = await _context.Taches.AddAsync(entity, cancellationToken);
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Tache>(entity);
+    }
+    public async Task<Tache> UpdateTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
+        }
+
+        if (entity.EstSupprime)
+        {
+            throw new ArgumentException(
+                "Cette note a été supprimée.");
+        }
+
+        entity = _mapper.Map<TacheEntity>(tache);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 

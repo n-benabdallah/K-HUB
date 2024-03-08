@@ -16,7 +16,7 @@ internal class AuditableInterceptor : SaveChangesInterceptor
         CancellationToken cancellationToken = default)
     {
         if (eventData.Context is null)
-            return base.SavingChanges(eventData, result);
+            return await base.SavingChangesAsync(eventData, result, cancellationToken);
 
         foreach (Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry entry in eventData.Context.ChangeTracker.Entries())
         {

@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
