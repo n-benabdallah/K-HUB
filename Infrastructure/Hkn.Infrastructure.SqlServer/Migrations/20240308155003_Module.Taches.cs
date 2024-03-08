@@ -11,21 +11,25 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "Taches");
+
             migrationBuilder.CreateTable(
                 name: "Taches",
+                schema: "Taches",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ExterneId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Titre = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Statut = table.Column<int>(type: "int", nullable: false),
-                    Criticite = table.Column<int>(type: "int", nullable: false),
-                    Type = table.Column<int>(type: "int", nullable: false),
-                    Categorie = table.Column<int>(type: "int", nullable: false),
+                    Titre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Statut = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Criticite = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Categorie = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     PublicationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
                     AffectationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                    DebutTraitemntDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    DebutTraitementDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
                     FinTraitementDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
                     CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
@@ -42,7 +46,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Taches");
+                name: "Taches",
+                schema: "Taches");
         }
     }
 }
