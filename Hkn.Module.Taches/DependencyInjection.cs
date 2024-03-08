@@ -14,7 +14,7 @@ public static class DependencyInjection
         },
         typeof(TacheProfile).Assembly);
 
-        //_ = services.AddScoped<ITachesService, TachesService>();
+        _ = services.AddScoped<ITachesService, TachesService>();
 
         return services;
     }

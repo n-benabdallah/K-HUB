@@ -2,7 +2,7 @@
 public enum TacheStatutEnum
 {
     Brouillon,
-    Cree,
+    Publie,
     EnCours,
     EnAttente,
     Termine

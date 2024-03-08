@@ -6,14 +6,15 @@ public class TacheEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
     public Guid ExterneId { get; set; }
+    public required string Titre { get; set; }
+    public string? Description { get; set; }
     public TacheStatutEnum Statut { get; set; } = TacheStatutEnum.Brouillon;
     public TacheCriticiteEnum Criticite { get; set; } = TacheCriticiteEnum.Normal;
     public TacheTypeEnum Type { get; set; }
     public TacheCategorieEnum Categorie { get; set; }
-    public string Titre { get; set; } = "Titre";
-    public string? Description { get; set; }
+    public DateTimeOffset? PublicationDate { get; set; }
     public DateTimeOffset? AffectationDate { get; set; }
-    public DateTimeOffset? DebutTraitemntDate { get; set; }
+    public DateTimeOffset? DebutTraitementDate { get; set; }
     public DateTimeOffset? FinTraitementDate { get; set; }
 
     // IAuditableEntity

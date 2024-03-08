@@ -69,6 +69,63 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.ToTable("Notes", "Notes");
                 });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.TacheEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("AffectationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Categorie")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Criticite")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("DebutTraitementDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ExterneId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("FinTraitementDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("PublicationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Statut")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Taches");
+                });
 #pragma warning restore 612, 618
         }
     }

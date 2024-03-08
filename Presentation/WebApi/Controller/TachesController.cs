@@ -1,0 +1,34 @@
+﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Features;
+using Hkn.Application.Modules.Taches.Models;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace WebApi.Controller;
+
+[ApiController]
+public class TachesController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public TachesController(
+        IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [Route("api/[controller]/CreerTache")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerTache([Required][FromBody] CreerTacheCommand command)
+    {
+        Tache result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}
