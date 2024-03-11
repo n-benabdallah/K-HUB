@@ -55,7 +55,7 @@ public class NotesService : INotesService
                 "Cette note a été supprimée.");
         }
 
-        entity = _mapper.Map<NoteEntity>(note);
+        _ = _mapper.Map(note, entity);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
