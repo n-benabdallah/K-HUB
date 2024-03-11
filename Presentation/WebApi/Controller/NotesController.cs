@@ -105,7 +105,7 @@ public class NotesController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerNoteId([Required][FromBody] Guid id)
+    public async Task<IActionResult> RestituerNoteId([Required][FromRoute] Guid id)
     {
         RestituerNoteCommand command = new() { Id = id };
 

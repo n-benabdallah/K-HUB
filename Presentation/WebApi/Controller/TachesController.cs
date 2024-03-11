@@ -1,4 +1,6 @@
-﻿using Hkn.Application.Modules.Taches.Features;
+﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +17,19 @@ public class TachesController : ControllerBase
         IMediator mediator)
     {
         _mediator = mediator;
+    }
+
+    [Route("api/[controller]/RecupererTacheId/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererTacheId([FromRoute] Guid id)
+    {
+        Tache result = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
+
+        return Ok(result);
     }
 
     [Route("api/[controller]/CreerTache")]
@@ -38,6 +53,21 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ModifierTache([Required][FromBody] ModifierTacheCommand command)
     {
+        Tache result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/SupprimerTache/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerTache([Required][FromRoute] Guid id)
+    {
+        SupprimerTacheCommand command = new() { Id = id };
+
         Tache result = await _mediator.Send(command);
 
         return Ok(result);

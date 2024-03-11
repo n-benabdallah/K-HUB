@@ -7,10 +7,7 @@ using Hkn.Application.Modules.Taches.Features;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.Notes.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -46,13 +43,13 @@ public class TachesService : ITachesService
         if (entity == null)
         {
             throw new ArgumentException(
-                "Cette note n'existe pas.");
+                "Cette tache n'existe pas.");
         }
 
         if (entity.EstSupprime)
         {
             throw new ArgumentException(
-                "Cette note a été supprimée.");
+                "Cette tache a été supprimée.");
         }
 
         entity = _mapper.Map<TacheEntity>(tache);
@@ -61,5 +58,42 @@ public class TachesService : ITachesService
 
         return _mapper.Map<Tache>(entity);
     }
+
+    public async Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        if (entity.EstSupprime)
+        {
+            throw new ArgumentException(
+                "Cette tache a déjà été supprimée.");
+        }
+
+        _ = _context.Taches.Remove(entity);
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Tache>(entity);
+    }
+
+    public async Task<Tache> GetTacheIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches.FindAsync([id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        return _mapper.Map<Tache>(entity);
+    }
+
 }
 
