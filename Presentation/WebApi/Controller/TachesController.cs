@@ -44,6 +44,19 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    [Route("api/[controller]/FiltrerTaches")]
+    [HttpPost]
+    [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTaches([FromBody] FiltrerTachesQuery command)
+    {
+        List<Tache> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
     [Route("api/[controller]/CreerTache")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
