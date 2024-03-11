@@ -34,5 +34,11 @@ public class ModifierTacheCommandValidator : AbstractValidator<ModifierTacheComm
             .NotNull()
             .When(command => command.Tache.Statut == Enums.TacheStatut.EnAttente || command.Tache.Statut == Enums.TacheStatut.Termine)
             .WithMessage("Une tâche en attente ou terminée doit être publiée au préalable.");
+
+        RuleFor(command => command.Tache.PublicationDate)
+            .Null()
+            .When(command => command.Tache.Statut == Enums.TacheStatut.Brouillon)
+            .WithMessage("Un brouillon ne peut pas avoir de date de publication.");
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Taches.Enums;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.Modules.Taches.Models;
 public class Tache
@@ -11,8 +12,12 @@ public class Tache
     public TacheCriticite Criticite { get; set; } = TacheCriticite.Normal;
     public TacheType Type { get; set; }
     public TacheCategorie Categorie { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? PublicationDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? AffectationDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? DebutTraitementDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinTraitementDate { get; set; }
 }
