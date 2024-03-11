@@ -12,7 +12,12 @@ public class ModifierNoteCommandValidator : AbstractValidator<ModifierNoteComman
 
         RuleFor(command => command.Note.Statut)
             .IsInEnum()
-            .WithMessage("Ce statut n'existe pas."); ;
+            .WithMessage("Ce statut n'existe pas.");
+
+        RuleFor(command => command.Note.PublicationDate)
+            .Null()
+            .When(command => command.Note.Statut == Enums.NoteStatut.Brouillon)
+            .WithMessage("Un brouillon ne peut pas avoir de date de publication.");
 
         RuleFor(command => command.Note.Criticite)
             .IsInEnum()
