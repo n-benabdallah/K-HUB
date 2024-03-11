@@ -126,7 +126,7 @@ public class NotesService : INotesService
 
     public async Task<Note> GetNoteExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([externeId], cancellationToken: cancellationToken);
+        NoteEntity? entity = await _context.Notes.FirstOrDefaultAsync(q => q.ExterneId == externeId, cancellationToken: cancellationToken);
 
         if (entity == null)
         {

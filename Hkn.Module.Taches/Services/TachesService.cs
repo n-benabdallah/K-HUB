@@ -8,6 +8,8 @@ using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
+using Hkn.Application.Modules.Notes.Models;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -95,5 +97,17 @@ public class TachesService : ITachesService
         return _mapper.Map<Tache>(entity);
     }
 
+    public async Task<Tache> GetTacheExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches.FirstOrDefaultAsync(q => q.ExterneId == externeId, cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        return _mapper.Map<Tache>(entity);
+    }
 }
 
