@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.Notes.Entities;
 

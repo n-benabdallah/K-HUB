@@ -9,14 +9,14 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services
+_ = builder.Services
+    .AddWepApi()
+    .AddInfrastructureSqlServer(
+        builder.Configuration.GetConnectionString("Database Connection")!,
+        builder.Environment.IsDevelopment())
     .AddApplication()
     .AddModuleNotes()
-    .AddModuleTaches()
-    .AddInfrastructureSqlServer(
-    builder.Configuration.GetConnectionString("Database Connection")!,
-    builder.Environment.IsDevelopment())
-    .AddWepApi();
+    .AddModuleTaches();
 
 WebApplication app = builder.Build();
 

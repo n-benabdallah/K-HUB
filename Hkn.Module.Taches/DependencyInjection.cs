@@ -2,17 +2,14 @@
 using Hkn.Module.Taches.Mappings;
 using Hkn.Module.Taches.Services;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Hkn.Module.Taches;
 public static class DependencyInjection
 {
     public static IServiceCollection AddModuleTaches(this IServiceCollection services)
     {
-        _ = services.AddAutoMapper(config =>
-        {
-            config.AllowNullCollections = true;
-        },
-        typeof(TacheProfile).Assembly);
+        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<ITachesService, TachesService>();
 

@@ -54,7 +54,7 @@ public class TachesService : ITachesService
                 "Cette tache a été supprimée.");
         }
 
-        entity = _mapper.Map<TacheEntity>(tache);
+        _ = _mapper.Map(tache, entity);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
