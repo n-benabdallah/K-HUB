@@ -109,5 +109,29 @@ public class TachesService : ITachesService
 
         return _mapper.Map<Tache>(entity);
     }
+
+    public async Task<Tache> RestoreTaskAsync(Tache tache, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        if (!entity.EstSupprime)
+        {
+            throw new ArgumentException(
+                "Cette tache n'a pas été supprimée.");
+        }
+
+        entity.EstSupprime = false;
+        entity.SuppressionDate = null;
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Tache>(entity);
+    }
 }
 
