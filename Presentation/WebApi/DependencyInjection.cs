@@ -10,7 +10,10 @@ public static class DependencyInjection
         _ = services.AddControllers();
 
         _ = services.AddEndpointsApiExplorer();
-        _ = services.AddSwaggerGen();
+        _ = services.AddSwaggerGen(c =>
+        {
+            c.EnableAnnotations();
+        });
 
         return services;
     }
