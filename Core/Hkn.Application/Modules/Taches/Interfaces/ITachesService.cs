@@ -9,4 +9,5 @@ public interface ITachesService
     Task<Tache> GetTacheIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Tache> GetTacheExterneIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default);
+    Task<Tache> RestoreTaskAsync(Tache id, CancellationToken cancellationToken = default);
 }
