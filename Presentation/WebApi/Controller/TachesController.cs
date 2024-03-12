@@ -31,6 +31,7 @@ public class TachesController : ControllerBase
 
         return Ok(result);
     }
+
     [Route("api/[controller]/RecupererTacheExterneId/{externeId}")]
     [HttpGet]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]

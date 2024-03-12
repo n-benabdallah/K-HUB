@@ -4,47 +4,73 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Application.Utilisateurs.Models;
+using Hkn.Application.Application.LiaisonsNotes.Enums;
+using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>
 {
-    //public required Note Note { get; set; }
     public required NoteStatut Statut { get; set; } = NoteStatut.Brouillon;
     public required NoteCriticite Criticite { get; set; } = NoteCriticite.Normal;
     public required NoteVisibilite Visibilite { get; set; } = NoteVisibilite.General;
     public required string? Commentaire { get; set; }
 
+    // Liaison Notes
+    public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
+    public required CoucheMetier CoucheMetier { get; set; }
+    public required Guid CoucheMetierId { get; set; }
+
+
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
+        private readonly ILiaisonNotesService _liaisonNotesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
 
-        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonNotesService liaisonNotesService)
         {
             _notesServices = notesService;
             _context = context;
             _mapper = mapper;
+            _liaisonNotesServices = liaisonNotesService;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
-            Note dto = _mapper.Map<Note>(request);
+            Note dtoNote = _mapper.Map<Note>(request);
 
 
 
-            if (dto.Statut == NoteStatut.Publie)
+            if (dtoNote.Statut == NoteStatut.Publie)
             {
-                dto.PublicationDate = DateTime.Now;
+                dtoNote.PublicationDate = DateTime.Now;
             }
 
-            Note note = await _notesServices
+            Note noteIncomplete = await _notesServices
                 .CreateNoteAsync(
-                    dto,
+                    dtoNote,
                     cancellationToken);
 
-            return note;
+            LiaisonNotes dtoLiaison = _mapper.Map<LiaisonNotes>(request);
+            dtoLiaison.ExterneId = noteIncomplete.Id;
+
+            LiaisonNotes liaisonCree = await _liaisonNotesServices
+                 .CreateLinkAsync(
+                     dtoLiaison,
+                     cancellationToken
+                 );
+
+            noteIncomplete.ExterneId = liaisonCree.Id;
+            Note noteComplete = await _notesServices
+                .UpdateNoteAsync(
+                    noteIncomplete,
+                    cancellationToken);
+
+            return noteComplete;
         }
     }
 }

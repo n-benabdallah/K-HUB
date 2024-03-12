@@ -22,4 +22,8 @@
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Application\Utilisateurs\Enums\" />
+  </ItemGroup>
+
 </Project>

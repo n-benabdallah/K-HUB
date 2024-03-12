@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -10,6 +11,8 @@ namespace Hkn.Infrastructure.SqlServer;
 public partial class HokenDbContext : DbContext, IHokenDbContext
 {
     public DatabaseFacade DatabaseFacade => Database;
+
+    //public DbSet<LiaisonNotesEntity> LiaisonsNotes => throw new NotImplementedException();
 
     public HokenDbContext(DbContextOptions<HokenDbContext> options) : base(options) { }
 

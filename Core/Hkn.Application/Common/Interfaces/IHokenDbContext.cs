@@ -1,5 +1,6 @@
 ﻿using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
@@ -12,6 +13,10 @@ public interface IHokenDbContext
 
     #region Module.Taches
     DbSet<TacheEntity> Taches { get; }
+    #endregion
+
+    #region Module.LiaisonsNotes
+    DbSet<LiaisonNotesEntity> LiaisonNotes { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
