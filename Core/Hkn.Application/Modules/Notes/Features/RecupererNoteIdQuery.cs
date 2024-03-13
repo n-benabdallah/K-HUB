@@ -24,7 +24,7 @@ public class RecupererNoteIdQuery : IRequest<Note>
 
         public async Task<Note> Handle(RecupererNoteIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Id);
+            LiaisonNoteEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneSystemeId == request.Id);
             //LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FindAsync(request.Id, cancellationToken);
 
             if (liaisonNote == null)
@@ -33,7 +33,7 @@ public class RecupererNoteIdQuery : IRequest<Note>
                     "Cette note n'existe pas.");
             }
 
-            Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneId, cancellationToken);
+            Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
 
             return note;
         }

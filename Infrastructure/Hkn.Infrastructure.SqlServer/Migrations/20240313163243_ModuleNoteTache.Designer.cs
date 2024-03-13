@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20240308155003_Module.Taches")]
-    partial class ModuleTaches
+    [Migration("20240313163243_ModuleNoteTache")]
+    partial class ModuleNoteTache
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,10 +25,43 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Hkn.Domain.Application.LiaisonsNotes.Entities.LiaisonNoteEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ExterneSysteme")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ExterneSystemeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UtilisateurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiaisonNotes");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.NoteEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ApplicationId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Commentaire")
@@ -45,9 +78,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
-
-                    b.Property<Guid>("ExterneId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
@@ -82,6 +112,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset?>("AffectationDate")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("ApplicationId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Categorie")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -104,9 +137,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
-
-                    b.Property<Guid>("ExterneId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset?>("FinTraitementDate")
                         .HasColumnType("datetimeoffset");

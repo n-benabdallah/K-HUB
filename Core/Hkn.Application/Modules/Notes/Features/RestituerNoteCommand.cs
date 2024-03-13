@@ -23,7 +23,7 @@ public class RestituerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(RestituerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Id);
+            LiaisonNoteEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneSystemeId == request.Id);
 
             if (liaisonNote == null)
             {
@@ -31,7 +31,7 @@ public class RestituerNoteCommand : IRequest<Note>
                     "Cette note n'existe pas.");
             }
 
-            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneId, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
 
             Note note = await _notesServices
                 .RestoreNoteAsync(

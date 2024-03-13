@@ -5,7 +5,7 @@ namespace Hkn.Domain.Modules.Taches.Entities;
 public class TacheEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
-    public Guid ExterneId { get; set; }
+    public Guid ApplicationId { get; set; }
     public required string Titre { get; set; }
     public string? Description { get; set; }
     public TacheStatutEnum Statut { get; set; } = TacheStatutEnum.Brouillon;

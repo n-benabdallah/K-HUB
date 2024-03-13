@@ -99,7 +99,7 @@ public class TachesService : ITachesService
 
     public async Task<Tache> GetTacheExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
     {
-        TacheEntity? entity = await _context.Taches.FirstOrDefaultAsync(q => q.ExterneId == externeId, cancellationToken: cancellationToken);
+        TacheEntity? entity = await _context.Taches.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -138,7 +138,7 @@ public class TachesService : ITachesService
     {
         List<TacheEntity> liste = await _context.Taches
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
-            .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
+            .Where(x => filtre.ExterneId != null ? x.ApplicationId == filtre.ExterneId : true)
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
             .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut) : true)
             .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite) : true)

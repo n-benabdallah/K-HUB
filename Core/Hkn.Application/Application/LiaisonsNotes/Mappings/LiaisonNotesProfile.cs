@@ -9,7 +9,7 @@ public class LiaisonNotesProfile : Profile
 {
     public LiaisonNotesProfile()
     {
-        _ = CreateMap<LiaisonNotesEntity, LiaisonNotes>()
+        _ = CreateMap<LiaisonNoteEntity, LiaisonNotes>()
             .ReverseMap();
 
         _ = CreateMap<CreerNoteCommand, LiaisonNotes>()

@@ -21,6 +21,7 @@ public class CreerNoteCommand : IRequest<Note>
     public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
     public required CoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
+    public required ExterneSysteme ExterneSysteme { get; set; } = ExterneSysteme.ModuleNotes;
 
 
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
@@ -62,7 +63,7 @@ public class CreerNoteCommand : IRequest<Note>
                     dtoNote,
                     cancellationToken);
 
-            liaison.ExterneId = note.ExterneId;
+            liaison.ExterneSystemeId = note.ExterneId;
 
             await _liaisonNotesServices
                  .UpdateLinkAsync(

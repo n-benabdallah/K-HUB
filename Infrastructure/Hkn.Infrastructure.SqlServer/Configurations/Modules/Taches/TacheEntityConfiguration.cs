@@ -12,7 +12,7 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
 
         _ = builder.HasKey(x => x.Id);
 
-        _ = builder.Property(x => x.ExterneId)
+        _ = builder.Property(x => x.ApplicationId)
             // Vérifier si il a pas la valeur par défault d'un GUID (empty)
             .IsRequired();
 

@@ -25,7 +25,7 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Note.Id);
+            LiaisonNoteEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneSystemeId == request.Note.Id);
 
             if (liaisonNote == null)
             {

@@ -25,4 +25,8 @@
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

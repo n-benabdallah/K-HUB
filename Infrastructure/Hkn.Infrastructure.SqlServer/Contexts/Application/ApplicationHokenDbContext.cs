@@ -4,5 +4,5 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Infrastructure.SqlServer;
 public partial class HokenDbContext
 {
-    public DbSet<LiaisonNotesEntity> LiaisonNotes => Set<LiaisonNotesEntity>();
+    public DbSet<LiaisonNoteEntity> LiaisonNotes => Set<LiaisonNoteEntity>();
 }

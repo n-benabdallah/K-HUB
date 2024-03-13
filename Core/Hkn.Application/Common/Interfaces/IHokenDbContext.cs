@@ -16,7 +16,7 @@ public interface IHokenDbContext
     #endregion
 
     #region Module.LiaisonsNotes
-    DbSet<LiaisonNotesEntity> LiaisonNotes { get; }
+    DbSet<LiaisonNoteEntity> LiaisonNotes { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

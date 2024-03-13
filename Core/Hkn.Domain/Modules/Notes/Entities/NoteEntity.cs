@@ -5,7 +5,7 @@ namespace Hkn.Domain.Modules.Notes.Entities;
 public class NoteEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
-    public Guid ExterneId { get; set; }
+    public Guid ApplicationId { get; set; }
     public NoteStatutEnum Statut { get; set; } = NoteStatutEnum.Brouillon;
     public NoteCriticiteEnum Criticite { get; set; } = NoteCriticiteEnum.Normal;
     public NoteVisibiliteEnum Visibilite { get; set; } = NoteVisibiliteEnum.General;

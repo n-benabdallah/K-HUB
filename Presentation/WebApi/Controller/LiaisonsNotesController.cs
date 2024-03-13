@@ -1,5 +1,7 @@
-﻿using Hkn.Application.Application.LiaisonsNotes.Features;
+﻿using Hkn.Application.Application.LiaisonsNotes.Enums;
+using Hkn.Application.Application.LiaisonsNotes.Features;
 using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Modules.Notes.Features;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,28 +30,31 @@ public class LiaisonsNotesController : ControllerBase
 
         return Ok(result);
     }
-
+    /*
     [Route("api/[controller]/RecupererLiaisonNotesCoucheMetier/")]
-    [HttpPost]
+    [HttpGet]
     [ProducesResponseType(typeof(List<LiaisonNotes>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererLiaisonNotesCoucheMetier([FromBody] RecupererLiaisonNotesCoucheMetierQuery command)
+    public async Task<IActionResult> RecupererLiaisonNotesCoucheMetier([FromQuery] Guid? id, [FromQuery] CoucheMetier? coucheMetier)
     {
+        RecupererLiaisonNotesCoucheMetierQuery command = new() { CoucheMetierId = id, CoucheMetier = coucheMetier };
         List<LiaisonNotes> result = await _mediator.Send(command);
 
         return Ok(result);
     }
-
+    */
     [Route("api/[controller]/FiltrerLiaisonNotes/")]
-    [HttpPost]
+    [HttpGet]
     [ProducesResponseType(typeof(List<LiaisonNotes>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerLiaisonNotes([FromBody] FiltrerLiaisonsNotesQuery command)
+    public async Task<IActionResult> FiltrerLiaisonNotes([FromQuery] Guid? id, [FromQuery] CoucheMetier? coucheMetier, [FromQuery] Guid? utilisateurId)
     {
+        LiaisonNotesFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = id, CoucheMetier = coucheMetier };
+        FiltrerLiaisonsNotesQuery command = new() { Filtre = filtre };
         List<LiaisonNotes> result = await _mediator.Send(command);
 
         return Ok(result);

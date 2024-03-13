@@ -31,7 +31,7 @@ public class LiaisonNotesService : ILiaisonNotesService
 
     public async Task<LiaisonNotes> CreateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default)
     {
-        LiaisonNotesEntity entity = _mapper.Map<LiaisonNotesEntity>(liaison);
+        LiaisonNoteEntity entity = _mapper.Map<LiaisonNoteEntity>(liaison);
         _ = await _context.LiaisonNotes.AddAsync(entity, cancellationToken);
 
         //_ = await _context.SaveChangesAsync(cancellationToken);
@@ -41,7 +41,7 @@ public class LiaisonNotesService : ILiaisonNotesService
 
     public async Task<LiaisonNotes> UpdateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default)
     {
-        LiaisonNotesEntity? entity = await _context.LiaisonNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? entity = await _context.LiaisonNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -58,7 +58,7 @@ public class LiaisonNotesService : ILiaisonNotesService
 
     public async Task<LiaisonNotes> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        LiaisonNotesEntity? entity = await _context.LiaisonNotes.FindAsync([id], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? entity = await _context.LiaisonNotes.FindAsync([id], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -71,9 +71,9 @@ public class LiaisonNotesService : ILiaisonNotesService
 
     public async Task<List<LiaisonNotes>> FiltrerLiaisonsNotesAsync(LiaisonNotesFiltre filtre, CancellationToken cancellationToken = default)
     {
-        List<LiaisonNotesEntity> liste = await _context.LiaisonNotes
-            .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
-            .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
+        List<LiaisonNoteEntity> liste = await _context.LiaisonNotes
+            //.Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
+            //.Where(x => filtre.ExterneId != null ? x.ExterneSystemeId == filtre.ExterneId : true)
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
             .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<CoucheMetierEnum>(filtre.CoucheMetier) : true)            
