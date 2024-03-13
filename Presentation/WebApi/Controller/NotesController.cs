@@ -31,19 +31,6 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
-    [Route("api/[controller]/RecupererNoteExterneId/{externeId}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererNoteExterneId([FromRoute] Guid externeId)
-    {
-        Note result = await _mediator.Send(new RecupererNoteExterneIdQuery() { ExterneId = externeId });
-
-        return Ok(result);
-    }
-
     [Route("api/[controller]/FiltrerNotes")]
     [HttpPost]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]

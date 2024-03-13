@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class RecupererNoteIdQuery : IRequest<Note>
@@ -23,20 +24,18 @@ public class RecupererNoteIdQuery : IRequest<Note>
 
         public async Task<Note> Handle(RecupererNoteIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FindAsync(request.Id, cancellationToken);
+            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Id);
+            //LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FindAsync(request.Id, cancellationToken);
 
-            if (liaisonNote != null)
+            if (liaisonNote == null)
             {
-                
-            
-                //Note note = await _notesServices.GetNoteIdAsync(liaisonNote.NoteId, cancellationToken);
-                Note note = await _notesServices.GetNoteExterneIdAsync(liaisonNote.Id, cancellationToken);
-                return note;
-
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
             }
 
-            // TODO à corriger
-            return new Note();
+            Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneId, cancellationToken);
+
+            return note;
         }
     }
 }

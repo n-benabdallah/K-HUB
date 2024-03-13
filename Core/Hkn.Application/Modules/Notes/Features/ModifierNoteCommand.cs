@@ -1,8 +1,11 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class ModifierNoteCommand : IRequest<Note>
@@ -22,7 +25,13 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            var liaisonNote = await _context.LiaisonNotes.FindAsync(request.Note.Id, cancellationToken);
+            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Note.Id);
+
+            if (liaisonNote == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
 
             Note dto = request.Note;
 

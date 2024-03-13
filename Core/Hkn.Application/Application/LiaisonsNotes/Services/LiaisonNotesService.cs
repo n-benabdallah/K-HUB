@@ -34,7 +34,7 @@ public class LiaisonNotesService : ILiaisonNotesService
         LiaisonNotesEntity entity = _mapper.Map<LiaisonNotesEntity>(liaison);
         _ = await _context.LiaisonNotes.AddAsync(entity, cancellationToken);
 
-        _ = await _context.SaveChangesAsync(cancellationToken);
+        //_ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<LiaisonNotes>(entity);
     }

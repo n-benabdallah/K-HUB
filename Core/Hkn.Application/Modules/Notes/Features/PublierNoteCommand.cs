@@ -2,7 +2,9 @@
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class PublierNoteCommand : IRequest<Note>
@@ -22,7 +24,15 @@ public class PublierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
-            Note dto = await _notesServices.GetNoteIdAsync(request.Id, cancellationToken);
+            LiaisonNotesEntity? liaisonNote = await _context.LiaisonNotes.FirstOrDefaultAsync(r => r.ExterneId == request.Id);
+
+            if (liaisonNote == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneId, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
             dto.PublicationDate = DateTime.Now;
@@ -31,8 +41,6 @@ public class PublierNoteCommand : IRequest<Note>
                 .UpdateNoteAsync(
                     dto,
                     cancellationToken);
-
-            //_ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;
         }

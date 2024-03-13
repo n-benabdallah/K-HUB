@@ -43,40 +43,43 @@ public class CreerNoteCommand : IRequest<Note>
         {
             LiaisonNotes dtoLiaison = _mapper.Map<LiaisonNotes>(request);
 
-            LiaisonNotes liaisonCree = await _liaisonNotesServices
+            LiaisonNotes liaison = await _liaisonNotesServices
                  .CreateLinkAsync(
                      dtoLiaison,
                      cancellationToken
                  );
 
             Note dtoNote = _mapper.Map<Note>(request);
+            dtoNote.Id = liaison.Id;
 
             if (dtoNote.Statut == NoteStatut.Publie)
             {
                 dtoNote.PublicationDate = DateTime.Now;
             }
 
-            Note noteIncomplete = await _notesServices
+            Note note = await _notesServices
                 .CreateNoteAsync(
                     dtoNote,
                     cancellationToken);
 
-            liaisonCree.ExterneId = noteIncomplete.ExterneId;
+            liaison.ExterneId = note.ExterneId;
 
             await _liaisonNotesServices
                  .UpdateLinkAsync(
-                     liaisonCree,
+                     liaison,
                      cancellationToken
                  );
 
-            noteIncomplete.Id = liaisonCree.Id;
+            //note.Id = liaison.Id;
 
-            Note noteComplete = await _notesServices
-                .UpdateNoteAsync(
-                    noteIncomplete,
-                    cancellationToken);
+            //Note noteComplete = await _notesServices
+            //    .UpdateNoteAsync(
+            //        noteIncomplete,
+            //        cancellationToken);
 
-            return noteComplete;
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return note;
         }
     }
 }

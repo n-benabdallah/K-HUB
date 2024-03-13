@@ -30,7 +30,7 @@ public class NotesService : INotesService
 
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
-        _ = await _context.SaveChangesAsync(cancellationToken);
+        //_ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -61,7 +61,7 @@ public class NotesService : INotesService
 
     public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
+        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -85,7 +85,7 @@ public class NotesService : INotesService
     // TODO TASK : ajouter les restrictions selon les droits
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
+        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -99,7 +99,6 @@ public class NotesService : INotesService
                 "Cette note n'a pas été supprimée.");
         }
 
-        //entity.Statut = NoteStatutEnum.Supprime;
         entity.EstSupprime = false;
         entity.SuppressionDate = null;
 
@@ -137,8 +136,6 @@ public class NotesService : INotesService
     public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<NoteEntity> liste = await _context.Notes
-            .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
-            .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
             .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut) : true)
             .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite) : true)
