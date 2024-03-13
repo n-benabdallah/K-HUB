@@ -137,16 +137,15 @@ public class NotesService : INotesService
         return _mapper.Map<Note>(entity);
     }
 
-    // TODO voir comment on filtre proprement
     public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<NoteEntity> liste = await _context.Notes
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
             .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
-            .Where(x => filtre.Statut != null ? x.Statut == (NoteStatutEnum)filtre.Statut : true)
-            .Where(x => filtre.Criticite != null ? x.Criticite == (NoteCriticiteEnum)filtre.Criticite : true)
-            .Where(x => filtre.Visibilite != null ? x.Visibilite == (NoteVisibiliteEnum)filtre.Visibilite : true)
+            .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut) : true)
+            .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite) : true)
+            .Where(x => filtre.Visibilite != null ? x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite) : true)
             .Where(x => filtre.Commentaire != null ? x.Commentaire != null ? x.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false : true)
             .Where(x => filtre.CreationDate != null ? x.CreationDate.Date == filtre.CreationDate.Value.Date : true)
             .Where(x => filtre.ModificationDate != null ? x.ModificationDate.Date == filtre.ModificationDate.Value.Date : true)

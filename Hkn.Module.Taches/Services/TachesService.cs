@@ -134,17 +134,16 @@ public class TachesService : ITachesService
         return _mapper.Map<Tache>(entity);
     }
 
-    // TODO voir comment on filtre proprement
     public async Task<List<Tache>> FilterTachesAsync(TacheFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<TacheEntity> liste = await _context.Taches
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
             .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
-            .Where(x => filtre.Statut != null ? x.Statut == (TacheStatutEnum)filtre.Statut : true)
-            .Where(x => filtre.Criticite != null ? x.Criticite == (TacheCriticiteEnum)filtre.Criticite : true)
-            .Where(x => filtre.Type != null ? x.Type == (TacheTypeEnum)filtre.Type : true)
-            .Where(x => filtre.Categorie != null ? x.Categorie == (TacheCategorieEnum)filtre.Categorie : true)
+            .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut) : true)
+            .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite) : true)
+            .Where(x => filtre.Type != null ? x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type) : true)
+            .Where(x => filtre.Categorie != null ? x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie) : true)
             .Where(x => filtre.Titre != null ? x.Titre != null ? x.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false : true)
             .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
             .Where(x => filtre.AffectationDate != null ? x.AffectationDate.HasValue ? x.AffectationDate.Value.Date == filtre.AffectationDate.Value.Date : false : true)

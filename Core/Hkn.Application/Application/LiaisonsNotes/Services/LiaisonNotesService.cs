@@ -1,10 +1,12 @@
-﻿using AutoMapper;
+﻿using System.Linq;
+using AutoMapper;
 using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsNotes.Enums;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.Extensions.Logging;
@@ -48,15 +50,15 @@ public class LiaisonNotesService : ILiaisonNotesService
 
         return _mapper.Map<LiaisonNotes>(entity);
     }
-    // TODO : tester ou réparer le filtrage par enum (CoucheMetier) 
+
     public async Task<List<LiaisonNotes>> FiltrerLiaisonsNotesAsync(LiaisonNotesFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<LiaisonNotesEntity> liste = await _context.LiaisonNotes
             .Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
             .Where(x => filtre.ExterneId != null ? x.ExterneId == filtre.ExterneId : true)
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
-            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == (CoucheMetierEnum)filtre.CoucheMetier : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
+            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<CoucheMetierEnum>(filtre.CoucheMetier) : true)            
             .ToListAsync();
 
         return _mapper.Map<List<LiaisonNotes>>(liste);
