@@ -1,12 +1,9 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Enums;
-using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Modules.Notes.Enums;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -41,7 +38,7 @@ public class NotesService : INotesService
     // TODO TASK : vérifier que la personne voulant modifier la note est son auteure ou une personne ayant des droits pour
     public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.Id], cancellationToken: cancellationToken);
+        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {

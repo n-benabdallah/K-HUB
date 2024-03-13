@@ -4,6 +4,7 @@ using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsNotes.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -32,6 +33,23 @@ public class LiaisonNotesService : ILiaisonNotesService
     {
         LiaisonNotesEntity entity = _mapper.Map<LiaisonNotesEntity>(liaison);
         _ = await _context.LiaisonNotes.AddAsync(entity, cancellationToken);
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<LiaisonNotes>(entity);
+    }
+
+    public async Task<LiaisonNotes> UpdateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default)
+    {
+        LiaisonNotesEntity? entity = await _context.LiaisonNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette note n'existe pas.");
+        }
+
+        _ = _mapper.Map(liaison, entity);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 

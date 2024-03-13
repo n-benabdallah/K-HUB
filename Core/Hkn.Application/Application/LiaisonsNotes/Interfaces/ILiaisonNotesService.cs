@@ -6,4 +6,5 @@ public interface ILiaisonNotesService
     Task<LiaisonNotes> CreateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default);
     Task<LiaisonNotes> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<LiaisonNotes>> FiltrerLiaisonsNotesAsync(LiaisonNotesFiltre filtre, CancellationToken cancellationToken = default);
+    Task<LiaisonNotes> UpdateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default);
 }

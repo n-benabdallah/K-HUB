@@ -22,9 +22,11 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
+            var liaisonNote = await _context.LiaisonNotes.FindAsync(request.Note.Id, cancellationToken);
+
             Note dto = request.Note;
 
-            if(dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
+            if (dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
             {
                 dto.PublicationDate = DateTime.UtcNow;
             }

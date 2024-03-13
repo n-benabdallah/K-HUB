@@ -41,9 +41,15 @@ public class CreerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
+            LiaisonNotes dtoLiaison = _mapper.Map<LiaisonNotes>(request);
+
+            LiaisonNotes liaisonCree = await _liaisonNotesServices
+                 .CreateLinkAsync(
+                     dtoLiaison,
+                     cancellationToken
+                 );
+
             Note dtoNote = _mapper.Map<Note>(request);
-
-
 
             if (dtoNote.Statut == NoteStatut.Publie)
             {
@@ -55,16 +61,16 @@ public class CreerNoteCommand : IRequest<Note>
                     dtoNote,
                     cancellationToken);
 
-            LiaisonNotes dtoLiaison = _mapper.Map<LiaisonNotes>(request);
-            dtoLiaison.ExterneId = noteIncomplete.Id;
+            liaisonCree.ExterneId = noteIncomplete.ExterneId;
 
-            LiaisonNotes liaisonCree = await _liaisonNotesServices
-                 .CreateLinkAsync(
-                     dtoLiaison,
+            await _liaisonNotesServices
+                 .UpdateLinkAsync(
+                     liaisonCree,
                      cancellationToken
                  );
 
-            noteIncomplete.ExterneId = liaisonCree.Id;
+            noteIncomplete.Id = liaisonCree.Id;
+
             Note noteComplete = await _notesServices
                 .UpdateNoteAsync(
                     noteIncomplete,
