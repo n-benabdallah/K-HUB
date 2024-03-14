@@ -25,7 +25,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         _mapper = mapper;
     }
 
-    public async Task<LiaisonNote> CreateLinkAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> CreateLiaisonNoteAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
     {
         LiaisonNoteEntity entity = _mapper.Map<LiaisonNoteEntity>(liaison);
         _ = await _context.LiaisonsNotes.AddAsync(entity, cancellationToken);
@@ -35,7 +35,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<LiaisonNote> UpdateLinkAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> UpdateLiaisonNoteAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
     {
         LiaisonNoteEntity? entity = await _context.LiaisonsNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
 
@@ -52,7 +52,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<LiaisonNote> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> GetLiaisonNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         LiaisonNoteEntity? entity = await _context.LiaisonsNotes.FindAsync([id], cancellationToken: cancellationToken);
 
@@ -65,7 +65,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<List<LiaisonNote>> FiltrerLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<LiaisonNote>> FilterLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes
             //.Where(x => filtre.Id != null ? x.Id == filtre.Id : true)

@@ -18,15 +18,15 @@ public class LiaisonsNotesController : ControllerBase
         _mediator = mediator;
     }
 
-    [Route("api/[controller]/RecupererLiaisonNotesId/{id}")]
+    [Route("api/[controller]/RecupererLiaisonNoteId/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(LiaisonNote), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererLiaisonNotesId([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererLiaisonNoteId([FromRoute] Guid id)
     {
-        LiaisonNote result = await _mediator.Send(new RecupererLiaisonNotesIdQuery() { Id = id });
+        LiaisonNote result = await _mediator.Send(new RecupererLiaisonNoteIdQuery() { Id = id });
 
         return Ok(result);
     }

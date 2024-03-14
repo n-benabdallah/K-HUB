@@ -45,7 +45,7 @@ public class CreerNoteCommand : IRequest<Note>
             LiaisonNote dtoLiaison = _mapper.Map<LiaisonNote>(request);
 
             LiaisonNote liaison = await _liaisonsNotesServices
-                 .CreateLinkAsync(
+                 .CreateLiaisonNoteAsync(
                      dtoLiaison,
                      cancellationToken
                  );
@@ -66,7 +66,7 @@ public class CreerNoteCommand : IRequest<Note>
             liaison.ExterneSystemeId = note.ExterneId;
 
             await _liaisonsNotesServices
-                 .UpdateLinkAsync(
+                 .UpdateLiaisonNoteAsync(
                      liaison,
                      cancellationToken
                  );

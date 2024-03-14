@@ -24,7 +24,7 @@ public class RestituerTacheCommand : IRequest<Tache>
             Tache dto = await _tachesServices.GetTacheIdAsync(request.Id, cancellationToken);
 
             Tache tache = await _tachesServices
-                .RestoreTaskAsync(
+                .RestoreTacheAsync(
                     dto,
                     cancellationToken);
 

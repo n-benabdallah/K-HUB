@@ -45,7 +45,7 @@ public class CreerTacheCommand : IRequest<Tache>
         {
             LiaisonTache dtoLiaison = _mapper.Map<LiaisonTache>(request);
             LiaisonTache liaison = await _liaisonsTachesServices
-                 .CreateLinkAsync(
+                 .CreateLiaisonTacheAsync(
                      dtoLiaison,
                      cancellationToken
                  );
@@ -71,7 +71,7 @@ public class CreerTacheCommand : IRequest<Tache>
             liaison.ExterneSystemeId = tache.ExterneId;
 
             await _liaisonsTachesServices
-                 .UpdateLinkAsync(
+                 .UpdateLiaisonTacheAsync(
                      liaison,
                      cancellationToken
                  );

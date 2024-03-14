@@ -17,7 +17,7 @@ public class LiaisonNoteProfile : Profile
         // TODO : bouger le mappeur du filtre dans un fichier à part pour propreté
         _ = CreateMap<LiaisonNote, LiaisonNoteFiltre>()
             .ReverseMap();
-        _ = CreateMap<RecupererLiaisonNotesCoucheMetierQuery, LiaisonNoteFiltre>()
+        _ = CreateMap<RecupererLiaisonNoteCoucheMetierQuery, LiaisonNoteFiltre>()
             .ReverseMap();
     }
 }

@@ -23,7 +23,7 @@ public class FiltrerLiaisonsNotesQuery : IRequest<List<LiaisonNote>>
             LiaisonNoteFiltre dto = request.Filtre;
 
             List<LiaisonNote> liste = await _liaisonsNotesServices
-                .FiltrerLiaisonsNotesAsync(
+                .FilterLiaisonsNotesAsync(
                     dto,
                     cancellationToken);
 

@@ -110,7 +110,7 @@ public class TachesService : ITachesService
         return _mapper.Map<Tache>(entity);
     }
 
-    public async Task<Tache> RestoreTaskAsync(Tache tache, CancellationToken cancellationToken = default)
+    public async Task<Tache> RestoreTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
         TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 

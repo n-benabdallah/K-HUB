@@ -23,7 +23,7 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         _mapper = mapper;
     }
 
-    public async Task<LiaisonTache> CreateLinkAsync(LiaisonTache liaison, CancellationToken cancellationToken)
+    public async Task<LiaisonTache> CreateLiaisonTacheAsync(LiaisonTache liaison, CancellationToken cancellationToken)
     {
         LiaisonTacheEntity entity = _mapper.Map<LiaisonTacheEntity>(liaison);
         _ = await _context.LiaisonsTaches.AddAsync(entity, cancellationToken);
@@ -33,7 +33,7 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         return _mapper.Map<LiaisonTache>(entity);
     }
 
-    public async Task<LiaisonTache> UpdateLinkAsync(LiaisonTache liaison, CancellationToken cancellationToken = default)
+    public async Task<LiaisonTache> UpdateLiaisonTacheAsync(LiaisonTache liaison, CancellationToken cancellationToken = default)
     {
         LiaisonTacheEntity? entity = await _context.LiaisonsTaches.FindAsync([liaison.Id], cancellationToken: cancellationToken);
 
@@ -50,6 +50,17 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         return _mapper.Map<LiaisonTache>(entity);
     }
 
+    public async Task<LiaisonTache> GetLiaisonTacheIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        LiaisonTacheEntity? entity = await _context.LiaisonsTaches.FindAsync([id], cancellationToken: cancellationToken);
 
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        return _mapper.Map<LiaisonTache>(entity);
+    }
 }
 
