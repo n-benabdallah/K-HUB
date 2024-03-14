@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Notes.Features;
+﻿using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -32,15 +33,31 @@ public class NotesController : ControllerBase
     }
 
     [Route("api/[controller]/FiltrerNotes")]
-    [HttpPost]
+    [HttpGet]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerNotes([FromBody] FiltrerNotesQuery command)
+    public async Task<IActionResult> FiltrerNotes([FromQuery] NoteStatut? statut, [FromQuery] NoteCriticite? criticite, 
+        [FromQuery] NoteVisibilite? visibilite, [FromQuery] string? commentaire, [FromQuery] bool? inclureSupprime, 
+        [FromQuery] DateTimeOffset? creationDate, [FromQuery] DateTimeOffset? suppressionDate, [FromQuery] DateTimeOffset? modificationDate, 
+        [FromQuery] DateTimeOffset? publicationDate, [FromQuery] DateTimeOffset? intervalleDateDebut, [FromQuery] DateTimeOffset? intervalleDateFin)
     {
+        NoteFiltre filtre = new() {
+            Statut = statut,
+            Criticite = criticite,
+            Visibilite = visibilite,
+            Commentaire = commentaire,
+            InclureSupprime = inclureSupprime,
+            CreationDate = creationDate,
+            SuppressionDate = suppressionDate,
+            ModificationDate = modificationDate,
+            PublicationDate = publicationDate,
+            IntervalleDateDebut = intervalleDateDebut,
+            IntervalleDateFin = intervalleDateFin 
+        };
+        FiltrerNotesQuery command = new() { Filtre = filtre };
         List<Note> result = await _mediator.Send(command);
-
         return Ok(result);
     }
 
