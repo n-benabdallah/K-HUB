@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
+using Hkn.Application.Application.LiaisonsNotes.Features;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 
@@ -14,6 +14,8 @@ public class LiaisonTacheProfile : Profile
             .ReverseMap();
 
         _= CreateMap<CreerTacheCommand, LiaisonTache>()
+            .ReverseMap();
+        _ = CreateMap<LiaisonTache, LiaisonTacheFiltre>()
             .ReverseMap();
     }
 }

@@ -45,13 +45,13 @@ public class LiaisonsNotesController : ControllerBase
         return Ok(result);
     }
     */
-    [Route("api/[controller]/FiltrerLiaisonNotes/")]
+    [Route("api/[controller]/FiltrerLiaisonsNotes/")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LiaisonNote>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerLiaisonNotes([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonNoteCoucheMetier? coucheMetier, [FromQuery] Guid? utilisateurId)
+    public async Task<IActionResult> FiltrerLiaisonsNotes([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonNoteCoucheMetier? coucheMetier, [FromQuery] Guid? utilisateurId)
     {
         LiaisonNoteFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier };
         FiltrerLiaisonsNotesQuery command = new() { Filtre = filtre };

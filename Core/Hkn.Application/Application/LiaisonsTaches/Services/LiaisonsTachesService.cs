@@ -4,6 +4,8 @@ using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
+using Hkn.Domain.Application.LiaisonsTaches.Enums;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.Application.LiaisonsTaches.Services;
@@ -61,6 +63,17 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         }
 
         return _mapper.Map<LiaisonTache>(entity);
+    }
+
+    public async Task<List<LiaisonTache>> FilterLiaisonsTachesAsync(LiaisonTacheFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        List<LiaisonTacheEntity> liste = await _context.LiaisonsTaches
+            .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
+            .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
+            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonTacheCoucheMetierEnum>(filtre.CoucheMetier) : true)
+            .ToListAsync();
+
+        return _mapper.Map<List<LiaisonTache>>(liste);
     }
 }
 

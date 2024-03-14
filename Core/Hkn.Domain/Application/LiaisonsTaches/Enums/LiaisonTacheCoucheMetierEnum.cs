@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Application.LiaisonsTaches.Enums;
-public enum LiaisonTacheCoucheMetier
+public enum LiaisonTacheCoucheMetierEnum
 {
     Dossier,
     Contrat,
