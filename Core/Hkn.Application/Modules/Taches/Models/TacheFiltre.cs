@@ -3,8 +3,8 @@
 namespace Hkn.Application.Modules.Taches.Models;
 public class TacheFiltre
 {
-    public Guid? Id { get; set; }
-    public Guid? ExterneId { get; set; }
+    //public Guid? Id { get; set; }
+    //public Guid? ExterneId { get; set; }
     public string? Titre { get; set; }
     public TacheStatut? Statut { get; set; }
     public TacheCriticite? Criticite { get; set; }

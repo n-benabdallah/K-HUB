@@ -1,5 +1,7 @@
-﻿using Hkn.Application.Modules.Notes.Features;
+﻿using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
@@ -46,13 +48,33 @@ public class TachesController : ControllerBase
     }
 
     [Route("api/[controller]/FiltrerTaches")]
-    [HttpPost]
+    [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerTaches([FromBody] FiltrerTachesQuery command)
+    public async Task<IActionResult> FiltrerTaches([FromQuery] string? titre, [FromQuery] TacheStatut? statut, [FromQuery] TacheCriticite? criticite,
+        [FromQuery] TacheType? type, [FromQuery] TacheCategorie? categorie, [FromQuery] bool? inclureSupprime, [FromQuery] DateTimeOffset? affectationDate,
+        [FromQuery] DateTimeOffset? suppressionDate, [FromQuery] DateTimeOffset? publicationDate, [FromQuery] DateTimeOffset? intervalleDateDebut,
+        [FromQuery] DateTimeOffset? intervalleDateFin, [FromQuery] DateTimeOffset? debutTraitementDate, [FromQuery] DateTimeOffset? finTraitementDate)
     {
+        TacheFiltre filtre = new()
+        {
+            Titre = titre,
+            Statut = statut,
+            Criticite = criticite,
+            Type = type,
+            Categorie = categorie,
+            InclureSupprime = inclureSupprime,
+            AffectationDate = affectationDate,
+            SuppressionDate = suppressionDate,
+            PublicationDate = publicationDate,
+            IntervalleDateDebut = intervalleDateDebut,
+            IntervalleDateFin = intervalleDateFin,
+            DebutTraitementDate = debutTraitementDate,
+            FinTraitementDate = finTraitementDate
+        };
+        FiltrerTachesQuery command = new() { Filtre = filtre };
         List<Tache> result = await _mediator.Send(command);
 
         return Ok(result);
