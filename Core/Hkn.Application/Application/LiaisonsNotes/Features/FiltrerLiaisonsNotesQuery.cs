@@ -11,9 +11,9 @@ public class FiltrerLiaisonsNotesQuery : IRequest<List<LiaisonNote>>
 
     public class Handler : IRequestHandler<FiltrerLiaisonsNotesQuery, List<LiaisonNote>>
     {
-        private readonly ILiaisonNoteService _liaisonsNotesServices;
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
 
-        public Handler(ILiaisonNoteService liaisonsNotesService)
+        public Handler(ILiaisonsNotesService liaisonsNotesService)
         {
             _liaisonsNotesServices = liaisonsNotesService;
         }

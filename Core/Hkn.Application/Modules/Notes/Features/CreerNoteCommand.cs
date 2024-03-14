@@ -17,7 +17,7 @@ public class CreerNoteCommand : IRequest<Note>
     public required NoteVisibilite Visibilite { get; set; } = NoteVisibilite.General;
     public required string? Commentaire { get; set; }
 
-    // Liaison Notes
+    // Liaison Note
     public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
     public required LiaisonNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
@@ -27,24 +27,24 @@ public class CreerNoteCommand : IRequest<Note>
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
-        private readonly ILiaisonNoteService _liaisonNotesServices;
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
 
-        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonNoteService liaisonNotesService)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonsNotesService liaisonNotesService)
         {
             _notesServices = notesService;
             _context = context;
             _mapper = mapper;
-            _liaisonNotesServices = liaisonNotesService;
+            _liaisonsNotesServices = liaisonNotesService;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
             LiaisonNote dtoLiaison = _mapper.Map<LiaisonNote>(request);
 
-            LiaisonNote liaison = await _liaisonNotesServices
+            LiaisonNote liaison = await _liaisonsNotesServices
                  .CreateLinkAsync(
                      dtoLiaison,
                      cancellationToken
@@ -65,7 +65,7 @@ public class CreerNoteCommand : IRequest<Note>
 
             liaison.ExterneSystemeId = note.ExterneId;
 
-            await _liaisonNotesServices
+            await _liaisonsNotesServices
                  .UpdateLinkAsync(
                      liaison,
                      cancellationToken

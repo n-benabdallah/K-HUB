@@ -8,6 +8,8 @@ public class TacheProfile : Profile
     public TacheProfile()
     {
         _ = CreateMap<TacheEntity, Tache>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
+            .ForMember(e => e.ExterneId, o => o.MapFrom(n => n.Id))
             .ReverseMap();
     }
 }

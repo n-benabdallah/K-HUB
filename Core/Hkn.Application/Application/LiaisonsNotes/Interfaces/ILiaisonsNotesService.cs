@@ -1,7 +1,8 @@
 ﻿using Hkn.Application.Application.LiaisonsNotes.Features;
 using Hkn.Application.Application.LiaisonsNotes.Models;
+
 namespace Hkn.Application.Application.LiaisonsNotes.Interfaces;
-public interface ILiaisonNoteService
+public interface ILiaisonsNotesService
 {
     Task<LiaisonNote> CreateLinkAsync(LiaisonNote liaison, CancellationToken cancellationToken = default);
     Task<LiaisonNote> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default);

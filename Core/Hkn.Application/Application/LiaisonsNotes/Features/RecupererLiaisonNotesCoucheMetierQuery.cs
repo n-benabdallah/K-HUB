@@ -13,9 +13,9 @@ public class RecupererLiaisonNotesCoucheMetierQuery : IRequest<List<LiaisonNote>
     public class Handler : IRequestHandler<RecupererLiaisonNotesCoucheMetierQuery, List<LiaisonNote>>
     {
         private readonly IMapper _mapper;
-        private readonly ILiaisonNoteService _liaisonsNotesServices;
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
 
-        public Handler(ILiaisonNoteService liaisonsNotesService, IMapper mapper)
+        public Handler(ILiaisonsNotesService liaisonsNotesService, IMapper mapper)
         {
             _liaisonsNotesServices = liaisonsNotesService;
             _mapper = mapper;

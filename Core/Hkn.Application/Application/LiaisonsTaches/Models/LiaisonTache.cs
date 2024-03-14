@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Application.LiaisonsTaches.Enums;
 
 namespace Hkn.Application.Application.LiaisonsTaches.Models;
-internal class LiaisonTache
+public class LiaisonTache
 {
     public Guid Id { get; set; }
     public Guid ExterneSystemeId { get; set; }

@@ -9,9 +9,9 @@ public class RecupererLiaisonNotesIdQuery : IRequest<LiaisonNote>
 
     public class Handler : IRequestHandler<RecupererLiaisonNotesIdQuery, LiaisonNote>
     {
-        private readonly ILiaisonNoteService _liaisonsNotesServices;
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
 
-        public Handler(ILiaisonNoteService liaisonsNotesService)
+        public Handler(ILiaisonsNotesService liaisonsNotesService)
         {
             _liaisonsNotesServices = liaisonsNotesService;
         }

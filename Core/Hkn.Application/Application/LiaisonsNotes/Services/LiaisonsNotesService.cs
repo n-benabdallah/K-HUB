@@ -1,26 +1,22 @@
 ﻿using System.Linq;
 using AutoMapper;
-using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsNotes.Enums;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Services;
-public class LiaisonNoteService : ILiaisonNoteService
+public class LiaisonsNotesService : ILiaisonsNotesService
 {
-    private readonly ILogger<LiaisonNoteService> _logger;
+    private readonly ILogger<LiaisonsNotesService> _logger;
 
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    public LiaisonNoteService(
-        ILogger<LiaisonNoteService> logger,
+    public LiaisonsNotesService(
+        ILogger<LiaisonsNotesService> logger,
         IHokenDbContext context,
         IMapper mapper)
     {

@@ -1,6 +1,8 @@
 ﻿using FluentValidation;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Services;
+using Hkn.Application.Application.LiaisonsTaches.Interfaces;
+using Hkn.Application.Application.LiaisonsTaches.Services;
 using Hkn.Application.Common.Behaviors;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,7 +22,8 @@ public static class DependencyInjection
             _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
 
-        _ = services.AddScoped<ILiaisonNoteService, LiaisonNoteService>();
+        _ = services.AddScoped<ILiaisonsNotesService, LiaisonsNotesService>();
+        _ = services.AddScoped<ILiaisonsTachesService, LiaisonsTachesService>();
 
         return services;
     }

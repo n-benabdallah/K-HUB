@@ -1,0 +1,55 @@
+﻿using System.Linq;
+using AutoMapper;
+using Hkn.Application.Application.LiaisonsTaches.Interfaces;
+using Hkn.Application.Application.LiaisonsTaches.Models;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Domain.Application.LiaisonsTaches.Entities;
+using Microsoft.Extensions.Logging;
+
+namespace Hkn.Application.Application.LiaisonsTaches.Services;
+public class LiaisonsTachesService : ILiaisonsTachesService
+{
+    private readonly ILogger<LiaisonsTachesService> _logger;
+
+    private readonly IHokenDbContext _context;
+    private readonly IMapper _mapper;
+    public LiaisonsTachesService(
+        ILogger<LiaisonsTachesService> logger,
+        IHokenDbContext context,
+        IMapper mapper)
+    {
+        _logger = logger;
+        _context = context;
+        _mapper = mapper;
+    }
+
+    public async Task<LiaisonTache> CreateLinkAsync(LiaisonTache liaison, CancellationToken cancellationToken)
+    {
+        LiaisonTacheEntity entity = _mapper.Map<LiaisonTacheEntity>(liaison);
+        _ = await _context.LiaisonsTaches.AddAsync(entity, cancellationToken);
+
+        //_ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<LiaisonTache>(entity);
+    }
+
+    public async Task<LiaisonTache> UpdateLinkAsync(LiaisonTache liaison, CancellationToken cancellationToken = default)
+    {
+        LiaisonTacheEntity? entity = await _context.LiaisonsTaches.FindAsync([liaison.Id], cancellationToken: cancellationToken);
+
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        _ = _mapper.Map(liaison, entity);
+
+        _ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<LiaisonTache>(entity);
+    }
+
+
+}
+
