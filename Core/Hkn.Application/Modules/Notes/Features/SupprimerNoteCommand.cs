@@ -23,7 +23,7 @@ public class SupprimerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(SupprimerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNoteEntity? liaisonNote = await _context.LiaisonsNotes.FirstOrDefaultAsync(r => r.ExterneSystemeId == request.Id);
+            LiaisonNoteEntity? liaisonNote = await _context.LiaisonsNotes.FirstOrDefaultAsync(r => r.Id == request.Id);
 
             if (liaisonNote == null)
             {

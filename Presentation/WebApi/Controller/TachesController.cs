@@ -34,19 +34,6 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
-    [Route("api/[controller]/RecupererTacheExterneId/{externeId}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererTacheExterneId([FromRoute] Guid externeId)
-    {
-        Tache result = await _mediator.Send(new RecupererTacheExterneIdQuery() { ExterneId = externeId });
-
-        return Ok(result);
-    }
-
     [Route("api/[controller]/FiltrerTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]

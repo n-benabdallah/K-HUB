@@ -2,7 +2,9 @@
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Domain.Application.LiaisonsTaches.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class ModifierTacheCommand : IRequest<Tache>
@@ -23,6 +25,14 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
+            LiaisonTacheEntity? liaisonTache = await _context.LiaisonsTaches.FirstOrDefaultAsync(r => r.Id == request.Tache.Id);
+            
+            if (liaisonTache == null)
+            {
+                throw new ArgumentException(
+                    "Cette tache n'existe pas.");
+            }
+
             Tache dto = request.Tache;
 
             if (dto.PublicationDate == null &&

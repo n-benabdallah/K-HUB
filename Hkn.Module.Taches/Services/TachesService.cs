@@ -40,7 +40,7 @@ public class TachesService : ITachesService
     public async Task<Tache> UpdateTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
 
-        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -63,7 +63,7 @@ public class TachesService : ITachesService
 
     public async Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
-        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -112,7 +112,7 @@ public class TachesService : ITachesService
 
     public async Task<Tache> RestoreTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
-        TacheEntity? entity = await _context.Taches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+        TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
