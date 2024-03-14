@@ -1,8 +1,12 @@
-﻿using System.Linq;
+﻿using System.Diagnostics;
+using System.Linq;
 using AutoMapper;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Interfaces;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -15,14 +19,18 @@ public class LiaisonsTachesService : ILiaisonsTachesService
 
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
+    private readonly ITachesService _tachesService;
+
     public LiaisonsTachesService(
         ILogger<LiaisonsTachesService> logger,
         IHokenDbContext context,
-        IMapper mapper)
+        IMapper mapper,
+        ITachesService tachesService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
+        _tachesService = tachesService;
     }
 
     public async Task<LiaisonTache> CreateLiaisonTacheAsync(LiaisonTache liaison, CancellationToken cancellationToken)
@@ -73,7 +81,17 @@ public class LiaisonsTachesService : ILiaisonsTachesService
             .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonTacheCoucheMetierEnum>(filtre.CoucheMetier) : true)
             .ToListAsync();
 
-        return _mapper.Map<List<LiaisonTache>>(liste);
+        List<LiaisonTache> liaisons = _mapper.Map<List<LiaisonTache>>(liste);
+
+        // lister taches
+
+        IEnumerable<Guid> ids = liaisons.Select(l => l.Id);
+
+        List<Tache> taches = await _tachesService.ListTachesIdAsync(ids, cancellationToken);
+        // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
+        liaisons.ForEach(l => l.Tache = taches.FirstOrDefault(t => t.Id == l.Id));
+
+        return liaisons;
     }
 }
 

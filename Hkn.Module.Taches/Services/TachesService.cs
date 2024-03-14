@@ -157,5 +157,11 @@ public class TachesService : ITachesService
 
         return _mapper.Map<List<Tache>>(liste);
     }
+
+    public async Task<List<Tache>> ListTachesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    {
+        List<TacheEntity> liste = await _context.Taches.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
+        return _mapper.Map<List<Tache>>(liste);
+    }
 }
 

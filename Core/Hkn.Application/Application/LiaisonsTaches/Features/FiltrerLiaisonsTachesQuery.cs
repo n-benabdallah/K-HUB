@@ -19,6 +19,7 @@ public class FiltrerLiaisonsTachesQuery : IRequest<List<LiaisonTache>>
         public async Task<List<LiaisonTache>> Handle(FiltrerLiaisonsTachesQuery request, CancellationToken cancellationToken)
         {
             LiaisonTacheFiltre dto = request.Filtre;
+            
 
             List<LiaisonTache> liste = await _liaisonsTachesServices
                 .FilterLiaisonsTachesAsync(

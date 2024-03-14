@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Application.LiaisonsTaches.Enums;
+using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Application.Application.LiaisonsTaches.Models;
 public class LiaisonTache
@@ -9,4 +10,5 @@ public class LiaisonTache
     public Guid UtilisateurId { get; set; }
     public LiaisonTacheCoucheMetier CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
+    public Tache? Tache { get; set; }
 }
