@@ -5,8 +5,8 @@ public class LiaisonNoteEntity
 {
     public Guid Id { get; set; }
     public Guid ExterneSystemeId { get; set; }
-    public ExterneSystemeEnum ExterneSysteme { get; set; }
+    public LiaisonNoteExterneSystemeEnum ExterneSysteme { get; set; }
     public Guid UtilisateurId { get; set; }
-    public CoucheMetierEnum CoucheMetier { get; set; }
+    public LiaisonNoteCoucheMetierEnum CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
 }

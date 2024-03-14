@@ -5,24 +5,24 @@ using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Features;
-public class FiltrerLiaisonsNotesQuery : IRequest<List<LiaisonNotes>>
+public class FiltrerLiaisonsNotesQuery : IRequest<List<LiaisonNote>>
 {
-    public required LiaisonNotesFiltre Filtre { get; set; }
+    public required LiaisonNoteFiltre Filtre { get; set; }
 
-    public class Handler : IRequestHandler<FiltrerLiaisonsNotesQuery, List<LiaisonNotes>>
+    public class Handler : IRequestHandler<FiltrerLiaisonsNotesQuery, List<LiaisonNote>>
     {
-        private readonly ILiaisonNotesService _liaisonsNotesServices;
+        private readonly ILiaisonNoteService _liaisonsNotesServices;
 
-        public Handler(ILiaisonNotesService liaisonsNotesService)
+        public Handler(ILiaisonNoteService liaisonsNotesService)
         {
             _liaisonsNotesServices = liaisonsNotesService;
         }
 
-        public async Task<List<LiaisonNotes>> Handle(FiltrerLiaisonsNotesQuery request, CancellationToken cancellationToken)
+        public async Task<List<LiaisonNote>> Handle(FiltrerLiaisonsNotesQuery request, CancellationToken cancellationToken)
         {
-            LiaisonNotesFiltre dto = request.Filtre;
+            LiaisonNoteFiltre dto = request.Filtre;
 
-            List<LiaisonNotes> liste = await _liaisonsNotesServices
+            List<LiaisonNote> liste = await _liaisonsNotesServices
                 .FiltrerLiaisonsNotesAsync(
                     dto,
                     cancellationToken);

@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Application.Application.LiaisonsNotes.Enums;
-public enum CoucheMetier
+public enum LiaisonNoteCoucheMetier
 {
     Dossier,
     Contrat,

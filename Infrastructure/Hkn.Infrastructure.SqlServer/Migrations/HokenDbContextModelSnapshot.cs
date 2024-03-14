@@ -49,7 +49,37 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LiaisonNotes");
+                    b.ToTable("LiaisonsNotes");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.LiaisonsTaches.Entities.LiaisonTacheEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ExterneSysteme")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ExterneSystemeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UtilisateurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiaisonsTaches");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.NoteEntity", b =>

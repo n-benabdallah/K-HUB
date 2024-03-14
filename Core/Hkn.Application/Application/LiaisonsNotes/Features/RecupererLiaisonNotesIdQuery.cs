@@ -3,22 +3,22 @@ using Hkn.Application.Application.LiaisonsNotes.Models;
 using MediatR;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Features;
-public class RecupererLiaisonNotesIdQuery : IRequest<LiaisonNotes>
+public class RecupererLiaisonNotesIdQuery : IRequest<LiaisonNote>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererLiaisonNotesIdQuery, LiaisonNotes>
+    public class Handler : IRequestHandler<RecupererLiaisonNotesIdQuery, LiaisonNote>
     {
-        private readonly ILiaisonNotesService _liaisonsNotesServices;
+        private readonly ILiaisonNoteService _liaisonsNotesServices;
 
-        public Handler(ILiaisonNotesService liaisonsNotesService)
+        public Handler(ILiaisonNoteService liaisonsNotesService)
         {
             _liaisonsNotesServices = liaisonsNotesService;
         }
 
-        public async Task<LiaisonNotes> Handle(RecupererLiaisonNotesIdQuery request, CancellationToken cancellationToken)
+        public async Task<LiaisonNote> Handle(RecupererLiaisonNotesIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonNotes liaison = await _liaisonsNotesServices.GetLiaisonNotesIdAsync(request.Id, cancellationToken);
+            LiaisonNote liaison = await _liaisonsNotesServices.GetLiaisonNotesIdAsync(request.Id, cancellationToken);
 
             return liaison;
         }

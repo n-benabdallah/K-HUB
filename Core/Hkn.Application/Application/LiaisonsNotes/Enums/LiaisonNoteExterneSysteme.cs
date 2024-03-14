@@ -1,6 +1,5 @@
 ﻿namespace Hkn.Application.Application.LiaisonsNotes.Enums;
-public enum ExterneSysteme
+public enum LiaisonNoteExterneSysteme
 {
-    ModuleNotes,
-    ModuleTaches
+    ModuleNotes
 }

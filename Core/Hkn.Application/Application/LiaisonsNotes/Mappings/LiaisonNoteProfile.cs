@@ -5,19 +5,19 @@ using Hkn.Application.Modules.Notes.Features;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Mappings;
-public class LiaisonNotesProfile : Profile
+public class LiaisonNoteProfile : Profile
 {
-    public LiaisonNotesProfile()
+    public LiaisonNoteProfile()
     {
-        _ = CreateMap<LiaisonNoteEntity, LiaisonNotes>()
+        _ = CreateMap<LiaisonNoteEntity, LiaisonNote>()
             .ReverseMap();
 
-        _ = CreateMap<CreerNoteCommand, LiaisonNotes>()
+        _ = CreateMap<CreerNoteCommand, LiaisonNote>()
             .ReverseMap();
         // TODO : bouger le mappeur du filtre dans un fichier à part pour propreté
-        _ = CreateMap<LiaisonNotes, LiaisonNotesFiltre>()
+        _ = CreateMap<LiaisonNote, LiaisonNoteFiltre>()
             .ReverseMap();
-        _ = CreateMap<RecupererLiaisonNotesCoucheMetierQuery, LiaisonNotesFiltre>()
+        _ = CreateMap<RecupererLiaisonNotesCoucheMetierQuery, LiaisonNoteFiltre>()
             .ReverseMap();
     }
 }

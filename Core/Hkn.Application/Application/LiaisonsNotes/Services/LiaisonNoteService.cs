@@ -13,14 +13,14 @@ using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Services;
-public class LiaisonNotesService : ILiaisonNotesService
+public class LiaisonNoteService : ILiaisonNoteService
 {
-    private readonly ILogger<LiaisonNotesService> _logger;
+    private readonly ILogger<LiaisonNoteService> _logger;
 
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    public LiaisonNotesService(
-        ILogger<LiaisonNotesService> logger,
+    public LiaisonNoteService(
+        ILogger<LiaisonNoteService> logger,
         IHokenDbContext context,
         IMapper mapper)
     {
@@ -29,19 +29,19 @@ public class LiaisonNotesService : ILiaisonNotesService
         _mapper = mapper;
     }
 
-    public async Task<LiaisonNotes> CreateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> CreateLinkAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
     {
         LiaisonNoteEntity entity = _mapper.Map<LiaisonNoteEntity>(liaison);
-        _ = await _context.LiaisonNotes.AddAsync(entity, cancellationToken);
+        _ = await _context.LiaisonsNotes.AddAsync(entity, cancellationToken);
 
         //_ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<LiaisonNotes>(entity);
+        return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<LiaisonNotes> UpdateLinkAsync(LiaisonNotes liaison, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> UpdateLinkAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
     {
-        LiaisonNoteEntity? entity = await _context.LiaisonNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? entity = await _context.LiaisonsNotes.FindAsync([liaison.Id], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -53,12 +53,12 @@ public class LiaisonNotesService : ILiaisonNotesService
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<LiaisonNotes>(entity);
+        return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<LiaisonNotes> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LiaisonNote> GetLiaisonNotesIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        LiaisonNoteEntity? entity = await _context.LiaisonNotes.FindAsync([id], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? entity = await _context.LiaisonsNotes.FindAsync([id], cancellationToken: cancellationToken);
 
         if (entity == null)
         {
@@ -66,20 +66,20 @@ public class LiaisonNotesService : ILiaisonNotesService
                 "Cette note n'existe pas.");
         }
 
-        return _mapper.Map<LiaisonNotes>(entity);
+        return _mapper.Map<LiaisonNote>(entity);
     }
 
-    public async Task<List<LiaisonNotes>> FiltrerLiaisonsNotesAsync(LiaisonNotesFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<LiaisonNote>> FiltrerLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
     {
-        List<LiaisonNoteEntity> liste = await _context.LiaisonNotes
+        List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes
             //.Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
             //.Where(x => filtre.ExterneId != null ? x.ExterneSystemeId == filtre.ExterneId : true)
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
-            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<CoucheMetierEnum>(filtre.CoucheMetier) : true)            
+            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier) : true)            
             .ToListAsync();
 
-        return _mapper.Map<List<LiaisonNotes>>(liste);
+        return _mapper.Map<List<LiaisonNote>>(liste);
     }
 }
 

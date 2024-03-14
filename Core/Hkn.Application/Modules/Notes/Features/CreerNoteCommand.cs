@@ -19,20 +19,20 @@ public class CreerNoteCommand : IRequest<Note>
 
     // Liaison Notes
     public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
-    public required CoucheMetier CoucheMetier { get; set; }
+    public required LiaisonNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
-    public required ExterneSysteme ExterneSysteme { get; set; } = ExterneSysteme.ModuleNotes;
+    public required LiaisonNoteExterneSysteme ExterneSysteme { get; set; } = LiaisonNoteExterneSysteme.ModuleNotes;
 
 
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
-        private readonly ILiaisonNotesService _liaisonNotesServices;
+        private readonly ILiaisonNoteService _liaisonNotesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
 
-        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonNotesService liaisonNotesService)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonNoteService liaisonNotesService)
         {
             _notesServices = notesService;
             _context = context;
@@ -42,9 +42,9 @@ public class CreerNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNotes dtoLiaison = _mapper.Map<LiaisonNotes>(request);
+            LiaisonNote dtoLiaison = _mapper.Map<LiaisonNote>(request);
 
-            LiaisonNotes liaison = await _liaisonNotesServices
+            LiaisonNote liaison = await _liaisonNotesServices
                  .CreateLinkAsync(
                      dtoLiaison,
                      cancellationToken

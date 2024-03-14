@@ -20,7 +20,7 @@ public static class DependencyInjection
             _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
 
-        _ = services.AddScoped<ILiaisonNotesService, LiaisonNotesService>();
+        _ = services.AddScoped<ILiaisonNoteService, LiaisonNoteService>();
 
         return services;
     }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class ModuleNoteTache : Migration
+    public partial class ModulesNotesTaches : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,7 +18,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 name: "Taches");
 
             migrationBuilder.CreateTable(
-                name: "LiaisonNotes",
+                name: "LiaisonsNotes",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -30,7 +30,23 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_LiaisonNotes", x => x.Id);
+                    table.PrimaryKey("PK_LiaisonsNotes", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "LiaisonsTaches",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ExterneSystemeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ExterneSysteme = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    UtilisateurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CoucheMetier = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    CoucheMetierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_LiaisonsTaches", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -87,7 +103,10 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "LiaisonNotes");
+                name: "LiaisonsNotes");
+
+            migrationBuilder.DropTable(
+                name: "LiaisonsTaches");
 
             migrationBuilder.DropTable(
                 name: "Notes",
