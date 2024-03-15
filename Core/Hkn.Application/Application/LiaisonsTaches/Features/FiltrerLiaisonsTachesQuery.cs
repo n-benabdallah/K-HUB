@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
+using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 
 namespace Hkn.Application.Application.LiaisonsTaches.Features;
@@ -26,7 +27,16 @@ public class FiltrerLiaisonsTachesQuery : IRequest<List<LiaisonTache>>
                     dto,
                     cancellationToken);
 
-            return liste;
+
+            List<LiaisonTache> listeFinale = _liaisonsTachesServices
+                .FiltrerLiaisonsAvecTaches(
+                    liste,
+                    request.Filtre.TacheFiltre,
+                    cancellationToken);
+
+
+
+            return listeFinale;
         }
     }
 }

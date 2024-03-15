@@ -1,14 +1,19 @@
-﻿using System.Diagnostics;
+﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using AutoMapper;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Common.Models;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Enums;
+using Hkn.Domain.Modules.Taches.Enums;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -82,16 +87,48 @@ public class LiaisonsTachesService : ILiaisonsTachesService
             .ToListAsync();
 
         List<LiaisonTache> liaisons = _mapper.Map<List<LiaisonTache>>(liste);
-
+       
         // lister taches
 
         IEnumerable<Guid> ids = liaisons.Select(l => l.Id);
-
+        
         List<Tache> taches = await _tachesService.ListTachesIdAsync(ids, cancellationToken);
+
         // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
         liaisons.ForEach(l => l.Tache = taches.FirstOrDefault(t => t.Id == l.Id));
 
         return liaisons;
+    }
+
+    public List<LiaisonTache> FiltrerLiaisonsAvecTaches(List<LiaisonTache> liaisons, TacheFiltre? filtre, CancellationToken cancellationToken = default)
+    {
+        foreach (LiaisonTache liaison in liaisons)
+        {
+            if (filtre?.Statut != null)
+                liaisons = liaisons.Where(x => x.Tache?.Statut == _mapper.Map<TacheStatut>(filtre.Statut)).ToList();
+            if (filtre?.Criticite != null)
+                liaisons = liaisons.Where(x => x.Tache?.Criticite == _mapper.Map<TacheCriticite>(filtre.Criticite)).ToList();
+            if (filtre?.Type != null)
+                liaisons = liaisons.Where(x => x.Tache?.Type == _mapper.Map<TacheType>(filtre.Type)).ToList();
+            if (filtre?.Categorie != null)
+                liaisons = liaisons.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
+            if (filtre?.Titre != null)
+                liaisons = liaisons.Where(x => x.Tache?.Titre != null ? x.Tache.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false).ToList();
+            if (filtre?.PublicationDate != null)
+                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
+            if (filtre?.AffectationDate != null)
+                liaisons = liaisons.Where(x => x.Tache?.AffectationDate?.Date == filtre.AffectationDate.Value.Date).ToList();
+            if (filtre?.IntervalleDateDebut != null)
+                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+            if (filtre?.IntervalleDateFin != null)
+                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+            if (filtre?.DebutTraitementDate != null)
+                liaisons = liaisons.Where(x => x.Tache?.DebutTraitementDate?.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
+            if (filtre?.FinTraitementDate != null)
+                liaisons = liaisons.Where(x => x.Tache?.FinTraitementDate?.Date <= filtre.FinTraitementDate.Value.Date).ToList();
+        }
+
+        return _mapper.Map<List<LiaisonTache>>(liaisons);
     }
 }
 
