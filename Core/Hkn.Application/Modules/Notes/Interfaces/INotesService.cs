@@ -10,5 +10,6 @@ public interface INotesService
     Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Note> GetNoteExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default);
     Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default);
+    Task<List<Note>> ListNotesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default);
 }
 

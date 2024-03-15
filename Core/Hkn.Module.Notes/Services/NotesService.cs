@@ -2,8 +2,10 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Modules.Notes.Enums;
+using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -150,6 +152,12 @@ public class NotesService : INotesService
             .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date : false : true)
             .ToListAsync();
 
+        return _mapper.Map<List<Note>>(liste);
+    }
+
+    public async Task<List<Note>> ListNotesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    {
+        List<NoteEntity> liste = await _context.Notes.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
         return _mapper.Map<List<Note>>(liste);
     }
 }

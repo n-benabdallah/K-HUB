@@ -2,6 +2,7 @@
 using Hkn.Application.Application.LiaisonsNotes.Features;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -51,9 +52,10 @@ public class LiaisonsNotesController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerLiaisonsNotes([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonNoteCoucheMetier? coucheMetier, [FromQuery] Guid? utilisateurId)
+    public async Task<IActionResult> FiltrerLiaisonsNotes([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonNoteCoucheMetier? coucheMetier, 
+        [FromQuery] Guid? utilisateurId, [FromQuery] NoteFiltre? noteFiltre)
     {
-        LiaisonNoteFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier };
+        LiaisonNoteFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier, NoteFiltre = noteFiltre };
         FiltrerLiaisonsNotesQuery command = new() { Filtre = filtre };
         List<LiaisonNote> result = await _mediator.Send(command);
 

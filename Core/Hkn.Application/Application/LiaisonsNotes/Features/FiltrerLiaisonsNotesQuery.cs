@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
@@ -27,7 +28,13 @@ public class FiltrerLiaisonsNotesQuery : IRequest<List<LiaisonNote>>
                     dto,
                     cancellationToken);
 
-            return liste;
+            List<LiaisonNote> listeFinale = _liaisonsNotesServices
+                .FiltrerLiaisonsAvecNotes(
+                    liste,
+                    request.Filtre.NoteFiltre,
+                    cancellationToken);
+
+            return listeFinale;
         }
     }
 }

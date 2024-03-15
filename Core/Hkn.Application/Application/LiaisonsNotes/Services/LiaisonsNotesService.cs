@@ -2,7 +2,13 @@
 using AutoMapper;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Interfaces;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsNotes.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -15,14 +21,17 @@ public class LiaisonsNotesService : ILiaisonsNotesService
 
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
+    private readonly INotesService _notesService;
     public LiaisonsNotesService(
         ILogger<LiaisonsNotesService> logger,
         IHokenDbContext context,
-        IMapper mapper)
+        IMapper mapper,
+        INotesService notesService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
+        _notesService = notesService;
     }
 
     public async Task<LiaisonNote> CreateLiaisonNoteAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
@@ -68,14 +77,46 @@ public class LiaisonsNotesService : ILiaisonsNotesService
     public async Task<List<LiaisonNote>> FilterLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
     {
         List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes
-            //.Where(x => filtre.Id != null ? x.Id == filtre.Id : true)
-            //.Where(x => filtre.ExterneId != null ? x.ExterneSystemeId == filtre.ExterneId : true)
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
             .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier) : true)            
             .ToListAsync();
 
-        return _mapper.Map<List<LiaisonNote>>(liste);
+        List<LiaisonNote> liaisons = _mapper.Map<List<LiaisonNote>>(liste);
+
+        // lister notes
+
+        IEnumerable<Guid> ids = liaisons.Select(l => l.Id);
+
+        List<Note> notes = await _notesService.ListNotesIdAsync(ids, cancellationToken);
+
+        // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
+        liaisons.ForEach(l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
+
+        return _mapper.Map<List<LiaisonNote>>(liaisons);
+    }
+
+    public List<LiaisonNote> FiltrerLiaisonsAvecNotes(List<LiaisonNote> liaisons, NoteFiltre? filtre, CancellationToken cancellationToken = default)
+    {
+        foreach (LiaisonNote liaison in liaisons)
+        {
+            if (filtre?.Statut != null)
+                liaisons = liaisons.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
+            if (filtre?.Criticite != null)
+                liaisons = liaisons.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
+            if (filtre?.Visibilite != null)
+                liaisons = liaisons.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
+            if (filtre?.Commentaire != null)
+                liaisons = liaisons.Where(x => x.Note?.Commentaire != null ? x.Note.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false).ToList();
+            if (filtre?.PublicationDate != null)
+                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
+            if (filtre?.IntervalleDateDebut != null)
+                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+            if (filtre?.IntervalleDateFin != null)
+                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+        }
+
+        return _mapper.Map<List<LiaisonNote>>(liaisons);
     }
 }
 
