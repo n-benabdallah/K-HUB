@@ -2,7 +2,6 @@
 using Hkn.Application.Application.LiaisonsTaches.Enums;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Application.Application.Utilisateurs.Models;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
@@ -21,7 +20,7 @@ public class CreerTacheCommand : IRequest<Tache>
 
     // Liaison Tache
     public required LiaisonTacheExterneSysteme ExterneSysteme { get; set; } = LiaisonTacheExterneSysteme.ModuleTaches;
-    public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
+    public required Guid UtilisateurId { get; set; } = new Guid();
     public required LiaisonTacheCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
 

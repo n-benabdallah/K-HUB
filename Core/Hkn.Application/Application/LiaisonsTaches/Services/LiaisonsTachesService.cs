@@ -102,31 +102,28 @@ public class LiaisonsTachesService : ILiaisonsTachesService
 
     public List<LiaisonTache> FiltrerLiaisonsAvecTaches(List<LiaisonTache> liaisons, TacheFiltre? filtre, CancellationToken cancellationToken = default)
     {
-        foreach (LiaisonTache liaison in liaisons)
-        {
-            if (filtre?.Statut != null)
-                liaisons = liaisons.Where(x => x.Tache?.Statut == _mapper.Map<TacheStatut>(filtre.Statut)).ToList();
-            if (filtre?.Criticite != null)
-                liaisons = liaisons.Where(x => x.Tache?.Criticite == _mapper.Map<TacheCriticite>(filtre.Criticite)).ToList();
-            if (filtre?.Type != null)
-                liaisons = liaisons.Where(x => x.Tache?.Type == _mapper.Map<TacheType>(filtre.Type)).ToList();
-            if (filtre?.Categorie != null)
-                liaisons = liaisons.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
-            if (filtre?.Titre != null)
-                liaisons = liaisons.Where(x => x.Tache?.Titre != null ? x.Tache.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false).ToList();
-            if (filtre?.PublicationDate != null)
-                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
-            if (filtre?.AffectationDate != null)
-                liaisons = liaisons.Where(x => x.Tache?.AffectationDate?.Date == filtre.AffectationDate.Value.Date).ToList();
-            if (filtre?.IntervalleDateDebut != null)
-                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
-            if (filtre?.IntervalleDateFin != null)
-                liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
-            if (filtre?.DebutTraitementDate != null)
-                liaisons = liaisons.Where(x => x.Tache?.DebutTraitementDate?.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
-            if (filtre?.FinTraitementDate != null)
-                liaisons = liaisons.Where(x => x.Tache?.FinTraitementDate?.Date <= filtre.FinTraitementDate.Value.Date).ToList();
-        }
+        if (filtre?.Statut != null)
+            liaisons = liaisons.Where(x => x.Tache?.Statut == _mapper.Map<TacheStatut>(filtre.Statut)).ToList();
+        if (filtre?.Criticite != null)
+            liaisons = liaisons.Where(x => x.Tache?.Criticite == _mapper.Map<TacheCriticite>(filtre.Criticite)).ToList();
+        if (filtre?.Type != null)
+            liaisons = liaisons.Where(x => x.Tache?.Type == _mapper.Map<TacheType>(filtre.Type)).ToList();
+        if (filtre?.Categorie != null)
+            liaisons = liaisons.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
+        if (filtre?.Titre != null)
+            liaisons = liaisons.Where(x => x.Tache?.Titre != null ? x.Tache.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false).ToList();
+        if (filtre?.PublicationDate != null)
+            liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
+        if (filtre?.AffectationDate != null)
+            liaisons = liaisons.Where(x => x.Tache?.AffectationDate?.Date == filtre.AffectationDate.Value.Date).ToList();
+        if (filtre?.IntervalleDateDebut != null)
+            liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+        if (filtre?.IntervalleDateFin != null)
+            liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+        if (filtre?.DebutTraitementDate != null)
+            liaisons = liaisons.Where(x => x.Tache?.DebutTraitementDate?.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
+        if (filtre?.FinTraitementDate != null)
+            liaisons = liaisons.Where(x => x.Tache?.FinTraitementDate?.Date <= filtre.FinTraitementDate.Value.Date).ToList();
 
         return _mapper.Map<List<LiaisonTache>>(liaisons);
     }

@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Taches.Models;
+﻿using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Application.Modules.Taches.Interfaces;
 public interface ITachesService

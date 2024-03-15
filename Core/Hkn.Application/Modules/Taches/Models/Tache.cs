@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Taches.Enums;
+﻿using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Modules.Taches.Enums;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.Modules.Taches.Models;
@@ -20,4 +21,5 @@ public class Tache
     public DateTimeOffset? DebutTraitementDate { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinTraitementDate { get; set; }
+    public List<LiaisonNote>? LiaisonsNotes { get; set; }
 }

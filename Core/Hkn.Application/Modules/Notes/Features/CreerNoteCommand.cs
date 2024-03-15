@@ -4,7 +4,6 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Application.Utilisateurs.Models;
 using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
@@ -18,7 +17,7 @@ public class CreerNoteCommand : IRequest<Note>
     public required string? Commentaire { get; set; }
 
     // Liaison Note
-    public required Guid UtilisateurId { get; set; } = new Utilisateur().Id;
+    public required Guid UtilisateurId { get; set; } = new Guid();
     public required LiaisonNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
     public required LiaisonNoteExterneSysteme ExterneSysteme { get; set; } = LiaisonNoteExterneSysteme.ModuleNotes;

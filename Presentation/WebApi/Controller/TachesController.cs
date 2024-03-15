@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Notes.Enums;
+﻿using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Enums;

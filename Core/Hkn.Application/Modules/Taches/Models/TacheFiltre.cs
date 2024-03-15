@@ -1,4 +1,6 @@
-﻿using Hkn.Application.Modules.Taches.Enums;
+﻿using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Enums;
 
 namespace Hkn.Application.Modules.Taches.Models;
 public class TacheFiltre
@@ -18,4 +20,5 @@ public class TacheFiltre
     public DateTimeOffset? AffectationDate { get; set; }
     public DateTimeOffset? DebutTraitementDate { get; set; }
     public DateTimeOffset? FinTraitementDate { get; set; }
+    public LiaisonNoteFiltre? LiaisonNoteFiltre { get; set; }
 }

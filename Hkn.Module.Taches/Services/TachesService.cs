@@ -9,22 +9,29 @@ using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Hkn.Application.Application.LiaisonsTaches.Models;
+using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Application.LiaisonsNotes.Enums;
+using System.Reflection.Metadata.Ecma335;
+using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
 {
     private readonly ILogger<TachesService> _logger;
-
+    private readonly ILiaisonsNotesService _liaisonsNotesService;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     public TachesService(
         ILogger<TachesService> logger,
         IHokenDbContext context,
-        IMapper mapper)
+        IMapper mapper,
+        ILiaisonsNotesService liaisonsNotesService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
+        _liaisonsNotesService = liaisonsNotesService;
     }
 
     public async Task<Tache> CreateTacheAsync(Tache tache, CancellationToken cancellationToken = default)

@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿using System.ComponentModel;
+using System.Linq;
 using AutoMapper;
+using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
 using Hkn.Application.Application.LiaisonsTaches.Models;
@@ -79,7 +81,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
-            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier) : true)            
+            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier) : true)
             .ToListAsync();
 
         List<LiaisonNote> liaisons = _mapper.Map<List<LiaisonNote>>(liste);
@@ -117,6 +119,15 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         }
 
         return _mapper.Map<List<LiaisonNote>>(liaisons);
+    }
+
+    public List<LiaisonNote> GetLiaisonsNotesCoucheMetier(Guid idCoucheMetier, LiaisonNoteCoucheMetier coucheMetier, CancellationToken cancellationToken)
+    {
+        List<LiaisonNoteEntity> liste = _context.LiaisonsNotes
+            .Where(x => x.CoucheMetierId == idCoucheMetier)
+            .Where(x => x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(coucheMetier))
+            .ToList();
+        return _mapper.Map<List<LiaisonNote>>(liste);
     }
 }
 
