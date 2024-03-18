@@ -2,10 +2,9 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Modules.Taches.Models;
+using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Modules.Notes.Enums;
-using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -63,50 +62,56 @@ public class NotesService : INotesService
 
     public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+        NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-        if (entity == null)
+        if (noteEntity == null || liaisonEntity == null)
         {
             throw new ArgumentException(
                 "Cette note n'existe pas.");
         }
 
-        if (entity.EstSupprime)
+        if (noteEntity.EstSupprime || liaisonEntity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette note a déjà été supprimée.");
         }
 
-        _ = _context.Notes.Remove(entity);
+        _ = _context.Notes.Remove(noteEntity);
+        _ = _context.LiaisonsNotes.Remove(liaisonEntity);
 
-        _ = await _context.SaveChangesAsync(cancellationToken);
+        //_ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+        return _mapper.Map<Note>(noteEntity);
     }
 
     // TODO TASK : ajouter les restrictions selon les droits
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+        NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+        LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-        if (entity == null)
+        if (noteEntity == null || liaisonEntity == null)
         {
             throw new ArgumentException(
                 "Cette note n'existe pas.");
         }
 
-        if (!entity.EstSupprime)
+        if (!noteEntity.EstSupprime || !liaisonEntity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette note n'a pas été supprimée.");
         }
 
-        entity.EstSupprime = false;
-        entity.SuppressionDate = null;
+        noteEntity.EstSupprime = false;
+        noteEntity.SuppressionDate = null;
+
+        liaisonEntity.EstSupprime = false;
+        liaisonEntity.SuppressionDate = null;
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+        return _mapper.Map<Note>(noteEntity);
     }
 
     public async Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
@@ -137,6 +142,12 @@ public class NotesService : INotesService
 
     public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
     {
+        if (filtre == null)
+        {
+            throw new ArgumentException(
+                "Aucun filtre n'est appliqué.");
+        }
+
         List<NoteEntity> liste = await _context.Notes
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
             .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut) : true)

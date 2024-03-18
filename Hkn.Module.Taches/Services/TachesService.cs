@@ -2,18 +2,12 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Modules.Taches.Features;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
-using MediatR;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Application.Application.LiaisonsNotes.Models;
-using Hkn.Application.Application.LiaisonsNotes.Enums;
-using System.Reflection.Metadata.Ecma335;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
+using Hkn.Domain.Application.LiaisonsTaches.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -44,9 +38,9 @@ public class TachesService : ITachesService
 
         return _mapper.Map<Tache>(entity);
     }
+
     public async Task<Tache> UpdateTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
-
         TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
 
         if (entity == null)
@@ -62,29 +56,6 @@ public class TachesService : ITachesService
         }
 
         _ = _mapper.Map(tache, entity);
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
-
-        return _mapper.Map<Tache>(entity);
-    }
-
-    public async Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default)
-    {
-        TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
-
-        if (entity == null)
-        {
-            throw new ArgumentException(
-                "Cette tache n'existe pas.");
-        }
-
-        if (entity.EstSupprime)
-        {
-            throw new ArgumentException(
-                "Cette tache a déjà été supprimée.");
-        }
-
-        _ = _context.Taches.Remove(entity);
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
@@ -117,32 +88,67 @@ public class TachesService : ITachesService
         return _mapper.Map<Tache>(entity);
     }
 
-    public async Task<Tache> RestoreTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    public async Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default)
     {
-        TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+        TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+        LiaisonTacheEntity? liaisonEntity = await _context.LiaisonsTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
-        if (entity == null)
+        if (tacheEntity == null || liaisonEntity == null)
         {
             throw new ArgumentException(
                 "Cette tache n'existe pas.");
         }
 
-        if (!entity.EstSupprime)
+        if (tacheEntity.EstSupprime || liaisonEntity.EstSupprime)
+        {
+            throw new ArgumentException(
+                "Cette tache a déjà été supprimée.");
+        }
+
+        _ = _context.Taches.Remove(tacheEntity);
+        _ = _context.LiaisonsTaches.Remove(liaisonEntity);
+
+        //_ = await _context.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<Tache>(tacheEntity);
+    }
+
+    public async Task<Tache> RestoreTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    {
+        TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+        LiaisonTacheEntity? liaisonEntity = await _context.LiaisonsTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+        if (tacheEntity == null || liaisonEntity == null)
+        {
+            throw new ArgumentException(
+                "Cette tache n'existe pas.");
+        }
+
+        if (!tacheEntity.EstSupprime || !liaisonEntity.EstSupprime)
         {
             throw new ArgumentException(
                 "Cette tache n'a pas été supprimée.");
         }
 
-        entity.EstSupprime = false;
-        entity.SuppressionDate = null;
+        tacheEntity.EstSupprime = false;
+        tacheEntity.SuppressionDate = null;
+
+        liaisonEntity.EstSupprime = false;
+        liaisonEntity.SuppressionDate = null;
 
         _ = await _context.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<Tache>(entity);
+        return _mapper.Map<Tache>(tacheEntity);
     }
 
     public async Task<List<Tache>> FilterTachesAsync(TacheFiltre filtre, CancellationToken cancellationToken = default)
     {
+        if (filtre == null)
+        {
+            throw new ArgumentException(
+                "Aucun filtre n'est appliqué.");
+        }
+
         List<TacheEntity> liste = await _context.Taches
             .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
             .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut) : true)

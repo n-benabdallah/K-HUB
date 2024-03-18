@@ -78,6 +78,12 @@ public class LiaisonsNotesService : ILiaisonsNotesService
 
     public async Task<List<LiaisonNote>> FilterLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
     {
+        if (filtre == null)
+        {
+            throw new ArgumentException(
+                "Aucun filtre n'est appliqué.");
+        }
+
         List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)

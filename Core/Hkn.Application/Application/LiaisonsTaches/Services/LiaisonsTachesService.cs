@@ -5,14 +5,11 @@ using AutoMapper;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Common.Models;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Enums;
-using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -80,6 +77,12 @@ public class LiaisonsTachesService : ILiaisonsTachesService
 
     public async Task<List<LiaisonTache>> FilterLiaisonsTachesAsync(LiaisonTacheFiltre filtre, CancellationToken cancellationToken = default)
     {
+        if (filtre == null)
+        {
+            throw new ArgumentException(
+                "Aucun filtre n'est appliqué.");
+        }
+
         List<LiaisonTacheEntity> liste = await _context.LiaisonsTaches
             .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
             .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)

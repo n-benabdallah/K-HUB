@@ -1,8 +1,14 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Application.LiaisonsNotes.Enums;
+using Hkn.Application.Application.LiaisonsNotes.Interfaces;
+using Hkn.Application.Application.LiaisonsNotes.Models;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,11 +20,15 @@ public class RestituerTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<RestituerTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService notesService, IHokenDbContext context)
+        public Handler(ITachesService tachesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesService, INotesService notesService)
         {
-            _tachesServices = notesService;
+            _tachesServices = tachesService;
+            _liaisonsNotesServices = liaisonsNotesService;
+            _notesServices = notesService;
             _context = context;
         }
 
@@ -30,6 +40,17 @@ public class RestituerTacheCommand : IRequest<Tache>
             {
                 throw new ArgumentException(
                     "Cette tache n'existe pas.");
+            }
+
+            // Récupération des notes associées
+            List<LiaisonNote> liaisonsListe = await _liaisonsNotesServices.FilterLiaisonsNotesAsync(new LiaisonNoteFiltre() { CoucheMetier = LiaisonNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
+            foreach (LiaisonNote liaisonNote in liaisonsListe)
+            {
+                Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId);
+                if (liaisonTache.SuppressionDate == liaisonNote.SuppressionDate)
+                {
+                    await _notesServices.RestoreNoteAsync(note, cancellationToken);
+                }
             }
 
             Tache dto = await _tachesServices.GetTacheIdAsync(liaisonTache.ExterneSystemeId, cancellationToken);

@@ -36,6 +36,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CoucheMetierId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ExterneSysteme")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -43,6 +49,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid>("ExterneSystemeId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("UtilisateurId")
                         .HasColumnType("uniqueidentifier");
@@ -66,6 +78,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CoucheMetierId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ExterneSysteme")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -73,6 +91,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid>("ExterneSystemeId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("UtilisateurId")
                         .HasColumnType("uniqueidentifier");

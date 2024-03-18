@@ -13,23 +13,25 @@ internal class AuditableInterceptor : SaveChangesInterceptor
         if (eventData.Context is null)
             return await base.SavingChangesAsync(eventData, result, cancellationToken);
 
+        DateTimeOffset date = DateTimeOffset.UtcNow;
+
         foreach (Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry entry in eventData.Context.ChangeTracker.Entries())
         {
             if (entry is { State: EntityState.Added, Entity: IAuditableEntity added })
             {
-                added.CreationDate = DateTimeOffset.UtcNow;
-                added.ModificationDate = DateTimeOffset.UtcNow;
+                added.CreationDate = date;
+                added.ModificationDate = date;
             }
             else if (entry is { State: EntityState.Modified, Entity: IAuditableEntity modified })
             {
-                modified.ModificationDate = DateTimeOffset.UtcNow;
+                modified.ModificationDate = date;
             }
             else if (entry is { State: EntityState.Deleted, Entity: IAuditableEntity deleted })
             {
                 entry.State = EntityState.Modified;
                 deleted.EstSupprime = true;
-                deleted.SuppressionDate = DateTimeOffset.UtcNow;
-                deleted.ModificationDate = DateTimeOffset.UtcNow;
+                deleted.SuppressionDate = date;
+                deleted.ModificationDate = date;
             }
         }
 
