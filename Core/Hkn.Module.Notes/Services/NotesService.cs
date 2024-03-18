@@ -31,12 +31,9 @@ public class NotesService : INotesService
 
         _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
-        //_ = await _context.SaveChangesAsync(cancellationToken);
-
         return _mapper.Map<Note>(entity);
     }
 
-    // TODO TASK : vérifier que la personne voulant modifier la note est son auteure ou une personne ayant des droits pour
     public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
@@ -54,8 +51,6 @@ public class NotesService : INotesService
         }
 
         _ = _mapper.Map(note, entity);
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(entity);
     }
@@ -80,12 +75,9 @@ public class NotesService : INotesService
         _ = _context.Notes.Remove(noteEntity);
         _ = _context.LiaisonsNotes.Remove(liaisonEntity);
 
-        //_ = await _context.SaveChangesAsync(cancellationToken);
-
         return _mapper.Map<Note>(noteEntity);
     }
 
-    // TODO TASK : ajouter les restrictions selon les droits
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
         NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
@@ -108,8 +100,6 @@ public class NotesService : INotesService
 
         liaisonEntity.EstSupprime = false;
         liaisonEntity.SuppressionDate = null;
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Note>(noteEntity);
     }
@@ -148,20 +138,29 @@ public class NotesService : INotesService
                 "Aucun filtre n'est appliqué.");
         }
 
-        List<NoteEntity> liste = await _context.Notes
-            .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
-            .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut) : true)
-            .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite) : true)
-            .Where(x => filtre.Visibilite != null ? x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite) : true)
-            .Where(x => filtre.Commentaire != null ? x.Commentaire != null ? x.Commentaire.ToLower().Contains(filtre.Commentaire.ToLower()) : false : true)
-            .Where(x => filtre.CreationDate != null ? x.CreationDate.Date == filtre.CreationDate.Value.Date : true)
-            .Where(x => filtre.ModificationDate != null ? x.ModificationDate.Date == filtre.ModificationDate.Value.Date : true)
-            .Where(x => filtre.SuppressionDate != null ? x.SuppressionDate.HasValue ? x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date : false : true)
-            .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
-            // On met pour l'instant l'intervalle uniquement sur la date de publication
-            .Where(x => filtre.IntervalleDateDebut != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date : false : true)
-            .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date : false : true)
-            .ToListAsync();
+        List<NoteEntity> liste = await _context.Notes.ToListAsync();
+        if (filtre.Statut != null)
+            liste = liste.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut)).ToList();
+        if (filtre.Criticite != null)
+            liste = liste.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite)).ToList();
+        if (filtre.Visibilite != null)
+            liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
+        if (filtre.Commentaire != null)
+            liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+            liste = liste.Where(x => x.EstSupprime == false).ToList();
+        if (filtre.CreationDate != null)
+            liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+        if (filtre.ModificationDate != null)
+            liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+        if (filtre.SuppressionDate != null)
+            liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+        if (filtre.PublicationDate != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
+        if (filtre.IntervalleDateDebut != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+        if (filtre.IntervalleDateFin != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
 
         return _mapper.Map<List<Note>>(liste);
     }

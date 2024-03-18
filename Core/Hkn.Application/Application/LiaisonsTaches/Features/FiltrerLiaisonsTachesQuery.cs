@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Domain.Modules.Taches.Enums;
 using MediatR;
 
 namespace Hkn.Application.Application.LiaisonsTaches.Features;
@@ -20,21 +19,17 @@ public class FiltrerLiaisonsTachesQuery : IRequest<List<LiaisonTache>>
         public async Task<List<LiaisonTache>> Handle(FiltrerLiaisonsTachesQuery request, CancellationToken cancellationToken)
         {
             LiaisonTacheFiltre dto = request.Filtre;
-            
 
             List<LiaisonTache> liste = await _liaisonsTachesServices
                 .FilterLiaisonsTachesAsync(
                     dto,
                     cancellationToken);
 
-
             List<LiaisonTache> listeFinale = _liaisonsTachesServices
                 .FiltrerLiaisonsAvecTaches(
                     liste,
                     request.Filtre.TacheFiltre,
-                    cancellationToken);
-
-
+            cancellationToken);
 
             return listeFinale;
         }

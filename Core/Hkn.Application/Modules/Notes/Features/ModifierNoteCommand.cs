@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Application.LiaisonsNotes.Models;
-using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
@@ -44,6 +43,8 @@ public class ModifierNoteCommand : IRequest<Note>
                 .UpdateNoteAsync(
                     dto,
                     cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;
         }

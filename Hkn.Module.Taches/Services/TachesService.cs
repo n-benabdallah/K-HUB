@@ -6,26 +6,22 @@ using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
 {
     private readonly ILogger<TachesService> _logger;
-    private readonly ILiaisonsNotesService _liaisonsNotesService;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     public TachesService(
         ILogger<TachesService> logger,
         IHokenDbContext context,
-        IMapper mapper,
-        ILiaisonsNotesService liaisonsNotesService)
+        IMapper mapper)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
-        _liaisonsNotesService = liaisonsNotesService;
     }
 
     public async Task<Tache> CreateTacheAsync(Tache tache, CancellationToken cancellationToken = default)
@@ -33,8 +29,6 @@ public class TachesService : ITachesService
         TacheEntity entity = _mapper.Map<TacheEntity>(tache);
 
         _ = await _context.Taches.AddAsync(entity, cancellationToken);
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Tache>(entity);
     }
@@ -56,8 +50,6 @@ public class TachesService : ITachesService
         }
 
         _ = _mapper.Map(tache, entity);
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<Tache>(entity);
     }
@@ -108,8 +100,6 @@ public class TachesService : ITachesService
         _ = _context.Taches.Remove(tacheEntity);
         _ = _context.LiaisonsTaches.Remove(liaisonEntity);
 
-        //_ = await _context.SaveChangesAsync(cancellationToken);
-
         return _mapper.Map<Tache>(tacheEntity);
     }
 
@@ -136,8 +126,6 @@ public class TachesService : ITachesService
         liaisonEntity.EstSupprime = false;
         liaisonEntity.SuppressionDate = null;
 
-        _ = await _context.SaveChangesAsync(cancellationToken);
-
         return _mapper.Map<Tache>(tacheEntity);
     }
 
@@ -149,22 +137,33 @@ public class TachesService : ITachesService
                 "Aucun filtre n'est appliqué.");
         }
 
-        List<TacheEntity> liste = await _context.Taches
-            .Where(x => filtre.InclureSupprime == null || filtre.InclureSupprime == false ? x.EstSupprime == false : true)
-            .Where(x => filtre.Statut != null ? x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut) : true)
-            .Where(x => filtre.Criticite != null ? x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite) : true)
-            .Where(x => filtre.Type != null ? x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type) : true)
-            .Where(x => filtre.Categorie != null ? x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie) : true)
-            .Where(x => filtre.Titre != null ? x.Titre != null ? x.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false : true)
-            .Where(x => filtre.PublicationDate != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date : false : true)
-            .Where(x => filtre.AffectationDate != null ? x.AffectationDate.HasValue ? x.AffectationDate.Value.Date == filtre.AffectationDate.Value.Date : false : true)
-            .Where(x => filtre.SuppressionDate != null ? x.SuppressionDate.HasValue ? x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date : false : true)
-            // On met pour l'instant l'intervalle uniquement sur la date de publication
-            .Where(x => filtre.IntervalleDateDebut != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date : false : true)
-            .Where(x => filtre.IntervalleDateFin != null ? x.PublicationDate.HasValue ? x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date : false : true)
-            .Where(x => filtre.DebutTraitementDate != null ? x.DebutTraitementDate.HasValue ? x.DebutTraitementDate.Value.Date >= filtre.DebutTraitementDate.Value.Date : false : true)
-            .Where(x => filtre.FinTraitementDate != null ? x.FinTraitementDate.HasValue ? x.FinTraitementDate.Value.Date <= filtre.FinTraitementDate.Value.Date : false : true)
-            .ToListAsync();
+        List<TacheEntity> liste = await _context.Taches.ToListAsync();
+        if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+            liste = liste.Where(x => x.EstSupprime == false).ToList();
+        if (filtre.Statut != null)
+            liste = liste.Where(x => x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut)).ToList();
+        if (filtre.Criticite != null)
+            liste = liste.Where(x => x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite)).ToList();
+        if (filtre.Type != null)
+            liste = liste.Where(x => x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type)).ToList();
+        if (filtre.Categorie != null)
+            liste = liste.Where(x => x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie)).ToList();
+        if (filtre.Titre != null)
+            liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        if (filtre.PublicationDate != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
+        if (filtre.AffectationDate != null)
+            liste = liste.Where(x => x.AffectationDate.HasValue && x.AffectationDate.Value.Date == filtre.AffectationDate.Value.Date).ToList();
+        if (filtre.SuppressionDate != null)
+            liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+        if (filtre.IntervalleDateDebut != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+        if (filtre.IntervalleDateFin != null)
+            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+        if (filtre.DebutTraitementDate != null)
+            liste = liste.Where(x => x.DebutTraitementDate.HasValue && x.DebutTraitementDate.Value.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
+        if (filtre.FinTraitementDate != null)
+            liste = liste.Where(x => x.FinTraitementDate.HasValue && x.FinTraitementDate.Value.Date <= filtre.FinTraitementDate.Value.Date).ToList();
 
         return _mapper.Map<List<Tache>>(liste);
     }

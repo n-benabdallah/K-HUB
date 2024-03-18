@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Application.LiaisonsNotes.Entities;
+﻿using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,7 +10,6 @@ public class LiaisonNoteEntityConfiguration : IEntityTypeConfiguration<LiaisonNo
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.ExterneSystemeId)
-            // Vérifier si il a pas la valeur par défault d'un GUID (empty)
             .IsRequired();
 
         _ = builder.Property(x => x.ExterneSysteme)

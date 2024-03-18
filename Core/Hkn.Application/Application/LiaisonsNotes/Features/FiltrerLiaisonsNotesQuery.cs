@@ -1,8 +1,5 @@
 ﻿using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 using Hkn.Application.Application.LiaisonsNotes.Models;
-using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Application.Modules.Notes.Interfaces;
-using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Application.LiaisonsNotes.Features;

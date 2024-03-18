@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Application.LiaisonsNotes.Interfaces;
-using Hkn.Application.Modules.Taches.Interfaces;
+﻿using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 

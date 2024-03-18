@@ -70,13 +70,6 @@ public class CreerNoteCommand : IRequest<Note>
                      cancellationToken
                  );
 
-            //note.Id = liaison.Id;
-
-            //Note noteComplete = await _notesServices
-            //    .UpdateNoteAsync(
-            //        noteIncomplete,
-            //        cancellationToken);
-
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;

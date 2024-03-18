@@ -60,6 +60,8 @@ public class ModifierTacheCommand : IRequest<Tache>
                     dto,
                     cancellationToken);
 
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
             return tache;
         }
     }

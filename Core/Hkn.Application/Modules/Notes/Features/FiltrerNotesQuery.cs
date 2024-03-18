@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 

@@ -6,9 +6,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Application.LiaisonsNotes.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -59,6 +57,8 @@ public class RestituerTacheCommand : IRequest<Tache>
                 .RestoreTacheAsync(
                     dto,
                     cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
             return tache;
         }

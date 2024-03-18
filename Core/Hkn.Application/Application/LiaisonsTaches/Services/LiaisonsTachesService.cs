@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using AutoMapper;
+﻿using AutoMapper;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
 using Hkn.Application.Common.Interfaces;
@@ -10,7 +7,6 @@ using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LiaisonsTaches.Entities;
 using Hkn.Domain.Application.LiaisonsTaches.Enums;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -40,8 +36,6 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         LiaisonTacheEntity entity = _mapper.Map<LiaisonTacheEntity>(liaison);
         _ = await _context.LiaisonsTaches.AddAsync(entity, cancellationToken);
 
-        //_ = await _context.SaveChangesAsync(cancellationToken);
-
         return _mapper.Map<LiaisonTache>(entity);
     }
 
@@ -56,8 +50,6 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         }
 
         _ = _mapper.Map(liaison, entity);
-
-        _ = await _context.SaveChangesAsync(cancellationToken);
 
         return _mapper.Map<LiaisonTache>(entity);
     }
@@ -83,16 +75,19 @@ public class LiaisonsTachesService : ILiaisonsTachesService
                 "Aucun filtre n'est appliqué.");
         }
 
-        List<LiaisonTacheEntity> liste = await _context.LiaisonsTaches
-            .Where(x => filtre.UtilisateurId != null ? x.UtilisateurId == filtre.UtilisateurId : true)
-            .Where(x => filtre.CoucheMetierId != null ? x.CoucheMetierId == filtre.CoucheMetierId : true)
-            .Where(x => filtre.CoucheMetier != null ? x.CoucheMetier == _mapper.Map<LiaisonTacheCoucheMetierEnum>(filtre.CoucheMetier) : true)
-            .ToListAsync();
+        List<LiaisonTacheEntity> liste = await _context.LiaisonsTaches.ToListAsync();
+
+        if (filtre.UtilisateurId != null)
+            liste = liste.Where(x => x.UtilisateurId == filtre.UtilisateurId).ToList();
+        if (filtre.CoucheMetierId != null)
+            liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
+        if (filtre.CoucheMetier != null)
+            liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LiaisonTacheCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
+
 
         List<LiaisonTache> liaisons = _mapper.Map<List<LiaisonTache>>(liste);
        
         // lister taches
-
         IEnumerable<Guid> ids = liaisons.Select(l => l.Id);
         
         List<Tache> taches = await _tachesService.ListTachesIdAsync(ids, cancellationToken);
@@ -114,7 +109,11 @@ public class LiaisonsTachesService : ILiaisonsTachesService
         if (filtre?.Categorie != null)
             liaisons = liaisons.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
         if (filtre?.Titre != null)
-            liaisons = liaisons.Where(x => x.Tache?.Titre != null ? x.Tache.Titre.ToLower().Contains(filtre.Titre.ToLower()) : false).ToList();
+            liaisons = liaisons.Where(x => x.Tache?.Titre != null && x.Tache.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        if (filtre?.InclureSupprime == null || filtre.InclureSupprime == false)
+            liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
+        if (filtre?.SuppressionDate != null)
+            liaisons = liaisons.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
         if (filtre?.PublicationDate != null)
             liaisons = liaisons.Where(x => x.Tache?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
         if (filtre?.AffectationDate != null)

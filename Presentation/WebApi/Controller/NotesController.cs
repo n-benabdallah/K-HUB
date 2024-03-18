@@ -63,7 +63,6 @@ public class NotesController : ControllerBase
 
     [Route("api/[controller]/CreerNote")]
     [HttpPost]
-    //[Authorize(NoteEndpointPolicies.Post)]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

@@ -6,5 +6,4 @@ public enum TacheStatutEnum
     EnCours,
     EnAttente,
     Termine
-    //Supprime
 }

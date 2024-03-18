@@ -1,13 +1,9 @@
 ﻿using Hkn.Application.Application.LiaisonsNotes.Enums;
 using Hkn.Application.Application.LiaisonsNotes.Models;
-using System.Diagnostics;
-using Hkn.Application.Application.LiaisonsTaches.Features;
 using Hkn.Application.Application.LiaisonsTaches.Interfaces;
 using Hkn.Application.Application.LiaisonsTaches.Models;
-using Hkn.Application.Application.LiaisonsTaches.Services;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Taches.Interfaces;
-using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 using Hkn.Application.Application.LiaisonsNotes.Interfaces;
 
