@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Modules.Taches.Interfaces;
+﻿using Hkn.Application.Modules.LiaisonsTaches.Taches.Interfaces;
 using Hkn.Module.Taches.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;

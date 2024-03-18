@@ -1,0 +1,25 @@
+﻿using Hkn.Domain.Common;
+using Hkn.Domain.Modules.LiaisonsTaches.Taches.Enums;
+
+namespace Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+public class TacheEntity : IAuditableEntity
+{
+    public Guid Id { get; set; }
+    public Guid ApplicationId { get; set; }
+    public required string Titre { get; set; }
+    public string? Description { get; set; }
+    public TacheStatutEnum Statut { get; set; } = TacheStatutEnum.Brouillon;
+    public TacheCriticiteEnum Criticite { get; set; } = TacheCriticiteEnum.Normal;
+    public TacheTypeEnum Type { get; set; }
+    public TacheCategorieEnum Categorie { get; set; }
+    public DateTimeOffset? PublicationDate { get; set; }
+    public DateTimeOffset? AffectationDate { get; set; }
+    public DateTimeOffset? DebutTraitementDate { get; set; }
+    public DateTimeOffset? FinTraitementDate { get; set; }
+
+    // IAuditableEntity
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset ModificationDate { get; set; }
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
+}

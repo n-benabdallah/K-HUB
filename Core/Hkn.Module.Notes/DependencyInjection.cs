@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Modules.Notes.Interfaces;
+﻿using Hkn.Application.Modules.LiaisonsNotes.Notes.Interfaces;
 using Hkn.Module.Notes.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;

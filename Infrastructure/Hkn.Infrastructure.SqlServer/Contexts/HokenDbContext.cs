@@ -1,7 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using System;
 using System.Reflection;
 
 namespace Hkn.Infrastructure.SqlServer;

@@ -1,5 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

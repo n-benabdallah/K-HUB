@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Application.Modules.LiaisonsTaches.Taches.Models;
+using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
 
 namespace Hkn.Module.Taches.Mappings;
 public class TacheProfile : Profile

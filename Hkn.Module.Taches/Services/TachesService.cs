@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Taches.Interfaces;
-using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Taches.Entities;
-using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Domain.Application.LiaisonsTaches.Entities;
+using Hkn.Application.Modules.LiaisonsTaches.Taches.Interfaces;
+using Hkn.Application.Modules.LiaisonsTaches.Taches.Models;
+using Hkn.Domain.Modules.LiaisonsTaches.Entities;
+using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+using Hkn.Domain.Modules.LiaisonsTaches.Taches.Enums;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService

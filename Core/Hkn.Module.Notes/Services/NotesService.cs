@@ -1,10 +1,10 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Interfaces;
-using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Application.LiaisonsNotes.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Modules.Notes.Enums;
+using Hkn.Application.Modules.LiaisonsNotes.Notes.Interfaces;
+using Hkn.Application.Modules.LiaisonsNotes.Notes.Models;
+using Hkn.Domain.Modules.LiaisonsNotes.Entities;
+using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
+using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

@@ -1,6 +1,6 @@
-﻿using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Modules.Taches.Features;
-using Hkn.Application.Modules.Taches.Models;
+﻿using Hkn.Application.Modules.LiaisonsTaches.Taches.Enums;
+using Hkn.Application.Modules.LiaisonsTaches.Taches.Features;
+using Hkn.Application.Modules.LiaisonsTaches.Taches.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;

@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
-using Hkn.Application.Application.LiaisonsNotes.Interfaces;
-using Hkn.Application.Application.LiaisonsNotes.Services;
-using Hkn.Application.Application.LiaisonsTaches.Interfaces;
-using Hkn.Application.Application.LiaisonsTaches.Services;
 using Hkn.Application.Common.Behaviors;
+using Hkn.Application.Modules.LiaisonsNotes.Interfaces;
+using Hkn.Application.Modules.LiaisonsNotes.Services;
+using Hkn.Application.Modules.LiaisonsTaches.Interfaces;
+using Hkn.Application.Modules.LiaisonsTaches.Services;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;

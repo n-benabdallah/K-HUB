@@ -1,7 +1,7 @@
-﻿using Hkn.Application.Application.LiaisonsNotes.Enums;
-using Hkn.Application.Application.LiaisonsNotes.Features;
-using Hkn.Application.Application.LiaisonsNotes.Models;
-using Hkn.Application.Modules.Notes.Models;
+﻿using Hkn.Application.Modules.LiaisonsNotes.Enums;
+using Hkn.Application.Modules.LiaisonsNotes.Features;
+using Hkn.Application.Modules.LiaisonsNotes.Models;
+using Hkn.Application.Modules.LiaisonsNotes.Notes.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
