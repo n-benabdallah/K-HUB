@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.LiaisonsNotes.Enums;
+﻿namespace Hkn.Domain.Modules.Notes.Enums;
 public enum LiaisonNoteExterneSystemeEnum
 {
     ModuleNotes

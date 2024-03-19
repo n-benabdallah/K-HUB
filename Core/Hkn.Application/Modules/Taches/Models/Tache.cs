@@ -7,6 +7,7 @@ public class Tache
 {
     public Guid Id { get; set; }
     public Guid ExterneId { get; set; }
+    public Guid? PersonneAffecteeId { get; set; } = null;
     public required string Titre { get; set; }
     public string? Description { get; set; }
     public TacheStatut Statut { get; set; } = TacheStatut.Brouillon;

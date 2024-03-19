@@ -1,5 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -42,6 +42,9 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
             .HasConversion<string>()
             .IsRequired()
             .HasMaxLength(50);
+
+        _ = builder.Property(x => x.PersonneAffecteeId);
+            // Vérifier si il a pas la valeur par défault d'un GUID (empty);
 
         _ = builder.Property(x => x.PublicationDate);
 

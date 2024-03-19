@@ -39,7 +39,7 @@ public class LiaisonsNotesController : ControllerBase
     public async Task<IActionResult> FiltrerLiaisonsNotes([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonNoteCoucheMetier? coucheMetier, 
         [FromQuery] Guid? utilisateurId, [FromQuery] NoteFiltre? noteFiltre)
     {
-        LiaisonNoteFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier, NoteFiltre = noteFiltre };
+        LiaisonNoteFiltre filtre = new() { CreateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier, NoteFiltre = noteFiltre };
         FiltrerLiaisonsNotesQuery command = new() { Filtre = filtre };
         List<LiaisonNote> result = await _mediator.Send(command);
 

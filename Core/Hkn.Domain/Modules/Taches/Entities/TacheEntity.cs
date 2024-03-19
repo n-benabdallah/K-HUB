@@ -1,11 +1,12 @@
 ﻿using Hkn.Domain.Common;
-using Hkn.Domain.Modules.LiaisonsTaches.Taches.Enums;
+using Hkn.Domain.Modules.Taches.Enums;
 
-namespace Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+namespace Hkn.Domain.Modules.Taches.Entities;
 public class TacheEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
     public Guid ApplicationId { get; set; }
+    public Guid? PersonneAffecteeId { get; set; } = null;
     public required string Titre { get; set; }
     public string? Description { get; set; }
     public TacheStatutEnum Statut { get; set; } = TacheStatutEnum.Brouillon;

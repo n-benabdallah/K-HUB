@@ -7,7 +7,7 @@ public class LiaisonTache : IAuditable
     public Guid Id { get; set; }
     public Guid ExterneSystemeId { get; set; }
     public LiaisonTacheExterneSysteme ExterneSysteme { get; set; }
-    public Guid UtilisateurId { get; set; }
+    public Guid CreateurId { get; set; }
     public LiaisonTacheCoucheMetier CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
     public Tache? Tache { get; set; }

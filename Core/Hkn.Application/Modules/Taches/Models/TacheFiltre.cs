@@ -9,6 +9,7 @@ public class TacheFiltre
     public TacheCriticite? Criticite { get; set; }
     public TacheType? Type { get; set; }
     public TacheCategorie? Categorie { get; set; }
+    public Guid? PersonneAffecteeId { get; set; }
     public bool? InclureSupprime { get; set; } = false;
     public DateTimeOffset? SuppressionDate { get; set; }
     public DateTimeOffset? PublicationDate { get; set; }

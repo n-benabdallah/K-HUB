@@ -3,8 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Enums;
+using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -75,8 +75,8 @@ public class LiaisonsTachesService : ILiaisonsTachesService
 
         List<LiaisonTacheEntity> liste = await _context.LiaisonsTaches.ToListAsync();
 
-        if (filtre.UtilisateurId != null)
-            liste = liste.Where(x => x.UtilisateurId == filtre.UtilisateurId).ToList();
+        if (filtre.CreateurId != null)
+            liste = liste.Where(x => x.CreateurId == filtre.CreateurId).ToList();
         if (filtre.CoucheMetierId != null)
             liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
         if (filtre.CoucheMetier != null)
@@ -108,6 +108,8 @@ public class LiaisonsTachesService : ILiaisonsTachesService
             liaisons = liaisons.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
         if (filtre?.Titre != null)
             liaisons = liaisons.Where(x => x.Tache?.Titre != null && x.Tache.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        if (filtre?.PersonneAffecteeId != null)
+            liaisons = liaisons.Where(x => x.Tache?.PersonneAffecteeId != null && x.Tache.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
         if (filtre?.InclureSupprime == null || filtre.InclureSupprime == false)
             liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
         if (filtre?.SuppressionDate != null)

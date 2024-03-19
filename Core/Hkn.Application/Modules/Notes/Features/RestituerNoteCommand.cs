@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.LiaisonsNotes.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 

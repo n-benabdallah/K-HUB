@@ -14,10 +14,11 @@ public class CreerTacheCommand : IRequest<Tache>
     public required TacheCriticite Criticite { get; set; } = TacheCriticite.Normal;
     public required TacheType Type { get; set; }
     public required TacheCategorie Categorie { get; set; }
+    public Guid? PersonneAffecteeId { get; set; } = null;
 
     // Liaison Tache
     public required LiaisonTacheExterneSysteme ExterneSysteme { get; set; } = LiaisonTacheExterneSysteme.ModuleTaches;
-    public required Guid UtilisateurId { get; set; } = new Guid();
+    public required Guid CreateurID { get; set; } = new Guid();
     public required LiaisonTacheCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
 

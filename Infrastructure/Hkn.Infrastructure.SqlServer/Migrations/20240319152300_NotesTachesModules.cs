@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class ModulesNotesTaches : Migration
+    public partial class NotesTachesModules : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -24,9 +24,13 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ExterneSystemeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ExterneSysteme = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    UtilisateurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreateurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CoucheMetier = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    CoucheMetierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    CoucheMetierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                    ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    EstSupprime = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -40,9 +44,13 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ExterneSystemeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ExterneSysteme = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    UtilisateurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreateurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CoucheMetier = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    CoucheMetierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    CoucheMetierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                    ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    EstSupprime = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -78,6 +86,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ApplicationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PersonneAffecteeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     Titre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Statut = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),

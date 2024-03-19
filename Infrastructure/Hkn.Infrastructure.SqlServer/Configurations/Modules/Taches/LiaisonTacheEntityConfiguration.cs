@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Modules.LiaisonsTaches.Entities;
+﻿using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -17,7 +17,7 @@ public class LiaisonTacheEntityConfiguration : IEntityTypeConfiguration<LiaisonT
             .IsRequired()
             .HasMaxLength(50);
 
-        _ = builder.Property(x => x.UtilisateurId)
+        _ = builder.Property(x => x.CreateurId)
             .IsRequired();
 
         _ = builder.Property(x => x.CoucheMetier)

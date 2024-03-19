@@ -14,7 +14,7 @@ public class CreerNoteCommand : IRequest<Note>
     public required string? Commentaire { get; set; }
 
     // Liaison Note
-    public required Guid UtilisateurId { get; set; } = new Guid();
+    public required Guid CreateurId { get; set; } = new Guid();
     public required LiaisonNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
     public required LiaisonNoteExterneSysteme ExterneSysteme { get; set; } = LiaisonNoteExterneSysteme.ModuleNotes;

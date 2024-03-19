@@ -1,9 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Hkn.Domain.Modules.LiaisonsNotes.Entities;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Taches.Entities;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext

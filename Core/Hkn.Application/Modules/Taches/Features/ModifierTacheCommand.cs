@@ -2,9 +2,7 @@
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class ModifierTacheCommand : IRequest<Tache>
@@ -14,26 +12,22 @@ public class ModifierTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<ModifierTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
+        private readonly ILiaisonsTachesService _liaisonsTachesServices;
         private readonly IHokenDbContext _context;
 
 
-        public Handler(ITachesService tachesService, IHokenDbContext context)
+        public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context)
         {
             _tachesServices = tachesService;
+            _liaisonsTachesServices = liaisonsTachesService;
             _context = context;
         }
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTacheEntity? liaisonTache = await _context.LiaisonsTaches.FirstOrDefaultAsync(r => r.Id == request.Tache.Id);
+            LiaisonTache liaison = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
 
-            if (liaisonTache == null)
-            {
-                throw new ArgumentException(
-                    "Cette tache n'existe pas.");
-            }
-
-            Tache dto = request.Tache;
+            Tache dto = await _tachesServices.GetTacheIdAsync(liaison.ExterneSystemeId, cancellationToken);
 
             if (dto.PublicationDate == null &&
                 (dto.Statut == TacheStatut.EnCours ||

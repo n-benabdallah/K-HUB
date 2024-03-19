@@ -2,11 +2,10 @@
 using Hkn.Application.Common.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Modules.Taches.Enums;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -150,6 +149,8 @@ public class TachesService : ITachesService
             liste = liste.Where(x => x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie)).ToList();
         if (filtre.Titre != null)
             liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        if (filtre.PersonneAffecteeId != null)
+            liste = liste.Where(x => x.PersonneAffecteeId != null && x.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
         if (filtre.PublicationDate != null)
             liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
         if (filtre.AffectationDate != null)

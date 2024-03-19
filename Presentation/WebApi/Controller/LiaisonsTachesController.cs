@@ -36,9 +36,9 @@ public class LiaisonsTachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> FiltrerLiaisonTaches([FromQuery] Guid? coucheMetierId, [FromQuery] LiaisonTacheCoucheMetier? coucheMetier, 
-        [FromQuery] Guid? utilisateurId, [FromQuery] TacheFiltre? tacheFiltre)
+        [FromQuery] Guid? createurId, [FromQuery] TacheFiltre? tacheFiltre)
     {
-        LiaisonTacheFiltre filtre = new() { UtilisateurId = utilisateurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier, TacheFiltre = tacheFiltre };
+        LiaisonTacheFiltre filtre = new() { CreateurId = createurId, CoucheMetierId = coucheMetierId, CoucheMetier = coucheMetier, TacheFiltre = tacheFiltre };
         FiltrerLiaisonsTachesQuery command = new() { Filtre = filtre };
         List<LiaisonTache> result = await _mediator.Send(command);
 

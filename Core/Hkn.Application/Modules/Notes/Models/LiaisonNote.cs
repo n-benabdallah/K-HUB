@@ -7,7 +7,7 @@ public class LiaisonNote : IAuditable
     public Guid Id { get; set; }
     public Guid ExterneSystemeId { get; set; }
     public LiaisonNoteExterneSysteme ExterneSysteme { get; set; }
-    public Guid UtilisateurId { get; set; }
+    public Guid CreateurId { get; set; }
     public LiaisonNoteCoucheMetier CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
     public Note? Note { get; set; }

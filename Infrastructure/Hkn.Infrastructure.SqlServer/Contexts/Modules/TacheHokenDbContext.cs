@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
+﻿using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer;

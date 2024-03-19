@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.LiaisonsTaches.Taches.Enums;
+﻿namespace Hkn.Domain.Modules.Taches.Enums;
 public enum TacheTypeEnum
 {
     Etude,

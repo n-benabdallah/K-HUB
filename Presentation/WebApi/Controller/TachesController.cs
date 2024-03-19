@@ -39,9 +39,10 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> FiltrerTaches([FromQuery] string? titre, [FromQuery] TacheStatut? statut, [FromQuery] TacheCriticite? criticite,
-        [FromQuery] TacheType? type, [FromQuery] TacheCategorie? categorie, [FromQuery] bool? inclureSupprime, [FromQuery] DateTimeOffset? affectationDate,
-        [FromQuery] DateTimeOffset? suppressionDate, [FromQuery] DateTimeOffset? publicationDate, [FromQuery] DateTimeOffset? intervalleDateDebut,
-        [FromQuery] DateTimeOffset? intervalleDateFin, [FromQuery] DateTimeOffset? debutTraitementDate, [FromQuery] DateTimeOffset? finTraitementDate)
+        [FromQuery] TacheType? type, [FromQuery] TacheCategorie? categorie, [FromQuery] Guid? personneAffecteeId, [FromQuery] bool? inclureSupprime, 
+        [FromQuery] DateTimeOffset? affectationDate, [FromQuery] DateTimeOffset? suppressionDate, [FromQuery] DateTimeOffset? publicationDate, 
+        [FromQuery] DateTimeOffset? intervalleDateDebut, [FromQuery] DateTimeOffset? intervalleDateFin, [FromQuery] DateTimeOffset? debutTraitementDate, 
+        [FromQuery] DateTimeOffset? finTraitementDate)
     {
         TacheFiltre filtre = new()
         {
@@ -50,6 +51,7 @@ public class TachesController : ControllerBase
             Criticite = criticite,
             Type = type,
             Categorie = categorie,
+            PersonneAffecteeId = personneAffecteeId,
             InclureSupprime = inclureSupprime,
             AffectationDate = affectationDate,
             SuppressionDate = suppressionDate,
@@ -85,6 +87,19 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ModifierTache([Required][FromBody] ModifierTacheCommand command)
+    {
+        Tache result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/AffecterTache")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AffecterTache([Required][FromQuery] AffecterTacheCommand command)
     {
         Tache result = await _mediator.Send(command);
 

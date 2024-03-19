@@ -3,8 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.LiaisonsNotes.Entities;
-using Hkn.Domain.Modules.LiaisonsNotes.Enums;
+using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Notes.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -73,8 +73,8 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         }
 
         List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes.ToListAsync();
-        if (filtre.UtilisateurId != null)
-            liste = liste.Where(x => x.UtilisateurId == filtre.UtilisateurId).ToList();
+        if (filtre.CreateurId != null)
+            liste = liste.Where(x => x.CreateurId == filtre.CreateurId).ToList();
         if (filtre.CoucheMetierId != null)
             liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
         if (filtre.CoucheMetier != null)

@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Modules.LiaisonsNotes.Entities;
+﻿using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -17,7 +17,7 @@ public class LiaisonNoteEntityConfiguration : IEntityTypeConfiguration<LiaisonNo
             .IsRequired()
             .HasMaxLength(50);
 
-        _ = builder.Property(x => x.UtilisateurId)
+        _ = builder.Property(x => x.CreateurId)
             .IsRequired();
 
         _ = builder.Property(x => x.CoucheMetier)

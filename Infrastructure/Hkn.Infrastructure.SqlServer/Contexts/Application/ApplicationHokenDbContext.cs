@@ -1,5 +1,5 @@
-﻿using Hkn.Domain.Modules.LiaisonsNotes.Entities;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
+﻿using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer;

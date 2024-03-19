@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Modules.LiaisonsTaches.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Hkn.Application.Modules.Notes.Enums;
@@ -7,6 +6,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Domain.Modules.Taches.Entities;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class RestituerTacheCommand : IRequest<Tache>
