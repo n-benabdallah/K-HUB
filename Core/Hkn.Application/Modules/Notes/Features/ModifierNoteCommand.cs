@@ -2,6 +2,7 @@
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Notes.Services;
 using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -13,26 +14,22 @@ public class ModifierNoteCommand : IRequest<Note>
 
     private class Handler : IRequestHandler<ModifierNoteCommand, Note>
     {
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesService, IHokenDbContext context)
+        public Handler(INotesService notesService, ILiaisonsNotesService liaisonsNotesService, IHokenDbContext context)
         {
+            _liaisonsNotesServices = liaisonsNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNoteEntity? liaisonNote = await _context.LiaisonsNotes.FirstOrDefaultAsync(r => r.Id == request.Note.Id);
+            LiaisonNote liaisonNote = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Note.Id, cancellationToken);
 
-            if (liaisonNote == null)
-            {
-                throw new ArgumentException(
-                    "Cette note n'existe pas.");
-            }
-
-            Note dto = request.Note;
+            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
 
             if (dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
             {

@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Notes.Services;
 using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -12,24 +13,20 @@ public class SupprimerNoteCommand : IRequest<Note>
 
     private class Handler : IRequestHandler<SupprimerNoteCommand, Note>
     {
+        private readonly ILiaisonsNotesService _liaisonsNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesService, IHokenDbContext context)
+        public Handler(INotesService notesService, ILiaisonsNotesService liaisonsNotesService, IHokenDbContext context)
         {
+            _liaisonsNotesServices = liaisonsNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Note> Handle(SupprimerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNoteEntity? liaisonNote = await _context.LiaisonsNotes.FirstOrDefaultAsync(r => r.Id == request.Id);
-
-            if (liaisonNote == null)
-            {
-                throw new ArgumentException(
-                    "Cette note n'existe pas.");
-            }
+            LiaisonNote liaisonNote = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Id, cancellationToken);
 
             Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
 

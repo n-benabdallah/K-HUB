@@ -4,6 +4,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
+using Hkn.Application.Modules.Taches.Services;
 using Hkn.Domain.Modules.Taches.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -16,13 +17,15 @@ public class SupprimerTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<SupprimerTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
+        private readonly ILiaisonsTachesService _liaisonsTachesServices;
         private readonly ILiaisonsNotesService _liaisonsNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesService, INotesService notesService)
+        public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesService, INotesService notesService)
         {
             _tachesServices = tachesService;
+            _liaisonsTachesServices = liaisonsTachesService;
             _liaisonsNotesServices = liaisonsNotesService;
             _notesServices = notesService;
             _context = context;
@@ -30,13 +33,7 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(SupprimerTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTacheEntity? liaisonTache = await _context.LiaisonsTaches.FirstOrDefaultAsync(r => r.Id == request.Id);
-
-            if (liaisonTache == null)
-            {
-                throw new ArgumentException(
-                    "Cette tache n'existe pas.");
-            }
+            LiaisonTache liaisonTache = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Id, cancellationToken);
 
             Tache dto = await _tachesServices.GetTacheIdAsync(liaisonTache.ExterneSystemeId, cancellationToken);
 
