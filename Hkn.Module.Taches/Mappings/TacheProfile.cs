@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.LiaisonsTaches.Taches.Models;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.LiaisonsTaches.Taches.Entities;
 
 namespace Hkn.Module.Taches.Mappings;

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.LiaisonsNotes.Notes.Models;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
 
 namespace Hkn.Module.Notes.Mappings;

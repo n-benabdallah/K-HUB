@@ -1,7 +1,6 @@
-﻿using Hkn.Application.Modules.LiaisonsNotes.Enums;
-using Hkn.Application.Modules.LiaisonsNotes.Features;
-using Hkn.Application.Modules.LiaisonsNotes.Models;
-using Hkn.Application.Modules.LiaisonsNotes.Notes.Models;
+﻿using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,7 +25,7 @@ public class LiaisonsNotesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererLiaisonNoteId([FromRoute] Guid id)
     {
-        LiaisonNote result = await _mediator.Send(new RecupererLiaisonNoteIdQuery() { Id = id });
+        LiaisonNote result = await _mediator.Send(new RecupererNoteIdQuery() { Id = id });
 
         return Ok(result);
     }

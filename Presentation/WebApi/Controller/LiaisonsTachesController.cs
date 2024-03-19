@@ -1,7 +1,6 @@
-﻿using Hkn.Application.Modules.LiaisonsTaches.Enums;
-using Hkn.Application.Modules.LiaisonsTaches.Features;
-using Hkn.Application.Modules.LiaisonsTaches.Models;
-using Hkn.Application.Modules.LiaisonsTaches.Taches.Models;
+﻿using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Modules.Taches.Features;
+using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,7 +24,7 @@ public class LiaisonsTachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererLiaisonTacheId([FromRoute] Guid id)
     {
-        LiaisonTache result = await _mediator.Send(new RecupererLiaisonTacheIdQuery() { Id = id });
+        LiaisonTache result = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
 
         return Ok(result);
     }
