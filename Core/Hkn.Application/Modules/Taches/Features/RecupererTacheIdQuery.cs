@@ -17,7 +17,6 @@ public class RecupererTacheIdQuery : IRequest<LiaisonTache>
         private readonly ITachesService _tachesServices;
         private readonly INotesService _notesServices;
 
-
         public Handler(ILiaisonsTachesService liaisonsTachesService, ITachesService tachesServices, ILiaisonsNotesService liaisonsNotesServices, INotesService notesServices)
         {
             _liaisonsTachesServices = liaisonsTachesService;

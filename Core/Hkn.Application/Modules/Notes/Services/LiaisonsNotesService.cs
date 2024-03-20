@@ -41,7 +41,6 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         {
             throw new Exception("Erreur lors de la création de la liaison de note.", ex);
         }
-        
     }
 
     public async Task<LiaisonNote> UpdateLiaisonNoteAsync(LiaisonNote liaison, CancellationToken cancellationToken = default)
@@ -136,7 +135,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
                     liaisons = liaisons.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
                 if (filtre.Commentaire != null)
                     liaisons = liaisons.Where(x => x.Note?.Commentaire != null && x.Note.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
-                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                if (filtre.InclureSupprime is null or false)
                     liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
                     liaisons = liaisons.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
@@ -151,6 +150,7 @@ public class LiaisonsNotesService : ILiaisonsNotesService
                 if (filtre.IntervalleDateFin != null)
                     liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
             }
+
             return _mapper.Map<List<LiaisonNote>>(liaisons);
         }
         catch (Exception ex)

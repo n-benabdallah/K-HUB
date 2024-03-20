@@ -11,7 +11,6 @@ public class CreerTacheCommandValidator : AbstractValidator<CreerTacheCommand>
             .NotEqual(TacheStatut.Termine)
             .WithMessage("Une nouvelle tâche ne peut pas être déjà terminée.");
 
-
         RuleFor(command => command.Statut)
             .NotEqual(TacheStatut.EnAttente)
             .WithMessage("Une nouvelle tâche ne peut pas être déjà en attente.");

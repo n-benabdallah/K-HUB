@@ -27,6 +27,5 @@ public class FiltrerNotesQuery : IRequest<List<Note>>
 
             return liste;
         }
-
     }
 }

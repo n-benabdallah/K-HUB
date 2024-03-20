@@ -29,7 +29,6 @@ public class CreerTacheCommand : IRequest<Tache>
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
-
         public Handler(ITachesService tachesService, IHokenDbContext context, IMapper mapper, ILiaisonsTachesService liaisonsTachesServices)
         {
             _tachesServices = tachesService;

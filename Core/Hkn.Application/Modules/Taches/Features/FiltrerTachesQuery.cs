@@ -27,6 +27,5 @@ public class FiltrerTachesQuery : IRequest<List<Tache>>
 
             return liste;
         }
-
     }
 }
