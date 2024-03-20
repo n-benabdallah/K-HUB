@@ -40,49 +40,42 @@ public class CreerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(CreerTacheCommand request, CancellationToken cancellationToken)
         {
-            try
-            {
-                LiaisonTache dtoLiaison = _mapper.Map<LiaisonTache>(request);
-                LiaisonTache liaison = await _liaisonsTachesServices
-                     .CreateLiaisonTacheAsync(
-                         dtoLiaison,
-                         cancellationToken
-                     );
-
-                Tache dtoTache = _mapper.Map<Tache>(request);
-                dtoTache.Id = liaison.Id;
-                if (dtoTache.Statut == TacheStatut.Publie)
-                {
-                    dtoTache.PublicationDate = DateTime.Now;
-                }
-                else if (dtoTache.Statut == TacheStatut.EnCours)
-                {
-                    dtoTache.DebutTraitementDate = DateTime.Now;
-                    dtoTache.PublicationDate = DateTime.Now;
-                }
-
-                Tache tache = await _tachesServices
-                    .CreateTacheAsync(
-                        dtoTache,
+            LiaisonTache dtoLiaison = _mapper.Map<LiaisonTache>(request);
+            LiaisonTache liaison = await _liaisonsTachesServices
+                    .CreateLiaisonTacheAsync(
+                        dtoLiaison,
                         cancellationToken
                     );
 
-                liaison.ExterneSystemeId = tache.ExterneId;
-
-                await _liaisonsTachesServices
-                     .UpdateLiaisonTacheAsync(
-                         liaison,
-                         cancellationToken
-                     );
-
-                _ = await _context.SaveChangesAsync(cancellationToken);
-
-                return tache;
-            }
-            catch (Exception ex)
+            Tache dtoTache = _mapper.Map<Tache>(request);
+            dtoTache.Id = liaison.Id;
+            if (dtoTache.Statut == TacheStatut.Publie)
             {
-                throw new Exception("message", ex);
+                dtoTache.PublicationDate = DateTime.Now;
             }
+            else if (dtoTache.Statut == TacheStatut.EnCours)
+            {
+                dtoTache.DebutTraitementDate = DateTime.Now;
+                dtoTache.PublicationDate = DateTime.Now;
+            }
+
+            Tache tache = await _tachesServices
+                .CreateTacheAsync(
+                    dtoTache,
+                    cancellationToken
+                );
+
+            liaison.ExterneSystemeId = tache.ExterneId;
+
+            await _liaisonsTachesServices
+                    .UpdateLiaisonTacheAsync(
+                        liaison,
+                        cancellationToken
+                    );
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return tache;
         }
     }
 }

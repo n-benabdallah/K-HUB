@@ -27,107 +27,149 @@ public class NotesService : INotesService
     }
     public async Task<Note> CreateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity entity = _mapper.Map<NoteEntity>(note);
+        try
+        {
+            NoteEntity entity = _mapper.Map<NoteEntity>(note);
 
-        _ = await _context.Notes.AddAsync(entity, cancellationToken);
+            _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+            return _mapper.Map<Note>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la création de la note.", ex);
+        }
     }
 
     public async Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
-
-        if (entity == null)
+        try
         {
-            throw new ArgumentException(
-                "Cette note n'existe pas.");
-        }
+            NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
 
-        if (entity.EstSupprime)
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette note a été supprimée.");
+            }
+
+            _ = _mapper.Map(note, entity);
+
+            return _mapper.Map<Note>(entity);
+        }
+        catch (Exception ex)
         {
-            throw new ArgumentException(
-                "Cette note a été supprimée.");
+            throw new Exception("Erreur lors de la mise à jour de la note.", ex);
         }
-
-        _ = _mapper.Map(note, entity);
-
-        return _mapper.Map<Note>(entity);
     }
 
     public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
-        LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
-
-        if (noteEntity == null || liaisonEntity == null)
+        try
         {
-            throw new ArgumentException(
-                "Cette note n'existe pas.");
-        }
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+            LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-        if (noteEntity.EstSupprime || liaisonEntity.EstSupprime)
+            if (noteEntity == null || liaisonEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            if (noteEntity.EstSupprime || liaisonEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette note a déjà été supprimée.");
+            }
+
+            _ = _context.Notes.Remove(noteEntity);
+            _ = _context.LiaisonsNotes.Remove(liaisonEntity);
+
+            return _mapper.Map<Note>(noteEntity);
+        }
+        catch (Exception ex)
         {
-            throw new ArgumentException(
-                "Cette note a déjà été supprimée.");
+            throw new Exception("Erreur lors de la suppression de la note.", ex);
         }
-
-        _ = _context.Notes.Remove(noteEntity);
-        _ = _context.LiaisonsNotes.Remove(liaisonEntity);
-
-        return _mapper.Map<Note>(noteEntity);
     }
 
     public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
     {
-        NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
-        LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
-
-        if (noteEntity == null || liaisonEntity == null)
+        try
         {
-            throw new ArgumentException(
-                "Cette note n'existe pas.");
-        }
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+            LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-        if (!noteEntity.EstSupprime || !liaisonEntity.EstSupprime)
+            if (noteEntity == null || liaisonEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            if (!noteEntity.EstSupprime || !liaisonEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette note n'a pas été supprimée.");
+            }
+
+            noteEntity.EstSupprime = false;
+            noteEntity.SuppressionDate = null;
+
+            liaisonEntity.EstSupprime = false;
+            liaisonEntity.SuppressionDate = null;
+
+            return _mapper.Map<Note>(noteEntity);
+        }
+        catch (Exception ex)
         {
-            throw new ArgumentException(
-                "Cette note n'a pas été supprimée.");
+            throw new Exception("Erreur lors de la restitution de la note.", ex);
         }
-
-        noteEntity.EstSupprime = false;
-        noteEntity.SuppressionDate = null;
-
-        liaisonEntity.EstSupprime = false;
-        liaisonEntity.SuppressionDate = null;
-
-        return _mapper.Map<Note>(noteEntity);
     }
 
     public async Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
-
-        if (entity == null)
+        try
         {
-            throw new ArgumentException(
-                "Cette note n'existe pas.");
-        }
+            NoteEntity? entity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            return _mapper.Map<Note>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la note par son Id.", ex);
+        }
     }
 
     public async Task<Note> GetNoteExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
     {
-        NoteEntity? entity = await _context.Notes.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
-
-        if (entity == null)
+        try
         {
-            throw new ArgumentException(
-                "Cette note n'existe pas.");
-        }
+            NoteEntity? entity = await _context.Notes.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
 
-        return _mapper.Map<Note>(entity);
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            return _mapper.Map<Note>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la note par son Id Externe.", ex);
+        }
     }
 
     public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
@@ -137,37 +179,50 @@ public class NotesService : INotesService
             throw new ArgumentException(
                 "Aucun filtre n'est appliqué.");
         }
+        try
+        {
+            List<NoteEntity> liste = await _context.Notes.ToListAsync();
+            if (filtre.Statut != null)
+                liste = liste.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut)).ToList();
+            if (filtre.Criticite != null)
+                liste = liste.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite)).ToList();
+            if (filtre.Visibilite != null)
+                liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
+            if (filtre.Commentaire != null)
+                liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
+            if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                liste = liste.Where(x => x.EstSupprime == false).ToList();
+            if (filtre.CreationDate != null)
+                liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+            if (filtre.ModificationDate != null)
+                liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+            if (filtre.SuppressionDate != null)
+                liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+            if (filtre.PublicationDate != null)
+                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
+            if (filtre.IntervalleDateDebut != null)
+                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+            if (filtre.IntervalleDateFin != null)
+                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
 
-        List<NoteEntity> liste = await _context.Notes.ToListAsync();
-        if (filtre.Statut != null)
-            liste = liste.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut)).ToList();
-        if (filtre.Criticite != null)
-            liste = liste.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite)).ToList();
-        if (filtre.Visibilite != null)
-            liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
-        if (filtre.Commentaire != null)
-            liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
-        if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
-            liste = liste.Where(x => x.EstSupprime == false).ToList();
-        if (filtre.CreationDate != null)
-            liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-        if (filtre.ModificationDate != null)
-            liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-        if (filtre.SuppressionDate != null)
-            liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-        if (filtre.PublicationDate != null)
-            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
-        if (filtre.IntervalleDateDebut != null)
-            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
-        if (filtre.IntervalleDateFin != null)
-            liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
-
-        return _mapper.Map<List<Note>>(liste);
+            return _mapper.Map<List<Note>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des notes.", ex);
+        }        
     }
 
     public async Task<List<Note>> ListNotesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
     {
-        List<NoteEntity> liste = await _context.Notes.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
-        return _mapper.Map<List<Note>>(liste);
+        try
+        {
+            List<NoteEntity> liste = await _context.Notes.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
+            return _mapper.Map<List<Note>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liste de notes à partir de leur Id.", ex);
+        }
     }
 }
