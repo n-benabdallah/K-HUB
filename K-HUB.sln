@@ -17,8 +17,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes", "Core\Hk
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.SqlServer", "Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj", "{F5F965F1-6E07-460A-A64E-C61429211CE2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi", "Presentation\Hkn.Presentation.WebApi\Hkn.Presentation.WebApi.csproj", "{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Taches", "Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{75DE04B0-778D-4789-B442-26A3CF2B0E2A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2656E619-E8A6-4FAA-8F19-FF9794E08324}"
@@ -26,6 +24,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.editorconfig = .editorconfig
 		.gitignore = .gitignore
 	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi", "Presentation\Hkn.Presentation.WebApi\Hkn.Presentation.WebApi.csproj", "{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -49,14 +49,14 @@ Global
 		{F5F965F1-6E07-460A-A64E-C61429211CE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F5F965F1-6E07-460A-A64E-C61429211CE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F5F965F1-6E07-460A-A64E-C61429211CE2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.Build.0 = Release|Any CPU
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -66,8 +66,8 @@ Global
 		{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{CAF3F0F3-8CD7-497B-B555-B7FD2A26050C} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{F5F965F1-6E07-460A-A64E-C61429211CE2} = {472C7B60-7032-4187-8741-AE7EDF711A95}
-		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}
