@@ -86,23 +86,21 @@ public class LiaisonsNotesService : ILiaisonsNotesService
         }
     }
 
-    public async Task<List<LiaisonNote>> FilterLiaisonsNotesAsync(LiaisonNoteFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<LiaisonNote>> FilterLiaisonsNotesAsync(LiaisonNoteFiltre? filtre, CancellationToken cancellationToken = default)
     {
-        if (filtre == null)
-        {
-            throw new ArgumentException(
-                "Aucun filtre n'est appliqué.");
-        }
         try
         {
             List<LiaisonNoteEntity> liste = await _context.LiaisonsNotes.ToListAsync();
-            if (filtre.CreateurId != null)
-                liste = liste.Where(x => x.CreateurId == filtre.CreateurId).ToList();
-            if (filtre.CoucheMetierId != null)
-                liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
-            if (filtre.CoucheMetier != null)
-                liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
 
+            if (filtre != null)
+            {
+                if (filtre.CreateurId != null)
+                    liste = liste.Where(x => x.CreateurId == filtre.CreateurId).ToList();
+                if (filtre.CoucheMetierId != null)
+                    liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
+                if (filtre.CoucheMetier != null)
+                    liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LiaisonNoteCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
+            }
 
             List<LiaisonNote> liaisons = _mapper.Map<List<LiaisonNote>>(liste);
 
@@ -126,36 +124,33 @@ public class LiaisonsNotesService : ILiaisonsNotesService
 
     public List<LiaisonNote> FiltrerLiaisonsAvecNotes(List<LiaisonNote> liaisons, NoteFiltre? filtre, CancellationToken cancellationToken = default)
     {
-        if (filtre == null)
-        {
-            throw new ArgumentException(
-                "Aucun filtre n'est appliqué.");
-        }
         try
         {
-            if (filtre?.Statut != null)
-                liaisons = liaisons.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
-            if (filtre?.Criticite != null)
-                liaisons = liaisons.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
-            if (filtre?.Visibilite != null)
-                liaisons = liaisons.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
-            if (filtre?.Commentaire != null)
-                liaisons = liaisons.Where(x => x.Note?.Commentaire != null && x.Note.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
-            if (filtre?.InclureSupprime == null || filtre.InclureSupprime == false)
-                liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
-            if (filtre?.CreationDate != null)
-                liaisons = liaisons.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-            if (filtre?.ModificationDate != null)
-                liaisons = liaisons.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-            if (filtre?.SuppressionDate != null)
-                liaisons = liaisons.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-            if (filtre?.PublicationDate != null)
-                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
-            if (filtre?.IntervalleDateDebut != null)
-                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
-            if (filtre?.IntervalleDateFin != null)
-                liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
-
+            if (filtre != null)
+            {
+                if (filtre.Statut != null)
+                    liaisons = liaisons.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
+                if (filtre.Criticite != null)
+                    liaisons = liaisons.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
+                if (filtre.Visibilite != null)
+                    liaisons = liaisons.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
+                if (filtre.Commentaire != null)
+                    liaisons = liaisons.Where(x => x.Note?.Commentaire != null && x.Note.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                    liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.CreationDate != null)
+                    liaisons = liaisons.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liaisons = liaisons.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.SuppressionDate != null)
+                    liaisons = liaisons.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.PublicationDate != null)
+                    liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date == filtre.PublicationDate.Value.Date).ToList();
+                if (filtre.IntervalleDateDebut != null)
+                    liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+                if (filtre.IntervalleDateFin != null)
+                    liaisons = liaisons.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+            }
             return _mapper.Map<List<LiaisonNote>>(liaisons);
         }
         catch (Exception ex)

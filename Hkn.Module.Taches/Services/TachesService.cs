@@ -173,44 +173,43 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<List<Tache>> FilterTachesAsync(TacheFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<Tache>> FilterTachesAsync(TacheFiltre? filtre, CancellationToken cancellationToken = default)
     {
-        if (filtre == null)
-        {
-            throw new ArgumentException(
-                "Aucun filtre n'est appliqué.");
-        }
         try
         {
             List<TacheEntity> liste = await _context.Taches.ToListAsync();
-            if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
-                liste = liste.Where(x => x.EstSupprime == false).ToList();
-            if (filtre.Statut != null)
-                liste = liste.Where(x => x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut)).ToList();
-            if (filtre.Criticite != null)
-                liste = liste.Where(x => x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite)).ToList();
-            if (filtre.Type != null)
-                liste = liste.Where(x => x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type)).ToList();
-            if (filtre.Categorie != null)
-                liste = liste.Where(x => x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie)).ToList();
-            if (filtre.Titre != null)
-                liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
-            if (filtre.PersonneAffecteeId != null)
-                liste = liste.Where(x => x.PersonneAffecteeId != null && x.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
-            if (filtre.PublicationDate != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
-            if (filtre.AffectationDate != null)
-                liste = liste.Where(x => x.AffectationDate.HasValue && x.AffectationDate.Value.Date == filtre.AffectationDate.Value.Date).ToList();
-            if (filtre.SuppressionDate != null)
-                liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-            if (filtre.IntervalleDateDebut != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
-            if (filtre.IntervalleDateFin != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
-            if (filtre.DebutTraitementDate != null)
-                liste = liste.Where(x => x.DebutTraitementDate.HasValue && x.DebutTraitementDate.Value.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
-            if (filtre.FinTraitementDate != null)
-                liste = liste.Where(x => x.FinTraitementDate.HasValue && x.FinTraitementDate.Value.Date <= filtre.FinTraitementDate.Value.Date).ToList();
+
+            if (filtre != null)
+            {
+                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.Statut != null)
+                    liste = liste.Where(x => x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut)).ToList();
+                if (filtre.Criticite != null)
+                    liste = liste.Where(x => x.Criticite == _mapper.Map<TacheCriticiteEnum>(filtre.Criticite)).ToList();
+                if (filtre.Type != null)
+                    liste = liste.Where(x => x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type)).ToList();
+                if (filtre.Categorie != null)
+                    liste = liste.Where(x => x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie)).ToList();
+                if (filtre.Titre != null)
+                    liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                if (filtre.PersonneAffecteeId != null)
+                    liste = liste.Where(x => x.PersonneAffecteeId != null && x.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
+                if (filtre.PublicationDate != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
+                if (filtre.AffectationDate != null)
+                    liste = liste.Where(x => x.AffectationDate.HasValue && x.AffectationDate.Value.Date == filtre.AffectationDate.Value.Date).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.IntervalleDateDebut != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+                if (filtre.IntervalleDateFin != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+                if (filtre.DebutTraitementDate != null)
+                    liste = liste.Where(x => x.DebutTraitementDate.HasValue && x.DebutTraitementDate.Value.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
+                if (filtre.FinTraitementDate != null)
+                    liste = liste.Where(x => x.FinTraitementDate.HasValue && x.FinTraitementDate.Value.Date <= filtre.FinTraitementDate.Value.Date).ToList();
+            }
 
             return _mapper.Map<List<Tache>>(liste);
         }

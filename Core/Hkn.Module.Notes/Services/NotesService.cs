@@ -172,38 +172,37 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<List<Note>> FilterNotesAsync(NoteFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<Note>> FilterNotesAsync(NoteFiltre? filtre, CancellationToken cancellationToken = default)
     {
-        if (filtre == null)
-        {
-            throw new ArgumentException(
-                "Aucun filtre n'est appliqué.");
-        }
         try
         {
             List<NoteEntity> liste = await _context.Notes.ToListAsync();
-            if (filtre.Statut != null)
-                liste = liste.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut)).ToList();
-            if (filtre.Criticite != null)
-                liste = liste.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite)).ToList();
-            if (filtre.Visibilite != null)
-                liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
-            if (filtre.Commentaire != null)
-                liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
-            if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
-                liste = liste.Where(x => x.EstSupprime == false).ToList();
-            if (filtre.CreationDate != null)
-                liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-            if (filtre.ModificationDate != null)
-                liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-            if (filtre.SuppressionDate != null)
-                liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-            if (filtre.PublicationDate != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
-            if (filtre.IntervalleDateDebut != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
-            if (filtre.IntervalleDateFin != null)
-                liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+
+            if (filtre != null)
+            {
+                if (filtre.Statut != null)
+                    liste = liste.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut)).ToList();
+                if (filtre.Criticite != null)
+                    liste = liste.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite)).ToList();
+                if (filtre.Visibilite != null)
+                    liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
+                if (filtre.Commentaire != null)
+                    liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.CreationDate != null)
+                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.PublicationDate != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date == filtre.PublicationDate.Value.Date).ToList();
+                if (filtre.IntervalleDateDebut != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
+                if (filtre.IntervalleDateFin != null)
+                    liste = liste.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+            }
 
             return _mapper.Map<List<Note>>(liste);
         }
