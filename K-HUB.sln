@@ -9,10 +9,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentatio
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{D7E2152B-C607-4A65-9E4A-E92023CA2EE3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Web.Hub", "Hkn.Web.Hub\Hkn.Web.Hub.csproj", "{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9}"
-EndProject
-Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "hkn.web.client", "Hkn.Web.Client\hkn.web.client.esproj", "{3A48722F-9762-4819-A64B-22B482497204}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Domain", "Core\Hkn.Domain\Hkn.Domain.csproj", "{DCBC9005-0E4B-4344-B542-3E1317AB650A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application", "Core\Hkn.Application\Hkn.Application.csproj", "{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4}"
@@ -21,9 +17,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes", "Core\Hk
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.SqlServer", "Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj", "{F5F965F1-6E07-460A-A64E-C61429211CE2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebApi", "Presentation\WebApi\WebApi.csproj", "{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi", "Presentation\Hkn.Presentation.WebApi\Hkn.Presentation.WebApi.csproj", "{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Taches", "Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Taches", "Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj", "{75DE04B0-778D-4789-B442-26A3CF2B0E2A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,16 +27,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Release|Any CPU.Build.0 = Release|Any CPU
-		{3A48722F-9762-4819-A64B-22B482497204}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{DCBC9005-0E4B-4344-B542-3E1317AB650A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DCBC9005-0E4B-4344-B542-3E1317AB650A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DCBC9005-0E4B-4344-B542-3E1317AB650A}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -61,22 +47,21 @@ Global
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC}.Release|Any CPU.Build.0 = Release|Any CPU
-		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75DE04B0-778D-4789-B442-26A3CF2B0E2A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{DF26EFC6-9A89-49A9-BAEA-875AB21BD9C9} = {3960877F-A20A-4B63-BC25-8255142BEA41}
-		{3A48722F-9762-4819-A64B-22B482497204} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 		{DCBC9005-0E4B-4344-B542-3E1317AB650A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{244B0A99-B2F1-4E23-B1DA-0C45A600F2C4} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{CAF3F0F3-8CD7-497B-B555-B7FD2A26050C} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{F5F965F1-6E07-460A-A64E-C61429211CE2} = {472C7B60-7032-4187-8741-AE7EDF711A95}
-		{EC216379-5EB3-4B0E-ADEF-DF2EB893417A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{40CDF5C0-6E03-4FF2-ADF4-13A8216EF6BC} = {3960877F-A20A-4B63-BC25-8255142BEA41}
+		{75DE04B0-778D-4789-B442-26A3CF2B0E2A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

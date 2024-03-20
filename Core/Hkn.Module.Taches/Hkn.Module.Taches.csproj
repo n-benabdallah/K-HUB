@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Core\Hkn.Application\Hkn.Application.csproj" />
-    <ProjectReference Include="..\Core\Hkn.Domain\Hkn.Domain.csproj" />
+    <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
+    <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
 </Project>
