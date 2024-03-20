@@ -15,7 +15,6 @@ public class ModifierTacheCommand : IRequest<Tache>
         private readonly ILiaisonsTachesService _liaisonsTachesServices;
         private readonly IHokenDbContext _context;
 
-
         public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context)
         {
             _tachesServices = tachesService;
@@ -25,29 +24,14 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTache liaison = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
+            _ = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            if (request.Tache.Id == Guid.Empty || request.Tache.ExterneId == Guid.Empty)
+            {
+                throw new ArgumentException("La tâche doit avoir un Id et un Id externe.");
+            }
 
-            if (dto.PublicationDate == null &&
-                (dto.Statut == TacheStatut.EnCours ||
-                 dto.Statut == TacheStatut.EnAttente ||
-                 dto.Statut == TacheStatut.Termine ||
-                 dto.Statut == TacheStatut.Publie))
-            {
-                dto.PublicationDate = DateTime.Now;
-            }
-            if (dto.DebutTraitementDate == null &&
-                (dto.Statut == TacheStatut.EnCours ||
-                 dto.Statut == TacheStatut.EnAttente ||
-                 dto.Statut == TacheStatut.Termine))
-            {
-                dto.DebutTraitementDate = DateTime.Now;
-            }
-            if (dto.FinTraitementDate == null && dto.Statut == TacheStatut.Termine)
-            {
-                dto.FinTraitementDate = DateTime.Now;
-            }
+            Tache dto = request.Tache;
 
             Tache tache = await _tachesServices
                 .UpdateTacheAsync(

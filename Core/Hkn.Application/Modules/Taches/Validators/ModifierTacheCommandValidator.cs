@@ -30,12 +30,12 @@ public class ModifierTacheCommandValidator : AbstractValidator<ModifierTacheComm
         RuleFor(command => command.Tache.FinTraitementDate)
             .GreaterThan(command => command.Tache.DebutTraitementDate)
             .WithMessage("La date de début de traitement doit être inférieure à la date de fin.");
-
-        RuleFor(command => command.Tache.PublicationDate)
+        /*
+        _ = RuleFor(command => command.Tache.PublicationDate)
             .NotNull()
-            .When(command => command.Tache.Statut == TacheStatut.EnAttente || command.Tache.Statut == TacheStatut.Termine)
+            .When(command => command.Tache.Statut is not TacheStatut.Brouillon)
             .WithMessage("Une tâche en attente ou terminée doit être publiée au préalable.");
-
+        */
         RuleFor(command => command.Tache.PublicationDate)
             .Null()
             .When(command => command.Tache.Statut == TacheStatut.Brouillon)

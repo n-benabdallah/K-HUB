@@ -101,6 +101,7 @@ public class LiaisonsTachesService : ILiaisonsTachesService
                 if (filtre.CoucheMetier != null)
                     liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LiaisonTacheCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
             }
+
             List<LiaisonTache> liaisons = _mapper.Map<List<LiaisonTache>>(liste);
 
             // lister taches
@@ -137,7 +138,7 @@ public class LiaisonsTachesService : ILiaisonsTachesService
                     liaisons = liaisons.Where(x => x.Tache?.Titre != null && x.Tache.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
                 if (filtre.PersonneAffecteeId != null)
                     liaisons = liaisons.Where(x => x.Tache?.PersonneAffecteeId != null && x.Tache.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
-                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                if (filtre.InclureSupprime is null or false)
                     liaisons = liaisons.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.SuppressionDate != null)
                     liaisons = liaisons.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();

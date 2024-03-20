@@ -6,9 +6,7 @@ using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
-using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
-using System.Diagnostics;
+using Hkn.Application.Modules.Taches.Enums;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -31,6 +29,12 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity entity = _mapper.Map<TacheEntity>(tache);
+
+            if (entity.Titre is null or "")
+            {
+                throw new ArgumentException(
+                    "Une tâche doit avoir un titre.");
+            }
 
             _ = await _context.Taches.AddAsync(entity, cancellationToken);
 
@@ -60,9 +64,44 @@ public class TachesService : ITachesService
                     "Cette tache a été supprimée.");
             }
 
+            if (tache.Titre is null or "")
+            {
+                throw new ArgumentException(
+                    "Une tâche doit avoir un titre.");
+            }
+
+            if (tache.Statut == TacheStatut.Brouillon && entity.Statut != TacheStatutEnum.Brouillon)
+            {
+                throw new ArgumentException("On ne peut pas repasser une tâche en brouillon.");
+            }
+
+            if (tache.Statut == TacheStatut.Publie && entity.Statut != TacheStatutEnum.Brouillon)
+            {
+                throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
+            }
+
+            if (entity.PublicationDate == null &&
+                (tache.Statut != TacheStatut.Brouillon))
+            {
+                tache.PublicationDate = DateTime.Now;
+            }
+
+            if (entity.DebutTraitementDate == null &&
+                (tache.Statut == TacheStatut.EnCours ||
+                 tache.Statut == TacheStatut.EnAttente ||
+                 tache.Statut == TacheStatut.Termine))
+            {
+                tache.DebutTraitementDate = DateTime.Now;
+            }
+
+            if (entity.FinTraitementDate == null && tache.Statut == TacheStatut.Termine)
+            {
+                tache.FinTraitementDate = DateTime.Now;
+            }
+
             _ = _mapper.Map(tache, entity);
 
-            return _mapper.Map<Tache>(entity);
+            return _mapper.Map<Tache>(tache);
         }
         catch (Exception ex)
         {
@@ -88,7 +127,7 @@ public class TachesService : ITachesService
         {
             throw new Exception("Erreur lors de la récupération de la tâche par son Id.", ex);
         }
-}
+    }
 
     public async Task<Tache> GetTacheExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
     {
@@ -181,7 +220,7 @@ public class TachesService : ITachesService
 
             if (filtre != null)
             {
-                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                if (filtre.InclureSupprime is null or false)
                     liste = liste.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.Statut != null)
                     liste = liste.Where(x => x.Statut == _mapper.Map<TacheStatutEnum>(filtre.Statut)).ToList();
