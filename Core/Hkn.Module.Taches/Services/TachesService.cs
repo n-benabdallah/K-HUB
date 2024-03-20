@@ -80,8 +80,7 @@ public class TachesService : ITachesService
                 throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
             }
 
-            if (entity.PublicationDate == null &&
-                (tache.Statut != TacheStatut.Brouillon))
+            if (entity.PublicationDate == null && tache.Statut != TacheStatut.Brouillon)
             {
                 tache.PublicationDate = DateTime.Now;
             }

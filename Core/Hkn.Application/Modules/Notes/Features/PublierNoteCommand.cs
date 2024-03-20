@@ -29,12 +29,14 @@ public class PublierNoteCommand : IRequest<Note>
             Note dto = await _notesServices.GetNoteIdAsync(liaison.ExterneSystemeId, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
-            dto.PublicationDate = DateTime.Now;
+            //dto.PublicationDate = DateTime.Now;
 
             Note note = await _notesServices
                 .UpdateNoteAsync(
                     dto,
                     cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
             return note;
         }

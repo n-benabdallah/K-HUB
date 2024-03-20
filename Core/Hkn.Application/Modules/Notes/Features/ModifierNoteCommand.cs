@@ -1,11 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Modules.Notes.Services;
-using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class ModifierNoteCommand : IRequest<Note>
@@ -27,14 +23,14 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNote liaisonNote = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Note.Id, cancellationToken);
-
-            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
-
-            if (dto.Statut == NoteStatut.Publie && dto.PublicationDate == null)
+            if (request.Note.Id == Guid.Empty || request.Note.ExterneId == Guid.Empty)
             {
-                dto.PublicationDate = DateTime.UtcNow;
+                throw new ArgumentException("La note doit avoir un Id et un Id externe.");
             }
+
+            _ = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Note.Id, cancellationToken);
+
+            Note dto = request.Note;
 
             Note note = await _notesServices
                 .UpdateNoteAsync(

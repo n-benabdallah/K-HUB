@@ -1,10 +1,14 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
 using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -12,7 +16,6 @@ namespace Hkn.Module.Notes.Services;
 public class NotesService : INotesService
 {
     private readonly ILogger<NotesService> _logger;
-
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
 
@@ -59,9 +62,25 @@ public class NotesService : INotesService
                     "Cette note a été supprimée.");
             }
 
+            if (note.Statut == NoteStatut.Brouillon && entity.Statut == NoteStatutEnum.Publie)
+            {
+                throw new ArgumentException(
+                    "On ne peut pas repasser une note en brouillon.");
+            }
+
+            if (note.Statut == NoteStatut.Publie && note.PublicationDate == null)
+            {
+                note.PublicationDate = entity.PublicationDate;
+            }
+
+            if (note.Statut == NoteStatut.Publie && entity.PublicationDate == null)
+            {
+                note.PublicationDate = DateTime.UtcNow;
+            }
+
             _ = _mapper.Map(note, entity);
 
-            return _mapper.Map<Note>(entity);
+            return _mapper.Map<Note>(note);
         }
         catch (Exception ex)
         {
@@ -188,7 +207,7 @@ public class NotesService : INotesService
                     liste = liste.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite)).ToList();
                 if (filtre.Commentaire != null)
                     liste = liste.Where(x => x.Commentaire != null && x.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
-                if (filtre.InclureSupprime == null || filtre.InclureSupprime == false)
+                if (filtre.InclureSupprime is null or false)
                     liste = liste.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
                     liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();

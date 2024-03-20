@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
@@ -24,12 +23,12 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            _ = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
-
             if (request.Tache.Id == Guid.Empty || request.Tache.ExterneId == Guid.Empty)
             {
                 throw new ArgumentException("La tâche doit avoir un Id et un Id externe.");
             }
+
+            _ = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
 
             Tache dto = request.Tache;
 

@@ -4,6 +4,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Taches.Interfaces;
+using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class CreerNoteCommand : IRequest<Note>
@@ -19,25 +21,34 @@ public class CreerNoteCommand : IRequest<Note>
     public required Guid CoucheMetierId { get; set; }
     public required LiaisonNoteExterneSysteme ExterneSysteme { get; set; } = LiaisonNoteExterneSysteme.ModuleNotes;
 
-
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
         private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiaisonsTachesService _liaisonsTachesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
-
-        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonsNotesService liaisonNotesService)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonsNotesService liaisonNotesService, ILiaisonsTachesService liaisonsTachesService)
         {
             _notesServices = notesService;
             _context = context;
             _mapper = mapper;
             _liaisonsNotesServices = liaisonNotesService;
+            _liaisonsTachesServices = liaisonsTachesService;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
-        {
+        { 
+            if (request.CoucheMetier == LiaisonNoteCoucheMetier.Tache && request.CoucheMetierId != Guid.Empty)
+            {
+                LiaisonTache liaisonTache = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.CoucheMetierId, cancellationToken);
+                if (liaisonTache.EstSupprime)
+                {
+                    throw new ArgumentException("On ne peut pas ajouter une note à une tâche supprimée.");
+                }
+            }
+            
             LiaisonNote dtoLiaison = _mapper.Map<LiaisonNote>(request);
 
             LiaisonNote liaison = await _liaisonsNotesServices
