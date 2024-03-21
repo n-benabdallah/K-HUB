@@ -112,6 +112,71 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("LiaisonsNotes");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ApplicationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("DestinataireId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EmetteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstAutomatique")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Frequence")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Methode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Relances");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.LiaisonTacheEntity", b =>
                 {
                     b.Property<Guid>("Id")
