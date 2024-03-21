@@ -1,4 +1,5 @@
 ﻿using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,4 +8,6 @@ public partial class HokenDbContext
 {
     public DbSet<LiaisonNoteEntity> LiaisonsNotes => Set<LiaisonNoteEntity>();
     public DbSet<LiaisonTacheEntity> LiaisonsTaches => Set<LiaisonTacheEntity>();
+
+    public DbSet<LiaisonRelanceEntity> LiaisonsRelances => Set<LiaisonRelanceEntity>();
 }

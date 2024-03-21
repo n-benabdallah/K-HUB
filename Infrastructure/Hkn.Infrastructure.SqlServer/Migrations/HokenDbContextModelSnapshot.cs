@@ -112,6 +112,45 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("LiaisonsNotes");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonRelanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ExterneSysteme")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ExterneSystemeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiaisonsRelances");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
                 {
                     b.Property<Guid>("Id")
