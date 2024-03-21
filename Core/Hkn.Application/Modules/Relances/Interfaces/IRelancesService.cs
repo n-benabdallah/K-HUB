@@ -1,4 +1,3 @@
-﻿namespace Hkn.Application.Modules.Relances.Interfaces;
-public interface IRelancesService
+﻿public interface IRelancesService
 {
 }

@@ -8,6 +8,5 @@ public partial class HokenDbContext
 {
     public DbSet<LiaisonNoteEntity> LiaisonsNotes => Set<LiaisonNoteEntity>();
     public DbSet<LiaisonTacheEntity> LiaisonsTaches => Set<LiaisonTacheEntity>();
-
     public DbSet<LiaisonRelanceEntity> LiaisonsRelances => Set<LiaisonRelanceEntity>();
 }

@@ -25,7 +25,6 @@
   <ItemGroup>
     <Folder Include="Modules\Relances\Mappings\" />
     <Folder Include="Modules\Relances\Validators\" />
-    <Folder Include="Modules\Relances\Services\" />
   </ItemGroup>
 
 </Project>
