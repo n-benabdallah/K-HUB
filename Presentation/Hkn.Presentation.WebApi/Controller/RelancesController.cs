@@ -1,7 +1,5 @@
-﻿using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Modules.Notes.Models;
+﻿using Hkn.Application.Modules.Relances.Models;
 using Hkn.Application.Modules.Relances.Features;
-using Hkn.Application.Modules.Relances.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -29,6 +27,19 @@ public class RelancesController : ControllerBase
     {
         LiaisonRelance liaisonRelance = await _mediator.Send(new RecupererRelanceIdQuery() { Id = id });
         Relance? result = liaisonRelance.Relance;
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/FiltrerRelances")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Relance>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerRelances([FromQuery] RelanceFiltre filtre)
+    {
+        FiltrerRelancesQuery command = new() { Filtre = filtre };
+        List<Relance> result = await _mediator.Send(command);
         return Ok(result);
     }
 

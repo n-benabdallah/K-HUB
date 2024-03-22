@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
 using MediatR;

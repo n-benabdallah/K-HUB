@@ -1,7 +1,5 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Enums;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
@@ -162,6 +160,61 @@ public class RelancesService : IRelancesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de la relance.", ex);
+        }
+    }
+
+    public async Task<List<Relance>> FilterRelancesAsync(RelanceFiltre? filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            List<RelanceEntity> liste = await _context.Relances.ToListAsync();
+
+            if (filtre != null)
+            {
+                if (filtre.Statut != null)
+                    liste = liste.Where(x => x.Statut == _mapper.Map<RelanceStatutEnum>(filtre.Statut)).ToList();
+                if (filtre.Type != null)
+                    liste = liste.Where(x => x.Type == _mapper.Map<RelanceTypeEnum>(filtre.Type)).ToList();
+                if (filtre.Frequence != null)
+                    liste = liste.Where(x => x.Frequence == _mapper.Map<RelanceFrequenceEnum>(filtre.Frequence)).ToList();
+                if (filtre.Methode != null)
+                    liste = liste.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
+                if (filtre.Message != null)
+                    liste = liste.Where(x => x.Message != null && x.Message.Contains(filtre.Message, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                if (filtre.EstAutomatique != null)
+                    liste = liste.Where(x => x.EstAutomatique == filtre.EstAutomatique).ToList();
+                if (filtre.InclureSupprime is null or false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.CreationDate != null)
+                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.DebutDate != null)
+                    liste = liste.Where(x => x.DebutDate.HasValue && x.DebutDate.Value.Date == filtre.DebutDate.Value.Date).ToList();
+                if (filtre.FinDate != null)
+                    liste = liste.Where(x => x.FinDate.Date == filtre.FinDate.Value.Date).ToList();
+            }
+
+            return _mapper.Map<List<Relance>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des relances.", ex);
+        }
+    }
+
+    public async Task<List<Relance>> ListRelancesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            List<RelanceEntity> liste = await _context.Relances.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
+            return _mapper.Map<List<Relance>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
         }
     }
 }
