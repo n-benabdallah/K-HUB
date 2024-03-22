@@ -12,6 +12,7 @@ public class LiaisonRelanceProfile : Profile
             .ReverseMap();
 
         _ = CreateMap<CreerRelanceCommand, LiaisonRelance>()
+            .ForMember(e => e.Relance, o => o.MapFrom(n => n))
             .ReverseMap();
     }
 }
