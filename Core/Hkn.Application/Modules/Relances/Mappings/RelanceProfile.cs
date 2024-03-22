@@ -1,0 +1,13 @@
+﻿using AutoMapper;
+using Hkn.Application.Modules.Relances.Features;
+using Hkn.Application.Modules.Relances.Models;
+
+namespace Hkn.Application.Modules.Relances.Mappings;
+public class RelanceProfile : Profile
+{
+    public RelanceProfile()
+    {
+        _ = CreateMap<Relance, CreerRelanceCommand>()
+            .ReverseMap();
+    }
+}

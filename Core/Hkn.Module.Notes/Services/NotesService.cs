@@ -3,12 +3,9 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
 using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Modules.Taches.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -33,7 +30,6 @@ public class NotesService : INotesService
         try
         {
             NoteEntity entity = _mapper.Map<NoteEntity>(note);
-
             _ = await _context.Notes.AddAsync(entity, cancellationToken);
 
             return _mapper.Map<Note>(entity);

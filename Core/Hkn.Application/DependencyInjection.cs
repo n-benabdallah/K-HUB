@@ -2,6 +2,8 @@
 using Hkn.Application.Common.Behaviors;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Services;
+using Hkn.Application.Modules.Relances.Interfaces;
+using Hkn.Application.Modules.Relances.Services;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Services;
 using MediatR;
@@ -24,6 +26,7 @@ public static class DependencyInjection
 
         _ = services.AddScoped<ILiaisonsNotesService, LiaisonsNotesService>();
         _ = services.AddScoped<ILiaisonsTachesService, LiaisonsTachesService>();
+        _ = services.AddScoped<ILiaisonsRelancesService, LiaisonsRelancesService>();
 
         return services;
     }

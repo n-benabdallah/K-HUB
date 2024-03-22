@@ -19,6 +19,10 @@ public class CreerTacheCommandValidator : AbstractValidator<CreerTacheCommand>
             .NotNull()
             .WithMessage("Une tâche doit avoir un titre.");
 
+        RuleFor(command => command.Titre)
+            .NotEmpty()
+            .WithMessage("Une tâche doit avoir un titre.");
+
         RuleFor(command => command.Type)
             .NotNull()
             .WithMessage("Une tâche doit avoir un type.");

@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj" />
   </ItemGroup>

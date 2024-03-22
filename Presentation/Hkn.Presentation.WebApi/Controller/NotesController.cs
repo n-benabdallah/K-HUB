@@ -7,7 +7,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebApi.Controller;
 
-
 [ApiController]
 public class NotesController : ControllerBase
 {

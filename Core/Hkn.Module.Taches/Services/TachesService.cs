@@ -29,13 +29,6 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity entity = _mapper.Map<TacheEntity>(tache);
-
-            if (entity.Titre is null or "")
-            {
-                throw new ArgumentException(
-                    "Une tâche doit avoir un titre.");
-            }
-
             _ = await _context.Taches.AddAsync(entity, cancellationToken);
 
             return _mapper.Map<Tache>(entity);

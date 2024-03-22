@@ -4,7 +4,7 @@ namespace Hkn.Application.Modules.Relances.Models;
 public class Relance
 {
     public Guid Id { get; set; }
-    public Guid ApplicationId { get; set; }
+    public Guid ExterneId { get; set; }
     public RelanceStatut Statut { get; set; } = RelanceStatut.Cree;
     public RelanceType Type { get; set; }
     public RelanceFrequence Frequence { get; set; }

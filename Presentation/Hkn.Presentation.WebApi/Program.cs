@@ -2,6 +2,7 @@ using Hkn.Application;
 using Hkn.Infrastructure.SqlServer;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
+using Hkn.Module.Relances;
 using Microsoft.EntityFrameworkCore;
 using WebApi;
 
@@ -16,7 +17,8 @@ _ = builder.Services
         builder.Environment.IsDevelopment())
     .AddApplication()
     .AddModuleNotes()
-    .AddModuleTaches();
+    .AddModuleTaches()
+    .AddModuleRelances();
 
 WebApplication app = builder.Build();
 
