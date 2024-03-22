@@ -7,6 +7,7 @@ using Hkn.Application.Modules.Relances.Services;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Services;
 using MediatR;
+using MediatR.Pipeline;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -21,6 +22,9 @@ public static class DependencyInjection
 
         _ = services.AddMediatR(cfg => {
             _ = cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+            //_ = cfg.AddBehavior(typeof(IRequestPreProcessor<>), typeof(LoggingBehavior<>));
+            _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
+            _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehaviour<,>));
             _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
 
