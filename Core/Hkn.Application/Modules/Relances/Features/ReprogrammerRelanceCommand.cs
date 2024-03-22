@@ -23,18 +23,32 @@ public class ReprogrammerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(ReprogrammerRelanceCommand request, CancellationToken cancellationToken)
         {
-            // TODO TASK : faire en sorte que toutes les commandes passent ou aucune (pas de suppression si la création n'a pas fonctionné et inversement)
-            RecupererRelanceIdQuery recupererLiaisonCommand = new RecupererRelanceIdQuery() { Id = request.Relance.Id };
-            LiaisonRelance liaison = await _mediator.Send(recupererLiaisonCommand, cancellationToken);
-            liaison.Relance = _mapper.Map<Relance>(request.Relance);
+            await using var transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
-            SupprimerRelanceCommand supprimerComande = new SupprimerRelanceCommand() { Id = request.Relance.Id };
-            _ = await _mediator.Send(supprimerComande, cancellationToken);
+            try
+            {
+                // TODO TASK : faire en sorte que toutes les commandes passent ou aucune (pas de suppression si la création n'a pas fonctionné et inversement)
+                RecupererRelanceIdQuery recupererLiaisonCommand = new RecupererRelanceIdQuery() { Id = request.Relance.Id };
+                LiaisonRelance liaison = await _mediator.Send(recupererLiaisonCommand, cancellationToken);
+                liaison.Relance = _mapper.Map<Relance>(request.Relance);
 
-            CreerRelanceCommand creerCommande = _mapper.Map<CreerRelanceCommand>(liaison);
-            Relance relance = await _mediator.Send(creerCommande, cancellationToken);
+                SupprimerRelanceCommand supprimerComande = new SupprimerRelanceCommand() { Id = request.Relance.Id };
+                _ = await _mediator.Send(supprimerComande, cancellationToken);
 
-            return relance;
+                CreerRelanceCommand creerCommande = _mapper.Map<CreerRelanceCommand>(liaison);
+                Relance relance = await _mediator.Send(creerCommande, cancellationToken);
+
+                await transaction.CommitAsync(cancellationToken);
+
+                return relance;
+
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(cancellationToken);
+
+                throw new Exception(ex.Message);
+            }
         }
     }
 }
