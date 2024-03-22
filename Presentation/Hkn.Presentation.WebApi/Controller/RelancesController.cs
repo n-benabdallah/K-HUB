@@ -1,4 +1,6 @@
-﻿using Hkn.Application.Modules.Relances.Features;
+﻿using Hkn.Application.Modules.Notes.Features;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Relances.Features;
 using Hkn.Application.Modules.Relances.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +19,19 @@ public class RelancesController : ControllerBase
         _mediator = mediator; 
     }
 
+    [Route("api/[controller]/RecupererRelanceId/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererRelanceId([FromRoute] Guid id)
+    {
+        LiaisonRelance liaisonRelance = await _mediator.Send(new RecupererRelanceIdQuery() { Id = id });
+        Relance? result = liaisonRelance.Relance;
+        return Ok(result);
+    }
+
     [Route("api/[controller]/CreerRelance")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -30,13 +45,39 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
-    [Route("api/[controller]/ReprogrammerRelance")]
+    [Route("api/[controller]/LancerRelance")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ReprogrammerRelance([Required][FromBody] ReprogrammerRelanceCommand command)
+    public async Task<IActionResult> LancerRelance([Required][FromQuery] LancerRelanceCommand command)
+    {
+        Relance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/TerminerRelance")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> TerminerRelance([Required][FromQuery] TerminerRelanceCommand command)
+    {
+        Relance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    [Route("api/[controller]/AutomatiserRelance")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AutomatiserRelance([Required][FromQuery] AutomatiserRelanceCommand command)
     {
         Relance result = await _mediator.Send(command);
 

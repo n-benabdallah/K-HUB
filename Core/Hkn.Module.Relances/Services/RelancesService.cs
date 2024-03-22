@@ -1,7 +1,11 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Models;
+using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Domain.Modules.Relances.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -105,6 +109,59 @@ public class RelancesService : IRelancesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération de la relance par son Id Externe.", ex);
+        }
+    }
+
+    public async Task<Relance> UpdateRelanceAsync(Relance relance, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            RelanceEntity? entity = await _context.Relances.FindAsync([relance.ExterneId], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette relance n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette relance a été supprimée.");
+            }
+
+            if (entity.Statut == RelanceStatutEnum.Annule)
+            {
+                throw new ArgumentException(
+                    "Cette relance a été annulée.");
+            }
+
+            if (entity.Statut == RelanceStatutEnum.Termine)
+            {
+                throw new ArgumentException(
+                    "Cette relance est terminée.");
+            }
+
+            // Lancer une relance
+            if (relance.Statut == RelanceStatut.EnCours && (entity.Statut is RelanceStatutEnum.Cree or RelanceStatutEnum.Prevu))
+            {
+                relance.DebutDate = DateTime.UtcNow;
+            }
+
+            // Automatiser une relance
+            if (relance.EstAutomatique && !entity.EstAutomatique && entity.DebutDate == null && relance.DebutDate == null)
+            {
+                throw new ArgumentException(
+                    "Il faut une date de début pour automatiser une relance.");
+            }
+
+            _ = _mapper.Map(relance, entity);
+
+            return _mapper.Map<Relance>(relance);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de la relance.", ex);
         }
     }
 }
