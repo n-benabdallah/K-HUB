@@ -9,6 +9,7 @@ public class LiaisonRelance : IAuditable
     public LiaisonRelanceExterneSysteme ExterneSysteme { get; set; }
     public LiaisonRelanceCoucheMetier CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
+    public Relance? Relance { get; set; }
 
     // IAuditable
     public DateTimeOffset CreationDate { get; set; }

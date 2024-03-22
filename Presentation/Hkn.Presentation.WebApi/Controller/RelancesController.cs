@@ -29,4 +29,17 @@ public class RelancesController : ControllerBase
 
         return Ok(result);
     }
+
+    [Route("api/[controller]/SupprimerRelance")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerRelance([Required][FromBody] SupprimerRelanceCommand command)
+    {
+        Relance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

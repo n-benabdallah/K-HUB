@@ -1,10 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Application.Modules.Notes.Services;
-using Hkn.Domain.Modules.Notes.Entities;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Notes.Features;
 public class SupprimerNoteCommand : IRequest<Note>

@@ -57,4 +57,24 @@ public class LiaisonsRelancesService : ILiaisonsRelancesService
             throw new Exception("Erreur lors de la mise à jour de la liaison de relance.", ex);
         }
     }
+
+    public async Task<LiaisonRelance> GetLiaisonRelanceIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LiaisonRelanceEntity? entity = await _context.LiaisonsRelances.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette relance n'existe pas.");
+            }
+
+            return _mapper.Map<LiaisonRelance>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liaison de relance.", ex);
+        }
+    }
 }
