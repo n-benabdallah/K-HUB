@@ -41,33 +41,46 @@ public class CreerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(CreerRelanceCommand request, CancellationToken cancellationToken)
         {
-            LiaisonRelance dtoLiaison = _mapper.Map<LiaisonRelance>(request);
+            await using var transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
-            LiaisonRelance liaison = await _liaisonsRelancesServices
-                 .CreateLiaisonRelanceAsync(
-                     dtoLiaison,
-                     cancellationToken
-                 );
+            try
+            {
+                LiaisonRelance dtoLiaison = _mapper.Map<LiaisonRelance>(request);
 
-            Relance dtoRelance = _mapper.Map<Relance>(request);
-            dtoRelance.Id = liaison.Id;
+                LiaisonRelance liaison = await _liaisonsRelancesServices
+                     .CreateLiaisonRelanceAsync(
+                         dtoLiaison,
+                         cancellationToken
+                     );
 
-            Relance relance = await _relancesServices
-                .CreateRelanceAsync(
-                    dtoRelance,
-                    cancellationToken);
+                Relance dtoRelance = _mapper.Map<Relance>(request);
+                dtoRelance.Id = liaison.Id;
 
-            liaison.ExterneSystemeId = relance.ExterneId;
+                Relance relance = await _relancesServices
+                    .CreateRelanceAsync(
+                        dtoRelance,
+                        cancellationToken);
 
-            await _liaisonsRelancesServices
-                 .UpdateLiaisonRelanceAsync(
-                     liaison,
-                     cancellationToken
-                 );
+                liaison.ExterneSystemeId = relance.ExterneId;
 
-            _ = await _context.SaveChangesAsync(cancellationToken);
+                _ = await _liaisonsRelancesServices
+                     .UpdateLiaisonRelanceAsync(
+                         liaison,
+                         cancellationToken
+                     );
 
-            return relance;
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                await transaction.CommitAsync(cancellationToken);
+
+                return relance;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(cancellationToken);
+
+                throw new Exception(ex.Message);
+            }
         }
     }
 }
