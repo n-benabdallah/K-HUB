@@ -3,6 +3,7 @@ using Hkn.Infrastructure.SqlServer;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
 using Hkn.Module.Relances;
+using Hkn.Infrastructure.Elsa;
 using Microsoft.EntityFrameworkCore;
 using WebApi;
 
@@ -16,6 +17,7 @@ _ = builder.Services
         builder.Configuration.GetConnectionString("Database Connection")!,
         builder.Environment.IsDevelopment())
     .AddApplication()
+    .AddInfrastructureElsa()
     .AddModuleNotes()
     .AddModuleTaches()
     .AddModuleRelances();
