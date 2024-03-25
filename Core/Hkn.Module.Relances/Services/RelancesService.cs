@@ -28,6 +28,8 @@ public class RelancesService : IRelancesService
     {
         try
         {
+            throw new Exception("Erreur voulue.");
+
             RelanceEntity entity = _mapper.Map<RelanceEntity>(relance);
 
             _ = await _context.Relances.AddAsync(entity, cancellationToken);

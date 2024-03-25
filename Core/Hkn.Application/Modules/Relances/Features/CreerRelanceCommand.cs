@@ -41,8 +41,6 @@ public class CreerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(CreerRelanceCommand request, CancellationToken cancellationToken)
         {
-            await using var transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
-
             try
             {
                 LiaisonRelance dtoLiaison = _mapper.Map<LiaisonRelance>(request);
@@ -71,14 +69,10 @@ public class CreerRelanceCommand : IRequest<Relance>
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 
-                await transaction.CommitAsync(cancellationToken);
-
                 return relance;
             }
             catch (Exception ex)
             {
-                await transaction.RollbackAsync(cancellationToken);
-
                 throw new Exception(ex.Message);
             }
         }
