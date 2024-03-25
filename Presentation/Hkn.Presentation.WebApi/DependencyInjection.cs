@@ -13,8 +13,6 @@ public static class DependencyInjection
                 opts.JsonSerializerOptions.Converters.Add(enumConverter);
             });
 
-
-
         _ = services.AddEndpointsApiExplorer();
         _ = services.AddSwaggerGen(c =>
         {

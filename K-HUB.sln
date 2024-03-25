@@ -30,7 +30,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi", "
 		{89558DFE-5A1E-4086-814F-A52F7FAF3996} = {89558DFE-5A1E-4086-814F-A52F7FAF3996}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Relances", "Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj", "{89558DFE-5A1E-4086-814F-A52F7FAF3996}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Relances", "Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj", "{89558DFE-5A1E-4086-814F-A52F7FAF3996}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
