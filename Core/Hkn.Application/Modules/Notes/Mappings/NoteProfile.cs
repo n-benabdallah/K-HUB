@@ -7,7 +7,9 @@ public class NoteProfile : Profile
 {
     public NoteProfile()
     {
-        _ = CreateMap<Note, CreerNoteCommand>()
-            .ReverseMap();
+        _ = CreateMap<CreerNoteCommand, Note>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ExterneId, opt => opt.Ignore())
+            .ForMember(e => e.PublicationDate, opt => opt.Ignore());
     }
 }

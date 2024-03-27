@@ -7,7 +7,13 @@ public class TacheProfile : Profile
 {
     public TacheProfile()
     {
-        _ = CreateMap<Tache, CreerTacheCommand>()
-            .ReverseMap();
+        _ = CreateMap<CreerTacheCommand, Tache>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ExterneId, opt => opt.Ignore())
+            .ForMember(e => e.PublicationDate, opt => opt.Ignore())
+            .ForMember(e => e.AffectationDate, opt => opt.Ignore())
+            .ForMember(e => e.DebutTraitementDate, opt => opt.Ignore())
+            .ForMember(e => e.FinTraitementDate, opt => opt.Ignore())
+            .ForMember(e => e.LiaisonsNotes, opt => opt.Ignore());
     }
 }

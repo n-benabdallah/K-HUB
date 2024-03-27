@@ -14,17 +14,14 @@ public class RelancesService : IRelancesService
     private readonly ILogger<RelancesService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    private readonly IElsaService _elsa;
     public RelancesService(
         ILogger<RelancesService> logger,
         IHokenDbContext context,
-        IMapper mapper,
-        IElsaService elsa)
+        IMapper mapper)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
-        _elsa = elsa;
     }
 
     public async Task<Relance> CreateRelanceAsync(Relance relance, CancellationToken cancellationToken = default)
@@ -34,8 +31,6 @@ public class RelancesService : IRelancesService
             RelanceEntity entity = _mapper.Map<RelanceEntity>(relance);
 
             _ = await _context.Relances.AddAsync(entity, cancellationToken);
-
-            await _elsa.CreateWorkflow();
 
             return _mapper.Map<Relance>(entity);
         }
