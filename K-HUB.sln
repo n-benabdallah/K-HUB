@@ -38,7 +38,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{192972A3-6
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{AFD3F5E3-3020-49BD-92B6-5FEE2CB6E0D7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.UnitTests", "Test\Core\Application.UnitTests\Application.UnitTests.csproj", "{601563B6-AE24-4F7D-8D3E-2FAFBBB4A7AC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application.UnitTests", "Test\Core\Hkn.Application.UnitTests\Hkn.Application.UnitTests.csproj", "{601563B6-AE24-4F7D-8D3E-2FAFBBB4A7AC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

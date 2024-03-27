@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Hkn.Application\Hkn.Application.csproj" />
-    <ProjectReference Include="..\..\..\Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj" />
   </ItemGroup>
 
   <ItemGroup>
