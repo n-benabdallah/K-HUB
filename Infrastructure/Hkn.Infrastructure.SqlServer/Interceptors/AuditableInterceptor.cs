@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer.Interceptors;
-internal class AuditableInterceptor : SaveChangesInterceptor
+public class AuditableInterceptor : SaveChangesInterceptor
 {
     public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
         DbContextEventData eventData,

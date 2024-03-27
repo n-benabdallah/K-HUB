@@ -2,7 +2,6 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Modules.Notes.Mappings;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Features;
