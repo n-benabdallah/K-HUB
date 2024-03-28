@@ -17,7 +17,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.2")
+                .HasAnnotation("ProductVersion", "8.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -110,6 +110,28 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LiaisonsNotes");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonHangfireRelanceEntity", b =>
+                {
+                    b.Property<Guid>("HangfireId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ApplicationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DateExecution")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("HangfireId");
+
+                    b.ToTable("LiaisonHangfireRelanceEntity");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonRelanceEntity", b =>
