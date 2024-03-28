@@ -7,7 +7,8 @@ public class RelanceProfile : Profile
 {
     public RelanceProfile()
     {
-        _ = CreateMap<Relance, CreerRelanceCommand>()
-            .ReverseMap();
+        _ = CreateMap<CreerRelanceCommand, Relance>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ExterneId, opt => opt.Ignore());
     }
 }
