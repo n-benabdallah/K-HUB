@@ -32,6 +32,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Presentation.WebApi", "
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Relances", "Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj", "{89558DFE-5A1E-4086-814F-A52F7FAF3996}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Hangfire", "Infrastructure\Hkn.Infrastructure.Hangfire\Hkn.Infrastructure.Hangfire.csproj", "{48E788B5-56B0-43BD-9433-48670C8A51DC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -66,6 +68,10 @@ Global
 		{89558DFE-5A1E-4086-814F-A52F7FAF3996}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{89558DFE-5A1E-4086-814F-A52F7FAF3996}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{89558DFE-5A1E-4086-814F-A52F7FAF3996}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48E788B5-56B0-43BD-9433-48670C8A51DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48E788B5-56B0-43BD-9433-48670C8A51DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48E788B5-56B0-43BD-9433-48670C8A51DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48E788B5-56B0-43BD-9433-48670C8A51DC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -78,6 +84,7 @@ Global
 		{75DE04B0-778D-4789-B442-26A3CF2B0E2A} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{31890B89-6A1D-42F6-BEE1-6AF4FEB759B2} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 		{89558DFE-5A1E-4086-814F-A52F7FAF3996} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
+		{48E788B5-56B0-43BD-9433-48670C8A51DC} = {472C7B60-7032-4187-8741-AE7EDF711A95}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

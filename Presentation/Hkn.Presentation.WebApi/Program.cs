@@ -1,5 +1,6 @@
 using Hkn.Application;
 using Hkn.Infrastructure.SqlServer;
+using Hkn.Infrastructure.Hangfire;
 using Hkn.Module.Notes;
 using Hkn.Module.Taches;
 using Hkn.Module.Relances;
@@ -15,6 +16,7 @@ _ = builder.Services
     .AddInfrastructureSqlServer(
         builder.Configuration.GetConnectionString("Database Connection")!,
         builder.Environment.IsDevelopment())
+    .AddInfrastructureHangfire(builder.Configuration)
     .AddApplication()
     .AddModuleNotes()
     .AddModuleTaches()
@@ -48,9 +50,15 @@ using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScop
 }
 
 _ = app.UseHttpsRedirection();
+app.UseRouting();
 
 _ = app.UseAuthorization();
 
 _ = app.MapControllers();
+
+app.UseEndpoints(routes =>
+{
+    _ = routes.MapRouteInfrastructureHangfire("/hangfire");
+});
 
 app.Run();

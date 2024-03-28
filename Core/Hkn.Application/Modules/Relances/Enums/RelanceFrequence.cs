@@ -6,5 +6,7 @@ public enum RelanceFrequence
     Hebdomadaire,
     Mensuel,
     BiMensuel,
-    Annuel
+    Annuel,
+    UniqueImmediat,
+    UniqueProgramme
 }

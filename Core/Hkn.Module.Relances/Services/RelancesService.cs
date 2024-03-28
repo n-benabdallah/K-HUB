@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using Cronos;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Infrastructure.Hangfire;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
@@ -14,28 +16,51 @@ public class RelancesService : IRelancesService
     private readonly ILogger<RelancesService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    private readonly IElsaService _elsa;
+    private readonly IHangfireService _hangfireService;
     public RelancesService(
         ILogger<RelancesService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        IElsaService elsa)
+        IHangfireService hangfireService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
-        _elsa = elsa;
+        _hangfireService = hangfireService;
     }
 
     public async Task<Relance> CreateRelanceAsync(Relance relance, CancellationToken cancellationToken = default)
     {
         try
         {
+            if(relance == null)
+                throw new ArgumentNullException(nameof(relance));
+            if (relance.DebutDate == null)
+                throw new ArgumentNullException(nameof(relance.DebutDate));
+
             RelanceEntity entity = _mapper.Map<RelanceEntity>(relance);
 
             _ = await _context.Relances.AddAsync(entity, cancellationToken);
 
-            await _elsa.CreateWorkflow();
+            if (entity.Frequence == RelanceFrequenceEnum.UniqueImmediat)
+            {
+                string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
+                    x => x.ExecuteRelance
+                    (
+                        relance.Id,
+                        default),
+                    DateTime.Now.AddMinutes(1));
+            } 
+            else
+            {
+                string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
+                    x => x.ExecuteRelance
+                    (
+                        relance.Id,
+                        default),
+                    relance.DebutDate.Value.DateTime.AddMinutes(1));
+            }
+            // Ajouter liaison relance / hangire
 
             return _mapper.Map<Relance>(entity);
         }
@@ -145,11 +170,11 @@ public class RelancesService : IRelancesService
                     "Cette relance est terminée.");
             }
 
-            // Lancer une relance
-            if (relance.Statut == RelanceStatut.EnCours && (entity.Statut is RelanceStatutEnum.Cree or RelanceStatutEnum.Prevu))
-            {
-                relance.DebutDate = DateTime.UtcNow;
-            }
+            //// Lancer une relance
+            //if (relance.Statut == RelanceStatut.EnCours && (entity.Statut is RelanceStatutEnum.Cree or RelanceStatutEnum.Prevu))
+            //{
+            //    relance.DebutDate = DateTime.UtcNow;
+            //}
 
             // Automatiser une relance
             if (relance.EstAutomatique && !entity.EstAutomatique && entity.DebutDate == null && relance.DebutDate == null)
@@ -221,5 +246,170 @@ public class RelancesService : IRelancesService
         {
             throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
         }
+    }
+
+    public async Task<Relance> LaunchRelanceAsync (Relance relance, CancellationToken cancellationToken = default)
+    {
+        RelanceEntity? entity = await _context.Relances.FindAsync([relance.ExterneId], cancellationToken: cancellationToken);
+        try
+        {
+            int quoiFaire = PrecedingExecutionAsync(relance, cancellationToken);
+            if (quoiFaire == 1)
+            {
+                await ExecuteRelanceAsync(relance, cancellationToken);
+            } 
+            else if (quoiFaire == -1)
+            {
+                throw new Exception("La relance ne peut pas être exécutée.");
+            }
+
+            Relance nouvelleRelance = await FollowingSuccessfulExecutionAsync(relance, cancellationToken);
+            _ = _mapper.Map(nouvelleRelance, entity);
+        }
+        catch (Exception ex)
+        {
+            FollowingFailureExecutionAsync(relance, cancellationToken);
+            throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
+        }
+
+        return _mapper.Map<Relance>(entity);
+    }
+
+    private int PrecedingExecutionAsync(Relance relance, CancellationToken cancellationToken = default)
+    {
+        if (relance == null || !relance.EstAutomatique)
+            return -1;
+
+        // Relance unique à executer une fois immédiatement
+        if (relance.Frequence == RelanceFrequence.UniqueImmediat && relance.Statut == RelanceStatut.Cree)
+        {
+            return 1;
+        }
+
+        // Relance unique à executer une fois dans un certain temps
+        if (relance.Frequence == RelanceFrequence.UniqueProgramme)
+        {
+            if (relance.Statut == RelanceStatut.Cree)
+            {
+                return 0;
+            } 
+            else if (relance.Statut == RelanceStatut.Prevu
+                    && relance.DebutDate != null 
+                    && relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) <= 0)
+            {
+                return 1;
+            }
+        }
+
+        // Relance récurrente 
+        if (relance.Frequence != RelanceFrequence.UniqueImmediat 
+            && relance.Frequence != RelanceFrequence.UniqueProgramme
+            && relance.Statut != RelanceStatut.Annule
+            && relance.Statut != RelanceStatut.Termine)
+        { 
+            if (relance.DebutDate != null && relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) <= 0)
+            {
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        return -1;
+    }
+
+    public async Task<Relance> ExecuteRelanceAsync(Relance relance, CancellationToken cancellationToken)
+    {
+        switch (relance.Type)
+        {
+            case RelanceType.DemandeRIB:
+                //Envoyer une demande de RIB
+                break;
+            default:
+                Console.WriteLine($"Type value is {relance.Type}.");
+                break;
+        }
+
+        RelanceEntity? entity =  await _context.Relances.FirstOrDefaultAsync(q => q.ApplicationId == relance.Id, cancellationToken: cancellationToken);
+
+        return _mapper.Map<Relance>(entity);
+    }
+
+    public async Task<Relance> FollowingSuccessfulExecutionAsync(Relance relance, CancellationToken cancellationToken)
+    {
+        RelanceEntity? entity = await _context.Relances.FindAsync([relance.ExterneId], cancellationToken: cancellationToken);
+
+        if(relance.DebutDate == null)
+        {
+            throw new ArgumentNullException(nameof(relance.DebutDate));
+        }
+
+        if (relance.Frequence == RelanceFrequence.UniqueImmediat)
+        {
+            // La relance est unique et s'est exécutée => on la termine
+            relance.Statut = RelanceStatut.Termine;
+        }
+        else
+        {
+            // La relance est récurrente et s'est exécutée => on vérifie si c'était la dernière exécution à faire pour mettre à jour le statut
+            CronExpression expression = CronExpression.Parse(
+                  _hangfireService.GetCronFromFrequence(relance));
+            DateTime? nextOccurence = expression.GetNextOccurrence(DateTime.UtcNow.AddHours(1));
+
+            if (nextOccurence == null || nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)//if (nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)
+            {
+                // La prochaine occurence sera après la date de fin
+                relance.Statut = RelanceStatut.Termine;
+            }
+            else
+            {
+                if (relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) > 0)
+                {
+                    // La date de début n'est pas encore là, c'est une relance qui est en attente
+                    relance.Statut = RelanceStatut.Prevu;
+                } 
+                else
+                {
+                    relance.Statut = RelanceStatut.EnCours;
+                }
+
+                _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
+                    x => x.ExecuteRelance
+                    (
+                        relance.Id,
+                        default),
+                    nextOccurence!.Value);
+            }
+        }
+
+        _ = _mapper.Map(relance, entity);
+
+        return _mapper.Map<Relance>(relance);
+
+    }
+
+    public string ScheduleRelanceHangfire(Relance relance)
+    {
+        if (relance.DebutDate == null)
+            throw new Exception("Il faut une date pour programmer une relance");
+
+        string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
+                x => x.ExecuteRelance
+                (
+                    relance.Id,
+                    default),
+                relance.DebutDate.Value.DateTime.AddMinutes(1));
+
+        return hangfireId;
+    }
+
+    private void FollowingFailureExecutionAsync(Relance relance, CancellationToken cancellationToken)
+    {
+        relance.Statut = RelanceStatut.Annule;
+        _ = _context.SaveChangesAsync(cancellationToken);
+
+        _hangfireService.RemoveScheduledJob(relance);
     }
 }
