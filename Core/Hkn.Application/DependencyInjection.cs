@@ -28,10 +28,10 @@ public static class DependencyInjection
             _ = cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         });
 
-        _ = services.AddScoped<ILiaisonsNotesService, LiaisonsNotesService>();
-        _ = services.AddScoped<ILiaisonsTachesService, LiaisonsTachesService>();
-        _ = services.AddScoped<ILiaisonsRelancesService, LiaisonsRelancesService>();
-        _ = services.AddScoped<ILiaisonsHangfireRelancesService, LiaisonsHangfireRelancesService>();
+        _ = services.AddScoped<ILiensNotesService, LiensNotesService>();
+        _ = services.AddScoped<ILiensTachesService, LiensTachesService>();
+        _ = services.AddScoped<ILiensRelancesService, LiensRelancesService>();
+        _ = services.AddScoped<ILiensHangfireRelancesService, LiensHangfireRelancesService>();
 
         return services;
     }

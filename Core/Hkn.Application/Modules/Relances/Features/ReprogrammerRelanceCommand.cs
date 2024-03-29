@@ -27,14 +27,14 @@ public class ReprogrammerRelanceCommand : IRequest<Relance>
 
             try
             {
-                RecupererRelanceIdQuery recupererLiaisonCommand = new RecupererRelanceIdQuery() { Id = request.Relance.Id };
-                LiaisonRelance liaison = await _mediator.Send(recupererLiaisonCommand, cancellationToken);
-                liaison.Relance = _mapper.Map<Relance>(request.Relance);
+                RecupererRelanceIdQuery recupererLienCommand = new RecupererRelanceIdQuery() { Id = request.Relance.Id };
+                LienRelance lien = await _mediator.Send(recupererLienCommand, cancellationToken);
+                lien.Relance = _mapper.Map<Relance>(request.Relance);
 
                 SupprimerRelanceCommand supprimerComande = new SupprimerRelanceCommand() { Id = request.Relance.Id };
                 _ = await _mediator.Send(supprimerComande, cancellationToken);
 
-                CreerRelanceCommand creerCommande = _mapper.Map<CreerRelanceCommand>(liaison);
+                CreerRelanceCommand creerCommande = _mapper.Map<CreerRelanceCommand>(lien);
                 Relance relance = await _mediator.Send(creerCommande, cancellationToken);
 
                 await transaction.CommitAsync(cancellationToken);

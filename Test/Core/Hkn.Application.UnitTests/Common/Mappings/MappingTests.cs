@@ -40,11 +40,11 @@ public class MappingTests
 
     [Test]
     [TestCase(typeof(CreerNoteCommand), typeof(Note))]
-    [TestCase(typeof(CreerNoteCommand), typeof(LiaisonNote))]
-    [TestCase(typeof(LiaisonNote), typeof(LiaisonNoteEntity))]
-    [TestCase(typeof(LiaisonNoteEntity), typeof(LiaisonNote))]
-    [TestCase(typeof(LiaisonNoteCoucheMetier), typeof(LiaisonNoteCoucheMetierEnum))]
-    [TestCase(typeof(LiaisonNoteCoucheMetierEnum), typeof(LiaisonNoteCoucheMetier))]
+    [TestCase(typeof(CreerNoteCommand), typeof(LienNote))]
+    [TestCase(typeof(LienNote), typeof(LienNoteEntity))]
+    [TestCase(typeof(LienNoteEntity), typeof(LienNote))]
+    [TestCase(typeof(LienNoteCoucheMetier), typeof(LienNoteCoucheMetierEnum))]
+    [TestCase(typeof(LienNoteCoucheMetierEnum), typeof(LienNoteCoucheMetier))]
     public void NotesMapping_Should_SupportMappingFromSourceToDestination(Type source, Type destination)
     {
         object instance = GetInstanceOf(source);
@@ -54,11 +54,11 @@ public class MappingTests
 
     [Test]
     [TestCase(typeof(CreerTacheCommand), typeof(Tache))]
-    [TestCase(typeof(CreerTacheCommand), typeof(LiaisonTache))]
-    [TestCase(typeof(LiaisonTache), typeof(LiaisonTacheEntity))]
-    [TestCase(typeof(LiaisonTacheEntity), typeof(LiaisonTache))]
-    [TestCase(typeof(LiaisonTacheCoucheMetier), typeof(LiaisonTacheCoucheMetierEnum))]
-    [TestCase(typeof(LiaisonTacheCoucheMetierEnum), typeof(LiaisonTacheCoucheMetier))]
+    [TestCase(typeof(CreerTacheCommand), typeof(LienTache))]
+    [TestCase(typeof(LienTache), typeof(LienTacheEntity))]
+    [TestCase(typeof(LienTacheEntity), typeof(LienTache))]
+    [TestCase(typeof(LienTacheCoucheMetier), typeof(LienTacheCoucheMetierEnum))]
+    [TestCase(typeof(LienTacheCoucheMetierEnum), typeof(LienTacheCoucheMetier))]
     public void TachesMapping_Should_SupportMappingFromSourceToDestination(Type source, Type destination)
     {
         object instance = GetInstanceOf(source);
@@ -68,11 +68,11 @@ public class MappingTests
 
     [Test]
     [TestCase(typeof(CreerRelanceCommand), typeof(Relance))]
-    [TestCase(typeof(CreerRelanceCommand), typeof(LiaisonRelance))]
-    [TestCase(typeof(LiaisonRelance), typeof(LiaisonRelanceEntity))]
-    [TestCase(typeof(LiaisonRelanceEntity), typeof(LiaisonRelance))]
-    [TestCase(typeof(LiaisonRelanceCoucheMetier), typeof(LiaisonRelanceCoucheMetierEnum))]
-    [TestCase(typeof(LiaisonRelanceCoucheMetierEnum), typeof(LiaisonRelanceCoucheMetier))]
+    [TestCase(typeof(CreerRelanceCommand), typeof(LienRelance))]
+    [TestCase(typeof(LienRelance), typeof(LienRelanceEntity))]
+    [TestCase(typeof(LienRelanceEntity), typeof(LienRelance))]
+    [TestCase(typeof(LienRelanceCoucheMetier), typeof(LienRelanceCoucheMetierEnum))]
+    [TestCase(typeof(LienRelanceCoucheMetierEnum), typeof(LienRelanceCoucheMetier))]
     public void RelancesMapping_Should_SupportMappingFromSourceToDestination(Type source, Type destination)
     {
         object instance = GetInstanceOf(source);

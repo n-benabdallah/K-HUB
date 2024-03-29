@@ -26,8 +26,8 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererTacheId([FromRoute] Guid id)
     {
-        LiaisonTache liaisonTache = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
-        Tache? result = liaisonTache.Tache;
+        LienTache lienTache = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
+        Tache? result = lienTache.Tache;
 
         return Ok(result);
     }

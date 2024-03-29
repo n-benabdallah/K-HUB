@@ -10,22 +10,22 @@ public class SupprimerNoteCommand : IRequest<Note>
 
     private class Handler : IRequestHandler<SupprimerNoteCommand, Note>
     {
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesService, ILiaisonsNotesService liaisonsNotesService, IHokenDbContext context)
+        public Handler(INotesService notesService, ILiensNotesService liensNotesService, IHokenDbContext context)
         {
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Note> Handle(SupprimerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNote liaisonNote = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Id, cancellationToken);
+            LienNote lienNote = await _liensNotesServices.GetLienNoteIdAsync(request.Id, cancellationToken);
 
-            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
 
             Note note = await _notesServices
                 .DeleteNoteAsync(

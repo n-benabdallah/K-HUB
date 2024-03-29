@@ -3,28 +3,28 @@ using Hkn.Application.Modules.Relances.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Relances.Features;
-public class RecupererRelanceIdQuery : IRequest<LiaisonRelance>
+public class RecupererRelanceIdQuery : IRequest<LienRelance>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererRelanceIdQuery, LiaisonRelance>
+    public class Handler : IRequestHandler<RecupererRelanceIdQuery, LienRelance>
     {
-        private readonly ILiaisonsRelancesService _liaisonsRelancesServices;
+        private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IRelancesService _relancesServices;
 
-        public Handler(ILiaisonsRelancesService liaisonsNotesService, IRelancesService notesServices)
+        public Handler(ILiensRelancesService liensNotesService, IRelancesService notesServices)
         {
-            _liaisonsRelancesServices = liaisonsNotesService;
+            _liensRelancesServices = liensNotesService;
             _relancesServices = notesServices;
         }
 
-        public async Task<LiaisonRelance> Handle(RecupererRelanceIdQuery request, CancellationToken cancellationToken)
+        public async Task<LienRelance> Handle(RecupererRelanceIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonRelance liaison = await _liaisonsRelancesServices.GetLiaisonRelanceIdAsync(request.Id, cancellationToken);
+            LienRelance lien = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
 
-            liaison.Relance = await _relancesServices.GetRelanceIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            lien.Relance = await _relancesServices.GetRelanceIdAsync(lien.ModuleId, cancellationToken);
 
-            return liaison;
+            return lien;
         }
     }
 }

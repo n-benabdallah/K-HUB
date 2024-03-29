@@ -12,21 +12,21 @@ public class PublierNoteCommand : IRequest<Note>
     private class Handler : IRequestHandler<PublierNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesServices)
+        public Handler(INotesService notesService, IHokenDbContext context, ILiensNotesService liensNotesServices)
         {
             _notesServices = notesService;
-            _liaisonsNotesServices = liaisonsNotesServices;
+            _liensNotesServices = liensNotesServices;
             _context = context;
         }
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNote liaison = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Id, cancellationToken);
+            LienNote lien = await _liensNotesServices.GetLienNoteIdAsync(request.Id, cancellationToken);
 
-            Note dto = await _notesServices.GetNoteIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(lien.ModuleId, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
             //dto.PublicationDate = DateTime.Now;

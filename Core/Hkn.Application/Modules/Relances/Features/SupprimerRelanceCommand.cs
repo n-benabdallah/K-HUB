@@ -10,22 +10,22 @@ public class SupprimerRelanceCommand : IRequest<Relance>
 
     private class Handler : IRequestHandler<SupprimerRelanceCommand, Relance>
     {
-        private readonly ILiaisonsRelancesService _liaisonsRelancesServices;
+        private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IRelancesService _relancesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(IRelancesService relancesService, ILiaisonsRelancesService liaisonsRelancesService, IHokenDbContext context)
+        public Handler(IRelancesService relancesService, ILiensRelancesService liensRelancesService, IHokenDbContext context)
         {
-            _liaisonsRelancesServices = liaisonsRelancesService;
+            _liensRelancesServices = liensRelancesService;
             _relancesServices = relancesService;
             _context = context;
         }
 
         public async Task<Relance> Handle(SupprimerRelanceCommand request, CancellationToken cancellationToken)
         {
-            LiaisonRelance liaisonRelance = await _liaisonsRelancesServices.GetLiaisonRelanceIdAsync(request.Id, cancellationToken);
+            LienRelance lienRelance = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
 
-            Relance dto = await _relancesServices.GetRelanceIdAsync(liaisonRelance.ExterneSystemeId, cancellationToken);
+            Relance dto = await _relancesServices.GetRelanceIdAsync(lienRelance.ModuleId, cancellationToken);
 
             Relance relance = await _relancesServices
                 .DeleteRelanceAsync(

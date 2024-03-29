@@ -17,25 +17,25 @@ public class SupprimerTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<SupprimerTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensTachesService _liensTachesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesService, INotesService notesService)
+        public Handler(ITachesService tachesService, ILiensTachesService liensTachesService, IHokenDbContext context, ILiensNotesService liensNotesService, INotesService notesService)
         {
             _tachesServices = tachesService;
-            _liaisonsTachesServices = liaisonsTachesService;
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensTachesServices = liensTachesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Tache> Handle(SupprimerTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTache liaisonTache = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Id, cancellationToken);
+            LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(liaisonTache.ExterneSystemeId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
             Tache tache = await _tachesServices
                 .DeleteTacheAsync(
@@ -43,12 +43,12 @@ public class SupprimerTacheCommand : IRequest<Tache>
                     cancellationToken);
 
             // Suppression des notes associées
-            List<LiaisonNote> liaisonsListe = await _liaisonsNotesServices.FilterLiaisonsNotesAsync(new LiaisonNoteFiltre() { CoucheMetier = LiaisonNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
-            foreach (LiaisonNote liaisonNote in liaisonsListe)
+            List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
+            foreach (LienNote lienNote in liensListe)
             {
-                if (!liaisonNote.EstSupprime)
+                if (!lienNote.EstSupprime)
                 {
-                    Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId);
+                    Note note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId);
                     await _notesServices.DeleteNoteAsync(note, cancellationToken);
                 }
             }

@@ -1,4 +1,5 @@
-﻿using Hkn.Domain.Modules.Relances.Entities;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Domain.Modules.Relances.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -7,6 +8,8 @@ public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity
 {
     public void Configure(EntityTypeBuilder<RelanceEntity> builder)
     {
+        _ = builder.ToTable(nameof(IHokenDbContext.Relances), HokenDbContext._schemaModuleRelances);
+
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.ApplicationId)

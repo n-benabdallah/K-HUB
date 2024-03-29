@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
+﻿namespace Hkn.Domain.Modules.LiensNotes.Notes.Enums;
 public enum NoteCriticiteEnum
 {
     Normal,

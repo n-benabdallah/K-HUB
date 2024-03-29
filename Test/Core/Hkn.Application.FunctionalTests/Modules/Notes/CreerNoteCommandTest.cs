@@ -18,14 +18,14 @@ public class CreerNoteCommandTest
     //        Visibilite = NoteVisibilite.Interne,
     //        Commentaire = "Commentaire pour le test",
     //        CreateurId = Guid.NewGuid(),
-    //        CoucheMetier = LiaisonNoteCoucheMetier.Dossier,
+    //        CoucheMetier = LienNoteCoucheMetier.Dossier,
     //        CoucheMetierId = Guid.NewGuid(),
-    //        ExterneSysteme = LiaisonNoteExterneSysteme.ModuleNotes
+    //        Module = LienNoteModule.ModuleNotes
     //    };
 
     //    Note note = await SendAsync(command);
 
-    //    LiaisonNote result = await SendAsync(new RecupererNoteIdQuery() { Id = note.Id });
+    //    LienNote result = await SendAsync(new RecupererNoteIdQuery() { Id = note.Id });
 
     //    _ = result.Should().NotBeNull();
     //    _ = result.Id.Should().Be(note.Id);
@@ -37,7 +37,7 @@ public class CreerNoteCommandTest
     //    _ = result.CreateurId.Should().Be(command.CreateurId);
     //    _ = result.CoucheMetier.Should().Be(command.CoucheMetier);
     //    _ = result.CoucheMetierId.Should().Be(command.CoucheMetierId);
-    //    _ = result.ExterneSysteme.Should().Be(command.ExterneSysteme);
+    //    _ = result.Module.Should().Be(command.Module);
     //    _ = result.CreationDate.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
     //    _ = result.ModificationDate.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
     //}

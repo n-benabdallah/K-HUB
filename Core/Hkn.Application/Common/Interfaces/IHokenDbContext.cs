@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
+using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
@@ -22,20 +22,20 @@ public interface IHokenDbContext
     DbSet<RelanceEntity> Relances { get; }
     #endregion
 
-    #region Module.LiaisonsNotes
-    DbSet<LiaisonNoteEntity> LiaisonsNotes { get; }
+    #region Module.LiensNotes
+    DbSet<LienNoteEntity> LiensNotes { get; }
     #endregion
 
-    #region Module.LiaisonsTaches
-    DbSet<LiaisonTacheEntity> LiaisonsTaches { get; }
+    #region Module.LiensTaches
+    DbSet<LienTacheEntity> LiensTaches { get; }
     #endregion
 
-    #region Module.LiaisonsRelances
-    DbSet<LiaisonRelanceEntity> LiaisonsRelances { get; }
+    #region Module.LiensRelances
+    DbSet<LienRelanceEntity> LiensRelances { get; }
     #endregion
 
-    #region Module.LiaisonsHangfireRelances
-    DbSet<LiaisonHangfireRelanceEntity> LiaisonsHangfireRelances { get; }
+    #region Module.LiensHangfireRelances
+    DbSet<LienHangfireRelanceEntity> LiensHangfireRelances { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

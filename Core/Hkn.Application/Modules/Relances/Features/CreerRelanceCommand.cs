@@ -19,51 +19,51 @@ public class CreerRelanceCommand : IRequest<Relance>
     public DateTimeOffset? DebutDate { get; set; }
     public required DateTimeOffset FinDate { get; set; }
 
-    // Liaison Relance
-    public required LiaisonRelanceCoucheMetier CoucheMetier { get; set; } = LiaisonRelanceCoucheMetier.Dossier;
+    // Lien Relance
+    public required LienRelanceCoucheMetier CoucheMetier { get; set; } = LienRelanceCoucheMetier.Dossier;
     public required Guid CoucheMetierId { get; set; }
-    public required LiaisonRelanceExterneSysteme ExterneSysteme { get; set; } = LiaisonRelanceExterneSysteme.ModuleRelances;
+    public required LienRelanceModule Module { get; set; } = LienRelanceModule.ModuleRelances;
 
     private class Handler : IRequestHandler<CreerRelanceCommand, Relance>
     {
         private readonly IRelancesService _relancesServices;
-        private readonly ILiaisonsRelancesService _liaisonsRelancesServices;
+        private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
-        public Handler(IRelancesService relancesService, IHokenDbContext context, IMapper mapper, ILiaisonsRelancesService liaisonRelancesService)
+        public Handler(IRelancesService relancesService, IHokenDbContext context, IMapper mapper, ILiensRelancesService lienRelancesService)
         {
             _relancesServices = relancesService;
             _context = context;
             _mapper = mapper;
-            _liaisonsRelancesServices = liaisonRelancesService;
+            _liensRelancesServices = lienRelancesService;
         }
 
         public async Task<Relance> Handle(CreerRelanceCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                LiaisonRelance dtoLiaison = _mapper.Map<LiaisonRelance>(request);
+                LienRelance dtoLien = _mapper.Map<LienRelance>(request);
 
-                LiaisonRelance liaison = await _liaisonsRelancesServices
-                     .CreateLiaisonRelanceAsync(
-                         dtoLiaison,
+                LienRelance lien = await _liensRelancesServices
+                     .CreateLienRelanceAsync(
+                         dtoLien,
                          cancellationToken
                      );
 
                 Relance dtoRelance = _mapper.Map<Relance>(request);
-                dtoRelance.Id = liaison.Id;
+                dtoRelance.Id = lien.Id;
 
                 Relance relance = await _relancesServices
                     .CreateRelanceAsync(
                         dtoRelance,
                         cancellationToken);
 
-                liaison.ExterneSystemeId = relance.ModuleId;
+                lien.ModuleId = relance.ModuleId;
 
-                _ = await _liaisonsRelancesServices
-                     .UpdateLiaisonRelanceAsync(
-                         liaison,
+                _ = await _liensRelancesServices
+                     .UpdateLienRelanceAsync(
+                         lien,
                          cancellationToken
                      );
 

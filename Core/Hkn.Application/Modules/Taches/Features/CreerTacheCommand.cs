@@ -16,38 +16,38 @@ public class CreerTacheCommand : IRequest<Tache>
     public required TacheCategorie Categorie { get; set; }
     public Guid? PersonneAffecteeId { get; set; } = null;
 
-    // Liaison Tache
-    public required LiaisonTacheExterneSysteme ExterneSysteme { get; set; } = LiaisonTacheExterneSysteme.ModuleTaches;
+    // Lien Tache
+    public required LienTacheModule Module { get; set; } = LienTacheModule.ModuleTaches;
     public required Guid CreateurID { get; set; } = new Guid();
-    public required LiaisonTacheCoucheMetier CoucheMetier { get; set; }
+    public required LienTacheCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
 
     private class Handler : IRequestHandler<CreerTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
+        private readonly ILiensTachesService _liensTachesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
-        public Handler(ITachesService tachesService, IHokenDbContext context, IMapper mapper, ILiaisonsTachesService liaisonsTachesServices)
+        public Handler(ITachesService tachesService, IHokenDbContext context, IMapper mapper, ILiensTachesService liensTachesServices)
         {
             _tachesServices = tachesService;
             _context = context;
             _mapper = mapper;
-            _liaisonsTachesServices = liaisonsTachesServices;
+            _liensTachesServices = liensTachesServices;
         }
 
         public async Task<Tache> Handle(CreerTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTache dtoLiaison = _mapper.Map<LiaisonTache>(request);
-            LiaisonTache liaison = await _liaisonsTachesServices
-                    .CreateLiaisonTacheAsync(
-                        dtoLiaison,
+            LienTache dtoLien = _mapper.Map<LienTache>(request);
+            LienTache lien = await _liensTachesServices
+                    .CreateLienTacheAsync(
+                        dtoLien,
                         cancellationToken
                     );
 
             Tache dtoTache = _mapper.Map<Tache>(request);
-            dtoTache.Id = liaison.Id;
+            dtoTache.Id = lien.Id;
             if (dtoTache.Statut == TacheStatut.Publie)
             {
                 dtoTache.PublicationDate = DateTime.Now;
@@ -64,11 +64,11 @@ public class CreerTacheCommand : IRequest<Tache>
                     cancellationToken
                 );
 
-            liaison.ExterneSystemeId = tache.ModuleId;
+            lien.ModuleId = tache.ModuleId;
 
-            await _liaisonsTachesServices
-                    .UpdateLiaisonTacheAsync(
-                        liaison,
+            await _liensTachesServices
+                    .UpdateLienTacheAsync(
+                        lien,
                         cancellationToken
                     );
 

@@ -15,50 +15,50 @@ public class CreerNoteCommand : IRequest<Note>
     public required NoteVisibilite Visibilite { get; set; } = NoteVisibilite.General;
     public required string? Commentaire { get; set; }
 
-    // Liaison Note
+    // Lien Note
     public required Guid CreateurId { get; set; } = new Guid();
-    public required LiaisonNoteCoucheMetier CoucheMetier { get; set; }
+    public required LienNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
-    public required LiaisonNoteExterneSysteme ExterneSysteme { get; set; } = LiaisonNoteExterneSysteme.ModuleNotes;
+    public required LienNoteModule Module { get; set; } = LienNoteModule.ModuleNotes;
 
     private class Handler : IRequestHandler<CreerNoteCommand, Note>
     {
         private readonly INotesService _notesServices;
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
+        private readonly ILiensNotesService _liensNotesServices;
+        private readonly ILiensTachesService _liensTachesServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
 
-        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiaisonsNotesService liaisonNotesService, ILiaisonsTachesService liaisonsTachesService)
+        public Handler(INotesService notesService, IHokenDbContext context, IMapper mapper, ILiensNotesService lienNotesService, ILiensTachesService liensTachesService)
         {
             _notesServices = notesService;
             _context = context;
             _mapper = mapper;
-            _liaisonsNotesServices = liaisonNotesService;
-            _liaisonsTachesServices = liaisonsTachesService;
+            _liensNotesServices = lienNotesService;
+            _liensTachesServices = liensTachesService;
         }
 
         public async Task<Note> Handle(CreerNoteCommand request, CancellationToken cancellationToken)
         { 
-            if (request.CoucheMetier == LiaisonNoteCoucheMetier.Tache && request.CoucheMetierId != Guid.Empty)
+            if (request.CoucheMetier == LienNoteCoucheMetier.Tache && request.CoucheMetierId != Guid.Empty)
             {
-                LiaisonTache liaisonTache = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.CoucheMetierId, cancellationToken);
-                if (liaisonTache.EstSupprime)
+                LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.CoucheMetierId, cancellationToken);
+                if (lienTache.EstSupprime)
                 {
                     throw new ArgumentException("On ne peut pas ajouter une note à une tâche supprimée.");
                 }
             }
             
-            LiaisonNote dtoLiaison = _mapper.Map<LiaisonNote>(request);
+            LienNote dtoLien = _mapper.Map<LienNote>(request);
 
-            LiaisonNote liaison = await _liaisonsNotesServices
-                 .CreateLiaisonNoteAsync(
-                     dtoLiaison,
+            LienNote lien = await _liensNotesServices
+                 .CreateLienNoteAsync(
+                     dtoLien,
                      cancellationToken
                  );
 
             Note dtoNote = _mapper.Map<Note>(request);
-            dtoNote.Id = liaison.Id;
+            dtoNote.Id = lien.Id;
 
             if (dtoNote.Statut == NoteStatut.Publie)
             {
@@ -70,11 +70,11 @@ public class CreerNoteCommand : IRequest<Note>
                     dtoNote,
                     cancellationToken);
 
-            liaison.ExterneSystemeId = note.ModuleId;
+            lien.ModuleId = note.ModuleId;
 
-            await _liaisonsNotesServices
-                 .UpdateLiaisonNoteAsync(
-                     liaison,
+            await _liensNotesServices
+                 .UpdateLienNoteAsync(
+                     lien,
                      cancellationToken
                  );
 

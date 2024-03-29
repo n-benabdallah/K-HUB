@@ -6,38 +6,38 @@ using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 
 namespace Hkn.Application.Modules.Taches.Features;
-public class RecupererTacheIdQuery : IRequest<LiaisonTache>
+public class RecupererTacheIdQuery : IRequest<LienTache>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererTacheIdQuery, LiaisonTache>
+    public class Handler : IRequestHandler<RecupererTacheIdQuery, LienTache>
     {
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensTachesService _liensTachesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly ITachesService _tachesServices;
         private readonly INotesService _notesServices;
 
-        public Handler(ILiaisonsTachesService liaisonsTachesService, ITachesService tachesServices, ILiaisonsNotesService liaisonsNotesServices, INotesService notesServices)
+        public Handler(ILiensTachesService liensTachesService, ITachesService tachesServices, ILiensNotesService liensNotesServices, INotesService notesServices)
         {
-            _liaisonsTachesServices = liaisonsTachesService;
-            _liaisonsNotesServices = liaisonsNotesServices;
+            _liensTachesServices = liensTachesService;
+            _liensNotesServices = liensNotesServices;
             _tachesServices = tachesServices;
             _notesServices = notesServices;
         }
 
-        public async Task<LiaisonTache> Handle(RecupererTacheIdQuery request, CancellationToken cancellationToken)
+        public async Task<LienTache> Handle(RecupererTacheIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonTache liaison = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Id, cancellationToken);
-            liaison.Tache = await _tachesServices.GetTacheIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
+            lien.Tache = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
 
-            liaison.Tache.LiaisonsNotes = _liaisonsNotesServices.GetLiaisonsNotesCoucheMetier(liaison.Tache.Id, LiaisonNoteCoucheMetier.Tache, cancellationToken);
+            lien.Tache.LiensNotes = _liensNotesServices.GetLiensNotesCoucheMetier(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
 
-            foreach (LiaisonNote liaisonNote in liaison.Tache.LiaisonsNotes)
+            foreach (LienNote lienNote in lien.Tache.LiensNotes)
             {
-                liaisonNote.Note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
+                lienNote.Note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
             }
 
-            return liaison;
+            return lien;
         }
     }
 }

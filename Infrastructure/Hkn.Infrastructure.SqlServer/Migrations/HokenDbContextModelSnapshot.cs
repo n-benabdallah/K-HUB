@@ -22,7 +22,130 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities.NoteEntity", b =>
+            modelBuilder.Entity("Hkn.Domain.Application.LienNotes.Entities.LienNoteEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CreateurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Module")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiensNotes");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.LienRelances.Entities.LienRelanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Module")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiensRelances");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.LienTaches.Entities.LienTacheEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoucheMetier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CoucheMetierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CreateurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Module")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LiensTaches");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.LiensNotes.Notes.Entities.NoteEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -70,101 +193,20 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Notes", "Notes");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.LiaisonNoteEntity", b =>
+            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LienHangfireRelanceEntity", b =>
                 {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<Guid>("ModuleId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("CoucheMetier")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("CoucheMetierId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CreateurId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("ExterneSysteme")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("ExterneSystemeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("LiaisonsNotes");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonHangfireRelanceEntity", b =>
-                {
                     b.Property<string>("HangfireId")
                         .HasColumnType("nvarchar(450)");
-
-                    b.Property<Guid>("ApplicationId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("DateExecution")
                         .HasColumnType("datetimeoffset");
 
-                    b.HasKey("HangfireId");
+                    b.HasKey("ModuleId", "HangfireId");
 
-                    b.ToTable("LiaisonsHangfireRelances");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonRelanceEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CoucheMetier")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("CoucheMetierId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("ExterneSysteme")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("ExterneSystemeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("LiaisonsRelances");
+                    b.ToTable("LiensHangfireRelances", "Relances");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
@@ -229,49 +271,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Relances");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.LiaisonTacheEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CoucheMetier")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("CoucheMetierId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CreateurId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("ExterneSysteme")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("ExterneSystemeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("LiaisonsTaches");
+                    b.ToTable("Relances", "Relances");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Taches.Entities.TacheEntity", b =>

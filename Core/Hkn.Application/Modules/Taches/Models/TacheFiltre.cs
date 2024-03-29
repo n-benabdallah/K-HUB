@@ -18,5 +18,5 @@ public class TacheFiltre
     public DateTimeOffset? AffectationDate { get; set; }
     public DateTimeOffset? DebutTraitementDate { get; set; }
     public DateTimeOffset? FinTraitementDate { get; set; }
-    public LiaisonNoteFiltre? LiaisonNoteFiltre { get; set; }
+    public LienNoteFiltre? LienNoteFiltre { get; set; }
 }

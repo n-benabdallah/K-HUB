@@ -26,8 +26,8 @@ public class NotesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererNoteId([FromRoute] Guid id)
     {
-        LiaisonNote liaisonNote = await _mediator.Send(new RecupererNoteIdQuery() { Id = id });
-        Note? result = liaisonNote.Note;
+        LienNote lienNote = await _mediator.Send(new RecupererNoteIdQuery() { Id = id });
+        Note? result = lienNote.Note;
         return Ok(result);
     }
 

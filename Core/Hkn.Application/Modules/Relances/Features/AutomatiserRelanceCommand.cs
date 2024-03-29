@@ -13,21 +13,21 @@ public class AutomatiserRelanceCommand : IRequest<Relance>
     private class Handler : IRequestHandler<AutomatiserRelanceCommand, Relance>
     {
         private readonly IRelancesService _relancesServices;
-        private readonly ILiaisonsRelancesService _liaisonsRelancesServices;
+        private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(IRelancesService relancesService, IHokenDbContext context, ILiaisonsRelancesService liaisonsRelancesServices)
+        public Handler(IRelancesService relancesService, IHokenDbContext context, ILiensRelancesService liensRelancesServices)
         {
             _relancesServices = relancesService;
-            _liaisonsRelancesServices = liaisonsRelancesServices;
+            _liensRelancesServices = liensRelancesServices;
             _context = context;
         }
 
         public async Task<Relance> Handle(AutomatiserRelanceCommand request, CancellationToken cancellationToken)
         {
-            LiaisonRelance liaison = await _liaisonsRelancesServices.GetLiaisonRelanceIdAsync(request.Id, cancellationToken);
+            LienRelance lien = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
 
-            Relance dto = await _relancesServices.GetRelanceIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            Relance dto = await _relancesServices.GetRelanceIdAsync(lien.ModuleId, cancellationToken);
 
             dto.EstAutomatique = request.Automatiser;
 

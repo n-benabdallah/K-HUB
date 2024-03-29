@@ -10,22 +10,22 @@ public class RestituerNoteCommand : IRequest<Note>
 
     private class Handler : IRequestHandler<RestituerNoteCommand, Note>
     {
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ILiaisonsNotesService liaisonsNotesService, INotesService notesService, IHokenDbContext context)
+        public Handler(ILiensNotesService liensNotesService, INotesService notesService, IHokenDbContext context)
         {
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Note> Handle(RestituerNoteCommand request, CancellationToken cancellationToken)
         {
-            LiaisonNote liaisonNote = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Id, cancellationToken);
+            LienNote lienNote = await _liensNotesServices.GetLienNoteIdAsync(request.Id, cancellationToken);
 
-            Note dto = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId, cancellationToken);
+            Note dto = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
 
             Note note = await _notesServices
                 .RestoreNoteAsync(

@@ -1,7 +1,7 @@
 ﻿using Hkn.Domain.Common;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
+using Hkn.Domain.Modules.LiensNotes.Notes.Enums;
 
-namespace Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
+namespace Hkn.Domain.Modules.LiensNotes.Notes.Entities;
 public class NoteEntity : IAuditableEntity
 {
     public Guid Id { get; set; }

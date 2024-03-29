@@ -4,8 +4,8 @@ using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LienNotes.Entities;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
+using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
+using Hkn.Domain.Modules.LiensNotes.Notes.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -89,22 +89,22 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
-            LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-            if (noteEntity == null || liaisonEntity == null)
+            if (noteEntity == null || lienEntity == null)
             {
                 throw new ArgumentException(
                     "Cette note n'existe pas.");
             }
 
-            if (noteEntity.EstSupprime || liaisonEntity.EstSupprime)
+            if (noteEntity.EstSupprime || lienEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette note a déjà été supprimée.");
             }
 
             _ = _context.Notes.Remove(noteEntity);
-            _ = _context.LiaisonsNotes.Remove(liaisonEntity);
+            _ = _context.LiensNotes.Remove(lienEntity);
 
             return _mapper.Map<Note>(noteEntity);
         }
@@ -119,15 +119,15 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
-            LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-            if (noteEntity == null || liaisonEntity == null)
+            if (noteEntity == null || lienEntity == null)
             {
                 throw new ArgumentException(
                     "Cette note n'existe pas.");
             }
 
-            if (!noteEntity.EstSupprime || !liaisonEntity.EstSupprime)
+            if (!noteEntity.EstSupprime || !lienEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette note n'a pas été supprimée.");
@@ -136,8 +136,8 @@ public class NotesService : INotesService
             noteEntity.EstSupprime = false;
             noteEntity.SuppressionDate = null;
 
-            liaisonEntity.EstSupprime = false;
-            liaisonEntity.SuppressionDate = null;
+            lienEntity.EstSupprime = false;
+            lienEntity.SuppressionDate = null;
 
             return _mapper.Map<Note>(noteEntity);
         }

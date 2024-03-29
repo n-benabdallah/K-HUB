@@ -10,21 +10,21 @@ public class TraiterTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<TraiterTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
+        private readonly ILiensTachesService _liensTachesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context)
+        public Handler(ITachesService tachesService, ILiensTachesService liensTachesService, IHokenDbContext context)
         {
             _tachesServices = tachesService;
-            _liaisonsTachesServices = liaisonsTachesService;
+            _liensTachesServices = liensTachesService;
             _context = context;
         }
 
         public async Task<Tache> Handle(TraiterTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTache liaison = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Id, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
             dto.Statut = Enums.TacheStatut.EnCours;
 
             Tache tache = await _tachesServices

@@ -16,40 +16,40 @@ public class RestituerTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<RestituerTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, IHokenDbContext context, ILiaisonsNotesService liaisonsNotesService, INotesService notesService)
+        public Handler(ITachesService tachesService, IHokenDbContext context, ILiensNotesService liensNotesService, INotesService notesService)
         {
             _tachesServices = tachesService;
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
         }
 
         public async Task<Tache> Handle(RestituerTacheCommand request, CancellationToken cancellationToken)
         {
-            LiaisonTacheEntity? liaisonTache = await _context.LiaisonsTaches.FirstOrDefaultAsync(r => r.Id == request.Id);
+            LienTacheEntity? lienTache = await _context.LiensTaches.FirstOrDefaultAsync(r => r.Id == request.Id);
 
-            if (liaisonTache == null)
+            if (lienTache == null)
             {
                 throw new ArgumentException(
                     "Cette tache n'existe pas.");
             }
 
             // Récupération des notes associées
-            List<LiaisonNote> liaisonsListe = await _liaisonsNotesServices.FilterLiaisonsNotesAsync(new LiaisonNoteFiltre() { CoucheMetier = LiaisonNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
-            foreach (LiaisonNote liaisonNote in liaisonsListe)
+            List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
+            foreach (LienNote lienNote in liensListe)
             {
-                Note note = await _notesServices.GetNoteIdAsync(liaisonNote.ExterneSystemeId);
-                if (liaisonTache.SuppressionDate == liaisonNote.SuppressionDate)
+                Note note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId);
+                if (lienTache.SuppressionDate == lienNote.SuppressionDate)
                 {
                     await _notesServices.RestoreNoteAsync(note, cancellationToken);
                 }
             }
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(liaisonTache.ExterneSystemeId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
             Tache tache = await _tachesServices
                 .RestoreTacheAsync(

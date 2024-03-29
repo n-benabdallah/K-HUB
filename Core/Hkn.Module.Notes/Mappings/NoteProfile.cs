@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
+using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
 
 namespace Hkn.Module.Notes.Mappings;
 public class NoteProfile : Profile

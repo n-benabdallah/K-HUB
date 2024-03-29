@@ -11,13 +11,13 @@ public class ModifierTacheCommand : IRequest<Tache>
     private class Handler : IRequestHandler<ModifierTacheCommand, Tache>
     {
         private readonly ITachesService _tachesServices;
-        private readonly ILiaisonsTachesService _liaisonsTachesServices;
+        private readonly ILiensTachesService _liensTachesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, ILiaisonsTachesService liaisonsTachesService, IHokenDbContext context)
+        public Handler(ITachesService tachesService, ILiensTachesService liensTachesService, IHokenDbContext context)
         {
             _tachesServices = tachesService;
-            _liaisonsTachesServices = liaisonsTachesService;
+            _liensTachesServices = liensTachesService;
             _context = context;
         }
 
@@ -28,7 +28,7 @@ public class ModifierTacheCommand : IRequest<Tache>
                 throw new ArgumentException("La tâche doit avoir un Id et un Id externe.");
             }
 
-            _ = await _liaisonsTachesServices.GetLiaisonTacheIdAsync(request.Tache.Id, cancellationToken);
+            _ = await _liensTachesServices.GetLienTacheIdAsync(request.Tache.Id, cancellationToken);
 
             Tache dto = request.Tache;
 

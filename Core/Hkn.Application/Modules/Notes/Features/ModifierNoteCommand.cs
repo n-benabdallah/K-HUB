@@ -10,13 +10,13 @@ public class ModifierNoteCommand : IRequest<Note>
 
     private class Handler : IRequestHandler<ModifierNoteCommand, Note>
     {
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(INotesService notesService, ILiaisonsNotesService liaisonsNotesService, IHokenDbContext context)
+        public Handler(INotesService notesService, ILiensNotesService liensNotesService, IHokenDbContext context)
         {
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
         }
@@ -28,7 +28,7 @@ public class ModifierNoteCommand : IRequest<Note>
                 throw new ArgumentException("La note doit avoir un Id et un Id externe.");
             }
 
-            _ = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Note.Id, cancellationToken);
+            _ = await _liensNotesServices.GetLienNoteIdAsync(request.Note.Id, cancellationToken);
 
             Note dto = request.Note;
 

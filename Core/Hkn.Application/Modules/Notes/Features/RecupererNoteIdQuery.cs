@@ -3,28 +3,28 @@ using Hkn.Application.Modules.Notes.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Notes.Features;
-public class RecupererNoteIdQuery : IRequest<LiaisonNote>
+public class RecupererNoteIdQuery : IRequest<LienNote>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererNoteIdQuery, LiaisonNote>
+    public class Handler : IRequestHandler<RecupererNoteIdQuery, LienNote>
     {
-        private readonly ILiaisonsNotesService _liaisonsNotesServices;
+        private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
 
-        public Handler(ILiaisonsNotesService liaisonsNotesService, INotesService notesServices)
+        public Handler(ILiensNotesService liensNotesService, INotesService notesServices)
         {
-            _liaisonsNotesServices = liaisonsNotesService;
+            _liensNotesServices = liensNotesService;
             _notesServices = notesServices;
         }
 
-        public async Task<LiaisonNote> Handle(RecupererNoteIdQuery request, CancellationToken cancellationToken)
+        public async Task<LienNote> Handle(RecupererNoteIdQuery request, CancellationToken cancellationToken)
         {
-            LiaisonNote liaison = await _liaisonsNotesServices.GetLiaisonNoteIdAsync(request.Id, cancellationToken);
+            LienNote lien = await _liensNotesServices.GetLienNoteIdAsync(request.Id, cancellationToken);
 
-            liaison.Note = await _notesServices.GetNoteIdAsync(liaison.ExterneSystemeId, cancellationToken);
+            lien.Note = await _notesServices.GetNoteIdAsync(lien.ModuleId, cancellationToken);
 
-            return liaison;
+            return lien;
         }
     }
 }

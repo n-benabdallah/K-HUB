@@ -14,6 +14,6 @@ public class TacheProfile : Profile
             .ForMember(e => e.AffectationDate, opt => opt.Ignore())
             .ForMember(e => e.DebutTraitementDate, opt => opt.Ignore())
             .ForMember(e => e.FinTraitementDate, opt => opt.Ignore())
-            .ForMember(e => e.LiaisonsNotes, opt => opt.Ignore());
+            .ForMember(e => e.LiensNotes, opt => opt.Ignore());
     }
 }
