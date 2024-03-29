@@ -3,7 +3,6 @@ using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
 using MediatR;
-using System.Diagnostics.Metrics;
 
 namespace Hkn.Application.Modules.Relances.Features;
 public class LancerRelanceCommand : IRequest<Relance>
@@ -30,7 +29,7 @@ public class LancerRelanceCommand : IRequest<Relance>
             LiaisonRelance liaison = await _liaisonsRelancesServices.GetLiaisonRelanceExterneIdAsync(request.ModuleId, cancellationToken);
 
             Relance dto = await _relancesServices.GetRelanceIdAsync(liaison.ExterneSystemeId, cancellationToken);
-
+            
             // test avant éxecution
             if (dto == null)
             {
@@ -47,16 +46,29 @@ public class LancerRelanceCommand : IRequest<Relance>
                 .ExecuteRelanceAsync(
                     dto,
                     cancellationToken);
+            try
+            {
+                // succes relance
+                relance = await _relancesServices
+                    .FollowingSuccessfulExecutionAsync(
+                        relance,
+                        cancellationToken);
 
-            // succes relance
-            relance = await _relancesServices
-                .FollowingSuccessfulExecutionAsync(
-                    relance,
-                    cancellationToken);
+                _ = await _context.SaveChangesAsync(cancellationToken);
 
-            _ = await _context.SaveChangesAsync(cancellationToken);
+                return relance;
+            }
+            catch (Exception ex)
+            {
+                _ = await _relancesServices
+                   .FollowingFailureExecutionAsync(
+                       dto,
+                       cancellationToken);
 
-            return relance;
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                throw new Exception("Erreur lors du lancement de la relance", ex);
+            }
         }
     }
 }

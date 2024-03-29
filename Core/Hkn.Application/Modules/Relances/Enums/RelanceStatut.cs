@@ -5,5 +5,6 @@ public enum RelanceStatut
     Prevu,
     EnCours,
     Termine,
-    Annule
+    Annule,
+    Echoue
 }

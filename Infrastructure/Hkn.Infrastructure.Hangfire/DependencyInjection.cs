@@ -14,10 +14,11 @@ public static class DependencyInjection
     {
         _ = services.AddHangfire(conf =>
         {
+
             _ = conf.SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
             .UseSimpleAssemblyNameTypeSerializer()
             .UseRecommendedSerializerSettings()
-            .UseFilter(new AutomaticRetryAttribute { Attempts = 0 })
+            .UseFilter(new AutomaticRetryAttribute { Attempts = 2, OnAttemptsExceeded = AttemptsExceededAction.Fail })
             .UseStorage(
                 new SqlServerStorage(configuration.GetConnectionString("Hangfire Database"), new SqlServerStorageOptions
                 {

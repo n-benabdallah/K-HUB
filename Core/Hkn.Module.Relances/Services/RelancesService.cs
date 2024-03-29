@@ -3,7 +3,6 @@ using Cronos;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Infrastructure.Hangfire;
 using Hkn.Application.Modules.Relances.Enums;
-using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Modules.Relances.Enums;
@@ -235,7 +234,7 @@ public class RelancesService : IRelancesService
             throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
         }
     }
-
+    /*
     public async Task<Relance> LaunchRelanceAsync (Relance relance, CancellationToken cancellationToken = default)
     {
         RelanceEntity? entity = await _context.Relances.FindAsync([relance.ExterneId], cancellationToken: cancellationToken);
@@ -256,12 +255,12 @@ public class RelancesService : IRelancesService
         }
         catch (Exception ex)
         {
-            FollowingFailureExecutionAsync(relance, cancellationToken);
+            _ = await FollowingFailureExecutionAsync(relance, cancellationToken);
             throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
         }
 
         return _mapper.Map<Relance>(entity);
-    }
+    }*/
 
     private int PrecedingExecutionAsync(Relance relance, CancellationToken cancellationToken = default)
     {
@@ -370,15 +369,21 @@ public class RelancesService : IRelancesService
         _ = _mapper.Map(relance, entity);
 
         return _mapper.Map<Relance>(relance);
-
     }
 
-    private void FollowingFailureExecutionAsync(Relance relance, CancellationToken cancellationToken)
+    public async Task<Relance> FollowingFailureExecutionAsync(Relance relance, CancellationToken cancellationToken)
     {
-        relance.Statut = RelanceStatut.Annule;
-        _ = _context.SaveChangesAsync(cancellationToken);
+        RelanceEntity? entity = await _context.Relances.FindAsync([relance.ExterneId], cancellationToken: cancellationToken);
 
-        _hangfireService.RemoveScheduledJob(relance);
+        if (entity == null)
+        {
+            throw new ArgumentException(
+                "Cette relance n'existe pas.");
+        }
+
+        entity.Statut = RelanceStatutEnum.Echoue;
+
+        return _mapper.Map<Relance>(entity);
     }
     
     public async Task<LiaisonHangfireRelanceEntity> ScheduleRelance (Relance relance, DateTime date, CancellationToken cancellationToken = default)
