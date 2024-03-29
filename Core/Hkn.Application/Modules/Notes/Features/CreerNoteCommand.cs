@@ -70,7 +70,7 @@ public class CreerNoteCommand : IRequest<Note>
                     dtoNote,
                     cancellationToken);
 
-            liaison.ExterneSystemeId = note.ExterneId;
+            liaison.ExterneSystemeId = note.ModuleId;
 
             await _liaisonsNotesServices
                  .UpdateLiaisonNoteAsync(

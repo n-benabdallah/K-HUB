@@ -23,7 +23,7 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            if (request.Tache.Id == Guid.Empty || request.Tache.ExterneId == Guid.Empty)
+            if (request.Tache.Id == Guid.Empty || request.Tache.ModuleId == Guid.Empty)
             {
                 throw new ArgumentException("La tâche doit avoir un Id et un Id externe.");
             }

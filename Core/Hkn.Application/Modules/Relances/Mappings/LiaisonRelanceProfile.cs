@@ -2,8 +2,8 @@
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Features;
 using Hkn.Application.Modules.Relances.Models;
-using Hkn.Domain.Modules.Relances.Entities;
-using Hkn.Domain.Modules.Relances.Enums;
+using Hkn.Domain.Application.LienRelances.Entities;
+using Hkn.Domain.Application.LienRelances.Enums;
 
 namespace Hkn.Application.Modules.Relances.Mappings;
 public class LiaisonRelanceProfile : Profile

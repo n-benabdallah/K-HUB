@@ -9,12 +9,12 @@ using Hkn.Application.Modules.Relances.Models;
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Modules.Notes.Enums;
-using Hkn.Domain.Modules.Relances.Entities;
-using Hkn.Domain.Modules.Relances.Enums;
-using Hkn.Domain.Modules.Taches.Entities;
-using Hkn.Domain.Modules.Taches.Enums;
+using Hkn.Domain.Application.LienNotes.Entities;
+using Hkn.Domain.Application.LienNotes.Enums;
+using Hkn.Domain.Application.LienRelances.Entities;
+using Hkn.Domain.Application.LienRelances.Enums;
+using Hkn.Domain.Application.LienTaches.Entities;
+using Hkn.Domain.Application.LienTaches.Enums;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 

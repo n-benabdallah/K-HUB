@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.Relances.Enums;
+﻿namespace Hkn.Domain.Application.LienRelances.Enums;
 public enum LiaisonRelanceCoucheMetierEnum
 {
     Dossier

@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.Taches.Enums;
+﻿namespace Hkn.Domain.Application.LienTaches.Enums;
 public enum LiaisonTacheCoucheMetierEnum
 {
     Dossier,

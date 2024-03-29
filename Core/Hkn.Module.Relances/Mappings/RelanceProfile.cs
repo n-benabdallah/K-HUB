@@ -9,7 +9,7 @@ public class RelanceProfile : Profile
     {
         _ = CreateMap<RelanceEntity, Relance>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
-            .ForMember(e => e.ExterneId, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.Id))
             .ReverseMap();
     }
 }

@@ -7,6 +7,7 @@ using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Enums;
+using Hkn.Domain.Application.LienTaches.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService
@@ -43,7 +44,7 @@ public class TachesService : ITachesService
     {
         try
         {
-            TacheEntity? entity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+            TacheEntity? entity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -145,7 +146,7 @@ public class TachesService : ITachesService
     {
         try
         {
-            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
             LiaisonTacheEntity? liaisonEntity = await _context.LiaisonsTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
             if (tacheEntity == null || liaisonEntity == null)
@@ -175,7 +176,7 @@ public class TachesService : ITachesService
     {
         try
         {
-            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ExterneId], cancellationToken: cancellationToken);
+            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
             LiaisonTacheEntity? liaisonEntity = await _context.LiaisonsTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
             if (tacheEntity == null || liaisonEntity == null)

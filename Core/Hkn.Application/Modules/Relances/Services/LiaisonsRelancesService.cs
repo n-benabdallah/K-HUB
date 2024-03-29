@@ -3,8 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
-using Hkn.Domain.Modules.Relances.Entities;
-using Hkn.Domain.Modules.Relances.Enums;
+using Hkn.Domain.Application.LienRelances.Entities;
+using Hkn.Domain.Application.LienRelances.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

@@ -9,7 +9,7 @@ public class TacheProfile : Profile
     {
         _ = CreateMap<CreerTacheCommand, Tache>()
             .ForMember(e => e.Id, opt => opt.Ignore())
-            .ForMember(e => e.ExterneId, opt => opt.Ignore())
+            .ForMember(e => e.ModuleId, opt => opt.Ignore())
             .ForMember(e => e.PublicationDate, opt => opt.Ignore())
             .ForMember(e => e.AffectationDate, opt => opt.Ignore())
             .ForMember(e => e.DebutTraitementDate, opt => opt.Ignore())

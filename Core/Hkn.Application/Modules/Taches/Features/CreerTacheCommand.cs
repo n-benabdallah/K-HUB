@@ -64,7 +64,7 @@ public class CreerTacheCommand : IRequest<Tache>
                     cancellationToken
                 );
 
-            liaison.ExterneSystemeId = tache.ExterneId;
+            liaison.ExterneSystemeId = tache.ModuleId;
 
             await _liaisonsTachesServices
                     .UpdateLiaisonTacheAsync(

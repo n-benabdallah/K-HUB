@@ -1,14 +1,14 @@
-﻿using Hkn.Domain.Common;
-using Hkn.Domain.Modules.Taches.Enums;
+﻿using Hkn.Domain.Application.LienNotes.Enums;
+using Hkn.Domain.Common;
 
-namespace Hkn.Domain.Modules.Taches.Entities;
-public class LiaisonTacheEntity : IAuditableEntity
+namespace Hkn.Domain.Application.LienNotes.Entities;
+public class LiaisonNoteEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
     public Guid ExterneSystemeId { get; set; }
-    public LiaisonTacheExterneSystemeEnum ExterneSysteme { get; set; }
+    public LiaisonNoteExterneSystemeEnum ExterneSysteme { get; set; }
     public Guid CreateurId { get; set; }
-    public LiaisonTacheCoucheMetierEnum CoucheMetier { get; set; }
+    public LiaisonNoteCoucheMetierEnum CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
 
     // IAuditableEntity

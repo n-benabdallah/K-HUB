@@ -59,7 +59,7 @@ public class CreerRelanceCommand : IRequest<Relance>
                         dtoRelance,
                         cancellationToken);
 
-                liaison.ExterneSystemeId = relance.ExterneId;
+                liaison.ExterneSystemeId = relance.ModuleId;
 
                 _ = await _liaisonsRelancesServices
                      .UpdateLiaisonRelanceAsync(

@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.Notes.Enums;
+﻿namespace Hkn.Domain.Application.LienNotes.Enums;
 public enum LiaisonNoteCoucheMetierEnum
 {
     Dossier,

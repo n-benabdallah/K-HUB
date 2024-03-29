@@ -2,8 +2,8 @@
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Modules.Notes.Enums;
+using Hkn.Domain.Application.LienNotes.Entities;
+using Hkn.Domain.Application.LienNotes.Enums;
 
 namespace Hkn.Application.Modules.Notes.Mappings;
 public class LiaisonNoteProfile : Profile

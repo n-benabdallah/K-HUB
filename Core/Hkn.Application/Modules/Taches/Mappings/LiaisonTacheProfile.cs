@@ -2,8 +2,8 @@
 using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Taches.Entities;
-using Hkn.Domain.Modules.Taches.Enums;
+using Hkn.Domain.Application.LienTaches.Entities;
+using Hkn.Domain.Application.LienTaches.Enums;
 
 namespace Hkn.Application.Modules.Taches.Mappings;
 public class LiaisonTacheProfile : Profile

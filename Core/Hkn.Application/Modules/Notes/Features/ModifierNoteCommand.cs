@@ -23,7 +23,7 @@ public class ModifierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(ModifierNoteCommand request, CancellationToken cancellationToken)
         {
-            if (request.Note.Id == Guid.Empty || request.Note.ExterneId == Guid.Empty)
+            if (request.Note.Id == Guid.Empty || request.Note.ModuleId == Guid.Empty)
             {
                 throw new ArgumentException("La note doit avoir un Id et un Id externe.");
             }

@@ -1,7 +1,7 @@
-﻿using Hkn.Domain.Common;
-using Hkn.Domain.Modules.Relances.Enums;
+﻿using Hkn.Domain.Application.LienRelances.Enums;
+using Hkn.Domain.Common;
 
-namespace Hkn.Domain.Modules.Relances.Entities;
+namespace Hkn.Domain.Application.LienRelances.Entities;
 public class LiaisonRelanceEntity : IAuditableEntity
 {
     public Guid Id { get; set; }

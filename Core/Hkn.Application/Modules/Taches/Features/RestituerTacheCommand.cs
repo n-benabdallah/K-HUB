@@ -6,7 +6,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Application.LienTaches.Entities;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class RestituerTacheCommand : IRequest<Tache>

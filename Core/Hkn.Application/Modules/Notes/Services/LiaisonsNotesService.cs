@@ -3,8 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Modules.Notes.Enums;
+using Hkn.Domain.Application.LienNotes.Entities;
+using Hkn.Domain.Application.LienNotes.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

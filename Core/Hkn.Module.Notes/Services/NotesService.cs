@@ -3,9 +3,9 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Entities;
 using Hkn.Domain.Modules.LiaisonsNotes.Notes.Enums;
-using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -44,7 +44,7 @@ public class NotesService : INotesService
     {
         try
         {
-            NoteEntity? entity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+            NoteEntity? entity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -88,7 +88,7 @@ public class NotesService : INotesService
     {
         try
         {
-            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
             LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
             if (noteEntity == null || liaisonEntity == null)
@@ -118,7 +118,7 @@ public class NotesService : INotesService
     {
         try
         {
-            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ExterneId], cancellationToken: cancellationToken);
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
             LiaisonNoteEntity? liaisonEntity = await _context.LiaisonsNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
             if (noteEntity == null || liaisonEntity == null)
