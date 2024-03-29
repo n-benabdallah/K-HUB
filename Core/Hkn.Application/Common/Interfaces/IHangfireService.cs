@@ -14,7 +14,6 @@ public interface IHangfireService
 
     void RemoveRecurringJob(Relance job);
 
-    Relance GetRecurringJobById(Relance job);
-
     string GetCronFromFrequence(Relance job);
+    string GetjobStateById(string Id);
 }

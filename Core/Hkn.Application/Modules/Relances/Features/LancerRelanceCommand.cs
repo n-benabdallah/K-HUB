@@ -8,7 +8,7 @@ using System.Diagnostics.Metrics;
 namespace Hkn.Application.Modules.Relances.Features;
 public class LancerRelanceCommand : IRequest<Relance>
 {
-    public required Guid Id { get; set; }
+    public required Guid ModuleId { get; set; }
 
     private class Handler : IRequestHandler<LancerRelanceCommand, Relance>
     {
@@ -27,7 +27,7 @@ public class LancerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(LancerRelanceCommand request, CancellationToken cancellationToken)
         {
-            LiaisonRelance liaison = await _liaisonsRelancesServices.GetLiaisonRelanceIdAsync(request.Id, cancellationToken);
+            LiaisonRelance liaison = await _liaisonsRelancesServices.GetLiaisonRelanceExterneIdAsync(request.ModuleId, cancellationToken);
 
             Relance dto = await _relancesServices.GetRelanceIdAsync(liaison.ExterneSystemeId, cancellationToken);
 
@@ -43,8 +43,6 @@ public class LancerRelanceCommand : IRequest<Relance>
             }
 
             // exécution
-                // si unique
-                // faire action
             Relance relance = await _relancesServices
                 .ExecuteRelanceAsync(
                     dto,
@@ -55,12 +53,6 @@ public class LancerRelanceCommand : IRequest<Relance>
                 .FollowingSuccessfulExecutionAsync(
                     relance,
                     cancellationToken);
-
-            // si récurrent
-            // idem unique
-            // création d'une nouvelle relance
-
-            // test après éxecution
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

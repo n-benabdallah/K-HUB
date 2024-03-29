@@ -12,17 +12,16 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "LiaisonHangfireRelanceEntity",
+                name: "LiaisonsHangfireRelances",
                 columns: table => new
                 {
-                    HangfireId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ApplicationId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DateExecution = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                    Statut = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    HangfireId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ModuleId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    DateExecution = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_LiaisonHangfireRelanceEntity", x => new  {x.HangfireId, x.ApplicationId});
+                    table.PrimaryKey("PK_LiaisonsHangfireRelances", x => new { x.HangfireId , x.ModuleId});
                 });
         }
 
@@ -30,7 +29,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "LiaisonHangfireRelanceEntity");
+                name: "LiaisonsHangfireRelances");
         }
     }
 }

@@ -3,6 +3,7 @@ using Cronos;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Infrastructure.Hangfire;
 using Hkn.Application.Modules.Relances.Enums;
+using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Modules.Relances.Enums;
@@ -17,11 +18,13 @@ public class RelancesService : IRelancesService
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     private readonly IHangfireService _hangfireService;
+
     public RelancesService(
         ILogger<RelancesService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        IHangfireService hangfireService)
+        IHangfireService hangfireService
+        )
     {
         _logger = logger;
         _context = context;
@@ -42,27 +45,18 @@ public class RelancesService : IRelancesService
 
             _ = await _context.Relances.AddAsync(entity, cancellationToken);
 
+            Relance relanceCree = _mapper.Map<Relance>(entity);
             if (entity.Frequence == RelanceFrequenceEnum.UniqueImmediat)
             {
-                string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
-                    x => x.ExecuteRelance
-                    (
-                        relance.Id,
-                        default),
-                    DateTime.Now.AddMinutes(1));
+                _ = await ScheduleRelance(relanceCree, DateTime.Now, cancellationToken);
             } 
             else
             {
-                string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
-                    x => x.ExecuteRelance
-                    (
-                        relance.Id,
-                        default),
-                    relance.DebutDate.Value.DateTime.AddMinutes(1));
+                _ = await ScheduleRelance(relanceCree, relance.DebutDate.Value.DateTime, cancellationToken);
             }
-            // Ajouter liaison relance / hangire
+            
 
-            return _mapper.Map<Relance>(entity);
+            return relanceCree;
         }
         catch (Exception ex)
         {
@@ -169,12 +163,6 @@ public class RelancesService : IRelancesService
                 throw new ArgumentException(
                     "Cette relance est terminée.");
             }
-
-            //// Lancer une relance
-            //if (relance.Statut == RelanceStatut.EnCours && (entity.Statut is RelanceStatutEnum.Cree or RelanceStatutEnum.Prevu))
-            //{
-            //    relance.DebutDate = DateTime.UtcNow;
-            //}
 
             // Automatiser une relance
             if (relance.EstAutomatique && !entity.EstAutomatique && entity.DebutDate == null && relance.DebutDate == null)
@@ -358,7 +346,7 @@ public class RelancesService : IRelancesService
                   _hangfireService.GetCronFromFrequence(relance));
             DateTime? nextOccurence = expression.GetNextOccurrence(DateTime.UtcNow.AddHours(1));
 
-            if (nextOccurence == null || nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)//if (nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)
+            if (nextOccurence == null || nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)
             {
                 // La prochaine occurence sera après la date de fin
                 relance.Statut = RelanceStatut.Termine;
@@ -375,12 +363,7 @@ public class RelancesService : IRelancesService
                     relance.Statut = RelanceStatut.EnCours;
                 }
 
-                _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
-                    x => x.ExecuteRelance
-                    (
-                        relance.Id,
-                        default),
-                    nextOccurence!.Value);
+                await ScheduleRelance(relance, nextOccurence!.Value, cancellationToken);
             }
         }
 
@@ -390,26 +373,41 @@ public class RelancesService : IRelancesService
 
     }
 
-    public string ScheduleRelanceHangfire(Relance relance)
-    {
-        if (relance.DebutDate == null)
-            throw new Exception("Il faut une date pour programmer une relance");
-
-        string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
-                x => x.ExecuteRelance
-                (
-                    relance.Id,
-                    default),
-                relance.DebutDate.Value.DateTime.AddMinutes(1));
-
-        return hangfireId;
-    }
-
     private void FollowingFailureExecutionAsync(Relance relance, CancellationToken cancellationToken)
     {
         relance.Statut = RelanceStatut.Annule;
         _ = _context.SaveChangesAsync(cancellationToken);
 
         _hangfireService.RemoveScheduledJob(relance);
+    }
+    
+    public async Task<LiaisonHangfireRelanceEntity> ScheduleRelance (Relance relance, DateTime date, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            string hangfireId = _hangfireService.RegisterScheduledJob<HangfireExecuteur>(
+                    x => x.ExecuteRelance
+                    (
+                        relance.ExterneId,
+                        default),
+                    date.AddMinutes(1));
+
+            LiaisonHangfireRelance liaison = new LiaisonHangfireRelance(){
+                ModuleId = relance.ExterneId,
+                HangfireId = hangfireId,
+                DateExecution = date
+            };
+
+
+            LiaisonHangfireRelanceEntity entity = _mapper.Map<LiaisonHangfireRelanceEntity>(liaison);
+
+            _ = await _context.LiaisonsHangfireRelances.AddAsync(entity, cancellationToken);
+
+            return entity;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la programmation de la relance.", ex);
+        }
     }
 }

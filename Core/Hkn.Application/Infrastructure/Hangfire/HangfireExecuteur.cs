@@ -21,6 +21,6 @@ public class HangfireExecuteur
         // string jobName,
         CancellationToken cancellationToken)
     {
-        _ = await _mediator.Send(new LancerRelanceCommand() { Id = id });
+        _ = await _mediator.Send(new LancerRelanceCommand() { ModuleId = id });
     }
 }

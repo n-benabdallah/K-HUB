@@ -32,6 +32,10 @@ public interface IHokenDbContext
     DbSet<LiaisonRelanceEntity> LiaisonsRelances { get; }
     #endregion
 
+    #region Module.LiaisonsHangfireRelances
+    DbSet<LiaisonHangfireRelanceEntity> LiaisonsHangfireRelances { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

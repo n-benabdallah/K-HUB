@@ -7,14 +7,9 @@ public class LiaisonHangfireRelanceEntityConfiguration : IEntityTypeConfiguratio
 {
     public void Configure(EntityTypeBuilder<LiaisonHangfireRelanceEntity> builder)
     {
-        _ = builder.HasKey(x => x.ApplicationId);
+        _ = builder.HasKey(x => x.ModuleId);
 
         _ = builder.HasKey(x => x.HangfireId);
-
-        _ = builder.Property(x => x.Statut)
-            .HasConversion<string>()
-            .IsRequired()
-            .HasMaxLength(50);
 
         _ = builder.Property(x => x.DateExecution)
             .IsRequired();

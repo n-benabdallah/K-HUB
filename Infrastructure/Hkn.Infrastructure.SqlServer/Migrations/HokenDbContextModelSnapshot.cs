@@ -114,9 +114,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonHangfireRelanceEntity", b =>
                 {
-                    b.Property<Guid>("HangfireId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<string>("HangfireId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<Guid>("ApplicationId")
                         .HasColumnType("uniqueidentifier");
@@ -124,14 +123,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("DateExecution")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<string>("Statut")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.HasKey("HangfireId");
 
-                    b.ToTable("LiaisonHangfireRelanceEntity");
+                    b.ToTable("LiaisonsHangfireRelances");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.LiaisonRelanceEntity", b =>

@@ -85,6 +85,26 @@ public class LiaisonsRelancesService : ILiaisonsRelancesService
         }
     }
 
+    public async Task<LiaisonRelance> GetLiaisonRelanceExterneIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LiaisonRelanceEntity? entity = await _context.LiaisonsRelances.FirstOrDefaultAsync(q => q.ExterneSystemeId == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette relance n'existe pas.");
+            }
+
+            return _mapper.Map<LiaisonRelance>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liaison de relance.", ex);
+        }
+    }
+
     public async Task<List<LiaisonRelance>> FilterLiaisonsRelancesAsync(LiaisonRelanceFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try

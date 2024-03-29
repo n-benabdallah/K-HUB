@@ -42,21 +42,11 @@ public class HangfireService : IHangfireService
         RecurringJob.RemoveIfExists(relance.Id.ToString());
     }
 
-    public Relance GetRecurringJobById(Relance relance)
-    {   
-        // TODO : revenir sur cette fonction pour arranger le mapping
-        RecurringJobDto? recurringJob = JobStorage.Current.GetConnection()
-           .GetRecurringJobs(new string[] { relance.Id.ToString() })
-           .FirstOrDefault();
+    public string GetjobStateById(string Id)
+    {
 
-        MapperConfiguration config = new MapperConfiguration(cfg =>
-        {
-            _ = cfg.CreateMap<RecurringJobDto, Relance>();
-        });
-
-        Mapper mapper = new Mapper(config);
-
-        return mapper.Map<Relance>(recurringJob);
+        JobData test = JobStorage.Current.GetConnection().GetJobData(Id);
+        return JobStorage.Current.GetConnection().GetJobData(Id).State;
     }
 
     public string GetCronFromFrequence(Relance relance)

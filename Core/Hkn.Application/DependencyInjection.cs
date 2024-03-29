@@ -31,6 +31,7 @@ public static class DependencyInjection
         _ = services.AddScoped<ILiaisonsNotesService, LiaisonsNotesService>();
         _ = services.AddScoped<ILiaisonsTachesService, LiaisonsTachesService>();
         _ = services.AddScoped<ILiaisonsRelancesService, LiaisonsRelancesService>();
+        _ = services.AddScoped<ILiaisonsHangfireRelancesService, LiaisonsHangfireRelancesService>();
 
         return services;
     }
