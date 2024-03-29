@@ -398,7 +398,6 @@ public class RelancesService : IRelancesService
                 DateExecution = date
             };
 
-
             LiaisonHangfireRelanceEntity entity = _mapper.Map<LiaisonHangfireRelanceEntity>(liaison);
 
             _ = await _context.LiaisonsHangfireRelances.AddAsync(entity, cancellationToken);
