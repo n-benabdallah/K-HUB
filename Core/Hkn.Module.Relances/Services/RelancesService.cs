@@ -48,6 +48,7 @@ public class RelancesService : IRelancesService
             _ = await _context.Relances.AddAsync(entity, cancellationToken);
 
             Relance relanceCree = _mapper.Map<Relance>(entity);
+
             if (entity.Frequence == RelanceFrequenceEnum.UniqueImmediat)
             {
                 _ = await ScheduleRelance(relanceCree, DateTime.Now, cancellationToken);
@@ -57,7 +58,6 @@ public class RelancesService : IRelancesService
                 _ = await ScheduleRelance(relanceCree, relance.DebutDate.Value.DateTime, cancellationToken);
             }
             
-
             return relanceCree;
         }
         catch (Exception ex)
@@ -88,6 +88,8 @@ public class RelancesService : IRelancesService
 
             _ = _context.Relances.Remove(relanceEntity);
             _ = _context.LiensRelances.Remove(lienEntity);
+
+            // TODO : Annuler execution hangire
 
             return _mapper.Map<Relance>(relanceEntity);
         }
@@ -239,78 +241,6 @@ public class RelancesService : IRelancesService
         }
     }
 
-    public async Task<Relance> LaunchRelanceAsync (Relance relance, CancellationToken cancellationToken = default)
-    {
-        RelanceEntity? entity = await _context.Relances.FindAsync([relance.ModuleId], cancellationToken: cancellationToken);
-        try
-        {
-            int quoiFaire = PrecedingExecutionAsync(relance, cancellationToken);
-            if (quoiFaire == 1)
-            {
-                await ExecuteRelanceAsync(relance, cancellationToken);
-            } 
-            else if (quoiFaire == -1)
-            {
-                throw new Exception("La relance ne peut pas être exécutée.");
-            }
-
-            Relance nouvelleRelance = await FollowingSuccessfulExecutionAsync(relance, cancellationToken);
-            _ = _mapper.Map(nouvelleRelance, entity);
-        }
-        catch (Exception ex)
-        {
-            _ = FollowingFailureExecutionAsync(relance, cancellationToken);
-            throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
-        }
-
-        return _mapper.Map<Relance>(entity);
-    }
-
-    private int PrecedingExecutionAsync(Relance relance, CancellationToken cancellationToken = default)
-    {
-        if (relance == null || !relance.EstAutomatique)
-            return -1;
-
-        // Relance unique à executer une fois immédiatement
-        if (relance.Frequence == RelanceFrequence.UniqueImmediat && relance.Statut == RelanceStatut.Cree)
-        {
-            return 1;
-        }
-
-        // Relance unique à executer une fois dans un certain temps
-        if (relance.Frequence == RelanceFrequence.UniqueProgramme)
-        {
-            if (relance.Statut == RelanceStatut.Cree)
-            {
-                return 0;
-            } 
-            else if (relance.Statut == RelanceStatut.Prevu
-                    && relance.DebutDate != null 
-                    && relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) <= 0)
-            {
-                return 1;
-            }
-        }
-
-        // Relance récurrente 
-        if (relance.Frequence != RelanceFrequence.UniqueImmediat 
-            && relance.Frequence != RelanceFrequence.UniqueProgramme
-            && relance.Statut != RelanceStatut.Annule
-            && relance.Statut != RelanceStatut.Termine)
-        { 
-            if (relance.DebutDate != null && relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) <= 0)
-            {
-                return 1;
-            }
-            else
-            {
-                return 0;
-            }
-        }
-
-        return -1;
-    }
-
     public async Task<Relance> ExecuteRelanceAsync(Relance relance, CancellationToken cancellationToken)
     {
         switch (relance.Type)
@@ -390,7 +320,7 @@ public class RelancesService : IRelancesService
         return _mapper.Map<Relance>(entity);
     }
 
-    public async Task<LienHangfireRelanceEntity> ScheduleRelance (Relance relance, DateTime date, CancellationToken cancellationToken = default)
+    private async Task<LienHangfireRelanceEntity> ScheduleRelance(Relance relance, DateTime date, CancellationToken cancellationToken = default)
     {
         try
         {

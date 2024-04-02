@@ -10,5 +10,7 @@ public class RelanceProfile : Profile
         _ = CreateMap<CreerRelanceCommand, Relance>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
+
+        _ = CreateMap<Relance, CreerRelanceCommand>();
     }
 }

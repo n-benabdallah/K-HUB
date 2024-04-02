@@ -42,21 +42,34 @@ public class LancerRelanceCommand : IRequest<Relance>
                 throw new Exception("Cette relance ne peut pas être exécutée");
             }
 
-            // exécution
-            Relance relance = await _relancesServices
+            try
+            {
+                // exécution
+                Relance relance = await _relancesServices
                 .ExecuteRelanceAsync(
                     dto,
                     cancellationToken);
 
-            // succes relance
-            relance = await _relancesServices
-                .FollowingSuccessfulExecutionAsync(
-                    relance,
+                // succes relance
+                relance = await _relancesServices
+                    .FollowingSuccessfulExecutionAsync(
+                        relance,
+                        cancellationToken);
+
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                return relance;
+            }
+            catch (Exception ex)
+            {
+                _ = await _relancesServices.FollowingFailureExecutionAsync(
+                    dto, 
                     cancellationToken);
 
-            _ = await _context.SaveChangesAsync(cancellationToken);
+                _ = await _context.SaveChangesAsync(cancellationToken);
 
-            return relance;
+                throw new Exception(ex.Message);
+            }
         }
     }
 }

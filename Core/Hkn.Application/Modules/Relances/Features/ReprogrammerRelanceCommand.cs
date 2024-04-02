@@ -23,7 +23,8 @@ public class ReprogrammerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(ReprogrammerRelanceCommand request, CancellationToken cancellationToken)
         {
-            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = 
+                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
             try
             {
