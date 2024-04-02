@@ -1,4 +1,4 @@
-﻿namespace Hkn.Application.Modules.Relances.Interfaces;
+﻿namespace Hkn.Application.Infrastructure.Interfaces;
 public interface IHangfireExecuteur
 {
     Task ExecuteRelance(Guid id, CancellationToken cancellationToken);

@@ -1,7 +1,4 @@
-﻿using Hkn.Application.Common.Models;
-using Hkn.Application.Modules.Relances.Enums;
-
-namespace Hkn.Application.Modules.Relances.Models;
+﻿namespace Hkn.Module.Relances.Models;
 public class LienHangfireRelance 
 {
     public Guid ModuleId { get; set; }

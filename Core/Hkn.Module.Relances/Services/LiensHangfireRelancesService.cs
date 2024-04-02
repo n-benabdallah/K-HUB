@@ -1,14 +1,12 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Relances.Enums;
-using Hkn.Application.Modules.Relances.Interfaces;
-using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
-using Hkn.Domain.Modules.Relances.Enums;
+using Hkn.Module.Relances.Interfaces;
+using Hkn.Module.Relances.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Hkn.Application.Modules.Relances.Services;
+namespace Hkn.Module.Relances.Services;
 public class LiensHangfireRelancesService : ILiensHangfireRelancesService
 {
     private readonly ILogger<LiensHangfireRelancesService> _logger;

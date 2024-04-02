@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Module.Relances.Models;
 
-namespace Hkn.Application.Modules.Relances.Mappings;
+namespace Hkn.Module.Relances.Mappings;
 public class LienHangfireRelanceProfile : Profile
 {
     public LienHangfireRelanceProfile()

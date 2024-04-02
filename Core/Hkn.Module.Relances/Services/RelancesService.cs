@@ -7,6 +7,8 @@ using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Modules.Relances.Enums;
+using Hkn.Module.Relances.Helpers;
+using Hkn.Module.Relances.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -257,7 +259,7 @@ public class RelancesService : IRelancesService
         }
         catch (Exception ex)
         {
-            FollowingFailureExecutionAsync(relance, cancellationToken);
+            _ = FollowingFailureExecutionAsync(relance, cancellationToken);
             throw new Exception("Erreur lors de la récupération de la liste de relances à partir de leur Id.", ex);
         }
 
@@ -343,8 +345,7 @@ public class RelancesService : IRelancesService
         else
         {
             // La relance est récurrente et s'est exécutée => on vérifie si c'était la dernière exécution à faire pour mettre à jour le statut
-            CronExpression expression = CronExpression.Parse(
-                  _hangfireService.GetCronFromFrequence(relance));
+            CronExpression expression = CronExpression.Parse(RelanceHelpers.GetCronFromFrequence(relance));
             DateTime? nextOccurence = expression.GetNextOccurrence(DateTime.UtcNow.AddHours(1));
 
             if (nextOccurence == null || nextOccurence?.CompareTo(relance.FinDate.DateTime) > 0)

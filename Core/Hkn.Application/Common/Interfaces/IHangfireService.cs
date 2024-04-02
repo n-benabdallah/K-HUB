@@ -1,19 +1,12 @@
-﻿using Hkn.Application.Modules.Relances.Models;
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHangfireService
 {
     string RegisterScheduledJob<T>(Expression<Func<T, Task>> expression, DateTime startTime);
-
-    void AddOrUpdateRecurringJob<T>(Expression<Func<T, Task>> expression, Relance job);
-
+    void AddOrUpdateRecurringJob<T>(Expression<Func<T, Task>> expression, string id, string cron);
     void Enqueue<T>(Expression<Func<T, Task>> expression);
-
-    void RemoveScheduledJob(Relance job);
-
-    void RemoveRecurringJob(Relance job);
-
-    string GetCronFromFrequence(Relance job);
-    string GetjobStateById(string Id);
+    void RemoveScheduledJob(string id);
+    void RemoveRecurringJob(string id);
+    string GetJobStateById(string id);
 }

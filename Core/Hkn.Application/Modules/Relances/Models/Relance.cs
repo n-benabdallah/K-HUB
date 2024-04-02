@@ -9,10 +9,14 @@ public class Relance
     public RelanceType Type { get; set; }
     public RelanceFrequence Frequence { get; set; }
     public RelanceMethode Methode { get; set; }
+    // TOOD : json Data
     public string? Message { get; set; }
     public Guid EmetteurId { get; set; }
     public Guid DestinataireId { get; set; }
+    // Fin
+    // TOOD : supprimer
     public bool EstAutomatique { get; set; } = false;
+    // TOOD : non null
     public DateTimeOffset? DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 }

@@ -4,6 +4,7 @@ using Hkn.Application.Modules.Relances.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Relances.Features;
+// TODO : à supprimer
 public class AutomatiserRelanceCommand : IRequest<Relance>
 {
     public required Guid Id { get; set; }

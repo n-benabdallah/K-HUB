@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
+using Hkn.Application.Infrastructure.Interfaces;
 using Hkn.Application.Modules.Relances.Features;
-using Hkn.Application.Modules.Relances.Interfaces;
 using MediatR;
 
 namespace Hkn.Application.Infrastructure.Hangfire;

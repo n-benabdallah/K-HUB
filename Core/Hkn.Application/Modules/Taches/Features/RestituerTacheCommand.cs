@@ -53,7 +53,6 @@ public class RestituerTacheCommand : IRequest<Tache>
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
-
             // TODO : service restauration LienTache
 
             Tache tache = await _tachesServices

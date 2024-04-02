@@ -115,7 +115,6 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
-
     [Route("api/[controller]/{id}")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -201,5 +200,4 @@ public class TachesController : ControllerBase
 
         return Ok(result);
     }
-
 }

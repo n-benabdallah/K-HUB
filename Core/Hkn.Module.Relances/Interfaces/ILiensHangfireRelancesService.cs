@@ -1,6 +1,6 @@
-﻿using Hkn.Application.Modules.Relances.Models;
+﻿using Hkn.Module.Relances.Models;
 
-namespace Hkn.Application.Modules.Relances.Interfaces;
+namespace Hkn.Module.Relances.Interfaces;
 public interface ILiensHangfireRelancesService
 {
     Task<LienHangfireRelance> CreateLienHangfireRelanceAsync(LienHangfireRelance lien, CancellationToken cancellationToken = default);

@@ -8,9 +8,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{3960877F-A20A-4B63-BC25-8255142BEA41}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{D7E2152B-C607-4A65-9E4A-E92023CA2EE3}"
-	ProjectSection(SolutionItems) = preProject
-		Core\Hkn.Application\Modules\Relances\Interfaces\IRelancesService.cs = Core\Hkn.Application\Modules\Relances\Interfaces\IRelancesService.cs
-	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Domain", "Core\Hkn.Domain\Hkn.Domain.csproj", "{DCBC9005-0E4B-4344-B542-3E1317AB650A}"
 EndProject
