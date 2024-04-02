@@ -1,6 +1,4 @@
-﻿using Hkn.Domain.Modules.Relances.Enums;
-
-namespace Hkn.Domain.Modules.Relances.Entities;
+﻿namespace Hkn.Domain.Modules.Relances.Entities;
 public class LienHangfireRelanceEntity
 {
     public Guid ModuleId { get; set; }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using FluentValidation.Validators;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Module.Relances.Interfaces;
@@ -68,6 +69,23 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
             .ToListAsync();
 
             return _mapper.Map<List<LienHangfireRelance>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération des liens de relances en fonction de la couche métier associée.", ex);
+        }
+    }
+
+    public string? RecupererDernierHangfireIdAsync(Guid moduleId)
+    {
+        try
+        {
+            string? hangfireId = _context.LiensHangfireRelances
+            .Where(x =>  x.ModuleId == moduleId)
+            .Max(x => x.HangfireId);
+
+
+            return hangfireId;
         }
         catch (Exception ex)
         {

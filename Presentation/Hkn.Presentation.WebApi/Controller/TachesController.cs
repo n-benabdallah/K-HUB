@@ -49,6 +49,20 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    //[Route("api/[controller]/RecupererTacheId/{id}")]
+    //[HttpGet]
+    //[ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    //public async Task<IActionResult> RecupererTacheId([FromRoute] Guid id)
+    //{
+    //    LienTache lienTache = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
+    //    Tache? result = lienTache.Tache;
+
+    //    return Ok(result);
+    //}
+
     [Route("api/[controller]/FiltrerLiensTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienTache>), StatusCodes.Status200OK)]
@@ -65,50 +79,14 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
-    //[Route("api/[controller]/RecupererTacheId/{id}")]
-    //[HttpGet]
-    //[ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
-    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    //public async Task<IActionResult> RecupererTacheId([FromRoute] Guid id)
-    //{
-    //    LienTache lienTache = await _mediator.Send(new RecupererTacheIdQuery() { Id = id });
-    //    Tache? result = lienTache.Tache;
-
-    //    return Ok(result);
-    //}
-
-    // TODO : passer le filtre en paramètre
     [Route("api/[controller]/FiltrerTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerTaches([FromQuery] string? titre, [FromQuery] TacheStatut? statut, [FromQuery] TacheCriticite? criticite,
-        [FromQuery] TacheType? type, [FromQuery] TacheCategorie? categorie, [FromQuery] Guid? personneAffecteeId, [FromQuery] bool? inclureSupprime,
-        [FromQuery] DateTimeOffset? affectationDate, [FromQuery] DateTimeOffset? suppressionDate, [FromQuery] DateTimeOffset? publicationDate,
-        [FromQuery] DateTimeOffset? intervalleDateDebut, [FromQuery] DateTimeOffset? intervalleDateFin, [FromQuery] DateTimeOffset? debutTraitementDate,
-        [FromQuery] DateTimeOffset? finTraitementDate)
+    public async Task<IActionResult> FiltrerTaches([FromQuery] TacheFiltre filtre)
     {
-        TacheFiltre filtre = new()
-        {
-            Titre = titre,
-            Statut = statut,
-            Criticite = criticite,
-            Type = type,
-            Categorie = categorie,
-            PersonneAffecteeId = personneAffecteeId,
-            InclureSupprime = inclureSupprime,
-            AffectationDate = affectationDate,
-            SuppressionDate = suppressionDate,
-            PublicationDate = publicationDate,
-            IntervalleDateDebut = intervalleDateDebut,
-            IntervalleDateFin = intervalleDateFin,
-            DebutTraitementDate = debutTraitementDate,
-            FinTraitementDate = finTraitementDate
-        };
         FiltrerTachesQuery command = new() { Filtre = filtre };
         List<Tache> result = await _mediator.Send(command);
 

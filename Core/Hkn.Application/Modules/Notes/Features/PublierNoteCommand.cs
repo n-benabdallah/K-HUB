@@ -29,7 +29,11 @@ public class PublierNoteCommand : IRequest<Note>
             Note dto = await _notesServices.GetNoteIdAsync(lien.ModuleId, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
-            //dto.PublicationDate = DateTime.Now;
+
+            if (dto.PublicationDate == null)
+            {
+                dto.PublicationDate = DateTime.UtcNow;
+            }
 
             Note note = await _notesServices
                 .UpdateNoteAsync(

@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.LiensNotes.Notes.Enums;
+﻿namespace Hkn.Domain.Modules.Notes.Enums;
 public enum NoteVisibiliteEnum
 {
     Manager,

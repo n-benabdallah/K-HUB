@@ -14,9 +14,6 @@ public class Relance
     public Guid EmetteurId { get; set; }
     public Guid DestinataireId { get; set; }
     // Fin
-    // TOOD : supprimer
-    public bool EstAutomatique { get; set; } = false;
-    // TOOD : non null
-    public DateTimeOffset? DebutDate { get; set; }
+    public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 }

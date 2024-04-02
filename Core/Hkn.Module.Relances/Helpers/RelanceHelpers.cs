@@ -7,19 +7,15 @@ internal static class RelanceHelpers
 {
     public static string GetCronFromFrequence(Relance relance)
     {
-        if (relance.DebutDate == null)
-        {
-            throw new Exception("Pas de date renseignée");
-        }
-
-        // TODO : changer les crons en déclaration mauelle
+        // Expressions générées grâce au site https://www.freeformatter.com/cron-expression-generator-quartz.html 
+        // Penser à enlever les deux extrêmités (secondes et années) pour que ça corresponde à notre format
         return relance.Frequence switch
         {
-            RelanceFrequence.Quotidien => Cron.Daily(relance.DebutDate.Value.Hour),
-            RelanceFrequence.QuotidienJO => $"0 {relance.DebutDate.Value.Hour} * * 1-5",
-            RelanceFrequence.Hebdomadaire => Cron.Weekly(relance.DebutDate.Value.DayOfWeek, relance.DebutDate.Value.Hour),
-            RelanceFrequence.BiMensuel => $"0 {relance.DebutDate.Value.Hour} {relance.DebutDate.Value.Day},{relance.DebutDate.Value.AddDays(14).Day} * *",
-            RelanceFrequence.Mensuel => Cron.Monthly(relance.DebutDate.Value.Day, relance.DebutDate.Value.Hour),
+            RelanceFrequence.Quotidien => $"0 {relance.DebutDate.Hour} ? * *",
+            RelanceFrequence.QuotidienJO => $"0 {relance.DebutDate.Hour} * * 1-5",
+            RelanceFrequence.Hebdomadaire => $"0 {relance.DebutDate.Hour} ? * {relance.DebutDate.DayOfWeek}",
+            RelanceFrequence.BiMensuel => $"0 {relance.DebutDate.Hour} {relance.DebutDate.Day},{relance.DebutDate.AddDays(14).Day} * *",
+            RelanceFrequence.Mensuel => $"0 {relance.DebutDate.Hour} {relance.DebutDate.Day} * ?",
             _ => Cron.Never(),
         };
     }

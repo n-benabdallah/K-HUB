@@ -145,7 +145,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("LiensTaches");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Modules.LiensNotes.Notes.Entities.NoteEntity", b =>
+            modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.NoteEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -221,7 +221,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTimeOffset?>("DebutDate")
+                    b.Property<DateTimeOffset>("DebutDate")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("DestinataireId")
@@ -229,9 +229,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid>("EmetteurId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("EstAutomatique")
-                        .HasColumnType("bit");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");

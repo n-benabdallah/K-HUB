@@ -10,7 +10,6 @@ public class RelanceFiltre
     public string? Message { get; set; }
     public Guid? EmetteurId { get; set; }
     public Guid? DestinataireId { get; set; }
-    public bool? EstAutomatique { get; set; } = false;
     public DateTimeOffset? DebutDate { get; set; }
     public DateTimeOffset? FinDate { get; set; }
     public bool? InclureSupprime { get; set; } = false;

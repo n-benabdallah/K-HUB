@@ -16,7 +16,7 @@ public class CreerRelanceCommand : IRequest<Relance>
     public required Guid EmetteurId { get; set; } = new Guid();
     public required Guid DestinataireId { get; set; }
     public required bool EstAutomatique { get; set; } = false;
-    public DateTimeOffset? DebutDate { get; set; }
+    public required DateTimeOffset DebutDate { get; set; }
     public required DateTimeOffset FinDate { get; set; }
 
     // Lien Relance

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
@@ -23,11 +24,20 @@ public class TraiterTacheCommand : IRequest<Tache>
         public async Task<Tache> Handle(TraiterTacheCommand request, CancellationToken cancellationToken)
         {
             LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
-
             Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
 
-            dto.Statut = Enums.TacheStatut.EnCours;
-            dto.DebutTraitementDate = DateTime.Now;
+            if (dto.Statut is TacheStatut.Termine)
+            {
+                throw new ArgumentException(
+                    "Cette tâche est terminée.");
+            }
+
+            dto.Statut = TacheStatut.EnCours;
+            
+            if (dto.DebutTraitementDate == null)
+            {
+                dto.DebutTraitementDate = DateTime.Now;
+            }
 
             Tache tache = await _tachesServices
                 .UpdateTacheAsync(

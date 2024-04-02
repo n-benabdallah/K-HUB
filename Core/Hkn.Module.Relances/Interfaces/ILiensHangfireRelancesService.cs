@@ -6,4 +6,5 @@ public interface ILiensHangfireRelancesService
     Task<LienHangfireRelance> CreateLienHangfireRelanceAsync(LienHangfireRelance lien, CancellationToken cancellationToken = default);
     Task<LienHangfireRelance> GetLienHangfireRelanceIdsAsync(string hangfireId, Guid moduleId, CancellationToken cancellationToken = default);
     Task<List<LienHangfireRelance>> FilterLiensHangfireRelancesAsync(string? hangfireId, Guid? moduleId);
+    string? RecupererDernierHangfireIdAsync(Guid moduleId);
 }

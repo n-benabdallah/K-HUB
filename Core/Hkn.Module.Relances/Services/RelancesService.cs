@@ -4,10 +4,10 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Infrastructure.Hangfire;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Models;
-using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Domain.Modules.Relances.Enums;
 using Hkn.Module.Relances.Helpers;
+using Hkn.Module.Relances.Interfaces;
 using Hkn.Module.Relances.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -20,18 +20,21 @@ public class RelancesService : IRelancesService
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     private readonly IHangfireService _hangfireService;
+    private readonly ILiensHangfireRelancesService _liensHangfireRelancesService;
 
     public RelancesService(
         ILogger<RelancesService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        IHangfireService hangfireService
+        IHangfireService hangfireService,
+        ILiensHangfireRelancesService liensHangfireRelancesService
         )
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
         _hangfireService = hangfireService;
+        _liensHangfireRelancesService = liensHangfireRelancesService;
     }
 
     public async Task<Relance> CreateRelanceAsync(Relance relance, CancellationToken cancellationToken = default)
@@ -40,8 +43,6 @@ public class RelancesService : IRelancesService
         {
             if(relance == null)
                 throw new ArgumentNullException(nameof(relance));
-            if (relance.DebutDate == null)
-                throw new ArgumentNullException(nameof(relance.DebutDate));
 
             RelanceEntity entity = _mapper.Map<RelanceEntity>(relance);
 
@@ -55,7 +56,7 @@ public class RelancesService : IRelancesService
             } 
             else
             {
-                _ = await ScheduleRelance(relanceCree, relance.DebutDate.Value.DateTime, cancellationToken);
+                _ = await ScheduleRelance(relanceCree, relance.DebutDate.DateTime, cancellationToken);
             }
             
             return relanceCree;
@@ -71,26 +72,41 @@ public class RelancesService : IRelancesService
         try
         {
             RelanceEntity? relanceEntity = await _context.Relances.FindAsync([relance.ModuleId], cancellationToken: cancellationToken);
-            // Ne pas gérer la suppression du lien ici
-            LienRelanceEntity? lienEntity = await _context.LiensRelances.FindAsync([relance.Id], cancellationToken: cancellationToken);
 
-            if (relanceEntity == null || lienEntity == null)
+            if (relanceEntity == null)
             {
                 throw new ArgumentException(
                     "Cette relance n'existe pas.");
             }
 
-            if (relanceEntity.EstSupprime || lienEntity.EstSupprime)
+            if (relanceEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette relance a déjà été supprimée.");
             }
 
             _ = _context.Relances.Remove(relanceEntity);
-            _ = _context.LiensRelances.Remove(lienEntity);
 
-            // TODO : Annuler execution hangire
+            string? hangfireId = _liensHangfireRelancesService.RecupererDernierHangfireIdAsync(relanceEntity.Id);
 
+            bool hangfireTacheSupprimee = false; 
+
+            if (hangfireId != null)
+            {
+                _hangfireService.RemoveScheduledJob(hangfireId);
+                // TODO : vérifier que la suppression fonctionne bien
+                if (_hangfireService.GetJobStateById(hangfireId) == "DeletedState")
+                {
+                    hangfireTacheSupprimee = true;
+                }
+            }
+            
+            if (!hangfireTacheSupprimee)
+            {
+                throw new ArgumentException(
+                    "La relance n'a pas bien été supprimée dans hangfire.");
+            }
+            
             return _mapper.Map<Relance>(relanceEntity);
         }
         catch (Exception ex)
@@ -169,13 +185,6 @@ public class RelancesService : IRelancesService
                     "Cette relance est terminée.");
             }
 
-            // Automatiser une relance
-            if (relance.EstAutomatique && !entity.EstAutomatique && entity.DebutDate == null && relance.DebutDate == null)
-            {
-                throw new ArgumentException(
-                    "Il faut une date de début pour automatiser une relance.");
-            }
-
             _ = _mapper.Map(relance, entity);
 
             return _mapper.Map<Relance>(relance);
@@ -204,8 +213,6 @@ public class RelancesService : IRelancesService
                     liste = liste.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
                 if (filtre.Message != null)
                     liste = liste.Where(x => x.Message != null && x.Message.Contains(filtre.Message, StringComparison.CurrentCultureIgnoreCase)).ToList();
-                if (filtre.EstAutomatique != null)
-                    liste = liste.Where(x => x.EstAutomatique == filtre.EstAutomatique).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liste = liste.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
@@ -215,7 +222,7 @@ public class RelancesService : IRelancesService
                 if (filtre.SuppressionDate != null)
                     liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
                 if (filtre.DebutDate != null)
-                    liste = liste.Where(x => x.DebutDate.HasValue && x.DebutDate.Value.Date == filtre.DebutDate.Value.Date).ToList();
+                    liste = liste.Where(x => x.DebutDate.Date == filtre.DebutDate.Value.Date).ToList();
                 if (filtre.FinDate != null)
                     liste = liste.Where(x => x.FinDate.Date == filtre.FinDate.Value.Date).ToList();
             }
@@ -262,11 +269,6 @@ public class RelancesService : IRelancesService
     {
         RelanceEntity? entity = await _context.Relances.FindAsync([relance.ModuleId], cancellationToken: cancellationToken);
 
-        if(relance.DebutDate == null)
-        {
-            throw new ArgumentNullException(nameof(relance.DebutDate));
-        }
-
         if (relance.Frequence == RelanceFrequence.UniqueImmediat)
         {
             // La relance est unique et s'est exécutée => on la termine
@@ -285,7 +287,7 @@ public class RelancesService : IRelancesService
             }
             else
             {
-                if (relance.DebutDate.Value.DateTime.CompareTo(DateTime.Now) > 0)
+                if (relance.DebutDate.DateTime.CompareTo(DateTime.Now) > 0)
                 {
                     // La date de début n'est pas encore là, c'est une relance qui est en attente
                     relance.Statut = RelanceStatut.Prevu;

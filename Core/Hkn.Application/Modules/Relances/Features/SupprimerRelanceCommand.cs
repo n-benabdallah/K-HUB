@@ -12,26 +12,33 @@ public class SupprimerRelanceCommand : IRequest<Relance>
     {
         private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IRelancesService _relancesServices;
+        private readonly IHangfireService _hangfireService;
         private readonly IHokenDbContext _context;
 
-        public Handler(IRelancesService relancesService, ILiensRelancesService liensRelancesService, IHokenDbContext context)
+        public Handler(IRelancesService relancesService, ILiensRelancesService liensRelancesService, IHokenDbContext context, IHangfireService hangfireService)
         {
             _liensRelancesServices = liensRelancesService;
             _relancesServices = relancesService;
             _context = context;
+            _hangfireService = hangfireService;
         }
 
         public async Task<Relance> Handle(SupprimerRelanceCommand request, CancellationToken cancellationToken)
         {
-            LienRelance lienRelance = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
+            LienRelance dtoLienRelance = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
 
-            Relance dto = await _relancesServices.GetRelanceIdAsync(lienRelance.ModuleId, cancellationToken);
+            Relance dtoRelance = await _relancesServices.GetRelanceIdAsync(dtoLienRelance.ModuleId, cancellationToken);
 
             // TODO : service suppression LienRelance
 
             Relance relance = await _relancesServices
                 .DeleteRelanceAsync(
-                    dto,
+                    dtoRelance,
+                    cancellationToken);
+
+            _ = await _liensRelancesServices
+                .DeleteLienRelanceAsync(
+                    dtoLienRelance,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

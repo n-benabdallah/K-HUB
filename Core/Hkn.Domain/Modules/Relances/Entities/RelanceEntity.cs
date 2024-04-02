@@ -16,10 +16,7 @@ public class RelanceEntity : IAuditableEntity
     public Guid EmetteurId { get; set; }
     public Guid DestinataireId { get; set; }
     // Fin
-    // TODO : à supprimer ?
-    public bool EstAutomatique { get; set; } = false;
-    // TODO : non nullable
-    public DateTimeOffset? DebutDate { get; set; }
+    public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 
     // IAuditableEntity

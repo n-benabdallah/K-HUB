@@ -44,10 +44,8 @@ public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity
         _ = builder.Property(x => x.DestinataireId)
             .IsRequired();
 
-        _ = builder.Property(x => x.EstAutomatique)
-           .IsRequired();
-
-        _ = builder.Property(x => x.DebutDate);
+        _ = builder.Property(x => x.DebutDate)
+            .IsRequired();
 
         _ = builder.Property(x => x.FinDate)
            .IsRequired();

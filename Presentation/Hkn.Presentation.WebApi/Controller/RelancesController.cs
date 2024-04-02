@@ -30,6 +30,20 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    [Route("api/[controller]/FiltrerLiensRelances/")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<LienRelance>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerLiensRelances([FromQuery] LienRelanceFiltre filtre)
+    {
+        FiltrerLiensRelancesQuery command = new() { Filtre = filtre };
+        List<LienRelance> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
     [Route("api/[controller]/FiltrerRelances")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Relance>), StatusCodes.Status200OK)]
@@ -89,19 +103,6 @@ public class RelancesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> TerminerRelance([Required][FromQuery] TerminerRelanceCommand command)
-    {
-        Relance result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    [Route("api/[controller]/AutomatiserRelance")]
-    [HttpPut]
-    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AutomatiserRelance([Required][FromQuery] AutomatiserRelanceCommand command)
     {
         Relance result = await _mediator.Send(command);
 

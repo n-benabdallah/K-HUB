@@ -4,8 +4,8 @@ using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LienNotes.Entities;
-using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
-using Hkn.Domain.Modules.LiensNotes.Notes.Enums;
+using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.Modules.Notes.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -67,12 +67,7 @@ public class NotesService : INotesService
             if (note.Statut == NoteStatut.Publie && note.PublicationDate == null)
             {
                 note.PublicationDate = entity.PublicationDate;
-            }
-
-            if (note.Statut == NoteStatut.Publie && entity.PublicationDate == null)
-            {
-                note.PublicationDate = DateTime.UtcNow;
-            }
+            }     
 
             _ = _mapper.Map(note, entity);
 

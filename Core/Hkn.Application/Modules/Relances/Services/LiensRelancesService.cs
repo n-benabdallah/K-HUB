@@ -155,8 +155,6 @@ public class LiensRelancesService : ILiensRelancesService
                     liens = liens.Where(x => x.Relance?.Methode == _mapper.Map<RelanceMethode>(filtre.Methode)).ToList();
                 if (filtre.Message != null)
                     liens = liens.Where(x => x.Relance?.Message != null && x.Relance.Message.Contains(filtre.Message, StringComparison.CurrentCultureIgnoreCase)).ToList();
-                if (filtre.EstAutomatique != null)
-                    liens = liens.Where(x => x.Relance?.EstAutomatique == filtre.EstAutomatique).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
@@ -166,7 +164,7 @@ public class LiensRelancesService : ILiensRelancesService
                 if (filtre.SuppressionDate != null)
                     liens = liens.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
                 if (filtre.DebutDate != null)
-                    liens = liens.Where(x => x.Relance?.DebutDate?.Date == filtre.DebutDate.Value.Date).ToList();
+                    liens = liens.Where(x => x.Relance?.DebutDate.Date == filtre.DebutDate.Value.Date).ToList();
                 if (filtre.FinDate != null)
                     liens = liens.Where(x => x.Relance?.FinDate.Date == filtre.FinDate.Value.Date).ToList();
             }
@@ -193,6 +191,35 @@ public class LiensRelancesService : ILiensRelancesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération des liens de relances en fonction de la couche métier associée.", ex);
+        }
+    }
+
+    public async Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienRelanceEntity? lienEntity = await _context.LiensRelances.FindAsync([LienRelance.Id], cancellationToken: cancellationToken);
+
+            if (lienEntity == null)
+            {
+                throw new ArgumentException(
+                    "Ce lien de relance n'existe pas.");
+            }
+
+            if (lienEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce lien de relance a déjà été supprimée.");
+            }
+
+            _ = _context.LiensRelances.Remove(lienEntity);
+            
+
+            return _mapper.Map<LienRelance>(lienEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression du lien de la relance.", ex);
         }
     }
 }

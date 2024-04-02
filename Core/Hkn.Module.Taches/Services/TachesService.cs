@@ -74,23 +74,9 @@ public class TachesService : ITachesService
                 throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
             }
 
-            // TODO : mettre l'intelligence dans les commandes
             if (entity.PublicationDate == null && tache.Statut != TacheStatut.Brouillon)
             {
                 tache.PublicationDate = DateTime.Now;
-            }
-
-            if (entity.DebutTraitementDate == null &&
-                (tache.Statut == TacheStatut.EnCours ||
-                 tache.Statut == TacheStatut.EnAttente ||
-                 tache.Statut == TacheStatut.Termine))
-            {
-                tache.DebutTraitementDate = DateTime.Now;
-            }
-
-            if (entity.FinTraitementDate == null && tache.Statut == TacheStatut.Termine)
-            {
-                tache.FinTraitementDate = DateTime.Now;
             }
 
             _ = _mapper.Map(tache, entity);

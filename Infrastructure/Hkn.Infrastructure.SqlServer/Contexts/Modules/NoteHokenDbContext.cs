@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
+﻿using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer;

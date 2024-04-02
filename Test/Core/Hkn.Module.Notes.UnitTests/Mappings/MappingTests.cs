@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.LiensNotes.Notes.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Module.Notes.Mappings;
 using System.Reflection;
 using System.Runtime.CompilerServices;
