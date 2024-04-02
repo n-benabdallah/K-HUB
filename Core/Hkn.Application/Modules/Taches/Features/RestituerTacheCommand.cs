@@ -30,6 +30,7 @@ public class RestituerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(RestituerTacheCommand request, CancellationToken cancellationToken)
         {
+            // TODO : passer via le service
             LienTacheEntity? lienTache = await _context.LiensTaches.FirstOrDefaultAsync(r => r.Id == request.Id);
 
             if (lienTache == null)
@@ -40,6 +41,7 @@ public class RestituerTacheCommand : IRequest<Tache>
 
             // Récupération des notes associées
             List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
+            // TODO : revoir la manière de gérer la cascade
             foreach (LienNote lienNote in liensListe)
             {
                 Note note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId);
@@ -50,6 +52,9 @@ public class RestituerTacheCommand : IRequest<Tache>
             }
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
+
+
+            // TODO : service restauration LienTache
 
             Tache tache = await _tachesServices
                 .RestoreTacheAsync(

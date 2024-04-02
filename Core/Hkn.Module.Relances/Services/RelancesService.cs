@@ -69,6 +69,7 @@ public class RelancesService : IRelancesService
         try
         {
             RelanceEntity? relanceEntity = await _context.Relances.FindAsync([relance.ModuleId], cancellationToken: cancellationToken);
+            // Ne pas gérer la suppression du lien ici
             LienRelanceEntity? lienEntity = await _context.LiensRelances.FindAsync([relance.Id], cancellationToken: cancellationToken);
 
             if (relanceEntity == null || lienEntity == null)
@@ -114,11 +115,11 @@ public class RelancesService : IRelancesService
         }
     }
 
-    public async Task<Relance> GetRelanceExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
+    public async Task<Relance> GetRelanceApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
-            RelanceEntity? entity = await _context.Relances.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
+            RelanceEntity? entity = await _context.Relances.FirstOrDefaultAsync(q => q.ApplicationId == applicationId, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

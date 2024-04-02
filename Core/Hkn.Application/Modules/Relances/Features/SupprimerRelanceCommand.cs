@@ -27,6 +27,8 @@ public class SupprimerRelanceCommand : IRequest<Relance>
 
             Relance dto = await _relancesServices.GetRelanceIdAsync(lienRelance.ModuleId, cancellationToken);
 
+            // TODO : service suppression LienRelance
+
             Relance relance = await _relancesServices
                 .DeleteRelanceAsync(
                     dto,

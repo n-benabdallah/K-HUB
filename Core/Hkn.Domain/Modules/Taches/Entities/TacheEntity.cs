@@ -6,7 +6,7 @@ public class TacheEntity : IAuditableEntity
 {
     public Guid Id { get; set; }
     public Guid ApplicationId { get; set; }
-    // TODO : revoir nom pour spécifier application
+    // TODO : revoir nom pour spécifier application ApplicationUserId
     public Guid? PersonneAffecteeId { get; set; } = null;
     public required string Titre { get; set; }
     public string? Description { get; set; }

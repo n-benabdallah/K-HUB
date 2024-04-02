@@ -32,6 +32,7 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    // TODO : passer le filtre en paramètre
     [Route("api/[controller]/FiltrerTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]

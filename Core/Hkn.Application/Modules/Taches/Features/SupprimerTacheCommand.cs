@@ -37,6 +37,8 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
+            // TODO : service suppression LienTache
+
             Tache tache = await _tachesServices
                 .DeleteTacheAsync(
                     dto,
@@ -44,6 +46,7 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
             // Suppression des notes associées
             List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
+            // TODO : revoir la manière de gérer la cascade
             foreach (LienNote lienNote in liensListe)
             {
                 if (!lienNote.EstSupprime)

@@ -48,6 +48,7 @@ public class CreerTacheCommand : IRequest<Tache>
 
             Tache dtoTache = _mapper.Map<Tache>(request);
             dtoTache.Id = lien.Id;
+
             if (dtoTache.Statut == TacheStatut.Publie)
             {
                 dtoTache.PublicationDate = DateTime.Now;

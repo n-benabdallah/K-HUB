@@ -31,6 +31,7 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    // TODO : passer le filtre en paramètre
     [Route("api/[controller]/FiltrerNotes")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]

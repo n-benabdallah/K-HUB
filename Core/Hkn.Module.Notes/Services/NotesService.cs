@@ -89,6 +89,7 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
+            // Ne pas gérer la suppression du lien ici
             LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
             if (noteEntity == null || lienEntity == null)
@@ -119,6 +120,7 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
+            // Ne pas gérer la restauration du lien ici
             LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
             if (noteEntity == null || lienEntity == null)
@@ -167,11 +169,11 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<Note> GetNoteExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
+    public async Task<Note> GetNoteApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
-            NoteEntity? entity = await _context.Notes.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
+            NoteEntity? entity = await _context.Notes.FirstOrDefaultAsync(q => q.ApplicationId == applicationId, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

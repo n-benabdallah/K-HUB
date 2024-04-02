@@ -107,7 +107,7 @@ public class LiensTachesService : ILiensTachesService
             // lister taches
             IEnumerable<Guid> ids = liens.Select(l => l.Id);
 
-            List<Tache> taches = await _tachesService.ListTachesIdAsync(ids, cancellationToken);
+            List<Tache> taches = await _tachesService.ListTachesApplicationIdAsync(ids, cancellationToken);
 
             // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
             liens.ForEach(l => l.Tache = taches.FirstOrDefault(t => t.Id == l.Id));

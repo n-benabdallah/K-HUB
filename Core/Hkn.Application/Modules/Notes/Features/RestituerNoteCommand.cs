@@ -27,6 +27,8 @@ public class RestituerNoteCommand : IRequest<Note>
 
             Note dto = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
 
+            // TODO : service restauration LienNote
+
             Note note = await _notesServices
                 .RestoreNoteAsync(
                     dto,

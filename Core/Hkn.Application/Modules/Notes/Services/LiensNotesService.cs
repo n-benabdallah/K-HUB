@@ -163,10 +163,12 @@ public class LiensNotesService : ILiensNotesService
     {
         try
         {
+            // TODO : rendre la requête en await
             List<LienNoteEntity> liste = _context.LiensNotes
-            .Where(x => x.CoucheMetierId == idCoucheMetier)
-            .Where(x => x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(coucheMetier))
+            .Where(x => x.CoucheMetierId == idCoucheMetier && x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(coucheMetier))
             .ToList();
+
+            // TODO : récupérer les notes via la liste d'ID
 
             return _mapper.Map<List<LienNote>>(liste);
         }

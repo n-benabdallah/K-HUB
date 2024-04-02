@@ -25,7 +25,9 @@ public class TraiterTacheCommand : IRequest<Tache>
             LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
+
             dto.Statut = Enums.TacheStatut.EnCours;
+            dto.DebutTraitementDate = DateTime.Now;
 
             Tache tache = await _tachesServices
                 .UpdateTacheAsync(

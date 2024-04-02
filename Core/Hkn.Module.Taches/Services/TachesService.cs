@@ -74,6 +74,7 @@ public class TachesService : ITachesService
                 throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
             }
 
+            // TODO : mettre l'intelligence dans les commandes
             if (entity.PublicationDate == null && tache.Statut != TacheStatut.Brouillon)
             {
                 tache.PublicationDate = DateTime.Now;
@@ -122,11 +123,11 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<Tache> GetTacheExterneIdAsync(Guid externeId, CancellationToken cancellationToken = default)
+    public async Task<Tache> GetTacheApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
-            TacheEntity? entity = await _context.Taches.FirstOrDefaultAsync(q => q.ApplicationId == externeId, cancellationToken: cancellationToken);
+            TacheEntity? entity = await _context.Taches.FirstOrDefaultAsync(q => q.ApplicationId == applicationId, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -147,6 +148,7 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
+            // Ne pas gérer la suppresion du lien ici
             LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
             if (tacheEntity == null || lienEntity == null)
@@ -177,6 +179,7 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
+            // Ne pas gérer la restauration du lien ici
             LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
             if (tacheEntity == null || lienEntity == null)
@@ -251,7 +254,7 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<List<Tache>> ListTachesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    public async Task<List<Tache>> ListTachesApplicationIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
     {
         try
         {

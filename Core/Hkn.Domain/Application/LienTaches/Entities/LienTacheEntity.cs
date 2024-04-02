@@ -7,6 +7,7 @@ public class LienTacheEntity : IAuditableEntity
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
     public LienTacheModuleEnum Module { get; set; }
+    // TODO : création interface IAuditableUserEntity
     public Guid CreateurId { get; set; }
     public LienTacheCoucheMetierEnum CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
