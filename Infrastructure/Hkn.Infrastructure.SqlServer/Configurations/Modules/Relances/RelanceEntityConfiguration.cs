@@ -2,7 +2,6 @@
 using Hkn.Domain.Modules.Relances.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System.Text.Json;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Modules.Relances;
 public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity>
@@ -39,10 +38,10 @@ public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity
         //_ = builder.Property(x => x.Data)
         //    .IsRequired();
 
-        _ = builder.OwnsOne(x => x.Data, o => 
-            {
-                o.ToJson();
-            });
+        //_ = builder.OwnsOne(x => x.Data, o => 
+        //    {
+        //        o.ToJson();
+        //    });
 
         _ = builder.Property(x => x.DebutDate)
             .IsRequired();

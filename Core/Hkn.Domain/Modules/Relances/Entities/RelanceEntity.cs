@@ -12,7 +12,7 @@ public class RelanceEntity : IAuditableEntity
     public RelanceFrequenceEnum Frequence { get; set; }
     public RelanceMethodeEnum Methode { get; set; }
     // TODO : à revoir selon la methode
-    public required RelanceDataEntity Data { get; set; } // Message;EmetteurId;DestinataireId
+    //public required RelanceDataEntity Data { get; set; } // Message;EmetteurId;DestinataireId
     public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 

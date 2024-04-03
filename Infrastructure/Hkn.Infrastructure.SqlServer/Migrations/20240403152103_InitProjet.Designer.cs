@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20240403085747_InitialisationProjet")]
-    partial class InitialisationProjet
+    [Migration("20240403152103_InitProjet")]
+    partial class InitProjet
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -332,27 +332,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Taches", "Taches");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
-                {
-                    b.OwnsOne("Hkn.Domain.Modules.Relances.Entities.RelanceDataEntity", "Data", b1 =>
-                        {
-                            b1.Property<Guid>("RelanceEntityId")
-                                .HasColumnType("uniqueidentifier");
-
-                            b1.HasKey("RelanceEntityId");
-
-                            b1.ToTable("Relances", "Relances");
-
-                            b1.ToJson("Data");
-
-                            b1.WithOwner()
-                                .HasForeignKey("RelanceEntityId");
-                        });
-
-                    b.Navigation("Data")
-                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

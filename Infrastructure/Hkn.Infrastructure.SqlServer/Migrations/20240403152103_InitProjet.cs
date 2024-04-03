@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialisationProjet : Migration
+    public partial class InitProjet : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -131,8 +131,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     EstSupprime = table.Column<bool>(type: "bit", nullable: false),
-                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                    Data = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
                 },
                 constraints: table =>
                 {

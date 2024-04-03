@@ -330,27 +330,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.ToTable("Taches", "Taches");
                 });
-
-            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
-                {
-                    b.OwnsOne("Hkn.Domain.Modules.Relances.Entities.RelanceDataEntity", "Data", b1 =>
-                        {
-                            b1.Property<Guid>("RelanceEntityId")
-                                .HasColumnType("uniqueidentifier");
-
-                            b1.HasKey("RelanceEntityId");
-
-                            b1.ToTable("Relances", "Relances");
-
-                            b1.ToJson("Data");
-
-                            b1.WithOwner()
-                                .HasForeignKey("RelanceEntityId");
-                        });
-
-                    b.Navigation("Data")
-                        .IsRequired();
-                });
 #pragma warning restore 612, 618
         }
     }
