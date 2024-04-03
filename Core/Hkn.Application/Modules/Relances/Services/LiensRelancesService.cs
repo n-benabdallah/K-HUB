@@ -153,8 +153,6 @@ public class LiensRelancesService : ILiensRelancesService
                     liens = liens.Where(x => x.Relance?.Frequence == _mapper.Map<RelanceFrequence>(filtre.Frequence)).ToList();
                 if (filtre.Methode != null)
                     liens = liens.Where(x => x.Relance?.Methode == _mapper.Map<RelanceMethode>(filtre.Methode)).ToList();
-                if (filtre.Message != null)
-                    liens = liens.Where(x => x.Relance?.Message != null && x.Relance.Message.Contains(filtre.Message, StringComparison.CurrentCultureIgnoreCase)).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)

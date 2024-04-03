@@ -224,12 +224,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("DebutDate")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<Guid>("DestinataireId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("EmetteurId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
@@ -240,10 +234,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Methode")
                         .IsRequired()
@@ -339,6 +329,27 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Taches", "Taches");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Relances.Entities.RelanceEntity", b =>
+                {
+                    b.OwnsOne("Hkn.Domain.Modules.Relances.Entities.RelanceDataEntity", "Data", b1 =>
+                        {
+                            b1.Property<Guid>("RelanceEntityId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.HasKey("RelanceEntityId");
+
+                            b1.ToTable("Relances", "Relances");
+
+                            b1.ToJson("Data");
+
+                            b1.WithOwner()
+                                .HasForeignKey("RelanceEntityId");
+                        });
+
+                    b.Navigation("Data")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Relances.Interfaces;
+using Hkn.Module.Relances.Interfaces;
 using Hkn.Module.Relances.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -11,6 +12,7 @@ public static class DependencyInjection
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<IRelancesService, RelancesService>();
+        _ = services.AddScoped<ILiensHangfireRelancesService, LiensHangfireRelancesService>();
 
         return services;
     }

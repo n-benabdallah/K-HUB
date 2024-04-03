@@ -84,7 +84,6 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
             .Where(x =>  x.ModuleId == moduleId)
             .Max(x => x.HangfireId);
 
-
             return hangfireId;
         }
         catch (Exception ex)

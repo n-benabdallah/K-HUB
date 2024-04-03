@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Relances.Enums;
+using System.Net.Http.Json;
 
 namespace Hkn.Application.Modules.Relances.Models;
 public class Relance
@@ -9,11 +10,7 @@ public class Relance
     public RelanceType Type { get; set; }
     public RelanceFrequence Frequence { get; set; }
     public RelanceMethode Methode { get; set; }
-    // TOOD : json Data
-    public string? Message { get; set; }
-    public Guid EmetteurId { get; set; }
-    public Guid DestinataireId { get; set; }
-    // Fin
+    public JsonContent? Data { get; set; } // Message;EmetteurId;DestinataireId
     public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 }

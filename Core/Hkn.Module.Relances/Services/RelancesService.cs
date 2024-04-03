@@ -87,26 +87,8 @@ public class RelancesService : IRelancesService
 
             _ = _context.Relances.Remove(relanceEntity);
 
-            string? hangfireId = _liensHangfireRelancesService.RecupererDernierHangfireIdAsync(relanceEntity.Id);
+            SuppressionRelanceHangfire(relance.ModuleId);
 
-            bool hangfireTacheSupprimee = false; 
-
-            if (hangfireId != null)
-            {
-                _hangfireService.RemoveScheduledJob(hangfireId);
-                // TODO : vérifier que la suppression fonctionne bien
-                if (_hangfireService.GetJobStateById(hangfireId) == "DeletedState")
-                {
-                    hangfireTacheSupprimee = true;
-                }
-            }
-            
-            if (!hangfireTacheSupprimee)
-            {
-                throw new ArgumentException(
-                    "La relance n'a pas bien été supprimée dans hangfire.");
-            }
-            
             return _mapper.Map<Relance>(relanceEntity);
         }
         catch (Exception ex)
@@ -185,6 +167,17 @@ public class RelancesService : IRelancesService
                     "Cette relance est terminée.");
             }
 
+            if (entity.Statut == RelanceStatutEnum.Echoue)
+            {
+                throw new ArgumentException(
+                    "Cette relance a échoué.");
+            }
+
+            if (relance.Statut is RelanceStatut.Annule or RelanceStatut.Termine)
+            {
+                SuppressionRelanceHangfire(relance.ModuleId);
+            }
+
             _ = _mapper.Map(relance, entity);
 
             return _mapper.Map<Relance>(relance);
@@ -211,8 +204,6 @@ public class RelancesService : IRelancesService
                     liste = liste.Where(x => x.Frequence == _mapper.Map<RelanceFrequenceEnum>(filtre.Frequence)).ToList();
                 if (filtre.Methode != null)
                     liste = liste.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
-                if (filtre.Message != null)
-                    liste = liste.Where(x => x.Message != null && x.Message.Contains(filtre.Message, StringComparison.CurrentCultureIgnoreCase)).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liste = liste.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
@@ -349,5 +340,30 @@ public class RelancesService : IRelancesService
         {
             throw new Exception("Erreur lors de la programmation de la relance.", ex);
         }
+    }
+
+    private bool SuppressionRelanceHangfire(Guid idModule)
+    {
+        string? hangfireId = _liensHangfireRelancesService.RecupererDernierHangfireIdAsync(idModule);
+
+        bool hangfireTacheSupprimee = false; 
+
+        if (hangfireId != null)
+        {
+            _hangfireService.RemoveScheduledJob(hangfireId);
+            // TODO : vérifier que la suppression fonctionne bien
+            if (_hangfireService.GetJobStateById(hangfireId) == "DeletedState")
+            {
+                hangfireTacheSupprimee = true;
+            }
+        }
+            
+        if (!hangfireTacheSupprimee)
+        {
+            throw new ArgumentException(
+                "La relance n'a pas bien été supprimée dans hangfire.");
+        }
+
+        return hangfireTacheSupprimee;
     }
 }

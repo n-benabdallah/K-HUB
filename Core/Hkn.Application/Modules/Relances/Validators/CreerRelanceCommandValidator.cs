@@ -8,14 +8,6 @@ public class CreerRelanceCommandValidator : AbstractValidator<CreerRelanceComman
 {
     public CreerRelanceCommandValidator()
     {
-        RuleFor(command => command.Message)
-            .NotNull()
-            .WithMessage("Une relance doit avoir un message.");
-
-        RuleFor(command => command.DestinataireId)
-            .NotNull()
-            .WithMessage("Une relance doit avoir un destinataire.");
-
         RuleFor(command => command.FinDate)
             .NotNull()
             .WithMessage("Une relance doit avoir une date de fin.");
@@ -51,10 +43,5 @@ public class CreerRelanceCommandValidator : AbstractValidator<CreerRelanceComman
         RuleFor(command => command.DebutDate)
             .LessThanOrEqualTo(command => command.FinDate)
             .WithMessage("La date de début de relance doit être inférieure à la date de fin.");
-
-        RuleFor(command => command.DebutDate)
-            .NotNull()
-            .When(command => command.EstAutomatique)
-            .WithMessage("La date de début de relance doit être renseignée pour une relance automatique.");
     }
 }

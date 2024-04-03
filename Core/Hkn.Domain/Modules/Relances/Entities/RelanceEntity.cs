@@ -1,5 +1,6 @@
 ﻿using Hkn.Domain.Common;
 using Hkn.Domain.Modules.Relances.Enums;
+using System.Net.Http.Json;
 
 namespace Hkn.Domain.Modules.Relances.Entities;
 public class RelanceEntity : IAuditableEntity
@@ -11,11 +12,7 @@ public class RelanceEntity : IAuditableEntity
     public RelanceFrequenceEnum Frequence { get; set; }
     public RelanceMethodeEnum Methode { get; set; }
     // TODO : à revoir selon la methode
-    // TODO : Remplacer par json Data
-    public string? Message { get; set; }
-    public Guid EmetteurId { get; set; }
-    public Guid DestinataireId { get; set; }
-    // Fin
+    public required RelanceDataEntity Data { get; set; } // Message;EmetteurId;DestinataireId
     public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset FinDate { get; set; }
 

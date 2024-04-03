@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Relances.Enums;
+using System.Net.Http.Json;
 
 namespace Hkn.Application.Modules.Relances.Models;
 public class RelanceFiltre
@@ -7,9 +8,7 @@ public class RelanceFiltre
     public RelanceType? Type { get; set; }
     public RelanceFrequence? Frequence { get; set; }
     public RelanceMethode? Methode { get; set; }
-    public string? Message { get; set; }
-    public Guid? EmetteurId { get; set; }
-    public Guid? DestinataireId { get; set; }
+    public JsonContent? Data { get; set; }
     public DateTimeOffset? DebutDate { get; set; }
     public DateTimeOffset? FinDate { get; set; }
     public bool? InclureSupprime { get; set; } = false;

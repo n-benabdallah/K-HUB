@@ -28,6 +28,12 @@ public class TerminerRelanceCommand : IRequest<Relance>
 
             Relance dto = await _relancesServices.GetRelanceIdAsync(lien.ModuleId, cancellationToken);
 
+            if (dto.Statut is RelanceStatut.Cree or RelanceStatut.Prevu)
+            {
+                throw new Exception("On ne peut pas terminer une relance qui n'a pas commencé. Il faut l'annuler.");
+
+            }
+
             dto.Statut = RelanceStatut.Termine;
 
             Relance relance = await _relancesServices

@@ -126,15 +126,13 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Frequence = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Methode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    Message = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    EmetteurId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DestinataireId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     DebutDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     FinDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     EstSupprime = table.Column<bool>(type: "bit", nullable: false),
-                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
+                    SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    Data = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
