@@ -351,8 +351,7 @@ public class RelancesService : IRelancesService
         if (hangfireId != null)
         {
             _hangfireService.RemoveScheduledJob(hangfireId);
-            // TODO : vérifier que la suppression fonctionne bien
-            if (_hangfireService.GetJobStateById(hangfireId) == "DeletedState")
+            if (_hangfireService.GetJobStateById(hangfireId) == "Deleted")
             {
                 hangfireTacheSupprimee = true;
             }

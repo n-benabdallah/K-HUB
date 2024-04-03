@@ -30,13 +30,7 @@ public class RecupererTacheIdQuery : IRequest<LienTache>
             LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
             lien.Tache = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
 
-            lien.Tache.LiensNotes = _liensNotesServices.GetLiensNotesCoucheMetier(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
-
-            // TODO : supprimer après récupération via la liste des notes dans le service
-            foreach (LienNote lienNote in lien.Tache.LiensNotes)
-            {
-                lienNote.Note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
-            }
+            lien.Tache.LiensNotes = await _liensNotesServices.GetLiensNotesCoucheMetierAsync(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
 
             return lien;
         }

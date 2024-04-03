@@ -159,18 +159,22 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public List<LienNote> GetLiensNotesCoucheMetier(Guid idCoucheMetier, LienNoteCoucheMetier coucheMetier, CancellationToken cancellationToken)
+    public async Task<List<LienNote>> GetLiensNotesCoucheMetierAsync(Guid idCoucheMetier, LienNoteCoucheMetier coucheMetier, CancellationToken cancellationToken)
     {
         try
         {
-            // TODO : rendre la requête en await
-            List<LienNoteEntity> liste = _context.LiensNotes
+            List<LienNoteEntity> lienNoteEntityListe = await _context.LiensNotes
             .Where(x => x.CoucheMetierId == idCoucheMetier && x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(coucheMetier))
-            .ToList();
+            .ToListAsync();
 
-            // TODO : récupérer les notes via la liste d'ID
+            List<LienNote>  lienNoteListe = _mapper.Map<List<LienNote>>(lienNoteEntityListe);
 
-            return _mapper.Map<List<LienNote>>(liste);
+            foreach (LienNote lienNote in lienNoteListe)
+            {
+                lienNote.Note = await _notesService.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
+            }
+
+            return lienNoteListe;
         }
         catch (Exception ex)
         {
