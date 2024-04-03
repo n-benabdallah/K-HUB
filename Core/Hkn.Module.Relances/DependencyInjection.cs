@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Modules.Relances.Interfaces;
-using Hkn.Module.Relances.Interfaces;
+﻿using Hkn.Module.Relances.Interfaces;
 using Hkn.Module.Relances.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;

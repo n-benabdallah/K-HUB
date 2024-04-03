@@ -4,7 +4,6 @@ using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Interfaces;
 using Hkn.Application.Modules.Relances.Models;
 using MediatR;
-using System.Net.Http.Json;
 
 namespace Hkn.Application.Modules.Relances.Features;
 public class CreerRelanceCommand : IRequest<Relance>
@@ -13,7 +12,6 @@ public class CreerRelanceCommand : IRequest<Relance>
     public required RelanceType Type { get; set; }
     public required RelanceFrequence Frequence { get; set; }
     public required RelanceMethode Methode { get; set; }
-    public required JsonContent? Data { get; set; }
     public required DateTimeOffset DebutDate { get; set; }
     public required DateTimeOffset FinDate { get; set; }
 
