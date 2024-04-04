@@ -29,8 +29,7 @@ public class RecupererTacheIdQuery : IRequest<LienTache>
         {
             LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
             lien.Tache = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
-
-            lien.Tache.LiensNotes = await _liensNotesServices.GetLiensNotesCoucheMetierAsync(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
+            lien.LiensNotes = await _liensNotesServices.GetLiensNotesCoucheMetierAsync(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
 
             return lien;
         }

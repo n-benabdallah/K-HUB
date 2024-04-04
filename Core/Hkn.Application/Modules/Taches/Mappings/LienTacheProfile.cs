@@ -12,6 +12,7 @@ public class LienTacheProfile : Profile
     {
         _ = CreateMap<LienTacheEntity, LienTache>()
             .ForMember(e => e.Tache, opt => opt.Ignore())
+            .ForMember(e => e.LiensNotes, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<CreerTacheCommand, LienTache>()

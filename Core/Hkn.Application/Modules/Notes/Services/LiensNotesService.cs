@@ -113,7 +113,7 @@ public class LiensNotesService : ILiensNotesService
             // Parallel.ForEach(liens,l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
             liens.ForEach(l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
 
-            return _mapper.Map<List<LienNote>>(liens);
+            return liens;
         }
         catch (Exception ex)
         {
@@ -151,7 +151,7 @@ public class LiensNotesService : ILiensNotesService
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
             }
 
-            return _mapper.Map<List<LienNote>>(liens);
+            return liens;
         }
         catch (Exception ex)
         {

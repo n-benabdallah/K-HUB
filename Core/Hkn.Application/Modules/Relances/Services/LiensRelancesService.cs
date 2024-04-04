@@ -131,7 +131,7 @@ public class LiensRelancesService : ILiensRelancesService
             // Parallel.ForEach(liens,l => l.Relance = relances.FirstOrDefault(t => t.Id == l.Id));
             liens.ForEach(l => l.Relance = relances.FirstOrDefault(t => t.Id == l.Id));
 
-            return _mapper.Map<List<LienRelance>>(liens);
+            return liens;
         }
         catch (Exception ex)
         {
@@ -167,7 +167,7 @@ public class LiensRelancesService : ILiensRelancesService
                     liens = liens.Where(x => x.Relance?.FinDate.Date == filtre.FinDate.Value.Date).ToList();
             }
 
-            return _mapper.Map<List<LienRelance>>(liens);
+            return liens;
         }
         catch (Exception ex)
         {
@@ -179,12 +179,12 @@ public class LiensRelancesService : ILiensRelancesService
     {
         try
         {
-            List<LienRelanceEntity> liste = _context.LiensRelances
+            List<LienRelanceEntity> listeEntity = _context.LiensRelances
             .Where(x => x.CoucheMetierId == idCoucheMetier)
             .Where(x => x.CoucheMetier == _mapper.Map<LienRelanceCoucheMetierEnum>(coucheMetier))
             .ToList();
 
-            return _mapper.Map<List<LienRelance>>(liste);
+            return _mapper.Map<List<LienRelance>>(listeEntity);
         }
         catch (Exception ex)
         {

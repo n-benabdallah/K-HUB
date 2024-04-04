@@ -63,12 +63,12 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
     {
         try
         {
-            List<LienHangfireRelanceEntity> liste = await _context.LiensHangfireRelances
+            List<LienHangfireRelanceEntity> listeEntity = await _context.LiensHangfireRelances
             .Where(x => hangfireId != null ? x.HangfireId == hangfireId : true)
             .Where(x => moduleId != null ? x.ModuleId == moduleId : true)
             .ToListAsync();
 
-            return _mapper.Map<List<LienHangfireRelance>>(liste);
+            return _mapper.Map<List<LienHangfireRelance>>(listeEntity);
         }
         catch (Exception ex)
         {

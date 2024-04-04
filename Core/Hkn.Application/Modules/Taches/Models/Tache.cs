@@ -22,6 +22,4 @@ public class Tache
     public DateTimeOffset? DebutTraitementDate { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinTraitementDate { get; set; }
-    // TODO : déplacer dans LienTache
-    public List<LienNote>? LiensNotes { get; set; }
 }

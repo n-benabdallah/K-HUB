@@ -180,7 +180,7 @@ public class RelancesService : IRelancesService
 
             _ = _mapper.Map(relance, entity);
 
-            return _mapper.Map<Relance>(relance);
+            return _mapper.Map<Relance>(entity);
         }
         catch (Exception ex)
         {
@@ -192,33 +192,33 @@ public class RelancesService : IRelancesService
     {
         try
         {
-            List<RelanceEntity> liste = await _context.Relances.ToListAsync();
+            List<RelanceEntity> listeEntity = await _context.Relances.ToListAsync();
 
             if (filtre != null)
             {
                 if (filtre.Statut != null)
-                    liste = liste.Where(x => x.Statut == _mapper.Map<RelanceStatutEnum>(filtre.Statut)).ToList();
+                    listeEntity = listeEntity.Where(x => x.Statut == _mapper.Map<RelanceStatutEnum>(filtre.Statut)).ToList();
                 if (filtre.Type != null)
-                    liste = liste.Where(x => x.Type == _mapper.Map<RelanceTypeEnum>(filtre.Type)).ToList();
+                    listeEntity = listeEntity.Where(x => x.Type == _mapper.Map<RelanceTypeEnum>(filtre.Type)).ToList();
                 if (filtre.Frequence != null)
-                    liste = liste.Where(x => x.Frequence == _mapper.Map<RelanceFrequenceEnum>(filtre.Frequence)).ToList();
+                    listeEntity = listeEntity.Where(x => x.Frequence == _mapper.Map<RelanceFrequenceEnum>(filtre.Frequence)).ToList();
                 if (filtre.Methode != null)
-                    liste = liste.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
+                    listeEntity = listeEntity.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
                 if (filtre.InclureSupprime is null or false)
-                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                    listeEntity = listeEntity.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
-                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                    listeEntity = listeEntity.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
                 if (filtre.ModificationDate != null)
-                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                    listeEntity = listeEntity.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
                 if (filtre.SuppressionDate != null)
-                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                    listeEntity = listeEntity.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
                 if (filtre.DebutDate != null)
-                    liste = liste.Where(x => x.DebutDate.Date == filtre.DebutDate.Value.Date).ToList();
+                    listeEntity = listeEntity.Where(x => x.DebutDate.Date == filtre.DebutDate.Value.Date).ToList();
                 if (filtre.FinDate != null)
-                    liste = liste.Where(x => x.FinDate.Date == filtre.FinDate.Value.Date).ToList();
+                    listeEntity = listeEntity.Where(x => x.FinDate.Date == filtre.FinDate.Value.Date).ToList();
             }
 
-            return _mapper.Map<List<Relance>>(liste);
+            return _mapper.Map<List<Relance>>(listeEntity);
         }
         catch (Exception ex)
         {
@@ -230,8 +230,8 @@ public class RelancesService : IRelancesService
     {
         try
         {
-            List<RelanceEntity> liste = await _context.Relances.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
-            return _mapper.Map<List<Relance>>(liste);
+            List<RelanceEntity> listeEntity = await _context.Relances.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
+            return _mapper.Map<List<Relance>>(listeEntity);
         }
         catch (Exception ex)
         {
@@ -294,7 +294,7 @@ public class RelancesService : IRelancesService
 
         _ = _mapper.Map(relance, entity);
 
-        return _mapper.Map<Relance>(relance);
+        return _mapper.Map<Relance>(entity);
 
     }
 
@@ -313,7 +313,7 @@ public class RelancesService : IRelancesService
         return _mapper.Map<Relance>(entity);
     }
 
-    private async Task<LienHangfireRelanceEntity> ScheduleRelance(Relance relance, DateTime date, CancellationToken cancellationToken = default)
+    private async Task<LienHangfireRelance> ScheduleRelance(Relance relance, DateTime date, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -334,7 +334,7 @@ public class RelancesService : IRelancesService
 
             _ = await _context.LiensHangfireRelances.AddAsync(entity, cancellationToken);
 
-            return entity;
+            return _mapper.Map<LienHangfireRelance>(entity);
         }
         catch (Exception ex)
         {

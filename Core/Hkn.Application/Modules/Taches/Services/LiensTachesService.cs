@@ -156,7 +156,7 @@ public class LiensTachesService : ILiensTachesService
                     liens = liens.Where(x => x.Tache?.FinTraitementDate?.Date <= filtre.FinTraitementDate.Value.Date).ToList();
             }
 
-            return _mapper.Map<List<LienTache>>(liens);
+            return liens;
         }
         catch (Exception ex)
         {
