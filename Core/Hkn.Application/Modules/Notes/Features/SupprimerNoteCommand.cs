@@ -27,11 +27,14 @@ public class SupprimerNoteCommand : IRequest<Note>
 
             Note dto = await _notesServices.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
 
-            // TODO : service suppression LienNote
-
             Note note = await _notesServices
                 .DeleteNoteAsync(
                     dto,
+                    cancellationToken);
+
+            _ = await _liensNotesServices
+                .DeleteLienNoteAsync(
+                    lienNote,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

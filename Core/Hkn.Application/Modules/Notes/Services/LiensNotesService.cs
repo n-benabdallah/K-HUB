@@ -5,6 +5,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
+using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -62,6 +63,63 @@ public class LiensNotesService : ILiensNotesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de la lien de note.", ex);
+        }
+    }
+
+    public async Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([lienNote.Id], cancellationToken: cancellationToken);
+
+            if (lienEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            if (lienEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette note a déjà été supprimée.");
+            }
+
+            _ = _context.LiensNotes.Remove(lienEntity);
+
+            return _mapper.Map<LienNote>(lienEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression du lien de la note.", ex);
+        }
+    }
+
+    public async Task<LienNote> RestoreLienNoteAsync(LienNote note, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
+
+            if (lienEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette note n'existe pas.");
+            }
+
+            if (!lienEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette note n'a pas été supprimée.");
+            }
+
+            lienEntity.EstSupprime = false;
+            lienEntity.SuppressionDate = null;
+
+            return _mapper.Map<LienNote>(lienEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de la note.", ex);
         }
     }
 

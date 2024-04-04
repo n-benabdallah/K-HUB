@@ -4,10 +4,7 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
-using Hkn.Application.Modules.Taches.Services;
-using Hkn.Domain.Modules.Taches.Entities;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class SupprimerTacheCommand : IRequest<Tache>
@@ -37,23 +34,32 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
-            // TODO : service suppression LienTache
-
             Tache tache = await _tachesServices
                 .DeleteTacheAsync(
                     dto,
                     cancellationToken);
 
+            _ = await _liensTachesServices
+                .DeleteLienTacheAsync(
+                    lienTache,
+                    cancellationToken);
+
             // Suppression des notes associées
+            // TODO : check si cette nouvelle manière de supprimer en cascade convient (idem pour restore)
             List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
-            // TODO : revoir la manière de gérer la cascade
+
+            liensListe = liensListe
+                .Where(n => n.EstSupprime == false)
+                .ToList();
+
             foreach (LienNote lienNote in liensListe)
             {
-                if (!lienNote.EstSupprime)
+                if (lienNote.Note == null)
                 {
-                    Note note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId);
-                    await _notesServices.DeleteNoteAsync(note, cancellationToken);
+                    throw new ArgumentNullException(nameof(lienNote.Note));
                 }
+
+                await _notesServices.DeleteNoteAsync(lienNote.Note, cancellationToken);
             }
 
             _ = await _context.SaveChangesAsync(cancellationToken);

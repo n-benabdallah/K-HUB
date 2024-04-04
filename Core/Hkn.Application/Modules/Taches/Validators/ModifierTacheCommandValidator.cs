@@ -11,6 +11,10 @@ public class ModifierTacheCommandValidator : AbstractValidator<ModifierTacheComm
             .NotEmpty()
             .WithMessage("L'Id n'est pas renseigné.");
 
+        RuleFor(command => command.Tache.ModuleId)
+            .NotEmpty()
+            .WithMessage("Le ModuleId n'est pas renseigné.");
+
         RuleFor(command => command.Tache.Type)
             .IsInEnum()
             .WithMessage("Ce type n'existe pas.");

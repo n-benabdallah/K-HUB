@@ -84,23 +84,20 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
-            // Ne pas gérer la suppression du lien ici
-            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-            if (noteEntity == null || lienEntity == null)
+            if (noteEntity == null)
             {
                 throw new ArgumentException(
                     "Cette note n'existe pas.");
             }
 
-            if (noteEntity.EstSupprime || lienEntity.EstSupprime)
+            if (noteEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette note a déjà été supprimée.");
             }
-            // TODO : créer une suppression de liens notes et déplacer ça là bas
+
             _ = _context.Notes.Remove(noteEntity);
-            _ = _context.LiensNotes.Remove(lienEntity);
 
             return _mapper.Map<Note>(noteEntity);
         }
@@ -115,16 +112,14 @@ public class NotesService : INotesService
         try
         {
             NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
-            // Ne pas gérer la restauration du lien ici
-            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
 
-            if (noteEntity == null || lienEntity == null)
+            if (noteEntity == null)
             {
                 throw new ArgumentException(
                     "Cette note n'existe pas.");
             }
 
-            if (!noteEntity.EstSupprime || !lienEntity.EstSupprime)
+            if (!noteEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette note n'a pas été supprimée.");
@@ -132,9 +127,6 @@ public class NotesService : INotesService
 
             noteEntity.EstSupprime = false;
             noteEntity.SuppressionDate = null;
-
-            lienEntity.EstSupprime = false;
-            lienEntity.SuppressionDate = null;
 
             return _mapper.Map<Note>(noteEntity);
         }

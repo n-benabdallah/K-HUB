@@ -15,49 +15,52 @@ public class RestituerTacheCommand : IRequest<Tache>
 
     private class Handler : IRequestHandler<RestituerTacheCommand, Tache>
     {
+        private readonly ILiensTachesService _liensTachesServices;
         private readonly ITachesService _tachesServices;
         private readonly ILiensNotesService _liensNotesServices;
         private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
 
-        public Handler(ITachesService tachesService, IHokenDbContext context, ILiensNotesService liensNotesService, INotesService notesService)
+        public Handler(ITachesService tachesService, IHokenDbContext context, ILiensNotesService liensNotesService, INotesService notesService, ILiensTachesService liensTachesServices)
         {
             _tachesServices = tachesService;
             _liensNotesServices = liensNotesService;
             _notesServices = notesService;
             _context = context;
+            _liensTachesServices = liensTachesServices;
         }
 
         public async Task<Tache> Handle(RestituerTacheCommand request, CancellationToken cancellationToken)
         {
-            // TODO : passer via le service
-            LienTacheEntity? lienTache = await _context.LiensTaches.FirstOrDefaultAsync(r => r.Id == request.Id);
-
-            if (lienTache == null)
-            {
-                throw new ArgumentException(
-                    "Cette tache n'existe pas.");
-            }
+            LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
             // Récupération des notes associées
             List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
-            // TODO : revoir la manière de gérer la cascade
+
+            liensListe = liensListe
+                .Where(n => n.SuppressionDate == lienTache.SuppressionDate)
+                .ToList();
+
             foreach (LienNote lienNote in liensListe)
             {
-                Note note = await _notesServices.GetNoteIdAsync(lienNote.ModuleId);
-                if (lienTache.SuppressionDate == lienNote.SuppressionDate)
+                if (lienNote.Note == null)
                 {
-                    await _notesServices.RestoreNoteAsync(note, cancellationToken);
+                    throw new ArgumentNullException(nameof(lienNote.Note));
                 }
+
+                await _notesServices.RestoreNoteAsync(lienNote.Note, cancellationToken);
             }
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
-            // TODO : service restauration LienTache
-
             Tache tache = await _tachesServices
                 .RestoreTacheAsync(
                     dto,
+                    cancellationToken);
+
+            _ = await _liensTachesServices
+                .RestoreLienTacheAsync(
+                    lienTache,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

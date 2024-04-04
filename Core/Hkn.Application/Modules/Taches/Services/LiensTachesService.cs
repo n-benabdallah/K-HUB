@@ -5,6 +5,7 @@ using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Application.LienTaches.Enums;
+using Hkn.Domain.Modules.Taches.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -63,6 +64,63 @@ public class LiensTachesService : ILiensTachesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de la lien de tâche.", ex);
+        }
+    }
+
+    public async Task<LienTache> DeleteLienTacheAsync(LienTache tache, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+            if (lienEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette tache n'existe pas.");
+            }
+
+            if (lienEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette tache a déjà été supprimée.");
+            }
+
+            _ = _context.LiensTaches.Remove(lienEntity);
+
+            return _mapper.Map<LienTache>(lienEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression de la tâche.", ex);
+        }
+    }
+
+    public async Task<LienTache> RestoreLienTacheAsync(LienTache tache, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+
+            if (lienEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette tache n'existe pas.");
+            }
+
+            if (!lienEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette tache n'a pas été supprimée.");
+            }
+
+            lienEntity.EstSupprime = false;
+            lienEntity.SuppressionDate = null;
+
+            return _mapper.Map<LienTache>(lienEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de la tâche.", ex);
         }
     }
 

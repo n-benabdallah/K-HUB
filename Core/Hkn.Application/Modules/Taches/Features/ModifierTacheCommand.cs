@@ -23,12 +23,6 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            // TODO : revoir comment gérer les id empty
-            if (request.Tache.Id == Guid.Empty || request.Tache.ModuleId == Guid.Empty)
-            {
-                throw new ArgumentException("La tâche doit avoir un Id et un ModuleId.");
-            }
-
             _ = await _liensTachesServices.GetLienTacheIdAsync(request.Tache.Id, cancellationToken);
 
             Tache dto = request.Tache;

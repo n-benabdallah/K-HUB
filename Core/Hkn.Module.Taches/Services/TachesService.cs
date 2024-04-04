@@ -134,23 +134,20 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
-            // Ne pas gérer la suppresion du lien ici
-            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
-
-            if (tacheEntity == null || lienEntity == null)
+            
+            if (tacheEntity == null)
             {
                 throw new ArgumentException(
                     "Cette tache n'existe pas.");
             }
 
-            if (tacheEntity.EstSupprime || lienEntity.EstSupprime)
+            if (tacheEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette tache a déjà été supprimée.");
             }
 
             _ = _context.Taches.Remove(tacheEntity);
-            _ = _context.LiensTaches.Remove(lienEntity);
 
             return _mapper.Map<Tache>(tacheEntity);
         }
@@ -165,16 +162,14 @@ public class TachesService : ITachesService
         try
         {
             TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
-            // Ne pas gérer la restauration du lien ici
-            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
 
-            if (tacheEntity == null || lienEntity == null)
+            if (tacheEntity == null)
             {
                 throw new ArgumentException(
                     "Cette tache n'existe pas.");
             }
 
-            if (!tacheEntity.EstSupprime || !lienEntity.EstSupprime)
+            if (!tacheEntity.EstSupprime)
             {
                 throw new ArgumentException(
                     "Cette tache n'a pas été supprimée.");
@@ -182,9 +177,6 @@ public class TachesService : ITachesService
 
             tacheEntity.EstSupprime = false;
             tacheEntity.SuppressionDate = null;
-
-            lienEntity.EstSupprime = false;
-            lienEntity.SuppressionDate = null;
 
             return _mapper.Map<Tache>(tacheEntity);
         }
