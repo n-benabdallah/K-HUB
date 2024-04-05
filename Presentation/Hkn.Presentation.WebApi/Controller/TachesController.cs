@@ -1,4 +1,6 @@
-﻿using Hkn.Application.Modules.Taches.Enums;
+﻿using Hkn.Application.Modules.Siren.Features;
+using Hkn.Application.Modules.Siren.Models;
+using Hkn.Application.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
@@ -229,6 +231,24 @@ public class TachesController : ControllerBase
         SupprimerTacheCommand command = new() { Id = id };
 
         Tache result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// TEST
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/TEST")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> Test([Required][FromBody] ObtenirEtablissementQuery command)
+    {
+        Etablissement result = await _mediator.Send(command);
 
         return Ok(result);
     }
