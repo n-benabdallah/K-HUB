@@ -2,12 +2,11 @@
 using Hkn.Domain.Common;
 
 namespace Hkn.Domain.Application.LienNotes.Entities;
-public class LienNoteEntity : IAuditableEntity
+public class LienNoteEntity : IAuditableEntity, IAuditableUserEntity
 {
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
     public LienNoteModuleEnum Module { get; set; }
-    public Guid CreateurId { get; set; }
     public LienNoteCoucheMetierEnum CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
 
@@ -16,4 +15,9 @@ public class LienNoteEntity : IAuditableEntity
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }

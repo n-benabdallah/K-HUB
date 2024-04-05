@@ -2,13 +2,11 @@
 using Hkn.Application.Modules.Notes.Enums;
 
 namespace Hkn.Application.Modules.Notes.Models;
-public class LienNote : IAuditable
+public class LienNote : IAuditable, IAuditableUser
 {
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
     public LienNoteModule Module { get; set; }
-    // TODO : à mettre dans IAuditableUser
-    public Guid CreateurId { get; set; }
     public LienNoteCoucheMetier CoucheMetier { get; set; }
     public Guid CoucheMetierId { get; set; }
     public Note? Note { get; set; }
@@ -18,4 +16,9 @@ public class LienNote : IAuditable
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+
+    // IAuditableUser
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }

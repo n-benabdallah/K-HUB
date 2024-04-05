@@ -2,7 +2,7 @@
 using Hkn.Application.Modules.Relances.Enums;
 
 namespace Hkn.Application.Modules.Relances.Models;
-public class LienRelance : IAuditable
+public class LienRelance : IAuditable, IAuditableUser
 {
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
@@ -16,4 +16,9 @@ public class LienRelance : IAuditable
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+
+    // IAuditableUser
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }

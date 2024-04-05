@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
+using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
@@ -16,17 +17,17 @@ public class SupprimerTacheCommand : IRequest<Tache>
         private readonly ITachesService _tachesServices;
         private readonly ILiensTachesService _liensTachesServices;
         private readonly ILiensNotesService _liensNotesServices;
-        private readonly INotesService _notesServices;
         private readonly IHokenDbContext _context;
+        private readonly IMediator _mediator;
 
-        public Handler(ITachesService tachesService, ILiensTachesService liensTachesService, IHokenDbContext context, ILiensNotesService liensNotesService, INotesService notesService)
+        public Handler(ITachesService tachesService, ILiensTachesService liensTachesService, IHokenDbContext context, ILiensNotesService liensNotesService, IMediator mediator)
         {
             _tachesServices = tachesService;
             _liensTachesServices = liensTachesService;
             _liensNotesServices = liensNotesService;
-            _notesServices = notesService;
             _context = context;
-        }
+            _mediator = mediator;
+    }
 
         public async Task<Tache> Handle(SupprimerTacheCommand request, CancellationToken cancellationToken)
         {
@@ -34,37 +35,46 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
             Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
-            Tache tache = await _tachesServices
-                .DeleteTacheAsync(
-                    dto,
-                    cancellationToken);
+            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
+                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
-            _ = await _liensTachesServices
-                .DeleteLienTacheAsync(
-                    lienTache,
-                    cancellationToken);
-
-            // Suppression des notes associées
-            // TODO : check si cette nouvelle manière de supprimer en cascade convient (idem pour restore)
-            List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(new LienNoteFiltre() { CoucheMetier = LienNoteCoucheMetier.Tache, CoucheMetierId = request.Id });
-
-            liensListe = liensListe
-                .Where(n => n.EstSupprime == false)
-                .ToList();
-
-            foreach (LienNote lienNote in liensListe)
+            try
             {
-                if (lienNote.Note == null)
+                Tache tache = await _tachesServices
+                    .DeleteTacheAsync(
+                        dto,
+                        cancellationToken);
+
+                _ = await _liensTachesServices
+                    .DeleteLienTacheAsync(
+                        lienTache,
+                        cancellationToken);
+
+                // Suppression des notes associées
+                List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(
+                    new LienNoteFiltre()
+                    {
+                        CoucheMetier = LienNoteCoucheMetier.Tache,
+                        CoucheMetierId = request.Id,
+                        NoteFiltre = new NoteFiltre() { InclureSupprime = false }
+                    });
+
+                foreach (LienNote lienNote in liensListe)
                 {
-                    throw new ArgumentNullException(nameof(lienNote.Note));
+                    SupprimerNoteCommand supprimerCommande = new SupprimerNoteCommand() { Id = lienNote.Id };
+                    _ = await _mediator.Send(supprimerCommande, cancellationToken);
                 }
 
-                await _notesServices.DeleteNoteAsync(lienNote.Note, cancellationToken);
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                return tache;
             }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(cancellationToken);
 
-            _ = await _context.SaveChangesAsync(cancellationToken);
-
-            return tache;
+                throw new Exception(ex.Message);
+            }
         }
     }
 }

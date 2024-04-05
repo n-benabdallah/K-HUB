@@ -153,7 +153,7 @@ public class LiensTachesService : ILiensTachesService
             if (filtre != null)
             {
                 if (filtre.CreateurId != null)
-                    liste = liste.Where(x => x.CreateurId == filtre.CreateurId).ToList();
+                    liste = liste.Where(x => x.CreationUserId == filtre.CreateurId).ToList();
                 if (filtre.CoucheMetierId != null)
                     liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
                 if (filtre.CoucheMetier != null)

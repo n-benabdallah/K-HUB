@@ -1,0 +1,20 @@
+﻿using Hkn.Domain.Common;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Hkn.Infrastructure.SqlServer.Configurations.Common;
+public static class AuditableUserEntityConfiguration
+{
+    public static EntityTypeBuilder<T> ConfigureAuditableUser<T>(
+        this EntityTypeBuilder<T> entityTypeBuilder)
+        where T : class, IAuditableUserEntity
+    {
+        _ = entityTypeBuilder.Property(x => x.CreationUserId)
+            .IsRequired();
+
+        _ = entityTypeBuilder.Property(x => x.ModificationUserId);
+
+        _ = entityTypeBuilder.Property(x => x.SuppressionUserId);
+
+        return entityTypeBuilder;
+    }
+}

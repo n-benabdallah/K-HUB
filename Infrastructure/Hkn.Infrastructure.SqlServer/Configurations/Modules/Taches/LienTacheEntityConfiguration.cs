@@ -17,9 +17,6 @@ public class LienTacheEntityConfiguration : IEntityTypeConfiguration<LienTacheEn
             .IsRequired()
             .HasMaxLength(50);
 
-        _ = builder.Property(x => x.CreateurId)
-            .IsRequired();
-
         _ = builder.Property(x => x.CoucheMetier)
             .HasConversion<string>()
             .IsRequired()

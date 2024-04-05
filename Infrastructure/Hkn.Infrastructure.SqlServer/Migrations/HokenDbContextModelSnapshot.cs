@@ -36,17 +36,20 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CoucheMetierId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("CreateurId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Module")
                         .IsRequired()
@@ -58,6 +61,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<DateTimeOffset?>("SuppressionDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -81,11 +87,17 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Module")
                         .IsRequired()
@@ -97,6 +109,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<DateTimeOffset?>("SuppressionDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -117,17 +132,20 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CoucheMetierId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("CreateurId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Module")
                         .IsRequired()
@@ -139,6 +157,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<DateTimeOffset?>("SuppressionDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 

@@ -19,6 +19,7 @@ public static class DependencyInjection
 
             _ = options.AddInterceptors(
                 new AuditableInterceptor(),
+                new AuditableUserInterceptor(),
                 new TrimInterceptor()
                 );
 

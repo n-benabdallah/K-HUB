@@ -32,8 +32,8 @@ public class ReprogrammerRelanceCommand : IRequest<Relance>
                 LienRelance lien = await _mediator.Send(recupererLienCommand, cancellationToken);
                 lien.Relance = _mapper.Map<Relance>(request.Relance);
 
-                SupprimerRelanceCommand supprimerComande = new SupprimerRelanceCommand() { Id = request.Relance.Id };
-                _ = await _mediator.Send(supprimerComande, cancellationToken);
+                SupprimerRelanceCommand supprimerCommande = new SupprimerRelanceCommand() { Id = request.Relance.Id };
+                _ = await _mediator.Send(supprimerCommande, cancellationToken);
 
                 CreerRelanceCommand creerCommande = _mapper.Map<CreerRelanceCommand>(lien);
                 Relance relance = await _mediator.Send(creerCommande, cancellationToken);

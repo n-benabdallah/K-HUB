@@ -2,7 +2,7 @@
 using Hkn.Domain.Common;
 
 namespace Hkn.Domain.Application.LienRelances.Entities;
-public class LienRelanceEntity : IAuditableEntity
+public class LienRelanceEntity : IAuditableEntity, IAuditableUserEntity
 {
     public Guid Id { get; set; }
     public Guid ModuleId { get; set; }
@@ -15,4 +15,9 @@ public class LienRelanceEntity : IAuditableEntity
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }
