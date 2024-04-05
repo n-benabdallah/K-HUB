@@ -1,4 +1,8 @@
-﻿using System.Text.Json.Serialization;
+﻿using MassTransit.Configuration;
+using Microsoft.Extensions.Options;
+using Microsoft.OpenApi.Models;
+using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace WebApi;
 
@@ -17,6 +21,15 @@ public static class DependencyInjection
         _ = services.AddSwaggerGen(c =>
         {
             c.EnableAnnotations();
+            c.SwaggerDoc("v1", new OpenApiInfo
+            {
+                Version = "v1",
+                Title = "Hkn.Presentation.WebApi",
+                Description = "API HOKEN",
+            });
+
+            string wml = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+            c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, wml));
         });
 
         return services;

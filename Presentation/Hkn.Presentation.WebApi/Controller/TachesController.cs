@@ -7,6 +7,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebApi.Controller;
 
+/// <summary>
+/// 
+/// </summary>
 [ApiController]
 public class TachesController : ControllerBase
 {
@@ -18,6 +21,11 @@ public class TachesController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -63,6 +71,14 @@ public class TachesController : ControllerBase
     //    return Ok(result);
     //}
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="coucheMetierId"></param>
+    /// <param name="coucheMetier"></param>
+    /// <param name="createurId"></param>
+    /// <param name="tacheFiltre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerLiensTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienTache>), StatusCodes.Status200OK)]
@@ -79,6 +95,11 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerTaches")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
@@ -93,6 +114,12 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -106,6 +133,12 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}/AffecterTache")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -119,6 +152,11 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}/TraiterTache")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -134,6 +172,11 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}/SuspendreTache")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -149,6 +192,11 @@ public class TachesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}/RestituerTache")]
     [HttpPut]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
@@ -164,6 +212,12 @@ public class TachesController : ControllerBase
         return Ok(result);
 
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/{id}/SupprimerTache")]
     [HttpDelete]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]

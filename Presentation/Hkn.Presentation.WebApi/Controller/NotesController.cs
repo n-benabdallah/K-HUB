@@ -7,6 +7,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebApi.Controller;
 
+/// <summary>
+/// 
+/// </summary>
 [ApiController]
 public class NotesController : ControllerBase
 {
@@ -18,6 +21,11 @@ public class NotesController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/RecupererNoteId/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
@@ -31,6 +39,14 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="coucheMetierId"></param>
+    /// <param name="coucheMetier"></param>
+    /// <param name="utilisateurId"></param>
+    /// <param name="noteFiltre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerLiensNotes/")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienNote>), StatusCodes.Status200OK)]
@@ -47,6 +63,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerNotes")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]
@@ -60,6 +81,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/CreerNote")]
     [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
@@ -73,6 +99,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/PublierNote/{id}")]
     [HttpPut]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
@@ -88,6 +119,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/ModifierNote")]
     [HttpPut]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
@@ -101,6 +137,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/RestituerNote/{id}")]
     [HttpPut]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
@@ -116,6 +157,11 @@ public class NotesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/SupprimerNote/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]

@@ -6,6 +6,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
+/// <summary>
+/// 
+/// </summary>
 [ApiController]
 public class RelancesController : ControllerBase
 {
@@ -17,6 +20,11 @@ public class RelancesController : ControllerBase
         _mediator = mediator;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     [Route("api/[controller]/RecupererRelanceId/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -30,6 +38,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerLiensRelances/")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienRelance>), StatusCodes.Status200OK)]
@@ -44,6 +57,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
     [Route("api/[controller]/FiltrerRelances")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Relance>), StatusCodes.Status200OK)]
@@ -57,6 +75,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/ReprogrammerRelance")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -70,6 +93,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/CreerRelance")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -83,6 +111,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/LancerRelance")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -96,6 +129,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/TerminerRelance")]
     [HttpPut]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -109,6 +147,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/AnnulerRelance")]
     [HttpPut]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
@@ -122,6 +165,11 @@ public class RelancesController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     [Route("api/[controller]/SupprimerRelance")]
     [HttpDelete]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
