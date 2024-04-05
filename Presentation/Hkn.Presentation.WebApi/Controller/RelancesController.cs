@@ -21,11 +21,29 @@ public class RelancesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Créer une relance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerRelance([Required][FromBody] CreerRelanceCommand command)
+    {
+        Relance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer une relance via son id
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/RecupererRelanceId/{id}")]
+    [Route("api/[controller]/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -39,11 +57,11 @@ public class RelancesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Filtrer les liens des relances
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiensRelances/")]
+    [Route("api/[controller]/FiltrerLiens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienRelance>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -58,11 +76,11 @@ public class RelancesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Filtrer les relances
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerRelances")]
+    [Route("api/[controller]/Filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Relance>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -76,11 +94,11 @@ public class RelancesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Reprogrammer une relance
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/ReprogrammerRelance")]
+    [Route("api/[controller]/{id}/Reprogrammer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -94,90 +112,76 @@ public class RelancesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Envoyer une relance
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/CreerRelance")]
+    [Route("api/[controller]/{id}/Envoyer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerRelance([Required][FromBody] CreerRelanceCommand command)
+    public async Task<IActionResult> LancerRelance([Required][FromQuery] Guid id)
     {
+        LancerRelanceCommand command = new LancerRelanceCommand() { ModuleId = id };
         Relance result = await _mediator.Send(command);
 
         return Ok(result);
     }
 
     /// <summary>
-    /// 
+    /// Terminer une relance en cours
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/LancerRelance")]
+    [Route("api/[controller]/{id}/Terminer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> LancerRelance([Required][FromQuery] LancerRelanceCommand command)
+    public async Task<IActionResult> TerminerRelance([Required][FromQuery] Guid id)
     {
+        TerminerRelanceCommand command = new TerminerRelanceCommand() { Id = id };
         Relance result = await _mediator.Send(command);
 
         return Ok(result);
     }
 
     /// <summary>
-    /// 
+    /// Annuler une relance qui n'a pas encore démarré
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/TerminerRelance")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Annuler")]
+    [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> TerminerRelance([Required][FromQuery] TerminerRelanceCommand command)
+    public async Task<IActionResult> AnnulerRelance([Required][FromQuery] Guid id)
     {
+        AnnulerRelanceCommand command = new AnnulerRelanceCommand() { Id = id };
         Relance result = await _mediator.Send(command);
 
         return Ok(result);
     }
 
     /// <summary>
-    /// 
+    /// Supprimer une relance
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/AnnulerRelance")]
-    [HttpPut]
-    [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AnnulerRelance([Required][FromQuery] AnnulerRelanceCommand command)
-    {
-        Relance result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/SupprimerRelance")]
+    [Route("api/[controller]/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerRelance([Required][FromBody] SupprimerRelanceCommand command)
+    public async Task<IActionResult> SupprimerRelance([Required][FromQuery] Guid id)
     {
+        SupprimerRelanceCommand command = new SupprimerRelanceCommand() { Id = id };
         Relance result = await _mediator.Send(command);
 
         return Ok(result);

@@ -22,11 +22,29 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Créer une note
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerNote([Required][FromBody] CreerNoteCommand command)
+    {
+        Note result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer une note via son id
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/RecupererNoteId/{id}")]
+    [Route("api/[controller]/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -40,14 +58,52 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Modifier une note
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierNote([Required][FromBody] ModifierNoteCommand command)
+    {
+        Note result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer une note
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerNote([Required][FromRoute] Guid id)
+    {
+        SupprimerNoteCommand command = new() { Id = id };
+
+        Note result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les liens des notes
     /// </summary>
     /// <param name="coucheMetierId"></param>
     /// <param name="coucheMetier"></param>
     /// <param name="utilisateurId"></param>
     /// <param name="noteFiltre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiensNotes/")]
+    [Route("api/[controller]/FiltrerLiens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienNote>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -64,11 +120,11 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Filtrer les notes
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerNotes")]
+    [Route("api/[controller]/Filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -82,30 +138,12 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/CreerNote")]
-    [HttpPost]
-    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerNote([Required][FromBody] CreerNoteCommand command)
-    {
-        Note result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// 
+    /// Publier une note
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/PublierNote/{id}")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Publier")]
+    [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -120,30 +158,12 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/ModifierNote")]
-    [HttpPut]
-    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierNote([Required][FromBody] ModifierNoteCommand command)
-    {
-        Note result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// 
+    /// Restituer une note qui a été supprimée
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/RestituerNote/{id}")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Restituer")]
+    [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -151,26 +171,6 @@ public class NotesController : ControllerBase
     public async Task<IActionResult> RestituerNoteId([Required][FromRoute] Guid id)
     {
         RestituerNoteCommand command = new() { Id = id };
-
-        Note result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/SupprimerNote/{id}")]
-    [HttpDelete]
-    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerNote([Required][FromRoute] Guid id)
-    {
-        SupprimerNoteCommand command = new() { Id = id };
 
         Note result = await _mediator.Send(command);
 

@@ -22,7 +22,7 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Créer une tâche
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
@@ -40,7 +40,7 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// Récupération d'une tâche via son id
+    /// Récupérer une tâche via son id
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
@@ -72,14 +72,14 @@ public class TachesController : ControllerBase
     //}
 
     /// <summary>
-    /// 
+    /// Filtrer les liens des tâches
     /// </summary>
     /// <param name="coucheMetierId"></param>
     /// <param name="coucheMetier"></param>
     /// <param name="createurId"></param>
     /// <param name="tacheFiltre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiensTaches")]
+    [Route("api/[controller]/FiltrerLiens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienTache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -96,11 +96,11 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Filtrer les tâches
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerTaches")]
+    [Route("api/[controller]/Filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -115,7 +115,7 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Modifier une tâche
     /// </summary>
     /// <param name="id"></param>
     /// <param name="command"></param>
@@ -134,13 +134,13 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Affecter une personne à une tâche
     /// </summary>
     /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/AffecterTache")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Affecter")]
+    [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -153,12 +153,12 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Lancer le traitement d'une tâche
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/TraiterTache")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Traiter")]
+    [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -173,12 +173,12 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Suspendre une tâche
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/SuspendreTache")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Suspendre")]
+    [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -193,12 +193,12 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Restituer une tâche qui a été supprimée
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/RestituerTache")]
-    [HttpPut]
+    [Route("api/[controller]/{id}/Restituer")]
+    [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -214,11 +214,11 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// 
+    /// Supprimer une tâche
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/SupprimerTache")]
+    [Route("api/[controller]/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
