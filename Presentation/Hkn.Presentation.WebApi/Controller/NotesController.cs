@@ -5,7 +5,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
-namespace WebApi.Controller;
+namespace Hkn.Presentation.WebApi.Controller;
 
 /// <summary>
 /// 

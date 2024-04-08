@@ -35,7 +35,7 @@ public class Siege
 
     [JsonProperty("code_pays_etranger")]
     [JsonPropertyName("code_pays_etranger")]
-    public object? CodePaysEtranger { get; set; }
+    public string? CodePaysEtranger { get; set; }
 
     [JsonProperty("code_postal")]
     [JsonPropertyName("code_postal")]
@@ -49,21 +49,29 @@ public class Siege
     [JsonPropertyName("complement_adresse")]
     public string? ComplementAdresse { get; set; }
 
+    //[JsonProperty("coordonnees")]
+    //[JsonPropertyName("coordonnees")]
+    //public string? Coordonnees { get; set; }
+
     [JsonProperty("date_creation")]
     [JsonPropertyName("date_creation")]
-    public string? DateCreation { get; set; }
-
-    [JsonProperty("date_fermeture")]
-    [JsonPropertyName("date_fermeture")]
-    public string? DateFermeture { get; set; }
+    public DateTime? DateCreation { get; set; }
 
     [JsonProperty("date_debut_activite")]
     [JsonPropertyName("date_debut_activite")]
-    public string? DateDebutActivite { get; set; }
+    public DateTime? DateDebutActivite { get; set; }
+
+    [JsonProperty("date_fermeture")]
+    [JsonPropertyName("date_fermeture")]
+    public DateTime? DateFermeture { get; set; }
 
     [JsonProperty("date_mise_a_jour")]
     [JsonPropertyName("date_mise_a_jour")]
     public DateTime? DateMiseAJour { get; set; }
+
+    //[JsonProperty("date_mise_a_jour_insee")]
+    //[JsonPropertyName("date_mise_a_jour_insee")]
+    //public DateTime? DateMiseAJourInsee { get; set; }
 
     [JsonProperty("departement")]
     [JsonPropertyName("departement")]
@@ -73,6 +81,10 @@ public class Siege
     [JsonPropertyName("distribution_speciale")]
     public object? DistributionSpeciale { get; set; }
 
+    [JsonProperty("epci")]
+    [JsonPropertyName("epci")]
+    public string? Epci { get; set; }
+
     [JsonProperty("est_siege")]
     [JsonPropertyName("est_siege")]
     public bool? EstSiege { get; set; }
@@ -80,6 +92,10 @@ public class Siege
     [JsonProperty("etat_administratif")]
     [JsonPropertyName("etat_administratif")]
     public string? EtatAdministratif { get; set; }
+
+    //[JsonProperty("geo_adresse")]
+    //[JsonPropertyName("geo_adresse")]
+    //public string? GeoAdresse { get; set; }
 
     [JsonProperty("geo_id")]
     [JsonPropertyName("geo_id")]
@@ -121,13 +137,17 @@ public class Siege
     [JsonPropertyName("liste_finess")]
     public List<string>? ListeFiness { get; set; }
 
+    [JsonProperty("liste_id_bio")]
+    [JsonPropertyName("liste_id_bio")]
+    public List<string>? ListeIdBio { get; set; }
+
     [JsonProperty("liste_idcc")]
     [JsonPropertyName("liste_idcc")]
     public List<string>? ListeIdcc { get; set; }
 
-    [JsonProperty("liste_id_bio")]
-    [JsonPropertyName("liste_id_bio")]
-    public List<string>? ListeIdBio { get; set; }
+    //[JsonProperty("liste_id_organisme_formation")]
+    //[JsonPropertyName("liste_id_organisme_formation")]
+    //public List<string>? ListeIdOrganismeFormation { get; set; }
 
     [JsonProperty("liste_rge")]
     [JsonPropertyName("liste_rge")]
@@ -153,13 +173,13 @@ public class Siege
     [JsonPropertyName("region")]
     public string? Region { get; set; }
 
-    [JsonProperty("epci")]
-    [JsonPropertyName("epci")]
-    public string? Epci { get; set; }
-
     [JsonProperty("siret")]
     [JsonPropertyName("siret")]
     public string? Siret { get; set; }
+
+    //[JsonProperty("statut_diffusion_etablissement")]
+    //[JsonPropertyName("statut_diffusion_etablissement")]
+    //public string? StatutDiffusionEtablissement { get; set; }
 
     [JsonProperty("tranche_effectif_salarie")]
     [JsonPropertyName("tranche_effectif_salarie")]

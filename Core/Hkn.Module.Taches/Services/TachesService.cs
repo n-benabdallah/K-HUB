@@ -7,7 +7,6 @@ using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Taches.Enums;
 using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Domain.Application.LienTaches.Entities;
 
 namespace Hkn.Module.Taches.Services;
 public class TachesService : ITachesService

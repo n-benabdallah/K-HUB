@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Hkn.Application.Modules.Siren.Models;
+using Newtonsoft.Json;
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
@@ -32,25 +33,9 @@ public class Result
     [JsonPropertyName("siege")]
     public Siege? Siege { get; set; }
 
-    [JsonProperty("date_creation")]
-    [JsonPropertyName("date_creation")]
-    public string? DateCreation { get; set; }
-
-    [JsonProperty("date_fermeture")]
-    [JsonPropertyName("date_fermeture")]
-    public string? DateFermeture { get; set; }
-
-    [JsonProperty("tranche_effectif_salarie")]
-    [JsonPropertyName("tranche_effectif_salarie")]
-    public string? TrancheEffectifSalarie { get; set; }
-
-    [JsonProperty("annee_tranche_effectif_salarie")]
-    [JsonPropertyName("annee_tranche_effectif_salarie")]
-    public string? AnneeTrancheEffectifSalarie { get; set; }
-
-    [JsonProperty("date_mise_a_jour")]
-    [JsonPropertyName("date_mise_a_jour")]
-    public string? DateMiseAJour { get; set; }
+    [JsonProperty("activite_principale")]
+    [JsonPropertyName("activite_principale")]
+    public string? ActivitePrincipale { get; set; }
 
     [JsonProperty("categorie_entreprise")]
     [JsonPropertyName("categorie_entreprise")]
@@ -64,6 +49,30 @@ public class Result
     [JsonPropertyName("annee_categorie_entreprise")]
     public string? AnneeCategorieEntreprise { get; set; }
 
+    [JsonProperty("date_creation")]
+    [JsonPropertyName("date_creation")]
+    public DateTime? DateCreation { get; set; }
+
+    [JsonProperty("date_fermeture")]
+    [JsonPropertyName("date_fermeture")]
+    public DateTime? DateFermeture { get; set; }
+
+    [JsonProperty("date_mise_a_jour")]
+    [JsonPropertyName("date_mise_a_jour")]
+    public DateTime? DateMiseAJour { get; set; }
+
+    //[JsonProperty("date_mise_a_jour_insee")]
+    //[JsonPropertyName("date_mise_a_jour_insee")]
+    //public DateTime? DateMiseAJourInsee { get; set; }
+
+    //[JsonProperty("date_mise_a_jour_rne")]
+    //[JsonPropertyName("date_mise_a_jour_rne")]
+    //public DateTime? DateMiseAJourRne { get; set; }
+
+    [JsonProperty("dirigeants")]
+    [JsonPropertyName("dirigeants")]
+    public List<Dirigeant>? Dirigeants { get; set; }
+
     [JsonProperty("etat_administratif")]
     [JsonPropertyName("etat_administratif")]
     public string? EtatAdministratif { get; set; }
@@ -72,13 +81,17 @@ public class Result
     [JsonPropertyName("nature_juridique")]
     public string? NatureJuridique { get; set; }
 
-    [JsonProperty("activite_principale")]
-    [JsonPropertyName("activite_principale")]
-    public string? ActivitePrincipale { get; set; }
-
     [JsonProperty("section_activite_principale")]
     [JsonPropertyName("section_activite_principale")]
     public string? SectionActivitePrincipale { get; set; }
+
+    [JsonProperty("tranche_effectif_salarie")]
+    [JsonPropertyName("tranche_effectif_salarie")]
+    public string? TrancheEffectifSalarie { get; set; }
+
+    [JsonProperty("annee_tranche_effectif_salarie")]
+    [JsonPropertyName("annee_tranche_effectif_salarie")]
+    public string? AnneeTrancheEffectifSalarie { get; set; }
 
     [JsonProperty("statut_diffusion")]
     [JsonPropertyName("statut_diffusion")]
@@ -87,10 +100,6 @@ public class Result
     //[JsonProperty("matching_etablissements")]
     //[JsonPropertyName("matching_etablissements")]
     //public List<MatchingEtablissement> MatchingEtablissements { get; set; }
-
-    //[JsonProperty("dirigeants")]
-    //[JsonPropertyName("dirigeants")]
-    //public List<Dirigeant> Dirigeants { get; set; }
 
     //[JsonProperty("finances")]
     //[JsonPropertyName("finances")]

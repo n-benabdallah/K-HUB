@@ -25,7 +25,7 @@ public class Etablissement
     public string? ComplementAdresse { get; set; }
 
     [JsonProperty("commune")]
-    public string? CodeCommune { get; set; }
+    public string? Commune { get; set; }
 
     [JsonProperty("code_postal")]
     public string? CodePostal { get; set; }
@@ -40,7 +40,7 @@ public class Etablissement
     public DateTime? DateCreation { get; set; }
 
     [JsonProperty("date_debut_activite")]
-    public DateTime? DateDebut { get; set; }
+    public DateTime? DateDebutActivite { get; set; }
 
     //[JsonProperty("date_dernier_traitement")]
     //public DateTime? DateDernierTraitement { get; set; }
