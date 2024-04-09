@@ -46,13 +46,49 @@ public class SirenController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/Dirigeants")]
     [HttpPost]
-    [ProducesResponseType(typeof(Etablissement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<Dirigeant>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirDirigeants([Required][FromBody] ObtenirDirigeantsQuery command)
     {
         List<Dirigeant> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Renvoie true si l'entreprise est fermée, false sinon
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/Fermee")]
+    [HttpPost]
+    [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> EntrepriseFermee([Required][FromBody] EntrepriseFermeeQuery command)
+    {
+        bool result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupère les coordonnées postales du siège de l'entreprise
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/Coordonnees")]
+    [HttpPost]
+    [ProducesResponseType(typeof(CoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CoodonneesPostales([Required][FromBody] ObtenirCoordonneesPostalesQuery command)
+    {
+        CoordonneesPostales result = await _mediator.Send(command);
 
         return Ok(result);
     }

@@ -21,48 +21,10 @@ public class SirenService : ISirenService
         _mapper = mapper;
     }
 
-    public async Task<Siege?> GetSiegeAsync(string siren, CancellationToken cancellationToken = default)
+    private async Task<Root?> GetResultAsync(string siren, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(siren))
-            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
-
-        using HttpClient httpClient = new HttpClient();
-
-        ApiHelper sirenApi = new(httpClient);
-
-        try
-        {
-            HttpResponseMessage? response = await sirenApi.GetAsync(_settings +  "?q="+ siren);
-
-            if (response == null)
-                return null;
-
-            response.EnsureSuccessStatusCode();
-            string responseBody = await response.Content.ReadAsStringAsync();
-
-            Root? results = JsonConvert.DeserializeObject<Root>(responseBody);
-
-            if (results == null || results.Results?.Count == 0)
-                return null;
-
-            Siege? siege = results?.Results?.First().Siege;
-
-            if (siege == null)
-                return null;
-
-            return siege;
-
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
-    public async Task<List<Dirigeant>?> GetDirigeantsAsync(string siren, CancellationToken cancellationToken = default)
-    {
-        if (string.IsNullOrWhiteSpace(siren))
-            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetDirigeantsAsync)}");
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetResultAsync)}");
 
         using HttpClient httpClient = new HttpClient();
 
@@ -83,14 +45,84 @@ public class SirenService : ISirenService
             if (results == null || results.Results?.Count == 0)
                 return null;
 
+            return results;
+
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task<Siege?> GetSiegeAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+
+            Siege? siege = results?.Results?.First().Siege;
+
+            if (siege == null)
+                return null;
+
+            return siege;
+
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task<List<Dirigeant>?> GetDirigeantsAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+
             List<Dirigeant>? dirigeants = results?.Results?.First().Dirigeants;
 
             if (dirigeants == null)
                 return null;
 
-            // mapper etablissement <= siege
-
             return dirigeants;
+
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task<bool?> GetFermeeAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+
+            //string? etatAdministratif = results?.Results?.First().EtatAdministratif;
+            DateTime? dateFermeture = results?.Results?.First().DateFermeture;
+
+            return dateFermeture != null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+
+            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(results?.Results?.First().Siege);
+
+            if (coordonneesPostales == null)
+                return null;
+
+            return coordonneesPostales;
 
         }
         catch
