@@ -1,5 +1,4 @@
-﻿using Hkn.Infrastructure.Data.Siren.Models;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Text.Json.Serialization;
 
 namespace Hkn.Application.Modules.Siren.Models;

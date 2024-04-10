@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Text.Json.Serialization;
 
-namespace Hkn.Infrastructure.Data.Siren.Models;
+namespace Hkn.Application.Modules.Siren.Models;
 public class Etablissement
 {
     [JsonProperty("activite_principale")]

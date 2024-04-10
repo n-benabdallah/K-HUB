@@ -7,6 +7,16 @@ public class SirenProfile : Profile
 {
     public SirenProfile()
     {
-        _ = CreateMap<Etablissement, Etablissement>();
+        _ = CreateMap<Etablissement, Etablissement>()
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? "Active" : n == "C" ? "Cessée" : n));
+
+        _ = CreateMap<Result, Societe>()
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A"? "Active" : n == "C" ? "Cessée" : n) )
+            .ForMember(e => e.NatureJuridique, o => o.AddTransform(n => string.Concat(n, " : ", n != null ? CategoriesJuridiques.categories[n!.Substring(0, 2)] : "")));
+
+        //CreateMap<Result, Result>()
+          //  .BeforeMap();
+            //.AddTransform(t => t is string ? (t.Equals("[NON - DIFFUSIBLE]") ? null : t) : t);
+            //.ForAllMembers(e => e.AddTransform(t => t is string ? (t.Equals("[NON - DIFFUSIBLE]") ? null : t) : t));
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Modules.Siren.Models;
-using Hkn.Infrastructure.Data.Siren.Models;
 
 namespace Hkn.Application.Modules.Siren.Interfaces;
 public interface ISirenService
@@ -9,4 +8,5 @@ public interface ISirenService
     Task<List<Etablissement>?> GetEtablissementsAsync(string siren, CancellationToken cancellationToken = default);
     Task<bool?> GetFermeeAsync(string siren, CancellationToken cancellationToken = default);
     Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default);
+    Task<Societe?> GetInfosSocieteAsync(string siren, CancellationToken cancellationToken = default);
 }

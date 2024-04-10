@@ -100,7 +100,6 @@ public class SirenService : ISirenService
         {
             Root? results = await GetResultAsync(siren, cancellationToken);
 
-            //string? etatAdministratif = results?.Results?.First().EtatAdministratif;
             DateTime? dateFermeture = results?.Results?.First().DateFermeture;
 
             return dateFermeture != null;
@@ -178,6 +177,26 @@ public class SirenService : ISirenService
             }
 
             return etablissements;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task<Societe?> GetInfosSocieteAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+             
+            Societe? societe = _mapper.Map<Societe>(results?.Results?.First());
+
+            if (societe == null)
+                return null;
+
+            return societe;
+
         }
         catch
         {

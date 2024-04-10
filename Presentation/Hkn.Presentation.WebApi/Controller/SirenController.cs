@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Modules.Siren.Features;
 using Hkn.Application.Modules.Siren.Models;
-using Hkn.Infrastructure.Data.Siren.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -20,7 +19,25 @@ public class SirenController : ControllerBase
     {
         _mediator = mediator;
     }
-    
+
+    /// <summary>
+    /// Récupère les informations de la société
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/Societe")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Societe), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ObtenirInfosSociete([Required][FromBody] ObtenirInfosSociete command)
+    {
+        Societe result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
     /// <summary>
     /// Récupère les informations du siège de l'entreprise concernée
     /// </summary>

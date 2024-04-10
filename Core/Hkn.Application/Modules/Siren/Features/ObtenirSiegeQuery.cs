@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Modules.Siren.Interfaces;
 using Hkn.Application.Modules.Siren.Models;
-using Hkn.Infrastructure.Data.Siren.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Siren.Features;

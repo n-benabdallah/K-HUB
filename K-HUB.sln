@@ -4,6 +4,10 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.6.33829.357
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{472C7B60-7032-4187-8741-AE7EDF711A95}"
+	ProjectSection(SolutionItems) = preProject
+		Infrastructure\Hkn.Infrastructure.gouv\Siren\Models\Result.cs = Infrastructure\Hkn.Infrastructure.gouv\Siren\Models\Result.cs
+		Infrastructure\Hkn.Infrastructure.gouv\Siren\Result.cs = Infrastructure\Hkn.Infrastructure.gouv\Siren\Result.cs
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{3960877F-A20A-4B63-BC25-8255142BEA41}"
 EndProject
@@ -51,7 +55,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes.UnitTests"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application.FunctionalTests", "Test\Core\Hkn.Application.FunctionalTests\Hkn.Application.FunctionalTests.csproj", "{FC92106E-6151-400E-936B-B6D7BB0597C3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.Data", "Infrastructure\Hkn.Infrastructure.gouv\Hkn.Infrastructure.Data.csproj", "{B7E0D09C-2C44-48FB-8182-F5677EEF48FF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Data", "Infrastructure\Hkn.Infrastructure.gouv\Hkn.Infrastructure.Data.csproj", "{B7E0D09C-2C44-48FB-8182-F5677EEF48FF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
