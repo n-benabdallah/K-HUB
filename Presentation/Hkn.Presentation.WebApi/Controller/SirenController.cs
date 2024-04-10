@@ -28,7 +28,7 @@ public class SirenController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/Siege")]
     [HttpPost]
-    [ProducesResponseType(typeof(Etablissement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Siege), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -89,6 +89,24 @@ public class SirenController : ControllerBase
     public async Task<IActionResult> CoodonneesPostales([Required][FromBody] ObtenirCoordonneesPostalesQuery command)
     {
         CoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupère la liste des établissements de l'entreprise concernée avec le siège en tête de liste
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/Etablissements")]
+    [HttpPost]
+    [ProducesResponseType(typeof(List<Etablissement>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ObtenirEtablissements([Required][FromBody] ObtenirEtablissementsQuery command)
+    {
+        List<Etablissement> result = await _mediator.Send(command);
 
         return Ok(result);
     }

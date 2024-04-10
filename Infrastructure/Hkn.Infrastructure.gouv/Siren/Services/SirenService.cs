@@ -130,4 +130,58 @@ public class SirenService : ISirenService
             return null;
         }
     }
+
+    public async Task<List<Etablissement>?> GetEtablissementsAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Root? results = await GetResultAsync(siren, cancellationToken);
+
+            string? nom = results?.Results?.First().NomRaisonSociale;
+
+            if (nom == null)
+            {
+                nom = results?.Results?.First().NomComplet;
+                if (nom == null)
+                {
+                    return null;
+                }
+            }
+
+            using HttpClient httpClient = new HttpClient();
+
+            ApiHelper sirenApi = new(httpClient);
+
+            HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + nom);
+
+            if (response == null)
+                return null;
+
+            response.EnsureSuccessStatusCode();
+            string responseBody = await response.Content.ReadAsStringAsync();
+
+            results = JsonConvert.DeserializeObject<Root>(responseBody);
+
+            if (results == null || results.Results?.Count == 0)
+                return null;
+
+            List<Etablissement>? etablissements = results?.Results?.First().MatchingEtablissements;
+
+            Etablissement? siege = results?.Results?.First().Siege;
+
+            if (etablissements == null)
+                return null;
+
+            if (siege != null)
+            {
+                etablissements.Insert(0, siege);
+            }
+
+            return etablissements;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 }

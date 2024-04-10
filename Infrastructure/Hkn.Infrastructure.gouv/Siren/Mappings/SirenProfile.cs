@@ -7,6 +7,6 @@ public class SirenProfile : Profile
 {
     public SirenProfile()
     {
-        _ = CreateMap<Siege, Etablissement>();
+        _ = CreateMap<Etablissement, Etablissement>();
     }
 }

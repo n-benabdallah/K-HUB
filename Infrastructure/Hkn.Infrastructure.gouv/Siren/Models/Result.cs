@@ -97,13 +97,13 @@ public class Result
     [JsonPropertyName("statut_diffusion")]
     public string? StatutDiffusion { get; set; }
 
-    //[JsonProperty("matching_etablissements")]
-    //[JsonPropertyName("matching_etablissements")]
-    //public List<MatchingEtablissement> MatchingEtablissements { get; set; }
+    [JsonProperty("matching_etablissements")]
+    [JsonPropertyName("matching_etablissements")]
+    public List<Etablissement>? MatchingEtablissements { get; set; }
 
     //[JsonProperty("finances")]
     //[JsonPropertyName("finances")]
-    //public Finances Finances { get; set; }
+    //public List<Finance> Finances { get; set; }
 
     //[JsonProperty("complements")]
     //[JsonPropertyName("complements")]
