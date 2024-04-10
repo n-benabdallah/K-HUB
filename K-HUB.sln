@@ -4,10 +4,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.6.33829.357
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{472C7B60-7032-4187-8741-AE7EDF711A95}"
-	ProjectSection(SolutionItems) = preProject
-		Infrastructure\Hkn.Infrastructure.gouv\Siren\Models\Result.cs = Infrastructure\Hkn.Infrastructure.gouv\Siren\Models\Result.cs
-		Infrastructure\Hkn.Infrastructure.gouv\Siren\Result.cs = Infrastructure\Hkn.Infrastructure.gouv\Siren\Result.cs
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{3960877F-A20A-4B63-BC25-8255142BEA41}"
 EndProject

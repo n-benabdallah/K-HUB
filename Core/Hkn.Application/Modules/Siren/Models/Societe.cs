@@ -60,9 +60,9 @@ public class Societe
     [JsonPropertyName("nature_juridique")]
     public string? NatureJuridique { get; set; }
 
-    [JsonProperty("section_activite_principale")]
-    [JsonPropertyName("section_activite_principale")]
-    public string? SectionActivitePrincipale { get; set; }
+    //[JsonProperty("section_activite_principale")]
+    //[JsonPropertyName("section_activite_principale")]
+    //public string? SectionActivitePrincipale { get; set; }
 
     [JsonProperty("tranche_effectif_salarie")]
     [JsonPropertyName("tranche_effectif_salarie")]

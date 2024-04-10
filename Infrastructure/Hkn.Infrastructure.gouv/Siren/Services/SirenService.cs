@@ -196,7 +196,6 @@ public class SirenService : ISirenService
                 return null;
 
             return societe;
-
         }
         catch
         {

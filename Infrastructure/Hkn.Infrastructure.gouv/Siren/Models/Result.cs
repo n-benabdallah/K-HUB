@@ -61,13 +61,13 @@ public class Result
     [JsonPropertyName("date_mise_a_jour")]
     public DateTime? DateMiseAJour { get; set; }
 
-    //[JsonProperty("date_mise_a_jour_insee")]
-    //[JsonPropertyName("date_mise_a_jour_insee")]
-    //public DateTime? DateMiseAJourInsee { get; set; }
+    [JsonProperty("date_mise_a_jour_insee")]
+    [JsonPropertyName("date_mise_a_jour_insee")]
+    public DateTime? DateMiseAJourInsee { get; set; }
 
-    //[JsonProperty("date_mise_a_jour_rne")]
-    //[JsonPropertyName("date_mise_a_jour_rne")]
-    //public DateTime? DateMiseAJourRne { get; set; }
+    [JsonProperty("date_mise_a_jour_rne")]
+    [JsonPropertyName("date_mise_a_jour_rne")]
+    public DateTime? DateMiseAJourRne { get; set; }
 
     [JsonProperty("dirigeants")]
     [JsonPropertyName("dirigeants")]
