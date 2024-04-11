@@ -4,10 +4,13 @@ using System.Text.Json.Serialization;
 namespace Hkn.Application.Modules.Siren.Models;
 public class Etablissement
 {
+    public const string EtatAdministratifActive = "Active";
+    public const string EtatAdministratifCessee = "Cessée";
+
     [JsonProperty("activite_principale")]
     [JsonPropertyName("activite_principale")]
     public string? ActivitePrincipale { get; set; }
-
+    
     [JsonProperty("annee_tranche_effectif_salarie")]
     [JsonPropertyName("annee_tranche_effectif_salarie")]
     public string? AnneeTrancheEffectifSalarie { get; set; }
@@ -27,7 +30,7 @@ public class Etablissement
     [JsonProperty("commune")]
     [JsonPropertyName("commune")]
     public string? Commune { get; set; }
-
+    
     [JsonProperty("date_creation")]
     [JsonPropertyName("date_creation")]
     public DateTime? DateCreation { get; set; }
@@ -47,11 +50,11 @@ public class Etablissement
     [JsonProperty("est_siege")]
     [JsonPropertyName("est_siege")]
     public bool? EstSiege { get; set; }
-
+    
     [JsonProperty("etat_administratif")]
     [JsonPropertyName("etat_administratif")]
     public string? EtatAdministratif { get; set; }
-
+    
     [JsonProperty("geo_id")]
     [JsonPropertyName("geo_id")]
     public string? GeoId { get; set; }
@@ -95,11 +98,11 @@ public class Etablissement
     [JsonProperty("longitude")]
     [JsonPropertyName("longitude")]
     public string? Longitude { get; set; }
-
+    
     [JsonProperty("nom_commercial")]
     [JsonPropertyName("nom_commercial")]
     public object? NomCommercial { get; set; }
-
+    
     [JsonProperty("region")]
     [JsonPropertyName("region")]
     public string? Region { get; set; }

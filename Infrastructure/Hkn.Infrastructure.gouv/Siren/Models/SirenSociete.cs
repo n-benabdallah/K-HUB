@@ -1,9 +1,8 @@
-﻿using Hkn.Application.Modules.Siren.Models;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
-public class Result
+public class SirenSociete
 {
     [JsonProperty("siren")]
     [JsonPropertyName("siren")]
@@ -31,7 +30,7 @@ public class Result
 
     [JsonProperty("siege")]
     [JsonPropertyName("siege")]
-    public Siege? Siege { get; set; }
+    public SirenSiege? Siege { get; set; }
 
     [JsonProperty("activite_principale")]
     [JsonPropertyName("activite_principale")]
@@ -71,7 +70,7 @@ public class Result
 
     [JsonProperty("dirigeants")]
     [JsonPropertyName("dirigeants")]
-    public List<Dirigeant>? Dirigeants { get; set; }
+    public List<SirenDirigeant>? Dirigeants { get; set; }
 
     [JsonProperty("etat_administratif")]
     [JsonPropertyName("etat_administratif")]
@@ -99,11 +98,11 @@ public class Result
 
     [JsonProperty("matching_etablissements")]
     [JsonPropertyName("matching_etablissements")]
-    public List<Etablissement>? MatchingEtablissements { get; set; }
+    public List<SirenEtablissement>? MatchingEtablissements { get; set; }
 
     //[JsonProperty("finances")]
     //[JsonPropertyName("finances")]
-    //public List<Finance> Finances { get; set; }
+    //public List<FinanceParAnnee>? Finances { get; set; }
 
     //[JsonProperty("complements")]
     //[JsonPropertyName("complements")]

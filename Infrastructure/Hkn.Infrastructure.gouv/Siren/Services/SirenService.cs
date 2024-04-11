@@ -21,10 +21,10 @@ public class SirenService : ISirenService
         _mapper = mapper;
     }
 
-    private async Task<Root?> GetResultAsync(string siren, CancellationToken cancellationToken = default)
+    private async Task<SirenRoot?> GetResultsAsync(string query, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(siren))
-            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetResultAsync)}");
+        if (string.IsNullOrWhiteSpace(query))
+            throw new ArgumentNullException(nameof(query), $"{nameof(SirenService)}.{nameof(GetResultsAsync)}");
 
         using HttpClient httpClient = new HttpClient();
 
@@ -32,7 +32,7 @@ public class SirenService : ISirenService
 
         try
         {
-            HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + siren);
+            HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + query);
 
             if (response == null)
                 return null;
@@ -40,10 +40,12 @@ public class SirenService : ISirenService
             response.EnsureSuccessStatusCode();
             string responseBody = await response.Content.ReadAsStringAsync();
 
-            Root? results = JsonConvert.DeserializeObject<Root>(responseBody);
+            SirenRoot? results = JsonConvert.DeserializeObject<SirenRoot>(responseBody);
 
             if (results == null || results.Results?.Count == 0)
                 return null;
+
+            results.Results = _mapper.Map<List<SirenResult>>(results.Results);
 
             return results;
 
@@ -58,14 +60,14 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
 
-            Siege? siege = results?.Results?.First().Siege;
+            SirenSiege? siege = results?.Results?.First(s => s.Siren == siren).Siege;
 
             if (siege == null)
                 return null;
 
-            return siege;
+            return _mapper.Map<Siege>(siege);
 
         }
         catch
@@ -78,15 +80,19 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
 
-            List<Dirigeant>? dirigeants = results?.Results?.First().Dirigeants;
+            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+
+            if(societe == null)
+                return null;
+
+            List<SirenDirigeant>? dirigeants = societe.Dirigeants;
 
             if (dirigeants == null)
                 return null;
 
-            return dirigeants;
-
+            return _mapper.Map<List<Dirigeant>>(dirigeants);
         }
         catch
         {
@@ -98,9 +104,9 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
 
-            DateTime? dateFermeture = results?.Results?.First().DateFermeture;
+            DateTime? dateFermeture = results?.Results?.First(s => s.Siren == siren).DateFermeture;
 
             return dateFermeture != null;
         }
@@ -114,9 +120,9 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
 
-            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(results?.Results?.First().Siege);
+            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(results?.Results?.First(s => s.Siren == siren).Siege);
 
             if (coordonneesPostales == null)
                 return null;
@@ -134,13 +140,13 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
 
-            string? nom = results?.Results?.First().NomRaisonSociale;
+            string? nom = results?.Results?.First(s => s.Siren == siren).NomRaisonSociale;
 
             if (nom == null)
             {
-                nom = results?.Results?.First().NomComplet;
+                nom = results?.Results?.First(s => s.Siren == siren).NomComplet;
                 if (nom == null)
                 {
                     return null;
@@ -159,24 +165,14 @@ public class SirenService : ISirenService
             response.EnsureSuccessStatusCode();
             string responseBody = await response.Content.ReadAsStringAsync();
 
-            results = JsonConvert.DeserializeObject<Root>(responseBody);
+            results = JsonConvert.DeserializeObject<SirenRoot>(responseBody);
 
             if (results == null || results.Results?.Count == 0)
                 return null;
 
-            List<Etablissement>? etablissements = results?.Results?.First().MatchingEtablissements;
+            List<SirenEtablissement>? etablissements = results?.Results?.First(s => s.Siren == siren).MatchingEtablissements;
 
-            Etablissement? siege = results?.Results?.First().Siege;
-
-            if (etablissements == null)
-                return null;
-
-            if (siege != null)
-            {
-                etablissements.Insert(0, siege);
-            }
-
-            return etablissements;
+            return _mapper.Map<List<Etablissement>>(etablissements);
         }
         catch
         {
@@ -188,9 +184,9 @@ public class SirenService : ISirenService
     {
         try
         {
-            Root? results = await GetResultAsync(siren, cancellationToken);
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
              
-            Societe? societe = _mapper.Map<Societe>(results?.Results?.First());
+            Societe societe = _mapper.Map<Societe>(results?.Results?.First(s => s.Siren == siren));
 
             if (societe == null)
                 return null;

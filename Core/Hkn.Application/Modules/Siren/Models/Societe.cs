@@ -7,11 +7,11 @@ public class Societe
     [JsonProperty("siren")]
     [JsonPropertyName("siren")]
     public string? Siren { get; set; }
-
+    
     [JsonProperty("nom_complet")]
     [JsonPropertyName("nom_complet")]
     public string? NomComplet { get; set; }
-
+    
     [JsonProperty("nom_raison_sociale")]
     [JsonPropertyName("nom_raison_sociale")]
     public string? NomRaisonSociale { get; set; }
@@ -23,11 +23,11 @@ public class Societe
     [JsonProperty("nombre_etablissements_ouverts")]
     [JsonPropertyName("nombre_etablissements_ouverts")]
     public int? NombreEtablissementsOuverts { get; set; }
-
+    
     [JsonProperty("siege")]
     [JsonPropertyName("siege")]
     public Siege? Siege { get; set; }
-
+    
     [JsonProperty("activite_principale")]
     [JsonPropertyName("activite_principale")]
     public string? ActivitePrincipale { get; set; }
@@ -47,11 +47,11 @@ public class Societe
     [JsonProperty("date_fermeture")]
     [JsonPropertyName("date_fermeture")]
     public DateTime? DateFermeture { get; set; }
-
+    
     [JsonProperty("dirigeants")]
     [JsonPropertyName("dirigeants")]
     public List<Dirigeant>? Dirigeants { get; set; }
-
+    
     [JsonProperty("etat_administratif")]
     [JsonPropertyName("etat_administratif")]
     public string? EtatAdministratif { get; set; }
@@ -78,5 +78,6 @@ public class Societe
 
     //[JsonProperty("finances")]
     //[JsonPropertyName("finances")]
-    //public List<Finance> Finances { get; set; }
+    //public List<FinanceParAnnee>? Finances { get; set; }
+    
 }

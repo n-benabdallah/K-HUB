@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Modules.Siren.Features;
 using Hkn.Application.Modules.Siren.Models;
+using Hkn.Infrastructure.Data.Siren.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;

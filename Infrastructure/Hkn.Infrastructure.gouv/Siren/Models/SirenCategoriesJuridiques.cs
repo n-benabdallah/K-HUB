@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Infrastructure.Data.Siren.Models;
-public class CategoriesJuridiques
+public class SirenCategoriesJuridiques
 {
     public static Dictionary<string, string> categories = new() { 
         { "0", "Organisme de placement collectif en valeurs mobilières sans personnalité morale" },

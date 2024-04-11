@@ -2,11 +2,11 @@
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
-public class Root
+public class SirenRoot
 {
     [JsonProperty("results")]
     [JsonPropertyName("results")]
-    public List<Result>? Results { get; set; }
+    public List<SirenResult>? Results { get; set; }
 
     [JsonProperty("total_results")]
     [JsonPropertyName("total_results")]
