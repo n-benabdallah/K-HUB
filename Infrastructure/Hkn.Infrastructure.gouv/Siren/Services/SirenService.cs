@@ -61,8 +61,12 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
+            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
 
-            SirenSiege? siege = results?.Results?.First(s => s.Siren == siren).Siege;
+            if (societe == null)
+                return null;
+
+            SirenSiege? siege = societe.Siege;
 
             if (siege == null)
                 return null;
@@ -81,7 +85,6 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-
             SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
 
             if(societe == null)
@@ -105,8 +108,12 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
+            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
 
-            DateTime? dateFermeture = results?.Results?.First(s => s.Siren == siren).DateFermeture;
+            if (societe == null)
+                return null;
+
+            DateTime? dateFermeture = societe.DateFermeture;
 
             return dateFermeture != null;
         }
@@ -121,14 +128,17 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
+            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
 
-            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(results?.Results?.First(s => s.Siren == siren).Siege);
+            if (societe == null)
+                return null;
+
+            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(societe.Siege);
 
             if (coordonneesPostales == null)
                 return null;
 
             return coordonneesPostales;
-
         }
         catch
         {
@@ -141,12 +151,16 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
+            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
 
-            string? nom = results?.Results?.First(s => s.Siren == siren).NomRaisonSociale;
+            if (societe == null)
+                return null;
+
+            string? nom = societe.NomRaisonSociale;
 
             if (nom == null)
             {
-                nom = results?.Results?.First(s => s.Siren == siren).NomComplet;
+                nom = societe.NomComplet;
                 if (nom == null)
                 {
                     return null;
@@ -154,9 +168,7 @@ public class SirenService : ISirenService
             }
 
             using HttpClient httpClient = new HttpClient();
-
             ApiHelper sirenApi = new(httpClient);
-
             HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + nom);
 
             if (response == null)
@@ -170,7 +182,12 @@ public class SirenService : ISirenService
             if (results == null || results.Results?.Count == 0)
                 return null;
 
-            List<SirenEtablissement>? etablissements = results?.Results?.First(s => s.Siren == siren).MatchingEtablissements;
+            societe = results?.Results?.First(s => s.Siren == siren);
+
+            if (societe == null)
+                return null;
+
+            List<SirenEtablissement>? etablissements = societe.MatchingEtablissements;
 
             return _mapper.Map<List<Etablissement>>(etablissements);
         }
@@ -185,7 +202,6 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-             
             Societe societe = _mapper.Map<Societe>(results?.Results?.First(s => s.Siren == siren));
 
             if (societe == null)
