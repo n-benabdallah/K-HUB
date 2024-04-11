@@ -329,3 +329,8 @@ ASALocalRun/
 # MFractors (Xamarin productivity tool) working folder
 .mfractor/
 /Core/Hkn.Application/Modules/Siren/Models/Finance.cs
+/Core/Hkn.Application/Modules/Siren/Models/FinanceParAnnee.cs
+/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Dirigeants.cs
+/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Etablissement.cs
+/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Siege.cs
+/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Societe.cs
