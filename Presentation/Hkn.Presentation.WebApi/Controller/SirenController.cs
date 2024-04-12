@@ -112,7 +112,7 @@ public class SirenController : ControllerBase
     }
 
     /// <summary>
-    /// Récupère la liste des établissements de l'entreprise concernée avec le siège en tête de liste
+    /// Récupère la liste des établissements de l'entreprise concernée
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
