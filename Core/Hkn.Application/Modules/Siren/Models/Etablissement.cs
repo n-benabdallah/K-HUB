@@ -4,7 +4,7 @@ public class Etablissement
     //public const string EtatAdministratifActive = "Active";
     //public const string EtatAdministratifCessee = "Cessée";
 
-    public string? ActivitePrincipale { get; set; }
+    public ActivitePrincipale? ActivitePrincipale { get; set; }
     public string? AnneeTrancheEffectifSalarie { get; set; }
     public string? Adresse { get; set; }
     //public string? CaractereEmployeur { get; set; }

@@ -2,11 +2,13 @@
 using Hkn.Application.Modules.Siren.Models;
 using Hkn.Infrastructure.Data.Siren.Models;
 using Newtonsoft.Json;
+using System.Linq;
 
 namespace Hkn.Infrastructure.Data.Siren.Mappings;
 public class SirenProfile : Profile
 {
-    private const string Path = "..\\..\\Infrastructure\\Hkn.Infrastructure.gouv\\Siren\\ActivitePrincipale.json";
+    private const string PathActivitePrincipale = "..\\..\\Infrastructure\\Hkn.Infrastructure.gouv\\Siren\\ActivitePrincipale.json";
+    private const string PathNatureJuridique = "..\\..\\Infrastructure\\Hkn.Infrastructure.gouv\\Siren\\NatureJuridique.json";
     private const string NonDiffusible = "[NON-DIFFUSIBLE]";
     private const string ND = "[ND]";
     private const string EtatAdministratifActive = "Active";
@@ -14,9 +16,13 @@ public class SirenProfile : Profile
 
     public SirenProfile()
     {
-        using StreamReader r = new(Path);
-        string json = r.ReadToEnd();
-        Dictionary<string, string>? ActivitePrincipale = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+        using StreamReader readerAP = new(PathActivitePrincipale);
+        string jsonAP = readerAP.ReadToEnd();
+        Dictionary<string, string>? ActivitePrincipale = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonAP);
+
+        using StreamReader readerNJ = new(PathNatureJuridique);
+        string jsonNJ = readerNJ.ReadToEnd();
+        Dictionary<string, Dictionary<string, string>>? NatureJuridique = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(jsonNJ);
 
         // Premier mapping : siren vers siren
         // On enlève les Non-Diffusible
@@ -82,8 +88,9 @@ public class SirenProfile : Profile
             .ForMember(e => e.LibelleVoie, o => o.MapFrom(n => n.LibelleVoie))
             .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
             .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
-            .ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
+            .ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => n))
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+            //.ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
 
         _ = CreateMap<SirenSiege, CoordonneesPostales>()
             .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
@@ -128,8 +135,8 @@ public class SirenProfile : Profile
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
             .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
             .ForMember(e => e.TrancheEffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
-            .ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+        //.ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
 
         _ = CreateMap<SirenResult, Societe>()
             .ForMember(e => e.Siren, o => o.MapFrom(n => n.Siren))
@@ -148,8 +155,24 @@ public class SirenProfile : Profile
             .ForMember(e => e.TrancheEffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
             .ForMember(e => e.AnneeTrancheEffectifSalarie, o => o.MapFrom(n => n.AnneeTrancheEffectifSalarie))
             .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => n.StatutDiffusion))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
-            .ForMember(e => e.NatureJuridique, o => o.AddTransform(n => string.Concat(n, " : ", n != null ? SirenCategoriesJuridiques.categories[n.Substring(0, 2)] : "")))
-            .ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+            //.ForMember(e => e.NatureJuridique, o => o.AddTransform(n => string.Concat(n, " : ", n != null ? SirenCategoriesJuridiques.categories[n.Substring(0, 2)] : "")));
+        //.ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => string.Concat(n, " : ", n != null && ActivitePrincipale != null ? ActivitePrincipale[n] : "")));
+
+        _ = CreateMap<string, ActivitePrincipale>()
+            .ForMember(e => e.CodeNaf, o => o.MapFrom(n => n))
+            .ForMember(e => e.Activite, o => o.MapFrom(n => (n != null && ActivitePrincipale != null) ? ActivitePrincipale[n] : null))
+            //.ForMember(e => e.Section, o => o.Ignore())
+            .ForMember(e => e.Domaine, o => o.MapFrom(n => (n != null && ActivitePrincipale != null) ? ActivitePrincipale[n.Substring(0, 2)] : null));
+
+        _ = CreateMap<ActivitePrincipale, ActivitePrincipale>();
+
+        _ = CreateMap<string, NatureJuridique>()
+            .ForMember(e => e.Code, o => o.MapFrom(n => n))
+            .ForMember(e => e.Niveau1, o => o.MapFrom(n => (n != null && NatureJuridique != null) ? NatureJuridique["Niveau 1"][n.Substring(0, 1)] : null))
+            .ForMember(e => e.Niveau2, o => o.MapFrom(n => (n != null && NatureJuridique != null) ? NatureJuridique["Niveau 2"][n.Substring(0, 2)] : null))
+            .ForMember(e => e.Niveau3, o => o.MapFrom(n => (n != null && NatureJuridique != null) ? NatureJuridique["Niveau 3"][n] : null));
+
+        _ = CreateMap<NatureJuridique, NatureJuridique>();
     }
 }
