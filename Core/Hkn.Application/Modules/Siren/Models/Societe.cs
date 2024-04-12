@@ -17,6 +17,6 @@ public class Societe
     public string? TrancheEffectifSalarie { get; set; }
     public string? AnneeTrancheEffectifSalarie { get; set; }
     public string? StatutDiffusion { get; set; }
-    //public List<FinanceParAnnee>? Finances { get; set; }
-    
+    public List<FinanceParAnnee>? Finances { get; set; }
+
 }

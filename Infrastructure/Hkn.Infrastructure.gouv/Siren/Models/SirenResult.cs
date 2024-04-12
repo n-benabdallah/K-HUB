@@ -1,4 +1,6 @@
-﻿using Newtonsoft.Json;
+﻿using Hkn.Application.Modules.Siren.Models;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
@@ -100,9 +102,11 @@ public class SirenResult
     [JsonPropertyName("matching_etablissements")]
     public List<SirenEtablissement>? MatchingEtablissements { get; set; }
 
-    //[JsonProperty("finances")]
-    //[JsonPropertyName("finances")]
-    //public List<FinanceParAnnee>? Finances { get; set; }
+    [JsonProperty("finances")]
+    [JsonPropertyName("finances")]
+    public JObject? Finances { get; set; }
+
+    public List<SirenFinanceParAnnee>? FinancesParAnnee { get; set; }
 
     //[JsonProperty("complements")]
     //[JsonPropertyName("complements")]

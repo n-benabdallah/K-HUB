@@ -5,6 +5,8 @@ using Hkn.Infrastructure.Data.Siren.Models;
 using Hkn.Infrastructure.gouv.Helpers;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Xml.Linq;
 
 namespace Hkn.Infrastructure.Data.Siren.Services;
 public class SirenService : ISirenService
@@ -46,6 +48,47 @@ public class SirenService : ISirenService
                 return null;
 
             results.Results = _mapper.Map<List<SirenResult>>(results.Results);
+             // 
+
+            SirenResult result = results.Results.First();
+
+            if (result != null)
+            {
+                //JObject? finances = result.Finances;
+
+                if (result.Finances != null)
+                {
+                    IList<JToken> list = result.Finances;
+                    result.FinancesParAnnee = new List<SirenFinanceParAnnee>();
+
+                    foreach (JToken annee in list)
+                    {
+                        //SirenFinanceParAnnee finance = new SirenFinanceParAnnee();
+                        //finance.Annee = annee.Path;
+                        //int.TryParse(annee.First()["ca"]?.ToString(), out int ca);
+                        //int.TryParse(annee.First()["resultat_net"]?.ToString(), out int resultat);
+
+                        //finance.ChiffreAffaire = ca;
+                        //finance.ResultatNet = resultat;
+                        result.FinancesParAnnee.Add(_mapper.Map<SirenFinanceParAnnee>(annee));
+                        //foreach (JToken detail in annee)
+                        //{
+                        //    SirenFinanceParAnnee finance = new SirenFinanceParAnnee();
+                        //    finance.Annee = jToken.Path;
+
+                        //}
+                    }
+                    //for (int i = 0; i < result.Finances.Count; i++)
+                    //{
+                    //    SirenFinanceParAnnee finance = new SirenFinanceParAnnee()
+                    //    {
+                    //        ChiffreAffaire = result.Finances[i]["ca"];
+                    //    };
+                    //    //FinanceParAnnee finance = _mapper.Map<FinanceParAnnee>(result.Finances[i]);
+                    //}
+                }
+            }
+
 
             return results;
 

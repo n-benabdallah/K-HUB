@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Siren.Models;
 using Hkn.Infrastructure.Data.Siren.Models;
+using Newtonsoft.Json.Linq;
 
 namespace Hkn.Infrastructure.Data.Siren.Mappings;
 public class SirenProfile : Profile
@@ -141,6 +142,19 @@ public class SirenProfile : Profile
             .ForMember(e => e.TrancheEffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
             .ForMember(e => e.AnneeTrancheEffectifSalarie, o => o.MapFrom(n => n.AnneeTrancheEffectifSalarie))
             .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => n.StatutDiffusion))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
+            .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee))
+            ;
+
+        //_ = CreateMap<JObject, List<FinanceParAnnee>>()
+        //    .ForMember(e => e, o => o.AddTransform(t => t.));
+
+        _ = CreateMap<JToken, SirenFinanceParAnnee>()
+            .ForMember(e => e.Annee, o => o.MapFrom(n => n.Path))
+            .ForMember(e => e.ChiffreAffaire, o => o.MapFrom(n => n.First()["ca"]))
+            .ForMember(e => e.ResultatNet, o => o.MapFrom(n => n.First()["resultat_net"]));
+
+        _ = CreateMap<SirenFinanceParAnnee, FinanceParAnnee>();
+
     }
 }
