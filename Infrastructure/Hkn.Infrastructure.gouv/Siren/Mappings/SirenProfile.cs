@@ -10,6 +10,8 @@ public class SirenProfile : Profile
     private const string ND = "[ND]";
     private const string EtatAdministratifActive = "Active";
     private const string EtatAdministratifCessee = "Cessée";
+    private const string PersonneMorale = "personne morale";
+    private const string PersonnePhysique = "personne physique";
 
     public SirenProfile()
     {
@@ -95,8 +97,8 @@ public class SirenProfile : Profile
         _ = CreateMap<SirenDirigeant, Dirigeant>()
             .ForMember(e => e.TypeDirigeant, o => o.MapFrom(n => n.TypeDirigeant))
             .ForMember(e => e.Qualite, o => o.MapFrom(n => n.Qualite))
-            .ForMember(e => e.PersonneMorale, opt => opt.Condition(src => src.TypeDirigeant == "personne morale"))
-            .ForMember(e => e.PersonnePhysique, opt => opt.Condition(src => src.TypeDirigeant == "personne physique"))
+            .ForMember(e => e.PersonneMorale, opt => opt.Condition(src => src.TypeDirigeant == PersonneMorale))
+            .ForMember(e => e.PersonnePhysique, opt => opt.Condition(src => src.TypeDirigeant == PersonnePhysique))
             .ForMember(e => e.PersonneMorale, o => o.MapFrom(n => n))
             .ForMember(e => e.PersonnePhysique, o => o.MapFrom(n => n));
 
