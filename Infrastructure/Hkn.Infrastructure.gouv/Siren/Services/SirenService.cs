@@ -232,4 +232,31 @@ public class SirenService : ISirenService
             return null;
         }
     }
+
+    public async Task<int?> GetDernierChiffreAffairesAsync(string siren, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
+            Societe societe = _mapper.Map<Societe>(results?.Results?.First(s => s.Siren == siren));
+
+            if (societe == null)
+                return null;
+
+            List<FinanceParAnnee>? finances = societe.Finances;
+
+            if (finances == null)
+                return null;
+
+            int? derniereAnnee = finances.Max(e => e.Annee);
+
+            int? dernierCA = finances.First(s => s.Annee == derniereAnnee).ChiffreAffaire;
+
+            return dernierCA;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 }

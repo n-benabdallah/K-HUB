@@ -34,7 +34,7 @@ public class SirenController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirInfosSociete([Required][FromRoute] string siren)
     {
-        Societe result = await _mediator.Send(new ObtenirInfosSociete(siren));
+        Societe result = await _mediator.Send(new ObtenirInfosSocieteQuery(siren));
 
         return Ok(result);
     }
@@ -125,6 +125,24 @@ public class SirenController : ControllerBase
     public async Task<IActionResult> ObtenirEtablissements([Required][FromRoute] string siren)
     {
         List<Etablissement> result = await _mediator.Send(new ObtenirEtablissementsQuery(siren));
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupère le dernier chiffre d'affaires connu de l'entreprise en euros
+    /// </summary>
+    /// <param name="siren"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{siren}/ChiffreAffaires")]
+    [HttpGet]
+    [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ObtenirDernierChiffreAffaires([Required][FromRoute] string siren)
+    {
+        int result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
 
         return Ok(result);
     }

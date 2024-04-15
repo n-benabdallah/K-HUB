@@ -3,16 +3,16 @@ using Hkn.Application.Modules.Siren.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Siren.Features;
-public class ObtenirInfosSociete : IRequest<Societe>
+public class ObtenirInfosSocieteQuery : IRequest<Societe>
 {
     public string Siren { get; set; }
 
-    public ObtenirInfosSociete(string siren)
+    public ObtenirInfosSocieteQuery(string siren)
     {
         Siren = siren;
     }
 
-    private class Handler : IRequestHandler<ObtenirInfosSociete, Societe>
+    private class Handler : IRequestHandler<ObtenirInfosSocieteQuery, Societe>
     {
         private readonly ISirenService _sirenService;
 
@@ -21,7 +21,7 @@ public class ObtenirInfosSociete : IRequest<Societe>
             _sirenService = sirenService;
         }
 
-        public async Task<Societe> Handle(ObtenirInfosSociete request, CancellationToken ct)
+        public async Task<Societe> Handle(ObtenirInfosSocieteQuery request, CancellationToken ct)
         {
             Societe? societe = await _sirenService.GetInfosSocieteAsync(request.Siren);
 
