@@ -2,6 +2,6 @@
 public class FinanceParAnnee
 {
     public int? Annee { get; set; }
-    public int? ChiffreAffaire { get; set; } 
-    public int? ResultatNet { get; set; }
+    public long? ChiffreAffaire { get; set; } 
+    public long? ResultatNet { get; set; }
 }

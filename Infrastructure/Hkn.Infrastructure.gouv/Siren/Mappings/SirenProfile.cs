@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Siren.Models;
 using Hkn.Infrastructure.Data.Siren.Models;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Hkn.Infrastructure.Data.Siren.Mappings;
 public class SirenProfile : Profile
 {
+    private const string PathEffectif = "..\\..\\Infrastructure\\Hkn.Infrastructure.gouv\\Siren\\TrancheEffectif.json";
     private const string NonDiffusible = "[NON-DIFFUSIBLE]";
     private const string ND = "[ND]";
     private const string EtatAdministratifActive = "Active";
@@ -16,6 +17,10 @@ public class SirenProfile : Profile
 
     public SirenProfile()
     {
+        using StreamReader readerE = new(PathEffectif);
+        string jsonE = readerE.ReadToEnd();
+        Dictionary<string, string>? TrancheEffectif = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonE);
+
         // Premier mapping : siren vers siren
         // On enlève les Non-Diffusible
         CreateMap<SirenResult, SirenResult>()
@@ -81,7 +86,8 @@ public class SirenProfile : Profile
             .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
             .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
             .ForMember(e => e.ActivitePrincipale, o => o.AddTransform(n => n))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => TrancheEffectif != null && n.TrancheEffectifSalarie != null ? TrancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null));
 
         _ = CreateMap<SirenSiege, CoordonneesPostales>()
             .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
@@ -116,7 +122,6 @@ public class SirenProfile : Profile
 
         _ = CreateMap<SirenEtablissement, Etablissement>()
             .ForMember(e => e.ActivitePrincipale, o => o.MapFrom(n => n.ActivitePrincipale))
-            .ForMember(e => e.AnneeTrancheEffectifSalarie, o => o.MapFrom(n => n.AnneeTrancheEffectifSalarie))
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
             .ForMember(e => e.Commune, o => o.MapFrom(n => n.Commune))
@@ -133,7 +138,7 @@ public class SirenProfile : Profile
             .ForMember(e => e.Region, o => o.MapFrom(n => n.Region))
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
             .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
-            .ForMember(e => e.TrancheEffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => TrancheEffectif != null && n.TrancheEffectifSalarie != null ? TrancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null))
             .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
 
         _ = CreateMap<SirenResult, Societe>()
@@ -150,11 +155,11 @@ public class SirenProfile : Profile
             .ForMember(e => e.Dirigeants, o => o.MapFrom(n => n.Dirigeants))
             .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => n.EtatAdministratif))
             .ForMember(e => e.NatureJuridique, o => o.MapFrom(n => n.NatureJuridique))
-            .ForMember(e => e.TrancheEffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
-            .ForMember(e => e.AnneeTrancheEffectifSalarie, o => o.MapFrom(n => n.AnneeTrancheEffectifSalarie))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
             .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => n.StatutDiffusion))
+            .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee))
             .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
-            .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee));
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => TrancheEffectif != null && n.TrancheEffectifSalarie != null ? TrancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null));
 
         _ = CreateMap<JToken, SirenFinanceParAnnee>()
             .ForMember(e => e.Annee, o => o.MapFrom(n => n.Path))

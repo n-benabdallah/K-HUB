@@ -136,13 +136,31 @@ public class SirenController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/{siren}/ChiffreAffaires")]
     [HttpGet]
-    [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(long), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirDernierChiffreAffaires([Required][FromRoute] string siren)
     {
-        int result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
+        long result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupère l'effectif renseigné par rapport à une année donnée'
+    /// </summary>
+    /// <param name="siren"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{siren}/Effectif")]
+    [HttpGet]
+    [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ObtenirEffectif([Required][FromRoute] string siren)
+    {
+        string result = await _mediator.Send(new ObtenirEffectifQuery(siren));
 
         return Ok(result);
     }

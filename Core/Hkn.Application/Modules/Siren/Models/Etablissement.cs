@@ -2,7 +2,6 @@
 public class Etablissement
 {
     public ActivitePrincipale? ActivitePrincipale { get; set; }
-    public string? AnneeTrancheEffectifSalarie { get; set; }
     public string? Adresse { get; set; }
     //public string? CaractereEmployeur { get; set; }
     public string? CodePostal { get; set; }
@@ -28,5 +27,5 @@ public class Etablissement
     public string? Region { get; set; }
     public string? Siret { get; set; }
     public string? StatutDiffusionEtablissement { get; set; }
-    public string? TrancheEffectifSalarie { get; set; }
+    public string? EffectifSalarie { get; set; }
 }

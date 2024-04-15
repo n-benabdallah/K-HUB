@@ -14,9 +14,7 @@ public class Societe
     public List<Dirigeant>? Dirigeants { get; set; }
     public string? EtatAdministratif { get; set; }
     public NatureJuridique? NatureJuridique { get; set; }
-    public string? TrancheEffectifSalarie { get; set; }
-    public string? AnneeTrancheEffectifSalarie { get; set; }
+    public string? EffectifSalarie { get; set; }
     public string? StatutDiffusion { get; set; }
     public List<FinanceParAnnee>? Finances { get; set; }
-
 }

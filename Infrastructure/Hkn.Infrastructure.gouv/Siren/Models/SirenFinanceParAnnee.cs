@@ -2,7 +2,6 @@
 public class SirenFinanceParAnnee
 {
     public string? Annee { get; set; }
-    public int? ChiffreAffaire { get; set; }
-    public int? ResultatNet { get; set; }
-
+    public long? ChiffreAffaire { get; set; }
+    public long? ResultatNet { get; set; }
 }
