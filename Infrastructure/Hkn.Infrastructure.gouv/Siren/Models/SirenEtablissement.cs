@@ -4,9 +4,6 @@ using System.Text.Json.Serialization;
 namespace Hkn.Infrastructure.Data.Siren.Models;
 public class SirenEtablissement
 {
-    //public const string EtatAdministratifA = "A";
-    //public const string EtatAdministratifC = "C";
-
     [JsonProperty("activite_principale")]
     [JsonPropertyName("activite_principale")]
     public string? ActivitePrincipale { get; set; }

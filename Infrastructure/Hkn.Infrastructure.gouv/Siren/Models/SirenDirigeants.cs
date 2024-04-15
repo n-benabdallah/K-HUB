@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
-public class SirenDirigeant//<T>
+public class SirenDirigeant
 {
     [JsonProperty("type_dirigeant")]
     [JsonPropertyName("type_dirigeant")]
@@ -41,6 +41,4 @@ public class SirenDirigeant//<T>
     [JsonProperty("nationalite")]
     [JsonPropertyName("nationalite")]
     public string? Nationalite { get; set; }
-
-    //public T? Personne { get; set; }
 }

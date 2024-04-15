@@ -95,8 +95,16 @@ public class SirenProfile : Profile
         _ = CreateMap<SirenDirigeant, Dirigeant>()
             .ForMember(e => e.TypeDirigeant, o => o.MapFrom(n => n.TypeDirigeant))
             .ForMember(e => e.Qualite, o => o.MapFrom(n => n.Qualite))
+            .ForMember(e => e.PersonneMorale, opt => opt.Condition(src => src.TypeDirigeant == "personne morale"))
+            .ForMember(e => e.PersonnePhysique, opt => opt.Condition(src => src.TypeDirigeant == "personne physique"))
+            .ForMember(e => e.PersonneMorale, o => o.MapFrom(n => n))
+            .ForMember(e => e.PersonnePhysique, o => o.MapFrom(n => n));
+
+        _ = CreateMap<SirenDirigeant, PersonneMorale>()
             .ForMember(e => e.Siren, o => o.MapFrom(n => n.Siren))
-            .ForMember(e => e.Denomination, o => o.MapFrom(n => n.Denomination))
+            .ForMember(e => e.Denomination, o => o.MapFrom(n => n.Denomination));
+
+        _ = CreateMap<SirenDirigeant, PersonnePhysique>()
             .ForMember(e => e.Nom, o => o.MapFrom(n => n.Nom))
             .ForMember(e => e.Prenoms, o => o.MapFrom(n => n.Prenoms))
             .ForMember(e => e.AnneeNaissance, o => o.MapFrom(n => n.AnneeNaissance))
