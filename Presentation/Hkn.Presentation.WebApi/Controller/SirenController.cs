@@ -148,7 +148,7 @@ public class SirenController : ControllerBase
     }
 
     /// <summary>
-    /// Récupère l'effectif renseigné par rapport à une année donnée'
+    /// Récupère l'effectif renseigné par rapport à une année donnée
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>

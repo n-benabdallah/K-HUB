@@ -8,7 +8,7 @@ public class Societe
     public Siege? Siege { get; set; }
     public ActivitePrincipale? ActivitePrincipale { get; set; }
     public string? CategorieEntreprise { get; set; }
-    public string? AnneeCategorieEntreprise { get; set; }
+    //public string? AnneeCategorieEntreprise { get; set; }
     public DateTime? CreationDate { get; set; }
     public DateTime? FermetureDate { get; set; }
     public List<Dirigeant>? Dirigeants { get; set; }

@@ -9,7 +9,7 @@ public class Etablissement
     public DateTime? CreationDate { get; set; }
     public DateTime? DebutActiviteDate { get; set; }
     public DateTime? FermetureDate { get; set; }
-    public string? Epci { get; set; }
+    //public string? Epci { get; set; }
     public bool? EstSiege { get; set; }
     public string? EtatAdministratif { get; set; }
     public string? GeoId { get; set; }

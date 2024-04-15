@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Modules.Relances.Enums;
 using Hkn.Application.Modules.Relances.Features;
-using Hkn.Application.Modules.Taches.Enums;
 
 namespace Hkn.Application.Modules.Relances.Validators;
 public class CreerRelanceCommandValidator : AbstractValidator<CreerRelanceCommand>
