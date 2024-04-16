@@ -51,7 +51,7 @@ public class MappingTests
 
         _ = _mapper.Map(instance, source, destination);
     }
-
+    
     [Test]
     [TestCase(typeof(CreerTacheCommand), typeof(Tache))]
     [TestCase(typeof(CreerTacheCommand), typeof(LienTache))]
@@ -68,11 +68,14 @@ public class MappingTests
 
     [Test]
     [TestCase(typeof(CreerRelanceCommand), typeof(Relance))]
+    [TestCase(typeof(Relance), typeof(CreerRelanceCommand))]
     [TestCase(typeof(CreerRelanceCommand), typeof(LienRelance))]
     [TestCase(typeof(LienRelance), typeof(LienRelanceEntity))]
     [TestCase(typeof(LienRelanceEntity), typeof(LienRelance))]
     [TestCase(typeof(LienRelanceCoucheMetier), typeof(LienRelanceCoucheMetierEnum))]
     [TestCase(typeof(LienRelanceCoucheMetierEnum), typeof(LienRelanceCoucheMetier))]
+    [TestCase(typeof(LienRelanceModule), typeof(LienRelanceModuleEnum))]
+    [TestCase(typeof(LienRelanceModuleEnum), typeof(LienRelanceModule))]
     public void RelancesMapping_Should_SupportMappingFromSourceToDestination(Type source, Type destination)
     {
         object instance = GetInstanceOf(source);

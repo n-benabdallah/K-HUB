@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static Hkn.FunctionalTests.Core.TestSetUp;
+﻿using static Hkn.FunctionalTests.Core.TestSetUp;
 
 namespace Hkn.FunctionalTests.Core;
 [TestFixture]

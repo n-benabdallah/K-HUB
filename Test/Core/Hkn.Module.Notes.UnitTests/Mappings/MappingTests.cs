@@ -35,6 +35,7 @@ public class MappingTests
         _ = _mapper.Map(instance, source, destination);
     }
 
+   
     private static object GetInstanceOf(Type type)
     {
         if (type.GetConstructor(Type.EmptyTypes) != null)

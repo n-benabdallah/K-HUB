@@ -11,6 +11,9 @@ public class RelanceProfile : Profile
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
 
-        _ = CreateMap<Relance, CreerRelanceCommand>();
+        _ = CreateMap<Relance, CreerRelanceCommand>()
+            .ForMember(e => e.CoucheMetier, o => o.Ignore())
+            .ForMember(e => e.CoucheMetierId, o => o.Ignore()) // TODO : vérifier pertinence du mapping (ignore? )
+            .ForMember(e => e.Module, opt => opt.Ignore());
     }
 }
