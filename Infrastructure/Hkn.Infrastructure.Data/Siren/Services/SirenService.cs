@@ -2,7 +2,7 @@
 using Hkn.Application.Modules.Siren.Interfaces;
 using Hkn.Application.Modules.Siren.Models;
 using Hkn.Infrastructure.Data.Siren.Models;
-using Hkn.Infrastructure.gouv.Helpers;
+using Hkn.Infrastructure.Data.Helpers;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;

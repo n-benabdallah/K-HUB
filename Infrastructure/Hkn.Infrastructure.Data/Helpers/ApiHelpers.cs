@@ -4,7 +4,7 @@ using Newtonsoft.Json.Serialization;
 using System.Net.Http.Headers;
 using System.Text;
 
-namespace Hkn.Infrastructure.gouv.Helpers;
+namespace Hkn.Infrastructure.Data.Helpers;
 /// <summary>
 /// Helper class to call a protected API and process its result
 /// </summary>

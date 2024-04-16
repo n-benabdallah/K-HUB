@@ -1,13 +1,12 @@
 using Hkn.Application;
-using Hkn.Infrastructure.SqlServer;
+using Hkn.Infrastructure.Data;
 using Hkn.Infrastructure.Hangfire;
-using Hkn.Infrastructure.gouv;
+using Hkn.Infrastructure.SqlServer;
 using Hkn.Module.Notes;
-using Hkn.Module.Taches;
 using Hkn.Module.Relances;
+using Hkn.Module.Taches;
 using Microsoft.EntityFrameworkCore;
 using WebApi;
-using Hkn.Infrastructure.Data;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 

@@ -51,7 +51,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Notes.UnitTests"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application.FunctionalTests", "Test\Core\Hkn.Application.FunctionalTests\Hkn.Application.FunctionalTests.csproj", "{FC92106E-6151-400E-936B-B6D7BB0597C3}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Data", "Infrastructure\Hkn.Infrastructure.gouv\Hkn.Infrastructure.Data.csproj", "{B7E0D09C-2C44-48FB-8182-F5677EEF48FF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Data", "Infrastructure\Hkn.Infrastructure.Data\Hkn.Infrastructure.Data.csproj", "{B7E0D09C-2C44-48FB-8182-F5677EEF48FF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Relances.UnitTests", "Test\Core\Hkn.Module.Relances.UnitTests\Hkn.Module.Relances.UnitTests.csproj", "{2C687EEF-67C1-4115-BB0B-6FC22D837873}"
 EndProject
