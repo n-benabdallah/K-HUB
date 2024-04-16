@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Siren.Interfaces;
 using Hkn.Application.Modules.Siren.Models;
-using Hkn.Infrastructure.Data.Siren.Models;
 using Hkn.Infrastructure.Data.Helpers;
+using Hkn.Infrastructure.Data.Siren.Models;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -75,6 +75,9 @@ public class SirenService : ISirenService
 
     public async Task<Siege?> GetSiegeAsync(string siren, CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
@@ -99,15 +102,17 @@ public class SirenService : ISirenService
 
     public async Task<List<Dirigeant>?> GetDirigeantsAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if(societe == null)
+            if(result == null)
                 return null;
 
-            List<SirenDirigeant>? dirigeants = societe.Dirigeants;
+            List<SirenDirigeant>? dirigeants = result.Dirigeants;
 
             if (dirigeants == null)
                 return null;
@@ -120,17 +125,19 @@ public class SirenService : ISirenService
         }
     }
 
-    public async Task<bool?> GetFermeeAsync(string siren, CancellationToken cancellationToken = default)
+    public async Task<bool?> IsFermeeAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
+            if (result == null)
                 return null;
 
-            DateTime? dateFermeture = societe.DateFermeture;
+            DateTime? dateFermeture = result.DateFermeture;
 
             return dateFermeture != null;
         }
@@ -142,15 +149,17 @@ public class SirenService : ISirenService
 
     public async Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
+            if (result == null)
                 return null;
 
-            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(societe.Siege);
+            CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(result.Siege);
 
             if (coordonneesPostales == null)
                 return null;
@@ -165,19 +174,21 @@ public class SirenService : ISirenService
 
     public async Task<List<Etablissement>?> GetEtablissementsAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
+            if (result == null)
                 return null;
 
-            string? nom = societe.NomRaisonSociale;
+            string? nom = result.NomRaisonSociale;
 
             if (nom == null)
             {
-                nom = societe.NomComplet;
+                nom = result.NomComplet;
                 if (nom == null)
                 {
                     return null;
@@ -199,12 +210,12 @@ public class SirenService : ISirenService
             if (results == null || results.Results?.Count == 0)
                 return null;
 
-            societe = results?.Results?.First(s => s.Siren == siren);
+            result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
+            if (result == null)
                 return null;
 
-            List<SirenEtablissement>? etablissements = societe.MatchingEtablissements;
+            List<SirenEtablissement>? etablissements = result.MatchingEtablissements;
 
             return _mapper.Map<List<Etablissement>>(etablissements);
         }
@@ -214,8 +225,10 @@ public class SirenService : ISirenService
         }
     }
 
-    public async Task<Societe?> GetInfosSocieteAsync(string siren, CancellationToken cancellationToken = default)
+    public async Task<Societe?> GetSocieteAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
@@ -232,8 +245,11 @@ public class SirenService : ISirenService
         }
     }
 
+    // TODO : renvoyer list finances
     public async Task<long?> GetDernierChiffreAffairesAsync(string siren, CancellationToken cancellationToken = default)
     {
+        // TODO : tester si vide
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
@@ -259,7 +275,8 @@ public class SirenService : ISirenService
         }
     }
     
-    public async Task<string?> GetEffectif(string siren, CancellationToken cancellationToken = default)
+    // TODO : renvoyer l'objet effectif
+    public async Task<string?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default)
     {
         try
         {

@@ -22,7 +22,7 @@ public class ObtenirEffectifQuery : IRequest<string>
 
         public async Task<string> Handle(ObtenirEffectifQuery request, CancellationToken ct)
         {
-            string? effectif = await _sirenService.GetEffectif(request.Siren);
+            string? effectif = await _sirenService.GetEffectifAsync(request.Siren);
 
             if (effectif == null)
             {

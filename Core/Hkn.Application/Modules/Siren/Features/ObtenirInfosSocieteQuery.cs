@@ -23,7 +23,7 @@ public class ObtenirInfosSocieteQuery : IRequest<Societe>
 
         public async Task<Societe> Handle(ObtenirInfosSocieteQuery request, CancellationToken ct)
         {
-            Societe? societe = await _sirenService.GetInfosSocieteAsync(request.Siren);
+            Societe? societe = await _sirenService.GetSocieteAsync(request.Siren);
 
             if (societe == null)
             {

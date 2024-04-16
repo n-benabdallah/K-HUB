@@ -22,7 +22,7 @@ public class EntrepriseFermeeQuery : IRequest<bool>
 
         public async Task<bool> Handle(EntrepriseFermeeQuery request, CancellationToken ct)
         {
-            bool? fermee = await _sirenService.GetFermeeAsync(request.Siren);
+            bool? fermee = await _sirenService.IsFermeeAsync(request.Siren);
 
             if (fermee == null)
             {

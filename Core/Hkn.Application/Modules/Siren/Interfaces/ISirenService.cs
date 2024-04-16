@@ -6,9 +6,9 @@ public interface ISirenService
     Task<Siege?> GetSiegeAsync(string siren, CancellationToken cancellationToken = default);
     Task<List<Dirigeant>?> GetDirigeantsAsync(string siren, CancellationToken cancellationToken = default);
     Task<List<Etablissement>?> GetEtablissementsAsync(string siren, CancellationToken cancellationToken = default);
-    Task<bool?> GetFermeeAsync(string siren, CancellationToken cancellationToken = default);
+    Task<bool?> IsFermeeAsync(string siren, CancellationToken cancellationToken = default);
     Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default);
-    Task<Societe?> GetInfosSocieteAsync(string siren, CancellationToken cancellationToken = default);
+    Task<Societe?> GetSocieteAsync(string siren, CancellationToken cancellationToken = default);
     Task<long?> GetDernierChiffreAffairesAsync(string siren, CancellationToken cancellationToken = default);
-    Task<string?> GetEffectif(string siren, CancellationToken cancellationToken = default);
+    Task<string?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default);
 }
