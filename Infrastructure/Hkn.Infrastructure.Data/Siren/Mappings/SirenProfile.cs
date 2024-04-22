@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.Modules.Siren.Enums;
 using Hkn.Application.Modules.Siren.Models;
 using Hkn.Infrastructure.Data.Siren.Models;
 using Newtonsoft.Json;
@@ -13,13 +14,34 @@ public class SirenProfile : Profile
 
     private const string NonDiffusible = "[NON-DIFFUSIBLE]";
     private const string ND = "[ND]";
-    private const string EtatAdministratifActive = "Active";
-    private const string EtatAdministratifCessee = "Cessée";
-    private const string EtatAdministratifFermee = "Fermée";
     private const string PersonneMorale = "personne morale";
     private const string PersonnePhysique = "personne physique";
-    private const string DiffusionOuverte = "Diffusion ouverte";
-    private const string DiffusionPartielle = "Diffusion partielle";
+
+    private EtatAdministratifEnum? EtatAdministratif(string? chaine)
+    {
+        if (chaine == "A")
+            return EtatAdministratifEnum.Active;
+
+        if (chaine == "C")
+            return EtatAdministratifEnum.Cessee;
+
+        if (chaine == "F")
+            return EtatAdministratifEnum.Fermee;
+
+        return null;
+    }
+
+    private StatutDiffusionEnum? Diffusion(string? chaine)
+    {
+        if (chaine == "O")
+            return StatutDiffusionEnum.Ouverte;
+
+        if (chaine == "P")
+            return StatutDiffusionEnum.Partielle;
+
+        return null;
+
+    }
 
     public SirenProfile()
     {
@@ -92,21 +114,12 @@ public class SirenProfile : Profile
             .ForMember(e => e.DebutActiviteDate, o => o.MapFrom(n => n.DateDebutActivite))
             .ForMember(e => e.FermetureDate, o => o.MapFrom(n => n.DateFermeture))
             .ForMember(e => e.EstSiege, o => o.MapFrom(n => n.EstSiege))
-            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => n.EtatAdministratif))
+            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => EtatAdministratif(n.EtatAdministratif)))
             .ForMember(e => e.NomCommercial, o => o.MapFrom(n => n.NomCommercial))
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
-            .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
+            .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => Diffusion(n.StatutDiffusionEtablissement)))
             .ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => 
-                n == "A" ? EtatAdministratifActive : 
-                n == "C" ? EtatAdministratifCessee :
-                n == "F" ? EtatAdministratifFermee : 
-                n))
-            .ForMember(e => e.StatutDiffusionEtablissement, o => o.AddTransform(n =>
-                n == "O" ? DiffusionOuverte : 
-                n == "P" ? DiffusionPartielle : 
-                n));
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n));
 
         _ = CreateMap<SirenSiege, ActivitePrincipale>()
             .ForMember(e => e.Section, o => o.Ignore())
@@ -161,20 +174,11 @@ public class SirenProfile : Profile
             .ForMember(e => e.DebutActiviteDate, o => o.MapFrom(n => n.DateDebutActivite))
             .ForMember(e => e.FermetureDate, o => o.MapFrom(n => n.DateFermeture))
             .ForMember(e => e.EstSiege, o => o.MapFrom(n => n.EstSiege))
-            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => n.EtatAdministratif))
+            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => EtatAdministratif(n.EtatAdministratif)))
             .ForMember(e => e.NomCommercial, o => o.MapFrom(n => n.NomCommercial))
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
-            .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n =>
-                n == "A" ? EtatAdministratifActive :
-                n == "C" ? EtatAdministratifCessee :
-                n == "F" ? EtatAdministratifFermee :
-                n))
-            .ForMember(e => e.StatutDiffusionEtablissement, o => o.AddTransform(n =>
-                n == "O" ? DiffusionOuverte :
-                n == "P" ? DiffusionPartielle :
-                n));
+            .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => Diffusion(n.StatutDiffusionEtablissement)))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n));
 
         _ = CreateMap<SirenEtablissement, EffectifSalarie>()
             .ForMember(e => e.TrancheEffectif, o => o.MapFrom(n => n.TrancheEffectifSalarie))
@@ -206,19 +210,11 @@ public class SirenProfile : Profile
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.DateCreation))
             .ForMember(e => e.FermetureDate, o => o.MapFrom(n => n.DateFermeture))
             .ForMember(e => e.Dirigeants, o => o.MapFrom(n => n.Dirigeants))
-            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => n.EtatAdministratif))
+            .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => EtatAdministratif(n.EtatAdministratif)))
             .ForMember(e => e.NatureJuridique, o => o.MapFrom(n => n))
             .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
-            .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => n.StatutDiffusion))
-            .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => 
-                n == "A" ? EtatAdministratifActive : 
-                n == "C" ? EtatAdministratifCessee : 
-                n))
-            .ForMember(e => e.StatutDiffusion, o => o.AddTransform(n =>
-                n == "O" ? DiffusionOuverte :
-                n == "P" ? DiffusionPartielle :
-                n));
+            .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => Diffusion(n.StatutDiffusion)))
+            .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee));
 
         _ = CreateMap<SirenResult, CategorieSociete>()
             .ForMember(e => e.Categorie, o => o.MapFrom(n => n.CategorieEntreprise))

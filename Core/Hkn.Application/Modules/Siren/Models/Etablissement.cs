@@ -1,4 +1,6 @@
-﻿namespace Hkn.Application.Modules.Siren.Models;
+﻿using Hkn.Application.Modules.Siren.Enums;
+
+namespace Hkn.Application.Modules.Siren.Models;
 public class Etablissement
 {
     public ActivitePrincipale? ActivitePrincipale { get; set; }
@@ -7,9 +9,9 @@ public class Etablissement
     public DateTime? DebutActiviteDate { get; set; }
     public DateTime? FermetureDate { get; set; }
     public bool? EstSiege { get; set; }
-    public string? EtatAdministratif { get; set; }
+    public EtatAdministratifEnum? EtatAdministratif { get; set; }
     public string? NomCommercial { get; set; }
     public string? Siret { get; set; }
-    public string? StatutDiffusionEtablissement { get; set; }
+    public StatutDiffusionEnum? StatutDiffusionEtablissement { get; set; }
     public EffectifSalarie? EffectifSalarie { get; set; }
 }
