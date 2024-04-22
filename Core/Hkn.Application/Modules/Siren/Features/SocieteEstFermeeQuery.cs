@@ -2,16 +2,16 @@
 using MediatR;
 
 namespace Hkn.Application.Modules.Siren.Features;
-public class EntrepriseFermeeQuery : IRequest<bool>
+public class SocieteEstFermeeQuery : IRequest<bool>
 {
     public string Siren { get; set; }
 
-    public EntrepriseFermeeQuery(string siren)
+    public SocieteEstFermeeQuery(string siren)
     {
         Siren = siren;
     }
 
-    private class Handler : IRequestHandler<EntrepriseFermeeQuery, bool>
+    private class Handler : IRequestHandler<SocieteEstFermeeQuery, bool>
     {
         private readonly ISirenService _sirenService;
 
@@ -20,7 +20,7 @@ public class EntrepriseFermeeQuery : IRequest<bool>
             _sirenService = sirenService;
         }
 
-        public async Task<bool> Handle(EntrepriseFermeeQuery request, CancellationToken ct)
+        public async Task<bool> Handle(SocieteEstFermeeQuery request, CancellationToken ct)
         {
             bool? fermee = await _sirenService.IsFermeeAsync(request.Siren);
 

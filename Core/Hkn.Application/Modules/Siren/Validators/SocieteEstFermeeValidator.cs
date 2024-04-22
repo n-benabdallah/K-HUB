@@ -3,9 +3,9 @@ using Hkn.Application.Common.Validators;
 using Hkn.Application.Modules.Siren.Features;
 
 namespace Hkn.Application.Modules.Siren.Validators;
-public class ObtenirInfosSocieteValidator : AbstractValidator<ObtenirInfosSocieteQuery>
+public class SocieteEstFermeeValidator : AbstractValidator<SocieteEstFermeeQuery>
 {
-    public ObtenirInfosSocieteValidator()
+    public SocieteEstFermeeValidator()
     {
         RuleFor(command => command.Siren)
             .Must(siren => siren.SirenEstValide())

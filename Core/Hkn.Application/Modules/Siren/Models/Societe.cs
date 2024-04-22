@@ -7,9 +7,7 @@ public class Societe
     public int? NombreEtablissementsOuverts { get; set; }
     public Siege? Siege { get; set; }
     public ActivitePrincipale? ActivitePrincipale { get; set; }
-    // TODO : catégorie en objet
-    public string? CategorieEntreprise { get; set; }
-    //public string? AnneeCategorieEntreprise { get; set; }
+    public CategorieSociete? CategorieEntreprise { get; set; }
     public DateTime? CreationDate { get; set; }
     public DateTime? FermetureDate { get; set; }
     public List<Dirigeant>? Dirigeants { get; set; }

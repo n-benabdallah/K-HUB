@@ -26,7 +26,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Societe")]
+    [Route("api/[controller]/{siren}")]
     [HttpGet]
     [ProducesResponseType(typeof(Societe), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -34,7 +34,7 @@ public class SirenController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirInfosSociete([Required][FromRoute] string siren)
     {
-        Societe result = await _mediator.Send(new ObtenirInfosSocieteQuery(siren));
+        Societe result = await _mediator.Send(new ObtenirSocieteQuery(siren));
 
         return Ok(result);
     }
@@ -88,7 +88,7 @@ public class SirenController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> EntrepriseFermee([Required][FromRoute] string siren)
     {
-        bool result = await _mediator.Send(new EntrepriseFermeeQuery(siren));
+        bool result = await _mediator.Send(new SocieteEstFermeeQuery(siren));
 
         return Ok(result);
     }
