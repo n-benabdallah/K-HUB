@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Modules.Siren.Features;
 using Hkn.Application.Modules.Siren.Models;
-using Hkn.Infrastructure.Data.Siren.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -130,10 +129,10 @@ public class SirenController : ControllerBase
     }
 
     /// <summary>
-    /// Récupère le dernier chiffre d'affaires connu de l'entreprise en euros
+    /// Récupère le chiffre d'affaires de l'entreprise selon l'année indiquée
     /// </summary>
     /// <param name="siren"></param>
-    /// <param name="annee"></param>
+    /// <param name="annee"> une année ou le mot clé "dernier"</param>
     /// <returns></returns>
     [Route("api/[controller]/{siren}/chiffre-affaires/{annee}")]
     [HttpGet]
