@@ -103,7 +103,7 @@ public class NotesController : ControllerBase
     /// <param name="utilisateurId"></param>
     /// <param name="noteFiltre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiens")]
+    [Route("api/[controller]/filtrer-liens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienNote>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -124,7 +124,7 @@ public class NotesController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/Filtrer")]
+    [Route("api/[controller]/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Note>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -142,7 +142,7 @@ public class NotesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Publier")]
+    [Route("api/[controller]/{id}/publier")]
     [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -162,7 +162,7 @@ public class NotesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Restituer")]
+    [Route("api/[controller]/{id}/restituer")]
     [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

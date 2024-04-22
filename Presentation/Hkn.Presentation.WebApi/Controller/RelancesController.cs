@@ -61,7 +61,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiens")]
+    [Route("api/[controller]/filtrer-liens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienRelance>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -80,7 +80,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/Filtrer")]
+    [Route("api/[controller]/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Relance>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -98,7 +98,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Reprogrammer")]
+    [Route("api/[controller]/{id}/reprogrammer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -116,7 +116,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Envoyer")]
+    [Route("api/[controller]/{id}/envoyer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -135,7 +135,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Terminer")]
+    [Route("api/[controller]/{id}/terminer")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -154,7 +154,7 @@ public class RelancesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Annuler")]
+    [Route("api/[controller]/{id}/annuler")]
     [HttpPost]
     [ProducesResponseType(typeof(Relance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

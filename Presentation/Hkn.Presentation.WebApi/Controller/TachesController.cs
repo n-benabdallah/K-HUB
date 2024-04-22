@@ -81,7 +81,7 @@ public class TachesController : ControllerBase
     /// <param name="createurId"></param>
     /// <param name="tacheFiltre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/FiltrerLiens")]
+    [Route("api/[controller]/filtrer-liens")]
     [HttpGet]
     [ProducesResponseType(typeof(List<LienTache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -102,7 +102,7 @@ public class TachesController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/Filtrer")]
+    [Route("api/[controller]/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Tache>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -141,7 +141,7 @@ public class TachesController : ControllerBase
     /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Affecter")]
+    [Route("api/[controller]/{id}/affecter")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -159,7 +159,7 @@ public class TachesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Traiter")]
+    [Route("api/[controller]/{id}/traiter")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -179,7 +179,7 @@ public class TachesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Suspendre")]
+    [Route("api/[controller]/{id}/suspendre")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -199,7 +199,7 @@ public class TachesController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/Restituer")]
+    [Route("api/[controller]/{id}/restituer")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

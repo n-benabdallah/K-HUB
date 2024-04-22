@@ -44,7 +44,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Siege")]
+    [Route("api/[controller]/{siren}/siege")]
     [HttpGet]
     [ProducesResponseType(typeof(Siege), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -62,7 +62,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Dirigeants")]
+    [Route("api/[controller]/{siren}/dirigeants")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Dirigeant>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -80,7 +80,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Fermee")]
+    [Route("api/[controller]/{siren}/fermee")]
     [HttpGet]
     [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -98,7 +98,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Coordonnees")]
+    [Route("api/[controller]/{siren}/coordonnees")]
     [HttpGet]
     [ProducesResponseType(typeof(CoordonneesPostales), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -116,7 +116,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Etablissements")]
+    [Route("api/[controller]/{siren}/etablissements")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Etablissement>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -134,7 +134,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/DernierChiffreAffaires")]
+    [Route("api/[controller]/{siren}/dernier-chiffre-affaires")]
     [HttpGet]
     [ProducesResponseType(typeof(FinanceParAnnee), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -152,7 +152,7 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/Effectif")]
+    [Route("api/[controller]/{siren}/effectif")]
     [HttpGet]
     [ProducesResponseType(typeof(EffectifSalarie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
