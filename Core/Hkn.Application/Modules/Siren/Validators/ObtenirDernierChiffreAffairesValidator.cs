@@ -3,7 +3,7 @@ using Hkn.Application.Common.Validators;
 using Hkn.Application.Modules.Siren.Features;
 
 namespace Hkn.Application.Modules.Siren.Validators;
-public class ObtenirDernierChiffreAffairesValidator : AbstractValidator<ObtenirDernierChiffreAffairesQuery>
+public class ObtenirDernierChiffreAffairesValidator : AbstractValidator<ObtenirChiffreAffairesQuery>
 {
     public ObtenirDernierChiffreAffairesValidator()
     {

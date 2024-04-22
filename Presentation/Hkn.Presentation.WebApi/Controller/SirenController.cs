@@ -133,16 +133,17 @@ public class SirenController : ControllerBase
     /// Récupère le dernier chiffre d'affaires connu de l'entreprise en euros
     /// </summary>
     /// <param name="siren"></param>
+    /// <param name="annee"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/dernier-chiffre-affaires")]
+    [Route("api/[controller]/{siren}/chiffre-affaires/{annee}")]
     [HttpGet]
     [ProducesResponseType(typeof(FinanceParAnnee), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ObtenirDernierChiffreAffaires([Required][FromRoute] string siren)
+    public async Task<IActionResult> ObtenirDernierChiffreAffaires([Required][FromRoute] string siren, [Required][FromRoute] string annee)
     {
-        FinanceParAnnee result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
+        FinanceParAnnee result = await _mediator.Send(new ObtenirChiffreAffairesQuery(siren, annee));
 
         return Ok(result);
     }
