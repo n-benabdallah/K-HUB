@@ -11,5 +11,5 @@ public class Etablissement
     public string? NomCommercial { get; set; }
     public string? Siret { get; set; }
     public string? StatutDiffusionEtablissement { get; set; }
-    public string? EffectifSalarie { get; set; }
+    public EffectifSalarie? EffectifSalarie { get; set; }
 }

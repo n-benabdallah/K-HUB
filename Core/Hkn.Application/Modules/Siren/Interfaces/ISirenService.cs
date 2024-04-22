@@ -10,5 +10,5 @@ public interface ISirenService
     Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default);
     Task<Societe?> GetSocieteAsync(string siren, CancellationToken cancellationToken = default);
     Task<long?> GetDernierChiffreAffairesAsync(string siren, CancellationToken cancellationToken = default);
-    Task<string?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default);
+    Task<EffectifSalarie?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default);
 }

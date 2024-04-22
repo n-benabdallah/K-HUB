@@ -154,13 +154,13 @@ public class SirenController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/{siren}/Effectif")]
     [HttpGet]
-    [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(EffectifSalarie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirEffectif([Required][FromRoute] string siren)
     {
-        string result = await _mediator.Send(new ObtenirEffectifQuery(siren));
+        EffectifSalarie result = await _mediator.Send(new ObtenirEffectifQuery(siren));
 
         return Ok(result);
     }

@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace Hkn.Infrastructure.Data.Siren.Models;
 
-// TODO : enlever l'héritage
 public class SirenSiege
 {
     [JsonProperty("activite_principale_registre_metier")]

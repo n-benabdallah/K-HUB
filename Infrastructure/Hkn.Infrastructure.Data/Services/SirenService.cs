@@ -276,7 +276,7 @@ public class SirenService : ISirenService
     }
     
     // TODO : renvoyer l'objet effectif
-    public async Task<string?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default)
+    public async Task<EffectifSalarie?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default)
     {
         try
         {

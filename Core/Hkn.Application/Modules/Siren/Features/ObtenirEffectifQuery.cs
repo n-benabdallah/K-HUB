@@ -1,8 +1,9 @@
 ﻿using Hkn.Application.Modules.Siren.Interfaces;
+using Hkn.Application.Modules.Siren.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Siren.Features;
-public class ObtenirEffectifQuery : IRequest<string>
+public class ObtenirEffectifQuery : IRequest<EffectifSalarie>
 {
     public string Siren { get; set; }
 
@@ -11,7 +12,7 @@ public class ObtenirEffectifQuery : IRequest<string>
         Siren = siren;
     }
 
-    private class Handler : IRequestHandler<ObtenirEffectifQuery, string>
+    private class Handler : IRequestHandler<ObtenirEffectifQuery, EffectifSalarie>
     {
         private readonly ISirenService _sirenService;
 
@@ -20,9 +21,9 @@ public class ObtenirEffectifQuery : IRequest<string>
             _sirenService = sirenService;
         }
 
-        public async Task<string> Handle(ObtenirEffectifQuery request, CancellationToken ct)
+        public async Task<EffectifSalarie> Handle(ObtenirEffectifQuery request, CancellationToken ct)
         {
-            string? effectif = await _sirenService.GetEffectifAsync(request.Siren);
+            EffectifSalarie? effectif = await _sirenService.GetEffectifAsync(request.Siren);
 
             if (effectif == null)
             {

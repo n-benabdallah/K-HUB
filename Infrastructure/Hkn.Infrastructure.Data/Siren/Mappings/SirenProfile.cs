@@ -97,7 +97,7 @@ public class SirenProfile : Profile
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
             .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
             .ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
             .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
 
         _ = CreateMap<SirenSiege, ActivitePrincipale>()
@@ -106,6 +106,11 @@ public class SirenProfile : Profile
             .ForMember(e => e.Activite, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale] : null))
             .ForMember(e => e.Domaine, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale.Substring(0, 2)] : null))
             ;
+
+        _ = CreateMap<SirenSiege, EffectifSalarie>()
+            .ForMember(e => e.TrancheEffectif, o => o.MapFrom(n => n.TrancheEffectifSalarie))
+            .ForMember(e => e.Effectif, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] : null))
+            .ForMember(e => e.Annee, o => o.MapFrom(n => Convert.ToInt32(n.AnneeTrancheEffectifSalarie)));
 
         _ = CreateMap<SirenSiege, CoordonneesPostales>()
             .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
@@ -151,15 +156,19 @@ public class SirenProfile : Profile
             .ForMember(e => e.NomCommercial, o => o.MapFrom(n => n.NomCommercial))
             .ForMember(e => e.Siret, o => o.MapFrom(n => n.Siret))
             .ForMember(e => e.StatutDiffusionEtablissement, o => o.MapFrom(n => n.StatutDiffusionEtablissement))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
             .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
+
+        _ = CreateMap<SirenEtablissement, EffectifSalarie>()
+            .ForMember(e => e.TrancheEffectif, o => o.MapFrom(n => n.TrancheEffectifSalarie))
+            .ForMember(e => e.Effectif, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] : null))
+            .ForMember(e => e.Annee, o => o.MapFrom(n => Convert.ToInt32(n.AnneeTrancheEffectifSalarie)));
 
         _ = CreateMap<SirenEtablissement, ActivitePrincipale>()
             .ForMember(e => e.Section, o => o.Ignore())
             .ForMember(e => e.CodeNaf, o => o.MapFrom(n => n.ActivitePrincipale))
             .ForMember(e => e.Activite, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale] : null))
-            .ForMember(e => e.Domaine, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale.Substring(0, 2)] : null))
-            ;
+            .ForMember(e => e.Domaine, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale.Substring(0, 2)] : null));
 
         _ = CreateMap<SirenEtablissement, CoordonneesPostales>()
             .ForMember(e => e.Commune, o => o.MapFrom(n => n.Commune))
@@ -176,21 +185,25 @@ public class SirenProfile : Profile
             .ForMember(e => e.NombreEtablissementsOuverts, o => o.MapFrom(n => n.NombreEtablissementsOuverts))
             .ForMember(e => e.Siege, o => o.MapFrom(n => n.Siege))
             .ForMember(e => e.ActivitePrincipale, o => o.MapFrom(n => n))
-            .ForMember(e => e.CategorieEntreprise, o => o.MapFrom(n => n))
+            .ForMember(e => e.CategorieSociete, o => o.MapFrom(n => n))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.DateCreation))
             .ForMember(e => e.FermetureDate, o => o.MapFrom(n => n.DateFermeture))
             .ForMember(e => e.Dirigeants, o => o.MapFrom(n => n.Dirigeants))
             .ForMember(e => e.EtatAdministratif, o => o.MapFrom(n => n.EtatAdministratif))
             .ForMember(e => e.NatureJuridique, o => o.MapFrom(n => n))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n.TrancheEffectifSalarie))
+            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => n))
             .ForMember(e => e.StatutDiffusion, o => o.MapFrom(n => n.StatutDiffusion))
             .ForMember(e => e.Finances, o => o.MapFrom(n => n.FinancesParAnnee))
-            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n))
-            .ForMember(e => e.EffectifSalarie, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] + " en " + n.AnneeTrancheEffectifSalarie : null));
+            .ForMember(e => e.EtatAdministratif, o => o.AddTransform(n => n == "A" ? EtatAdministratifActive : n == "C" ? EtatAdministratifCessee : n));
 
         _ = CreateMap<SirenResult, CategorieSociete>()
             .ForMember(e => e.Categorie, o => o.MapFrom(n => n.CategorieEntreprise))
             .ForMember(e => e.Annee, o => o.MapFrom(n => Convert.ToInt32(n.AnneeCategorieEntreprise)));
+
+        _ = CreateMap<SirenResult, EffectifSalarie>()
+            .ForMember(e => e.TrancheEffectif, o => o.MapFrom(n => n.TrancheEffectifSalarie))
+            .ForMember(e => e.Effectif, o => o.MapFrom(n => trancheEffectif != null && n.TrancheEffectifSalarie != null ? trancheEffectif[n.TrancheEffectifSalarie] : null))
+            .ForMember(e => e.Annee, o => o.MapFrom(n => Convert.ToInt32(n.AnneeTrancheEffectifSalarie)));
 
         _ = CreateMap<SirenResult, ActivitePrincipale>()
             .ForMember(e => e.Section, o => o.MapFrom(n => (n.SectionActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale["SECTION " + n.SectionActivitePrincipale] : null))

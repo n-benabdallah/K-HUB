@@ -7,14 +7,13 @@ public class Societe
     public int? NombreEtablissementsOuverts { get; set; }
     public Siege? Siege { get; set; }
     public ActivitePrincipale? ActivitePrincipale { get; set; }
-    public CategorieSociete? CategorieEntreprise { get; set; }
+    public CategorieSociete? CategorieSociete { get; set; }
     public DateTime? CreationDate { get; set; }
     public DateTime? FermetureDate { get; set; }
     public List<Dirigeant>? Dirigeants { get; set; }
     public string? EtatAdministratif { get; set; }
     public NatureJuridique? NatureJuridique { get; set; }
-    // TODO : effectif en objet
-    public string? EffectifSalarie { get; set; }
+    public EffectifSalarie? EffectifSalarie { get; set; }
     public string? StatutDiffusion { get; set; }
     public List<FinanceParAnnee>? Finances { get; set; }
 }
