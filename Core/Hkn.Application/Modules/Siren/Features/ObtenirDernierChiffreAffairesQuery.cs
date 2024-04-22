@@ -1,8 +1,9 @@
 ﻿using Hkn.Application.Modules.Siren.Interfaces;
+using Hkn.Application.Modules.Siren.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Siren.Features;
-public class ObtenirDernierChiffreAffairesQuery : IRequest<long>
+public class ObtenirDernierChiffreAffairesQuery : IRequest<FinanceParAnnee>
 {
     public string Siren { get; set; }
 
@@ -11,7 +12,7 @@ public class ObtenirDernierChiffreAffairesQuery : IRequest<long>
         Siren = siren;
     }
 
-    private class Handler : IRequestHandler<ObtenirDernierChiffreAffairesQuery, long>
+    private class Handler : IRequestHandler<ObtenirDernierChiffreAffairesQuery, FinanceParAnnee>
     {
         private readonly ISirenService _sirenService;
 
@@ -20,16 +21,20 @@ public class ObtenirDernierChiffreAffairesQuery : IRequest<long>
             _sirenService = sirenService;
         }
 
-        public async Task<long> Handle(ObtenirDernierChiffreAffairesQuery request, CancellationToken ct)
+        public async Task<FinanceParAnnee> Handle(ObtenirDernierChiffreAffairesQuery request, CancellationToken ct)
         {
-            long? chiffreAffaires = await _sirenService.GetDernierChiffreAffairesAsync(request.Siren);
+            List<FinanceParAnnee>? finances = await _sirenService.GetFinancesAsync(request.Siren);
 
-            if (chiffreAffaires == null)
+            if (finances == null)
             {
-                throw new ArgumentNullException(nameof(chiffreAffaires));
+                throw new ArgumentNullException(nameof(finances));
             }
 
-            return (long)chiffreAffaires;
+            int? derniereAnnee = finances.Max(e => e.Annee);
+
+            FinanceParAnnee dernierCA = finances.First(s => s.Annee == derniereAnnee);
+
+            return dernierCA;
         }
     }
 }

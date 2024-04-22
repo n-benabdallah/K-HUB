@@ -134,15 +134,15 @@ public class SirenController : ControllerBase
     /// </summary>
     /// <param name="siren"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{siren}/ChiffreAffaires")]
+    [Route("api/[controller]/{siren}/DernierChiffreAffaires")]
     [HttpGet]
-    [ProducesResponseType(typeof(long), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(FinanceParAnnee), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ObtenirDernierChiffreAffaires([Required][FromRoute] string siren)
     {
-        long result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
+        FinanceParAnnee result = await _mediator.Send(new ObtenirDernierChiffreAffairesQuery(siren));
 
         return Ok(result);
     }

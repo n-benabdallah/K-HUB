@@ -81,15 +81,12 @@ public class SirenService : ISirenService
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            SirenResult? societe = results?.Results?.First(s => s.Siren == siren);
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
+            if (result == null)
                 return null;
 
-            SirenSiege? siege = societe.Siege;
-
-            if (siege == null)
-                return null;
+            SirenSiege? siege = result.Siege;
 
             return _mapper.Map<Siege>(siege);
 
@@ -102,7 +99,8 @@ public class SirenService : ISirenService
 
     public async Task<List<Dirigeant>?> GetDirigeantsAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
@@ -114,9 +112,6 @@ public class SirenService : ISirenService
 
             List<SirenDirigeant>? dirigeants = result.Dirigeants;
 
-            if (dirigeants == null)
-                return null;
-
             return _mapper.Map<List<Dirigeant>>(dirigeants);
         }
         catch
@@ -127,7 +122,8 @@ public class SirenService : ISirenService
 
     public async Task<bool?> IsFermeeAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
@@ -149,7 +145,8 @@ public class SirenService : ISirenService
 
     public async Task<CoordonneesPostales?> GetCoordonneesPostalesAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
@@ -161,9 +158,6 @@ public class SirenService : ISirenService
 
             CoordonneesPostales? coordonneesPostales = _mapper.Map<CoordonneesPostales>(result.Siege);
 
-            if (coordonneesPostales == null)
-                return null;
-
             return coordonneesPostales;
         }
         catch
@@ -174,7 +168,8 @@ public class SirenService : ISirenService
 
     public async Task<List<Etablissement>?> GetEtablissementsAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
@@ -227,15 +222,15 @@ public class SirenService : ISirenService
 
     public async Task<Societe?> GetSocieteAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            Societe societe = _mapper.Map<Societe>(results?.Results?.First(s => s.Siren == siren));
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if (societe == null)
-                return null;
+            Societe societe = _mapper.Map<Societe>(result);
 
             return societe;
         }
@@ -245,29 +240,22 @@ public class SirenService : ISirenService
         }
     }
 
-    // TODO : renvoyer list finances
-    public async Task<long?> GetDernierChiffreAffairesAsync(string siren, CancellationToken cancellationToken = default)
+    public async Task<List<FinanceParAnnee>?> GetFinancesAsync(string siren, CancellationToken cancellationToken = default)
     {
-        // TODO : tester si vide
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
 
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
-            Societe societe = _mapper.Map<Societe>(results?.Results?.First(s => s.Siren == siren));
+            SirenResult? result = results?.Results?.First(s => s.Siren == siren);
+
+            Societe societe = _mapper.Map<Societe>(result);
 
             if (societe == null)
                 return null;
 
-            List<FinanceParAnnee>? finances = societe.Finances;
-
-            if (finances == null)
-                return null;
-
-            int? derniereAnnee = finances.Max(e => e.Annee);
-
-            long? dernierCA = finances.First(s => s.Annee == derniereAnnee).ChiffreAffaire;
-
-            return dernierCA;
+            return societe.Finances;
         }
         catch
         {
@@ -275,9 +263,11 @@ public class SirenService : ISirenService
         }
     }
     
-    // TODO : renvoyer l'objet effectif
     public async Task<EffectifSalarie?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(siren))
+            throw new ArgumentNullException(nameof(siren), $"{nameof(SirenService)}.{nameof(GetSiegeAsync)}");
+
         try
         {
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
