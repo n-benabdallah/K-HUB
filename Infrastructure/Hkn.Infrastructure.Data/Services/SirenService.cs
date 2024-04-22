@@ -210,9 +210,26 @@ public class SirenService : ISirenService
             if (result == null)
                 return null;
 
-            List<SirenEtablissement>? etablissements = result.MatchingEtablissements;
+            List<SirenEtablissement>? sirenEtablissements = result.MatchingEtablissements;
 
-            return _mapper.Map<List<Etablissement>>(etablissements);
+            if (sirenEtablissements == null)
+                return null;
+
+            List<Etablissement>? etablissements = _mapper.Map<List<Etablissement>>(sirenEtablissements);
+
+            Etablissement? siege = etablissements.Find(e => e.EstSiege == true);
+
+            if (siege == null)
+            {
+                etablissements.Insert(0, _mapper.Map<Siege>(result.Siege));
+            } 
+            else
+            {
+                etablissements.Remove(siege);
+                etablissements.Insert(0, siege);
+            }
+
+            return etablissements;
         }
         catch
         {
