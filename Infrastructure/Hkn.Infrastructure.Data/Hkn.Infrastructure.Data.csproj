@@ -14,10 +14,6 @@
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Siren\Models\" />
-  </ItemGroup>
-
   <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
 
 </Project>
