@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using FluentValidation.Validators;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Module.Relances.Interfaces;

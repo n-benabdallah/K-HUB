@@ -52,11 +52,11 @@ public class RelancesService : IRelancesService
 
             if (entity.Frequence == RelanceFrequenceEnum.UniqueImmediat)
             {
-                _ = await ScheduleRelance(relanceCree, DateTime.Now, cancellationToken);
+                _ = await ScheduleRelanceAsync(relanceCree, DateTime.Now, cancellationToken);
             } 
             else
             {
-                _ = await ScheduleRelance(relanceCree, relance.DebutDate.DateTime, cancellationToken);
+                _ = await ScheduleRelanceAsync(relanceCree, relance.DebutDate.DateTime, cancellationToken);
             }
             
             return relanceCree;
@@ -288,7 +288,7 @@ public class RelancesService : IRelancesService
                     relance.Statut = RelanceStatut.EnCours;
                 }
 
-                await ScheduleRelance(relance, nextOccurence!.Value, cancellationToken);
+                await ScheduleRelanceAsync(relance, nextOccurence!.Value, cancellationToken);
             }
         }
 
@@ -313,7 +313,7 @@ public class RelancesService : IRelancesService
         return _mapper.Map<Relance>(entity);
     }
 
-    private async Task<LienHangfireRelance> ScheduleRelance(Relance relance, DateTime date, CancellationToken cancellationToken = default)
+    private async Task<LienHangfireRelance> ScheduleRelanceAsync(Relance relance, DateTime date, CancellationToken cancellationToken = default)
     {
         try
         {
