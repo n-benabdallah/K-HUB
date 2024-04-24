@@ -1,7 +1,8 @@
 ﻿namespace Hkn.Application.Modules.Siren.Models;
 public class CoordonneesPostales
 {
-    public string? NumeroVoie { get; set; }
+    public int? NumeroVoie { get; set; }
+    public string? Bis { get; set; }
     public string? TypeVoie { get; set; }
     public string? LibelleVoie { get; set; }
     public string? ComplementAdresse { get; set; }

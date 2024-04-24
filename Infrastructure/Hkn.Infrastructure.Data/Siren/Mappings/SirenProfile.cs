@@ -143,10 +143,11 @@ public class SirenProfile : Profile
             .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.LibelleVoie, o => o.MapFrom(n => n.LibelleVoie))
-            .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
+            .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => Convert.ToInt32(n.NumeroVoie)))
             .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
-            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude));
+            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
+            .ForMember(e => e.Bis, o => o.MapFrom(n => n.IndiceRepetition));
 
         _ = CreateMap<SirenDirigeant, Dirigeant>()
             .ForMember(e => e.TypeDirigeant, o => o.MapFrom(n => n.TypeDirigeant))
