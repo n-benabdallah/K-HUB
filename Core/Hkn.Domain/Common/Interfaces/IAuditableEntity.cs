@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Common;
+﻿namespace Hkn.Domain.Common.Interfaces;
 public interface IAuditableEntity
 {
     public DateTimeOffset CreationDate { get; set; }

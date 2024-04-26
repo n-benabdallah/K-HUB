@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Common;
+﻿using Hkn.Domain.Common.Interfaces;
 using Hkn.Domain.Modules.Relances.Enums;
 using System.Net.Http.Json;
 

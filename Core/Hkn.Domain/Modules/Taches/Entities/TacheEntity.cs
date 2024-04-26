@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Common;
+﻿using Hkn.Domain.Common.Interfaces;
 using Hkn.Domain.Modules.Taches.Enums;
 
 namespace Hkn.Domain.Modules.Taches.Entities;

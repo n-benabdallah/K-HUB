@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Domain.Common;
+using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Infrastructure.SqlServer.Interceptors;
 public class AuditableUserInterceptor : SaveChangesInterceptor
