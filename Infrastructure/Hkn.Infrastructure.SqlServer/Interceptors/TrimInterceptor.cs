@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Common.Interfaces;
+﻿using Hkn.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;

@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Common.Interfaces;
+﻿namespace Hkn.Domain.Common;
 public interface IAuditableUserEntity
 {
     public Guid CreationUserId { get; set; }

@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Common.Interfaces;
+﻿using Hkn.Domain.Common;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Common;

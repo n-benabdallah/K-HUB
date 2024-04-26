@@ -1,5 +1,5 @@
 ﻿using Hkn.Domain.Application.LienRelances.Enums;
-using Hkn.Domain.Common.Interfaces;
+using Hkn.Domain.Common;
 
 namespace Hkn.Domain.Application.LienRelances.Entities;
 public class LienRelanceEntity : IAuditableEntity, IAuditableUserEntity

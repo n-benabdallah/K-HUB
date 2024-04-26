@@ -1,5 +1,5 @@
 ﻿using Hkn.Domain.Application.LienTaches.Enums;
-using Hkn.Domain.Common.Interfaces;
+using Hkn.Domain.Common;
 
 namespace Hkn.Domain.Application.LienTaches.Entities;
 public class LienTacheEntity : IAuditableEntity, IAuditableUserEntity

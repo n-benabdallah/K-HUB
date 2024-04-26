@@ -1,5 +1,5 @@
 ﻿using Hkn.Domain.Application.LienNotes.Enums;
-using Hkn.Domain.Common.Interfaces;
+using Hkn.Domain.Common;
 
 namespace Hkn.Domain.Application.LienNotes.Entities;
 public class LienNoteEntity : IAuditableEntity, IAuditableUserEntity
