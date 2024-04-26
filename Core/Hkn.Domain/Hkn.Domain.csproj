@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CoucheCourtiers\Agence\Entities\" />
     <Folder Include="CoucheCourtiers\Agence\Enums\" />
     <Folder Include="CoucheCourtiers\Interlocuteur\" />
     <Folder Include="CoucheCourtiers\Groupement\" />
