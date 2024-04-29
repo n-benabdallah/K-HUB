@@ -1,7 +1,7 @@
 ﻿using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAuditableEntity, IAuditableUserEntity
+public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAuditableEntity, IAuditableUserEntity, IBornableEntity
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
@@ -29,4 +29,9 @@ public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAudi
     public Guid CreationUserId { get; set; }
     public Guid ModificationUserId { get; set; }
     public Guid SuppressionUserId { get; set; }
+
+    // IBornableEntity
+    public bool EstActif { get; set; }
+    public DateTimeOffset? DateDebut { get; set; }
+    public DateTimeOffset? DateFin { get; set; }
 }

@@ -2,7 +2,7 @@
 using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAuditableEntity, IAuditableUserEntity
+public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAuditableEntity, IAuditableUserEntity, IBornableEntity
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
@@ -22,4 +22,9 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
     public Guid CreationUserId { get; set; }
     public Guid ModificationUserId { get; set; }
     public Guid SuppressionUserId { get; set; }
+
+    // IBornableEntity
+    public bool EstActif { get; set; }
+    public DateTimeOffset? DateDebut { get; set; }
+    public DateTimeOffset? DateFin { get; set; }
 }
