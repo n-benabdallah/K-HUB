@@ -51,6 +51,10 @@ public interface IHokenDbContext
     DbSet<AgenceCoordonneesBancairesEntity> AgenceCoordonneesBancaires { get; }
     #endregion
 
+    #region Courtiers.AgenceMomentCle
+    DbSet<AgenceMomentCleEntity> AgenceMomentCle { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }
