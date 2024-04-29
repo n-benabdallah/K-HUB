@@ -1,0 +1,15 @@
+﻿namespace Hkn.Domain.Common.Entities;
+public class CoordonneesPostalesEntity
+{
+    public Guid Id { get; set; }
+    public int? NumeroVoie { get; set; }
+    public string? Bis { get; set; }
+    public string? TypeVoie { get; set; }
+    public string? LibelleVoie { get; set; }
+    public string? ComplementAdresse { get; set; }
+    public string? Commune { get; set; }
+    public string? LibelleCommune { get; set; }
+    public string? CodePostal { get; set; }
+    public string? Latitude { get; set; }
+    public string? Longitude { get; set; }
+}
