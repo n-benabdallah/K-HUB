@@ -1,6 +1,6 @@
 ﻿using Hkn.Domain.Common.Interfaces;
 
-namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
+namespace Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
 public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAuditableEntity, IAuditableUserEntity, IBornableEntity
 {
     public Guid Id { get; set; }

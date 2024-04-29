@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.CoucheCourtiers.Agence.Enums;
+﻿namespace Hkn.Domain.Application.CoucheCourtiers.Agence.Enums;
 public enum MomentCleEnum
 {
     Inscription,

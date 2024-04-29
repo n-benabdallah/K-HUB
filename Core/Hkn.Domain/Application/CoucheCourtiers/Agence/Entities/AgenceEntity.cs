@@ -1,18 +1,18 @@
-﻿using Hkn.Domain.Common.Interfaces;
-using Hkn.Domain.CoucheCourtiers.Agence.Enums;
+﻿using Hkn.Domain.Application.CoucheCourtiers.Agence.Enums;
+using Hkn.Domain.Common.Interfaces;
 
-namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceEntity : IAuditableEntity,IAuditableUserEntity
+namespace Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
+public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
 {
     public Guid Id { get; set; }
     public AgenceTypeEnum Type { get; set; }
     public string? RaisonSociale { get; set; }
     public string? NomCommercial { get; set; }
-    public string? Orias {  get; set; }
-    public string? Siren {  get; set; }
+    public string? Orias { get; set; }
+    public string? Siren { get; set; }
     public Guid? CompagnieId { get; set; }
-    public AgenceStatutEnum Statut {  get; set; }
-    public int CapitalSocial {  get; set; }
+    public AgenceStatutEnum Statut { get; set; }
+    public int CapitalSocial { get; set; }
     public string? RCS { get; set; }
     public List<Guid>? CoordonneesPostalesId { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }

@@ -1,7 +1,7 @@
 ﻿using Hkn.Domain.Common.Enums;
 using Hkn.Domain.Common.Interfaces;
 
-namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
+namespace Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
 public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAuditableEntity, IAuditableUserEntity, IBornableEntity
 {
     public Guid Id { get; set; }
