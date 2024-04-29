@@ -6,6 +6,7 @@ using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Domain.CoucheCourtiers.Agence.Entities;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext
@@ -36,6 +37,10 @@ public interface IHokenDbContext
 
     #region Module.LiensHangfireRelances
     DbSet<LienHangfireRelanceEntity> LiensHangfireRelances { get; }
+    #endregion
+
+    #region Courtiers.Agences
+    DbSet<AgenceEntity> Agences { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

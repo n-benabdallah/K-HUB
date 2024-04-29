@@ -13,5 +13,4 @@ public partial class HokenDbContext
     public DbSet<AgenceEmailEntity> AgenceEmails => Set<AgenceEmailEntity>();
     public DbSet<AgenceMomentCleEntity> AgenceMomentsCles => Set<AgenceMomentCleEntity>();
     public DbSet<AgenceTelephoneEntity> AgenceTelephones => Set<AgenceTelephoneEntity>();
-
 }
