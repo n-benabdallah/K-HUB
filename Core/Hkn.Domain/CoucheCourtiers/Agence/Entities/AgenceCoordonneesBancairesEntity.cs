@@ -1,7 +1,25 @@
-﻿using Hkn.Domain.Common.Entities;
+﻿using Hkn.Domain.Common.Enums;
+using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceCoordonneesBancairesEntity : CoordonneesBancairesEntity
+public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAuditableEntity, IAuditableUserEntity
 {
+    public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
+    public CoordonneesBancairesTypeEnum? Type { get; set; }
+    public string? Titulaire { get; set; }
+    public string? Domiciliation { get; set; }
+    public string? Iban { get; set; }
+    public string? Bic { get; set; }
+
+    // IAuditableEntity
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset ModificationDate { get; set; }
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }

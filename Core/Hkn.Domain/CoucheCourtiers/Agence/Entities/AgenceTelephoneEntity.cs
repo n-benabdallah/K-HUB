@@ -1,7 +1,23 @@
-﻿using Hkn.Domain.Common.Entities;
+﻿using Hkn.Domain.Common.Enums;
+using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceTelephoneEntity : TelephoneEntity
+public class AgenceTelephoneEntity : ITelephoneEntity, IAuditableEntity, IAuditableUserEntity
 {
+    public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
+    public string? Libelle { get; set; }
+    public int NumeroTelephone { get; set; }
+    public TelephoneFonctionEnum? Fonction { get; set; }
+
+    // IAuditableEntity
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset ModificationDate { get; set; }
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }

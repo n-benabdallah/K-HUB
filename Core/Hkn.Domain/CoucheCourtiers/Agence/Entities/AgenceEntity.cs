@@ -1,7 +1,8 @@
-﻿using Hkn.Domain.CoucheCourtiers.Agence.Enums;
+﻿using Hkn.Domain.Common.Interfaces;
+using Hkn.Domain.CoucheCourtiers.Agence.Enums;
 
 namespace Hkn.Domain.CoucheCourtiers.Agence.Entities;
-public class AgenceEntity
+public class AgenceEntity : IAuditableEntity,IAuditableUserEntity
 {
     public Guid Id { get; set; }
     public AgenceTypeEnum Type { get; set; }
@@ -13,10 +14,21 @@ public class AgenceEntity
     public AgenceStatutEnum Statut {  get; set; }
     public int CapitalSocial {  get; set; }
     public string? RCS { get; set; }
-    public Guid CoordonneesPostalesId { get; set; }
+    public List<Guid>? CoordonneesPostalesId { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }
     public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }
     public List<Guid>? MomentClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
+
+    // IAuditableEntity
+    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset ModificationDate { get; set; }
+    public bool EstSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid SuppressionUserId { get; set; }
 }
