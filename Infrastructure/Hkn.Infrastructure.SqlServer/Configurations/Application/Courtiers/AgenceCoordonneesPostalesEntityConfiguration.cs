@@ -1,0 +1,60 @@
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Domain.CoucheCourtiers.Agence.Entities;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore;
+
+namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
+public class AgenceCoordonneesPostalesEntityConfiguration : IEntityTypeConfiguration<AgenceCoordonneesPostalesEntity>
+{
+    public void Configure(EntityTypeBuilder<AgenceCoordonneesPostalesEntity> builder)
+    {
+        _ = builder.ToTable(nameof(IHokenDbContext.AgenceCoordonneesPostales), HokenDbContext._schemaCoucheCourtiers);
+
+        _ = builder.HasKey(x => x.Id);
+
+        _ = builder.Property(x => x.AgenceId)
+            .IsRequired();
+
+        _ = builder.Property(x => x.NumeroVoie)
+            .IsRequired();
+
+        _ = builder.Property(x => x.Bis)
+            .HasMaxLength(Constantes.StringCourt);
+
+        _ = builder.Property(x => x.TypeVoie)
+            .HasMaxLength(Constantes.StringCourt)
+            .IsRequired();
+
+        _ = builder.Property(x => x.LibelleVoie)
+            .HasMaxLength(Constantes.StringLong)
+            .IsRequired();
+
+        _ = builder.Property(x => x.ComplementAdresse)
+            .HasMaxLength(Constantes.StringLong);
+
+        _ = builder.Property(x => x.CodeCommune)
+            .HasMaxLength(Constantes.StringCourt);
+
+        _ = builder.Property(x => x.CodePostal)
+            .HasMaxLength(Constantes.StringCourt)
+            .IsRequired();
+
+        _ = builder.Property(x => x.LibelleCommune)
+            .HasMaxLength(Constantes.StringCourt);
+
+        _ = builder.Property(x => x.Cedex)
+            .HasMaxLength(Constantes.StringCourt);
+
+        _ = builder.Property(x => x.CodePaysEtranger)
+            .HasMaxLength(Constantes.StringCourt);
+
+        _ = builder.Property(x => x.Adresse)
+            .HasMaxLength(Constantes.StringLong);
+
+        _ = builder.Property(x => x.Latitude)
+            .HasMaxLength(Constantes.StringLong);
+
+        _ = builder.Property(x => x.Longitude)
+            .HasMaxLength(Constantes.StringLong);
+    }
+}

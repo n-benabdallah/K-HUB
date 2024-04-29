@@ -8,7 +8,7 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
 {
     public void Configure(EntityTypeBuilder<AgenceMomentCleEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.AgenceMomentCle), HokenDbContext._schemaCoucheCourtiers);
+        _ = builder.ToTable(nameof(IHokenDbContext.AgenceMomentsCles), HokenDbContext._schemaCoucheCourtiers);
 
         _ = builder.HasKey(x => x.Id);
 
@@ -22,6 +22,4 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
         _ = builder.Property(x => x.Date)
             .IsRequired();
     }
-}
-{
 }
