@@ -25,6 +25,6 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
 
     // IBornableEntity
     public bool EstActif { get; set; }
-    public DateTimeOffset? DateDebut { get; set; }
-    public DateTimeOffset? DateFin { get; set; }
+    public DateTimeOffset? DebutDate { get; set; }
+    public DateTimeOffset? FinDate { get; set; }
 }
