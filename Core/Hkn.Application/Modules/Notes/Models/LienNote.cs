@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common.Models;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 
 namespace Hkn.Application.Modules.Notes.Models;

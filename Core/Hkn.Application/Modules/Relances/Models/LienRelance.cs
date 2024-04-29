@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Common.Models;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Relances.Enums;
 
 namespace Hkn.Application.Modules.Relances.Models;
