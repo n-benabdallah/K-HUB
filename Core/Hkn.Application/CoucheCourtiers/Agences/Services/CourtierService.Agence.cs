@@ -381,4 +381,31 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout de la compagnie à l'agence.", ex);
         }
     }
+    public async Task<AgenceCompagnie> UpdateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie a été supprimée.");
+            }
+
+            _ = _mapper.Map(compagnie, entity);
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de la compagnie.", ex);
+        }
+    }
 }
