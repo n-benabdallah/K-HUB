@@ -39,7 +39,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de la lien de relance.", ex);
+            throw new Exception("Erreur lors de la création du lien de relance.", ex);
         }
     }
 
@@ -61,7 +61,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour de la lien de relance.", ex);
+            throw new Exception("Erreur lors de la mise à jour du lien de relance.", ex);
         }
     }
 
@@ -81,7 +81,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la lien de relance.", ex);
+            throw new Exception("Erreur lors de la récupération du lien de relance.", ex);
         }
     }
 
@@ -101,7 +101,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la lien de relance.", ex);
+            throw new Exception("Erreur lors de la récupération du lien de relance.", ex);
         }
     }
 

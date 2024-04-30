@@ -39,7 +39,7 @@ public class LiensNotesService : ILiensNotesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de la lien de note.", ex);
+            throw new Exception("Erreur lors de la création du lien de note.", ex);
         }
     }
 
@@ -61,7 +61,7 @@ public class LiensNotesService : ILiensNotesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour de la lien de note.", ex);
+            throw new Exception("Erreur lors de la mise à jour du lien de note.", ex);
         }
     }
 
@@ -138,7 +138,7 @@ public class LiensNotesService : ILiensNotesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la lien de note.", ex);
+            throw new Exception("Erreur lors de la récupération du lien de note.", ex);
         }
     }
 

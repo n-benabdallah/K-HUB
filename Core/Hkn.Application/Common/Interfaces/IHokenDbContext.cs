@@ -6,7 +6,7 @@ using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext

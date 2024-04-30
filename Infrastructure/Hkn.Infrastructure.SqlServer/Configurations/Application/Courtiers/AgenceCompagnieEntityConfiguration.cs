@@ -1,5 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

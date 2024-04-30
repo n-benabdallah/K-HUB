@@ -1,4 +1,4 @@
-﻿using Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
+﻿using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer;

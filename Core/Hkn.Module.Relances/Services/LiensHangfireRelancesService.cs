@@ -34,7 +34,7 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de la lien entre Hangfire et la relance.", ex);
+            throw new Exception("Erreur lors de la création du lien entre Hangfire et la relance.", ex);
         }
     }
 
@@ -54,7 +54,7 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la lien entre hangfire et la relance.", ex);
+            throw new Exception("Erreur lors de la récupération du lien entre hangfire et la relance.", ex);
         }
     }
 

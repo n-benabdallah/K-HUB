@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
-using Hkn.Domain.Application.CoucheCourtiers.Agence.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
 public class AgenceCoordonneesBancairesEntityConfiguration : IEntityTypeConfiguration<AgenceCoordonneesBancairesEntity>
