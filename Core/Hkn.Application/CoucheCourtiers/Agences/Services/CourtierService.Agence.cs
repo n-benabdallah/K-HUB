@@ -128,7 +128,7 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de l'ajout des coordonnées bancaires.", ex);
+            throw new Exception("Erreur lors de l'ajout des coordonnées bancaires à l'agence.", ex);
         }
     }
 
@@ -156,7 +156,35 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de l'ajout des coordonnées postales.", ex);
+            throw new Exception("Erreur lors de l'ajout des coordonnées postales à l'agence.", ex);
+        }
+    }
+
+    public async Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceEmailEntity emailEntity = _mapper.Map<AgenceEmailEntity>(email);
+            _ = await _context.AgenceEmails.AddAsync(emailEntity, cancellationToken);
+
+            if (agenceEntity.EmailsIds != null)
+            {
+                agenceEntity.EmailsIds.Add(emailEntity.Id);
+            }
+
+            return _mapper.Map<AgenceEmail>(emailEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout de l'email à l'agence.", ex);
         }
     }
 }
