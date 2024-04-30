@@ -216,4 +216,32 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout du téléphone à l'agence.", ex);
         }
     }
+
+    public async Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceMomentCleEntity momentEntity = _mapper.Map<AgenceMomentCleEntity>(moment);
+            _ = await _context.AgenceMomentsCles.AddAsync(momentEntity, cancellationToken);
+
+            if (agenceEntity.MomentsClesIds != null)
+            {
+                agenceEntity.MomentsClesIds.Add(momentEntity.Id);
+            }
+
+            return _mapper.Map<AgenceMomentCle>(momentEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout du moment clé à l'agence.", ex);
+        }
+    }
 }

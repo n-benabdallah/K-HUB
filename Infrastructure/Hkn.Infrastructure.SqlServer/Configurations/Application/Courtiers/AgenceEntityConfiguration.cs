@@ -60,7 +60,7 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
         _ = builder.Property(x => x.TelephonesIds)
             .IsRequired();
 
-        _ = builder.Property(x => x.MomentClesIds)
+        _ = builder.Property(x => x.MomentsClesIds)
             .IsRequired();
 
         _ = builder.Property(x => x.Groupements_AgencesIds)

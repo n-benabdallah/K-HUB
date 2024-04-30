@@ -18,7 +18,7 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public List<Guid>? CoordonneesBancairesIds { get; set; }
     public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }
-    public List<Guid>? MomentClesIds { get; set; }
+    public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
 
     // IAuditableEntity
