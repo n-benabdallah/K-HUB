@@ -301,6 +301,34 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceTelephone> UpdateTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([telephone.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce telephone n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce telephone a été supprimé.");
+            }
+
+            _ = _mapper.Map(telephone, entity);
+
+            return _mapper.Map<AgenceTelephone>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour du telephone.", ex);
+        }
+    }
+
     public async Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
