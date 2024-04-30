@@ -138,7 +138,7 @@ public class SirenProfile : Profile
             .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
             .ForMember(e => e.CodePaysEtranger, o => o.MapFrom(n => n.CodePaysEtranger))
             .ForMember(e => e.ComplementAdresse, o => o.MapFrom(n => n.ComplementAdresse))
-            .ForMember(e => e.Commune, o => o.MapFrom(n => n.Commune))
+            .ForMember(e => e.CodeCommune, o => o.MapFrom(n => n.Commune))
             .ForMember(e => e.LibelleCommune, o => o.MapFrom(n => n.LibelleCommune))
             .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
@@ -193,7 +193,7 @@ public class SirenProfile : Profile
             .ForMember(e => e.Domaine, o => o.MapFrom(n => (n.ActivitePrincipale != null && activitePrincipale != null) ? activitePrincipale[n.ActivitePrincipale.Substring(0, 2)] : null));
 
         _ = CreateMap<SirenEtablissement, CoordonneesPostales>()
-            .ForMember(e => e.Commune, o => o.MapFrom(n => n.Commune))
+            .ForMember(e => e.CodeCommune, o => o.MapFrom(n => n.Commune))
             .ForMember(e => e.LibelleCommune, o => o.MapFrom(n => n.LibelleCommune))
             .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
