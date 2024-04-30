@@ -14,7 +14,7 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public AgenceStatutEnum Statut { get; set; }
     public int CapitalSocial { get; set; }
     public string? RCS { get; set; }
-    public List<Guid>? CoordonneesPostalesId { get; set; }
+    public List<Guid>? CoordonneesPostalesIds { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }
     public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }

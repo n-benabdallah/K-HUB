@@ -131,4 +131,32 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout des coordonnées bancaires.", ex);
         }
     }
+
+    public async Task<AgenceCoordonneesPostales> AddCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceCoordonneesPostalesEntity coordonneesEntity = _mapper.Map<AgenceCoordonneesPostalesEntity>(coordonnees);
+            _ = await _context.AgenceCoordonneesPostales.AddAsync(coordonneesEntity, cancellationToken);
+
+            if (agenceEntity.CoordonneesPostalesIds != null)
+            {
+                agenceEntity.CoordonneesPostalesIds.Add(coordonneesEntity.Id);
+            }
+
+            return _mapper.Map<AgenceCoordonneesPostales>(coordonneesEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout des coordonnées postales.", ex);
+        }
+    }
 }

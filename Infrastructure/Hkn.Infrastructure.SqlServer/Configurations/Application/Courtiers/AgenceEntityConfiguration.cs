@@ -48,7 +48,7 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
             .IsRequired()
             .HasMaxLength(Constantes.StringLong);
 
-        _ = builder.Property(x => x.CoordonneesPostalesId)
+        _ = builder.Property(x => x.CoordonneesPostalesIds)
             .IsRequired();
 
         _ = builder.Property(x => x.CoordonneesBancairesIds)
