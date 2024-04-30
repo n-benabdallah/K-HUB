@@ -5,6 +5,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
@@ -39,6 +40,34 @@ public class AgenceService : IAgenceService
         }
     }
 
+    public async Task<Agence> UpdateAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? entity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette agence a été supprimée.");
+            }
+
+            _ = _mapper.Map(agence, entity);
+
+            return _mapper.Map<Agence>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de l'agence.", ex);
+        }
+    }
+
     public async Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
     {
         try
@@ -63,7 +92,27 @@ public class AgenceService : IAgenceService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la suppression du lien de l'agence.", ex);
+            throw new Exception("Erreur lors de la suppression de l'agence.", ex);
+        }
+    }
+
+    public async Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            return _mapper.Map<Agence>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de l'agence par son Id.", ex);
         }
     }
 }
