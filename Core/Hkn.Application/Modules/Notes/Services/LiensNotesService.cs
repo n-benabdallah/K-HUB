@@ -5,7 +5,6 @@ using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
-using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

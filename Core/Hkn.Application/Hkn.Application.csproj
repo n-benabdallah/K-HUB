@@ -21,4 +21,8 @@
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Modules\Notes\Services\" />
+  </ItemGroup>
+
 </Project>
