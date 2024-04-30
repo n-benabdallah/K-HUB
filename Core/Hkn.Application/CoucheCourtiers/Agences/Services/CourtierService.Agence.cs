@@ -2,6 +2,7 @@
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -185,6 +186,34 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de l'ajout de l'email à l'agence.", ex);
+        }
+    }
+
+    public async Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceTelephoneEntity telephoneEntity = _mapper.Map<AgenceTelephoneEntity>(telephone);
+            _ = await _context.AgenceTelephones.AddAsync(telephoneEntity, cancellationToken);
+
+            if (agenceEntity.TelephonesIds != null)
+            {
+                agenceEntity.TelephonesIds.Add(telephoneEntity.Id);
+            }
+
+            return _mapper.Map<AgenceTelephone>(telephoneEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout du téléphone à l'agence.", ex);
         }
     }
 }
