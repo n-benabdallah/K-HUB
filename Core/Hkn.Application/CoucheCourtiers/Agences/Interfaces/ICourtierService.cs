@@ -24,4 +24,7 @@ public interface ICourtierService
 
     // Moment Clé
     Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default);
+
+    // Compagnie
+    Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default);
 }
