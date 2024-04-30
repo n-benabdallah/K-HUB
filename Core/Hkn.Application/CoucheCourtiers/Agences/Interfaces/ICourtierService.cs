@@ -1,10 +1,15 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Models;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Interfaces;
-public interface IAgenceService
+public interface ICourtierService
 {
+    // Agence
     Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> UpdateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    // Coordonnées bancaires
+    Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
 }

@@ -1,34 +1,22 @@
-﻿using AutoMapper;
-using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Application.LienNotes.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
-using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
-public class AgenceService : IAgenceService
+public partial class CourtierService : ICourtierService
 {
-    private readonly ILogger<AgenceService> _logger;
-
-    private readonly IHokenDbContext _context;
-    private readonly IMapper _mapper;
-    public AgenceService(
-        ILogger<AgenceService> logger,
-        IHokenDbContext context,
-        IMapper mapper)
-    {
-        _logger = logger;
-        _context = context;
-        _mapper = mapper;
-    }
-
     public async Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
     {
         try
         {
+            agence.CoordonneesBancairesIds = new List<Guid>();
+            agence.CoordonneesPostalesId = new List<Guid>();
+            agence.EmailsIds = new List<Guid>();
+            agence.TelephonesIds = new List<Guid>();
+            agence.MomentClesIds = new List<Guid>();
+            agence.Groupements_AgencesIds = new List<Guid>();
+
             AgenceEntity entity = _mapper.Map<AgenceEntity>(agence);
             _ = await _context.Agences.AddAsync(entity, cancellationToken);
 
@@ -113,6 +101,34 @@ public class AgenceService : IAgenceService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération de l'agence par son Id.", ex);
+        }
+    }
+
+    public async Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceCoordonneesBancairesEntity coordonneesEntity = _mapper.Map<AgenceCoordonneesBancairesEntity>(coordonnees);
+            _ = await _context.AgenceCoordonneesBancaires.AddAsync(coordonneesEntity, cancellationToken);
+
+            if(agenceEntity.CoordonneesBancairesIds != null)
+            {
+                agenceEntity.CoordonneesBancairesIds.Add(coordonneesEntity.Id);
+            }
+
+            return _mapper.Map<AgenceCoordonneesBancaires>(coordonneesEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout des coordonnées bancaires.", ex);
         }
     }
 }
