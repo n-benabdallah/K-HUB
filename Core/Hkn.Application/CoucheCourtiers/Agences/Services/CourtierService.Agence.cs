@@ -142,13 +142,13 @@ public partial class CourtierService : ICourtierService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette agence n'existe pas.");
+                    "Ces coordonnées bancaires n'existent pas.");
             }
 
             if (entity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Cette agence a été supprimée.");
+                    "Ces coordonnées bancaires ont été supprimées.");
             }
 
             _ = _mapper.Map(coordonnees, entity);
@@ -198,13 +198,13 @@ public partial class CourtierService : ICourtierService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette agence n'existe pas.");
+                    "Ces coordonnées postales n'existent pas.");
             }
 
             if (entity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Cette agence a été supprimée.");
+                    "Ces coordonnées postales ont été supprimées.");
             }
 
             _ = _mapper.Map(coordonnees, entity);
@@ -242,6 +242,34 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de l'ajout de l'email à l'agence.", ex);
+        }
+    }
+
+    public async Task<AgenceEmail> UpdateEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet email n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cet email a été supprimé.");
+            }
+
+            _ = _mapper.Map(email, entity);
+
+            return _mapper.Map<AgenceEmail>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de l'Email.", ex);
         }
     }
 
