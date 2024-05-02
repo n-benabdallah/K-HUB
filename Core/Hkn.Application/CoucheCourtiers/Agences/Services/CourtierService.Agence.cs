@@ -2,7 +2,6 @@
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -190,6 +189,41 @@ public partial class CourtierService : ICourtierService
             }
 
             _ = _context.AgenceCoordonneesBancaires.Remove(entity);
+
+            return _mapper.Map<AgenceCoordonneesBancaires>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression des coordonnees bancaires.", ex);
+        }
+    }
+
+    public async Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(Guid coordonneesId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonneesId], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires ont déjà été supprimées.");
+            }
+
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires ont déjà été retirées.");
+            }
+
+            entity.EstActif = false;
+            entity.FinDate = DateTime.UtcNow;
 
             return _mapper.Map<AgenceCoordonneesBancaires>(entity);
         }

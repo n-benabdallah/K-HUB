@@ -14,6 +14,7 @@ public interface ICourtierService
     Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> UpdateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default);
+    Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(Guid coordonneesId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> GetCoordonneesBancairesIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées postales
