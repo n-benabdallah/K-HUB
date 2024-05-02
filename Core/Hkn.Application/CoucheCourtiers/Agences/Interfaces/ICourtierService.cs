@@ -7,7 +7,7 @@ public interface ICourtierService
     // Agence
     Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> UpdateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
-    Task<Agence> DeleteAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default);
+    Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> RestoreAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
 

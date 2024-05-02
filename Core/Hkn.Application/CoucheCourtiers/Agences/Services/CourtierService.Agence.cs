@@ -58,11 +58,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Agence> DeleteAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
