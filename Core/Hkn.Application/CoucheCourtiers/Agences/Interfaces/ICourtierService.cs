@@ -37,4 +37,5 @@ public interface ICourtierService
     // Compagnie
     Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCompagnie> UpdateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default);
+    Task<AgenceCompagnie> DeleteCompagnieAsync(Guid momentId, Guid agenceId, CancellationToken cancellationToken = default);
 }

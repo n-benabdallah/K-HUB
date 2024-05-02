@@ -593,4 +593,42 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la mise à jour de la compagnie.", ex);
         }
     }
+
+    public async Task<AgenceCompagnie> DeleteCompagnieAsync(Guid momentId, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            agenceEntity.CompagnieId = null;
+
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([momentId], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce moment clé n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce telephone a déjà été supprimé.");
+            }
+
+            _ = _context.AgenceCompagnies.Remove(entity);
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression du moment clé.", ex);
+        }
+    }
 }
