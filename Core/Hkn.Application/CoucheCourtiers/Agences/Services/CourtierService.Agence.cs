@@ -407,6 +407,35 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceCoordonneesPostales> RestoreCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesPostalesEntity? coordonneesEntity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (coordonneesEntity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (!coordonneesEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'ont pas été supprimées.");
+            }
+
+            coordonneesEntity.EstSupprime = false;
+            coordonneesEntity.SuppressionDate = null;
+
+            return _mapper.Map<AgenceCoordonneesPostales>(coordonneesEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution des coordonnees postales.", ex);
+        }
+    }
+
     public async Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
@@ -553,6 +582,35 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la suppression de l'email.", ex);
+        }
+    }
+
+    public async Task<AgenceEmail> RestoreEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEmailEntity? emailEntity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+
+            if (emailEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cet email n'existe pas.");
+            }
+
+            if (!emailEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cet email n'a pas été supprimé.");
+            }
+
+            emailEntity.EstSupprime = false;
+            emailEntity.SuppressionDate = null;
+
+            return _mapper.Map<AgenceEmail>(emailEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de l'email.", ex);
         }
     }
 

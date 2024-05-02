@@ -23,6 +23,7 @@ public interface ICourtierService
     Task<AgenceCoordonneesPostales> AddCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> UpdateCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default);
+    Task<AgenceCoordonneesPostales> RestoreCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> RemoveCoordonneesPostalesAsync(Guid coordonneesId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default);
 
@@ -30,6 +31,7 @@ public interface ICourtierService
     Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceEmail> UpdateEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
     Task<AgenceEmail> DeleteEmailAsync(Guid emailId, Guid agenceId, CancellationToken cancellationToken = default);
+    Task<AgenceEmail> RestoreEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
     Task<AgenceEmail> GetEmailIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Téléphone
