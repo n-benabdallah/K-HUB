@@ -191,21 +191,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
-
-            if (agenceEntity == null)
-            {
-                throw new ArgumentException(
-                    "Cette agence n'existe pas.");
-            }
-
-            agenceEntity.CoordonneesBancairesIds?.Remove(coordonneesId);
-
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonneesId], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
