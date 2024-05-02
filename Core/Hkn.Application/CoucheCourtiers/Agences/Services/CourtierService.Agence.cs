@@ -229,6 +229,35 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceCoordonneesBancaires> RestoreCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesBancairesEntity? coordonneesEntity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (coordonneesEntity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires n'existent pas.");
+            }
+
+            if (!coordonneesEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires n'ont pas été supprimées.");
+            }
+
+            coordonneesEntity.EstSupprime = false;
+            coordonneesEntity.SuppressionDate = null;
+
+            return _mapper.Map<AgenceCoordonneesBancaires>(coordonneesEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution des coordonnees bancaires.", ex);
+        }
+    }
+
     public async Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(Guid coordonneesId, CancellationToken cancellationToken = default)
     {
         try
