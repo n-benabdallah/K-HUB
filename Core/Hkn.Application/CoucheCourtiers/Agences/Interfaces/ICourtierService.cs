@@ -23,6 +23,7 @@ public interface ICourtierService
     // Email
     Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceEmail> UpdateEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
+    Task<AgenceEmail> DeleteEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
 
     // Téléphone
     Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default);
