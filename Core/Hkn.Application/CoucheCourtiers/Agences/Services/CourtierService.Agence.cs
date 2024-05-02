@@ -948,6 +948,36 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceCompagnie> RestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? compagnieEntity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+
+            if (compagnieEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            if (!compagnieEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'a pas été supprimée.");
+            }
+
+            compagnieEntity.EstSupprime = false;
+            compagnieEntity.SuppressionDate = null;
+
+            return _mapper.Map<AgenceCompagnie>(compagnieEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de la compagnie.", ex);
+        }
+    }
+
+
     public async Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
