@@ -509,6 +509,38 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceMomentCle> DeleteMomentCleAsync(Guid momentId, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            agenceEntity.MomentsClesIds?.Remove(momentId);
+
+            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.FindAsync([momentId], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce moment clé n'existe pas.");
+            }
+
+            _ = _context.AgenceMomentsCles.Remove(entity);
+
+            return _mapper.Map<AgenceMomentCle>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression du moment clé.", ex);
+        }
+    }
+
     public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
@@ -533,6 +565,7 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout de la compagnie à l'agence.", ex);
         }
     }
+
     public async Task<AgenceCompagnie> UpdateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
     {
         try
