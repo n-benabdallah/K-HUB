@@ -731,4 +731,25 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la suppression du moment clé.", ex);
         }
     }
+
+    public async Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la compagnie par son Id.", ex);
+        }
+    }
+
 }
