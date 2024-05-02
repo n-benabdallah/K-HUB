@@ -359,21 +359,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
-
-            if (agenceEntity == null)
-            {
-                throw new ArgumentException(
-                    "Cette agence n'existe pas.");
-            }
-
-            agenceEntity.CoordonneesPostalesIds?.Remove(coordonneesId);
-
-            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonneesId], cancellationToken: cancellationToken);
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
