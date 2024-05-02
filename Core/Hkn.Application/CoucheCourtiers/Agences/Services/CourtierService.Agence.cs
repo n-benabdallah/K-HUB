@@ -860,32 +860,22 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> DeleteCompagnieAsync(Guid momentId, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
-
-            if (agenceEntity == null)
-            {
-                throw new ArgumentException(
-                    "Cette agence n'existe pas.");
-            }
-
-            agenceEntity.CompagnieId = null;
-
-            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([momentId], cancellationToken: cancellationToken);
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Ce moment clé n'existe pas.");
+                    "Cette compagnie n'existe pas.");
             }
 
             if (entity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Ce telephone a déjà été supprimé.");
+                    "Cette compagnie a déjà été supprimée.");
             }
 
             _ = _context.AgenceCompagnies.Remove(entity);
@@ -894,7 +884,7 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la suppression du moment clé.", ex);
+            throw new Exception("Erreur lors de la suppression de la compagnie.", ex);
         }
     }
 
@@ -926,7 +916,6 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la restitution de la compagnie.", ex);
         }
     }
-
 
     public async Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
