@@ -229,7 +229,7 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la suppression des coordonnees bancaires.", ex);
+            throw new Exception("Erreur lors du retrait des coordonnees bancaires.", ex);
         }
     }
 
@@ -364,6 +364,41 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération des coordonnées postales par leur Id.", ex);
+        }
+    }
+
+    public async Task<AgenceCoordonneesPostales> RemoveCoordonneesPostalesAsync(Guid coordonneesId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonneesId], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
+            }
+
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été retirées.");
+            }
+
+            entity.EstActif = false;
+            entity.FinDate = DateTime.UtcNow;
+
+            return _mapper.Map<AgenceCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du retrait des coordonnees postales.", ex);
         }
     }
 
