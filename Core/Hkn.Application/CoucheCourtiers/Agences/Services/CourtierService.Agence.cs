@@ -245,6 +245,34 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
+            }
+
+            _ = _context.AgenceCoordonneesPostales.Remove(entity);
+
+            return _mapper.Map<AgenceCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression des coordonnees postales.", ex);
+        }
+    }
+
     public async Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
