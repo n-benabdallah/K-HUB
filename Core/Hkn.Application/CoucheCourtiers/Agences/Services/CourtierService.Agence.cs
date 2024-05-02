@@ -267,7 +267,7 @@ public partial class CourtierService : ICourtierService
             if (!entity.EstActif)
             {
                 throw new ArgumentException(
-                    "Ces coordonnees bancaires ont déjà été retirées.");
+                    "Ces coordonnees bancaires ont déjà été désactivées.");
             }
 
             entity.EstActif = false;
@@ -277,7 +277,42 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du retrait des coordonnees bancaires.", ex);
+            throw new Exception("Erreur lors de la désactivation des coordonnees bancaires.", ex);
+        }
+    }
+
+    public async Task<AgenceCoordonneesBancaires> ReplaceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires ont été supprimées.");
+            }
+
+            if (entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires n'ont pas été désactivées.");
+            }
+
+            entity.EstActif = true;
+            entity.FinDate = null;
+
+            return _mapper.Map<AgenceCoordonneesBancaires>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la réactivation des coordonnees bancaires.", ex);
         }
     }
 
