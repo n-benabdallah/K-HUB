@@ -57,11 +57,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
+    public async Task<Agence> DeleteAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -161,11 +161,21 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            agenceEntity.CoordonneesBancairesIds?.Remove(coordonneesId);
+
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonneesId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -245,11 +255,21 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            agenceEntity.CoordonneesPostalesIds?.Remove(coordonneesId);
+
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonneesId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {

@@ -7,23 +7,23 @@ public interface ICourtierService
     // Agence
     Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> UpdateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
-    Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
+    Task<Agence> DeleteAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées bancaires
     Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> UpdateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
-    Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
+    Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default);
 
     // Coordonnées postales
     Task<AgenceCoordonneesPostales> AddCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> UpdateCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
-    Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
+    Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(Guid coordonneesId, Guid agenceId, CancellationToken cancellationToken = default);
 
     // Email
     Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceEmail> UpdateEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
-    Task<AgenceEmail> DeleteEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default);
+    Task<AgenceEmail> DeleteEmailAsync(Guid emailId, Guid agenceId, CancellationToken cancellationToken = default);
 
     // Téléphone
     Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default);
