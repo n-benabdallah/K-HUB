@@ -470,7 +470,7 @@ public partial class CourtierService : ICourtierService
                 if (!entity.EstActif)
                 {
                     throw new ArgumentException(
-                        "Ces coordonnees postales ont déjà été retirées.");
+                        "Ces coordonnees postales ont déjà été désactivées.");
                 }
 
                 entity.EstActif = false;
@@ -480,9 +480,44 @@ public partial class CourtierService : ICourtierService
             }
             catch (Exception ex)
             {
-                throw new Exception("Erreur lors du retrait des coordonnees postales.", ex);
+                throw new Exception("Erreur lors de la désactivation des coordonnees postales.", ex);
             }
         }
+
+    public async Task<AgenceCoordonneesPostales> ReplaceCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
+            }
+
+            if (entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'ont pas été désactivées.");
+            }
+
+            entity.EstActif = true;
+            entity.FinDate = null;
+
+            return _mapper.Map<AgenceCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la réactivation des coordonnees postales.", ex);
+        }
+    }
 
     public async Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
