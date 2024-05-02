@@ -660,21 +660,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> DeleteTelephoneAsync(Guid telephoneId, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> DeleteTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
-
-            if (agenceEntity == null)
-            {
-                throw new ArgumentException(
-                    "Cette agence n'existe pas.");
-            }
-
-            agenceEntity.TelephonesIds?.Remove(telephoneId);
-
-            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([telephoneId], cancellationToken: cancellationToken);
+            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([telephone.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
