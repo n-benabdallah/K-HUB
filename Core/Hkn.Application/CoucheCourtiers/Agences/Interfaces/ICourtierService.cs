@@ -8,6 +8,7 @@ public interface ICourtierService
     Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> UpdateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> DeleteAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default);
+    Task<Agence> RestoreAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées bancaires

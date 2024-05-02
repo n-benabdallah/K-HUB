@@ -1,7 +1,9 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -81,6 +83,35 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la suppression de l'agence.", ex);
+        }
+    }
+
+    public async Task<Agence> RestoreAgenceAsync(Agence agence, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            if (!agenceEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'a pas été supprimée.");
+            }
+
+            agenceEntity.EstSupprime = false;
+            agenceEntity.SuppressionDate = null;
+
+            return _mapper.Map<Agence>(agenceEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de l'agence.", ex);
         }
     }
 
@@ -820,5 +851,4 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la récupération de la compagnie par son Id.", ex);
         }
     }
-
 }
