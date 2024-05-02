@@ -427,6 +427,26 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceEmail> GetEmailIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet email n'existe pas.");
+            }
+
+            return _mapper.Map<AgenceEmail>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de l'email par son Id.", ex);
+        }
+    }
+
     public async Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
