@@ -1,9 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Modules.Notes.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -248,11 +246,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(Guid coordonneesId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonneesId], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -415,6 +413,41 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la restitution des coordonnees postales.", ex);
         }
     }
+    
+    public async Task<AgenceCoordonneesPostales> RemoveCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+                if (entity == null)
+                {
+                    throw new ArgumentException(
+                        "Ces coordonnees postales n'existent pas.");
+                }
+
+                if (entity.EstSupprime)
+                {
+                    throw new ArgumentException(
+                        "Ces coordonnees postales ont déjà été supprimées.");
+                }
+
+                if (!entity.EstActif)
+                {
+                    throw new ArgumentException(
+                        "Ces coordonnees postales ont déjà été retirées.");
+                }
+
+                entity.EstActif = false;
+                entity.FinDate = DateTime.UtcNow;
+
+                return _mapper.Map<AgenceCoordonneesPostales>(entity);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Erreur lors du retrait des coordonnees postales.", ex);
+            }
+        }
 
     public async Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
@@ -435,42 +468,7 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la récupération des coordonnées postales par leur Id.", ex);
         }
     }
-
-    public async Task<AgenceCoordonneesPostales> RemoveCoordonneesPostalesAsync(Guid coordonneesId, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonneesId], cancellationToken: cancellationToken);
-
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees postales n'existent pas.");
-            }
-
-            if (entity.EstSupprime)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees postales ont déjà été supprimées.");
-            }
-
-            if (!entity.EstActif)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees postales ont déjà été retirées.");
-            }
-
-            entity.EstActif = false;
-            entity.FinDate = DateTime.UtcNow;
-
-            return _mapper.Map<AgenceCoordonneesPostales>(entity);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors du retrait des coordonnees postales.", ex);
-        }
-    }
-
+        
     public async Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
