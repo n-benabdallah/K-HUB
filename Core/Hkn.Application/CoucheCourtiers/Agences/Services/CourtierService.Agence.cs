@@ -621,6 +621,26 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceMomentCle> GetMomentCleIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce moment clé n'existe pas.");
+            }
+
+            return _mapper.Map<AgenceMomentCle>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du moment clé par son Id.", ex);
+        }
+    }
+
     public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
