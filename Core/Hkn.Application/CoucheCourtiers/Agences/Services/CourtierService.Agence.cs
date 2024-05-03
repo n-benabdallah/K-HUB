@@ -1,7 +1,10 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Modules.Notes.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -333,6 +336,24 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération des coordonnées bancaires par leur Id.", ex);
+        }
+    }
+
+    public async Task<List<AgenceCoordonneesBancaires>> ListCoordonneesBancairesIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (ids == null)
+            {
+                return new List<AgenceCoordonneesBancaires>();
+            }
+
+            List<AgenceCoordonneesBancairesEntity> listeEntity = await _context.AgenceCoordonneesBancaires.Where(i => ids.Contains(i.Id)).ToListAsync();
+            return _mapper.Map<List<AgenceCoordonneesBancaires>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liste de coordonnées bancaires à partir de leur Id.", ex);
         }
     }
 
