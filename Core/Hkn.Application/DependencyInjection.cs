@@ -1,5 +1,7 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Behaviors;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Services;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Services;
 using Hkn.Application.Modules.Relances.Interfaces;
@@ -32,6 +34,8 @@ public static class DependencyInjection
         _ = services.AddScoped<ILiensTachesService, LiensTachesService>();
         _ = services.AddScoped<ILiensRelancesService, LiensRelancesService>();
         //_ = services.AddScoped<ILiensHangfireRelancesService, LiensHangfireRelancesService>();
+
+        _ = services.AddScoped<ICourtierService, CourtierService>();
 
         return services;
     }

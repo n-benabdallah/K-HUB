@@ -11,10 +11,10 @@ public partial class CourtierService : ICourtierService
         try
         {
             agence.CoordonneesBancairesIds = new List<Guid>();
-            agence.CoordonneesPostalesId = new List<Guid>();
+            agence.CoordonneesPostalesIds = new List<Guid>();
             agence.EmailsIds = new List<Guid>();
             agence.TelephonesIds = new List<Guid>();
-            agence.MomentClesIds = new List<Guid>();
+            agence.MomentsClesIds = new List<Guid>();
             agence.Groupements_AgencesIds = new List<Guid>();
 
             AgenceEntity entity = _mapper.Map<AgenceEntity>(agence);

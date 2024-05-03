@@ -12,7 +12,7 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public string? Siren { get; set; }
     public Guid? CompagnieId { get; set; }
     public AgenceStatutEnum Statut { get; set; }
-    public int CapitalSocial { get; set; }
+    public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
     public List<Guid>? CoordonneesPostalesIds { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }

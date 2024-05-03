@@ -22,6 +22,429 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceCompagnies", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Bic")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Domiciliation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Iban")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Titulaire")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceCoordonneesBancaires", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesPostalesEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Adresse")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Bis")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Cedex")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodeCommune")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodePaysEtranger")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodePostal")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ComplementAdresse")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Latitude")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("LibelleCommune")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("LibelleVoie")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Longitude")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("NumeroVoie")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TypeVoie")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceCoordonneesPostales", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEmailEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AdresseMail")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Fonction")
+                        .HasMaxLength(50)
+                        .HasColumnType("int");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceEmails", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("CapitalSocial")
+                        .HasMaxLength(50)
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("CompagnieId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CoordonneesBancairesIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CoordonneesPostalesIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EmailsIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Groupements_AgencesIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MomentsClesIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NomCommercial")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Orias")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("RCS")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("RaisonSociale")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Siren")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TelephonesIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Agences", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceMomentCleEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Date")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Moment")
+                        .HasMaxLength(50)
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceMomentsCles", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceTelephoneEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Fonction")
+                        .HasMaxLength(50)
+                        .HasColumnType("int");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("NumeroTelephone")
+                        .HasMaxLength(50)
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AgenceTelephones", "Courtiers");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.LienNotes.Entities.LienNoteEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -164,430 +587,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LiensTaches");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceCompagnieEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Libelle")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceCompagnies", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceCoordonneesBancairesEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Bic")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset?>("DebutDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Domiciliation")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<bool>("EstActif")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("FinDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Iban")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Titulaire")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceCoordonneesBancaires", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceCoordonneesPostalesEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Adresse")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Bis")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Cedex")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodeCommune")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodePaysEtranger")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodePostal")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("ComplementAdresse")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset?>("DebutDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("EstActif")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("FinDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Latitude")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("LibelleCommune")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("LibelleVoie")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Longitude")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int?>("NumeroVoie")
-                        .IsRequired()
-                        .HasColumnType("int");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("TypeVoie")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceCoordonneesPostales", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceEmailEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("AdresseMail")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("Fonction")
-                        .HasMaxLength(50)
-                        .HasColumnType("int");
-
-                    b.Property<string>("Libelle")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceEmails", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("CapitalSocial")
-                        .HasMaxLength(50)
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("CompagnieId")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CoordonneesBancairesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("CoordonneesPostalesId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("EmailsIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Groupements_AgencesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("MomentClesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NomCommercial")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Orias")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("RCS")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("RaisonSociale")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Siren")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Statut")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("TelephonesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Agences", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceMomentCleEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("Date")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<int>("Moment")
-                        .HasMaxLength(50)
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceMomentsCles", "Courtiers");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.CoucheCourtiers.Agence.Entities.AgenceTelephoneEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("Fonction")
-                        .HasMaxLength(50)
-                        .HasColumnType("int");
-
-                    b.Property<string>("Libelle")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("NumeroTelephone")
-                        .HasMaxLength(50)
-                        .HasColumnType("int");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AgenceTelephones", "Courtiers");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Notes.Entities.NoteEntity", b =>

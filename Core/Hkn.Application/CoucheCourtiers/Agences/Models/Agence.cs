@@ -14,11 +14,11 @@ public class Agence : IAuditable, IAuditableUser
     public AgenceStatut Statut { get; set; }
     public int CapitalSocial { get; set; }
     public string? RCS { get; set; }
-    public List<Guid>? CoordonneesPostalesId { get; set; }
+    public List<Guid>? CoordonneesPostalesIds { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }
     public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }
-    public List<Guid>? MomentClesIds { get; set; }
+    public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
 
     // IAuditable

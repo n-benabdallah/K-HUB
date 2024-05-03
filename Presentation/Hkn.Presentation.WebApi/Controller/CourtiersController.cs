@@ -1,0 +1,37 @@
+﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+[ApiController]
+public class CourtiersController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public CourtiersController(
+        IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    /// <summary>
+    /// Créer une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agence")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerAgence([Required][FromBody] CreerAgenceCommand command)
+    {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

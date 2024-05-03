@@ -20,5 +20,4 @@ public partial class CourtierService : ICourtierService
         _context = context;
         _mapper = mapper;
     }
-
 }

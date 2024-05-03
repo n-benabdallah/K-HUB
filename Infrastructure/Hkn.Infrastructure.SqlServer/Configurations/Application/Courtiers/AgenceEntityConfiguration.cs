@@ -22,7 +22,8 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
             .IsRequired();
 
         _ = builder.Property(x => x.NomCommercial)
-            .HasMaxLength(Constantes.StringLong);
+            .HasMaxLength(Constantes.StringLong)
+            .IsRequired();
 
         _ = builder.Property(x => x.Orias)
             .HasMaxLength(Constantes.StringCourt)
@@ -32,8 +33,7 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
             .HasMaxLength(Constantes.StringCourt)
             .IsRequired();
 
-        _ = builder.Property(x => x.CompagnieId)
-            .IsRequired();
+        _ = builder.Property(x => x.CompagnieId);
 
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
@@ -41,11 +41,9 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
             .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.CapitalSocial)
-            .IsRequired()
             .HasMaxLength(Constantes.StringCourt);
 
         _ = builder.Property(x => x.RCS)
-            .IsRequired()
             .HasMaxLength(Constantes.StringLong);
 
         _ = builder.Property(x => x.CoordonneesPostalesIds)

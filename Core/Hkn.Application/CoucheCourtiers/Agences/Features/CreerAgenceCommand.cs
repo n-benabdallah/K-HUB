@@ -8,7 +8,6 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class CreerAgenceCommand : IRequest<Agence>
 {
-    public required Guid Id { get; set; }
     public required AgenceType Type { get; set; }
     public string? RaisonSociale { get; set; }
     public string? NomCommercial { get; set; }
