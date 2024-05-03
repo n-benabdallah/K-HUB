@@ -54,4 +54,22 @@ public class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Ajouter des coordonnées postales à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/CoordonneesPostales")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterCoordonneesPostalesCommand command)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

@@ -34,11 +34,18 @@ public class AgenceProfile : Profile
         _ = CreateMap<AjouterCoordonneesBancairesCommand, AgenceCoordonneesBancaires>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
+        _ = CreateMap<AjouterCoordonneesPostalesCommand, AgenceCoordonneesPostales>()
+            .ForMember(e => e.Id, opt => opt.Ignore());
+
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceCoordonneesBancaires, AgenceCoordonneesBancairesEntity>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ReverseMap();
+
+        _ = CreateMap<AgenceCoordonneesPostales, AgenceCoordonneesPostalesEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
     }
