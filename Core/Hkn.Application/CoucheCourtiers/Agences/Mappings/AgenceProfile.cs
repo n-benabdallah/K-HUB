@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
@@ -30,7 +31,14 @@ public class AgenceProfile : Profile
         _ = CreateMap<CreerAgenceCommand, Agence>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
+        _ = CreateMap<AjouterCoordonneesBancairesCommand, AgenceCoordonneesBancaires>()
+            .ForMember(e => e.Id, opt => opt.Ignore());
+
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ReverseMap();
+
+        _ = CreateMap<AgenceCoordonneesBancaires, AgenceCoordonneesBancairesEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
     }

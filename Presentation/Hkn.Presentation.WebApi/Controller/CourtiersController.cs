@@ -1,4 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -31,6 +33,24 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> CreerAgence([Required][FromBody] CreerAgenceCommand command)
     {
         Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Ajouter des coordonnées bancaires à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/CoordonneesBancaires")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCoordonneesBancaires([Required][FromBody] AjouterCoordonneesBancairesCommand command)
+    {
+        AgenceCoordonneesBancaires result = await _mediator.Send(command);
 
         return Ok(result);
     }
