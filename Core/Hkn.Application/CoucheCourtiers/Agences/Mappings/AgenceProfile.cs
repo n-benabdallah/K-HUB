@@ -37,6 +37,9 @@ public class AgenceProfile : Profile
         _ = CreateMap<AjouterCoordonneesPostalesCommand, AgenceCoordonneesPostales>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
+        _ = CreateMap<AjouterEmailCommand, AgenceEmail>()
+            .ForMember(e => e.Id, opt => opt.Ignore());
+
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
@@ -46,6 +49,10 @@ public class AgenceProfile : Profile
             .ReverseMap();
 
         _ = CreateMap<AgenceCoordonneesPostales, AgenceCoordonneesPostalesEntity>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ReverseMap();
+
+        _ = CreateMap<AgenceEmail, AgenceEmailEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
     }

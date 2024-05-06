@@ -709,6 +709,24 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<List<AgenceEmail>> ListEmailsIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (ids == null)
+            {
+                return new List<AgenceEmail>();
+            }
+
+            List<AgenceEmailEntity> listeEntity = await _context.AgenceEmails.Where(i => ids.Contains(i.Id)).ToListAsync();
+            return _mapper.Map<List<AgenceEmail>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liste d'emails à partir de leur Id.", ex);
+        }
+    }
+
     public async Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
