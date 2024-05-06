@@ -125,4 +125,22 @@ public class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Ajouter un moment clé à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/moment-cle")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceMomentCle), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterMomentCle([Required][FromBody] AjouterMomentCleCommand command)
+    {
+        AgenceMomentCle result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

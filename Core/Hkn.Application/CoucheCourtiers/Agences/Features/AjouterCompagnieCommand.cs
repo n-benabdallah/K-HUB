@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
