@@ -58,4 +58,5 @@ public interface ICourtierService
     Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default);
     Task<AgenceCompagnie> RestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default);
     Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<AgenceCompagnie?> GetCompagnieLibelleAsync(string libelle, CancellationToken cancellationToken = default);
 }

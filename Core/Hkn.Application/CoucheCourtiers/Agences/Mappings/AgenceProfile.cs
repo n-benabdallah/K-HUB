@@ -43,6 +43,9 @@ public class AgenceProfile : Profile
         _ = CreateMap<AjouterTelephoneCommand, AgenceTelephone>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
+        _ = CreateMap<AjouterCompagnieCommand, AgenceCompagnie>()
+            .ForMember(e => e.Id, opt => opt.Ignore());
+
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
@@ -60,6 +63,10 @@ public class AgenceProfile : Profile
             .ReverseMap();
 
         _ = CreateMap<AgenceTelephone, AgenceTelephoneEntity>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ReverseMap();
+
+        _ = CreateMap<AgenceCompagnie, AgenceCompagnieEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
     }

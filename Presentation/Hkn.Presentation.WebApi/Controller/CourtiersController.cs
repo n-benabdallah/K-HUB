@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.CoucheCourtiers.Agences.Enums;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
@@ -42,7 +41,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/CoordonneesBancaires")]
+    [Route("api/[controller]/coordonnees-bancaires")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -60,7 +59,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/CoordonneesPostales")]
+    [Route("api/[controller]/coordonnees-postales")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -78,7 +77,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/Email")]
+    [Route("api/[controller]/email")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -96,7 +95,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/Telephone")]
+    [Route("api/[controller]/telephone")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -105,6 +104,24 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> AjouterTelephone([Required][FromBody] AjouterTelephoneCommand command)
     {
         AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Ajouter une compagnie à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/compagnie")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterCompagnieCommand command)
+    {
+        AgenceCompagnie result = await _mediator.Send(command);
 
         return Ok(result);
     }

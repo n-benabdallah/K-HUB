@@ -1077,4 +1077,23 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la récupération de la compagnie par son Id.", ex);
         }
     }
+
+    public async Task<AgenceCompagnie?> GetCompagnieLibelleAsync(string libelle, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FirstOrDefaultAsync(s => s.Libelle == libelle);
+
+            if (entity == null)
+            {
+                return null;
+            }
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la compagnie par son libellé.", ex);
+        }
+    }
 }
