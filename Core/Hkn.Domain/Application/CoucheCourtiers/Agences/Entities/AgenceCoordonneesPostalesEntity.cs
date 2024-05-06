@@ -1,10 +1,12 @@
-﻿using Hkn.Domain.Common.Interfaces;
+﻿using Hkn.Domain.Common.Enums;
+using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAuditableEntity, IAuditableUserEntity, IBornableEntity
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
+    public CoordonneesPostalesTypeEnum Type { get; set; }
     public int? NumeroVoie { get; set; }
     public string? Bis { get; set; }
     public string? TypeVoie { get; set; }

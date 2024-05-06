@@ -1,6 +1,6 @@
 ﻿namespace Hkn.Application.Common.Enums;
 public enum CoordonneesBancairesType
 {
-    Paiement,
+    Defaut,
     Remboursement
 }

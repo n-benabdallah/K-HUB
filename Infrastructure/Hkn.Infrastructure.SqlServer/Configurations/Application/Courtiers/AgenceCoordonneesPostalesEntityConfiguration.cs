@@ -15,6 +15,11 @@ public class AgenceCoordonneesPostalesEntityConfiguration : IEntityTypeConfigura
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
+        _ = builder.Property(x => x.Type)
+            .HasConversion<string>()
+            .IsRequired()
+            .HasMaxLength(Constantes.Enum);
+
         _ = builder.Property(x => x.NumeroVoie)
             .IsRequired();
 

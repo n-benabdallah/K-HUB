@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
@@ -9,6 +10,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
 {
     public required Guid AgenceId { get; set; }
     public required int NumeroVoie { get; set; }
+    public required CoordonneesPostalesType Type { get; set; }
     public string? Bis { get; set; }
     public required string TypeVoie { get; set; }
     public required string LibelleVoie { get; set; }
@@ -49,7 +51,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
                      cancellationToken
                  );
 
-            List<AgenceCoordonneesPostales> compteEquivalent = listeCoordonnees.Where(e => e.AgenceId == request.AgenceId && e.EstActif).ToList();
+            List<AgenceCoordonneesPostales> compteEquivalent = listeCoordonnees.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
             if (compteEquivalent.Count != 0)
             {
                 compteEquivalent[0].EstActif = false;

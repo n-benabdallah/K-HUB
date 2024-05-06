@@ -220,6 +220,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("TypeVoie")
                         .IsRequired()
                         .HasMaxLength(50)
