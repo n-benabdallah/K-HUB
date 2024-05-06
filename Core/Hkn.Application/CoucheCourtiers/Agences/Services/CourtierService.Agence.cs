@@ -860,6 +860,24 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<List<AgenceTelephone>> ListTelephonesIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (ids == null)
+            {
+                return new List<AgenceTelephone>();
+            }
+
+            List<AgenceTelephoneEntity> listeEntity = await _context.AgenceTelephones.Where(i => ids.Contains(i.Id)).ToListAsync();
+            return _mapper.Map<List<AgenceTelephone>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la liste de téléphones à partir de leur Id.", ex);
+        }
+    }
+
     public async Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try

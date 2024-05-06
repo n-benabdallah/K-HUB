@@ -45,6 +45,7 @@ public interface ICourtierService
     Task<AgenceTelephone> DeleteTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default);
     Task<AgenceTelephone> RestoreTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default);
     Task<AgenceTelephone> GetTelephoneIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<List<AgenceTelephone>> ListTelephonesIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default);
 
     // Moment Clé
     Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default);
