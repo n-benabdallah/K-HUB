@@ -1,5 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;

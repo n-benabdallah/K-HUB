@@ -1,7 +1,5 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Features;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
-using Hkn.Application.Modules.Notes.Features;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -147,6 +145,24 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterCoordonneesPostalesCommand command)
     {
         AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer des coordonnées postales via leur id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererCoordonneesPostales([FromRoute] Guid id)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(new RecupererCoordonneesPostalesIdQuery() { CoordoonneesPostalesId = id });
 
         return Ok(result);
     }

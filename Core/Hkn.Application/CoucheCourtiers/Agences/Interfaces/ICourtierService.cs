@@ -1,5 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Models;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Models;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 public interface ICourtierService

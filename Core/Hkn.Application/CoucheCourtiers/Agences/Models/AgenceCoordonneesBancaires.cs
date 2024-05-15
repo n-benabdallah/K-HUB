@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 
-namespace Hkn.Application.CoucheCourtiers.Agences.Enums;
+namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IAuditable, IAuditableUser, IBornable
 {
     public Guid Id { get; set; }
