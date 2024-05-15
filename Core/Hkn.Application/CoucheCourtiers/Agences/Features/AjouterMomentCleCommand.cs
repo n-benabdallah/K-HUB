@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
@@ -50,13 +49,25 @@ public class AjouterMomentCleCommand : IRequest<AgenceMomentCle>
                 AgenceMomentCle? inscription = listeMomentsCles.FirstOrDefault(e => e.Moment == MomentCle.Inscription);
 
                 AgenceMomentCle? activation = listeMomentsCles.FirstOrDefault(e => e.Moment == MomentCle.Activation);
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
                 if (inscription == null)
                 {
-                    throw new ArgumentException("L'agence n'a pas de date d'inscription");
+                    throw new ArgumentException("L'agence doit avoir une date d'inscription");
+                }
+                else if (request.Moment == MomentCle.Inscription)
+                {
+                    throw new ArgumentException("L'agence a déjà une date d'inscription"); 
                 }
 
-                // TODO : vérifier pour les dates d'inscription, activation, vérif d'orias, fermeture et radiation qu'il n'y a pas d'autre moment clé à la meme date 
+                if (activation == null && request.Moment != MomentCle.Activation)
+                {
+                    throw new ArgumentException("L'agence doit avoir une date d'activation.");
+                }
+
+                if (activation != null && request.Moment == MomentCle.Activation)
+                {
+                    throw new ArgumentException("L'agence a déjà une date d'activation.");
+                }
 
                 if (request.Date < inscription.Date)
                 {
