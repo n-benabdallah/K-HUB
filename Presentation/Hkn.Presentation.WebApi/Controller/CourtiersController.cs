@@ -304,6 +304,24 @@ public class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Récupérer un téléphone via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererTelephone([FromRoute] Guid id)
+    {
+        AgenceTelephone result = await _mediator.Send(new RecupererTelephoneIdQuery() { TelephoneId = id });
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Supprimer un telephone
     /// </summary>
     /// <param name="id"></param>
