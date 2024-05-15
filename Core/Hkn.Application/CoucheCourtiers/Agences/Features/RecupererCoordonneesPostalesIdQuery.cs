@@ -5,7 +5,7 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class RecupererCoordonneesPostalesIdQuery : IRequest<AgenceCoordonneesPostales>
 {
-    public required Guid CoordoonneesPostalesId { get; set; }
+    public required Guid CoordonneesPostalesId { get; set; }
 
     private class Handler : IRequestHandler<RecupererCoordonneesPostalesIdQuery, AgenceCoordonneesPostales>
     {
@@ -20,7 +20,7 @@ public class RecupererCoordonneesPostalesIdQuery : IRequest<AgenceCoordonneesPos
         {
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                  .GetCoordonneesPostalesIdAsync(
-                     request.CoordoonneesPostalesId,
+                     request.CoordonneesPostalesId,
                      cancellationToken
                  );
 

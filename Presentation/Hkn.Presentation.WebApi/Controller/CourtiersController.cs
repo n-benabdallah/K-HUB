@@ -68,7 +68,7 @@ public class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
     {
-        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordoonneesBancairesId = id });
+        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
 
         return Ok(result);
     }
@@ -162,7 +162,7 @@ public class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererCoordonneesPostales([FromRoute] Guid id)
     {
-        AgenceCoordonneesPostales result = await _mediator.Send(new RecupererCoordonneesPostalesIdQuery() { CoordoonneesPostalesId = id });
+        AgenceCoordonneesPostales result = await _mediator.Send(new RecupererCoordonneesPostalesIdQuery() { CoordonneesPostalesId = id });
 
         return Ok(result);
     }
@@ -221,6 +221,24 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> AjouterEmail([Required][FromBody] AjouterEmailCommand command)
     {
         AgenceEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer un email via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/email/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererEmail([FromRoute] Guid id)
+    {
+        AgenceEmail result = await _mediator.Send(new RecupererEmailIdQuery() { EmailId = id });
 
         return Ok(result);
     }
