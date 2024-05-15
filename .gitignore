@@ -334,3 +334,4 @@ ASALocalRun/
 /Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Etablissement.cs
 /Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Siege.cs
 /Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Societe.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs

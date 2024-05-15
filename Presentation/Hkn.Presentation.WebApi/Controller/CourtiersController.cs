@@ -36,6 +36,26 @@ public class CourtiersController : ControllerBase
         return Ok(result);
     }
 
+    ///// <summary>
+    ///// Supprimer une agence
+    ///// </summary>
+    ///// <param name="id"></param>
+    ///// <returns></returns>
+    //[Route("api/[controller]/agence/{id}")]
+    //[HttpDelete]
+    //[ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    //public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
+    //{
+    //    SupprimerAgenceCommand command = new() { Id = id };
+
+    //    Agence result = await _mediator.Send(command);
+
+    //    return Ok(result);
+    //}
+
     /// <summary>
     /// Ajouter des coordonnées bancaires à une agence
     /// </summary>
@@ -144,6 +164,27 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> SupprimerEmail([Required][FromRoute] Guid id)
     {
         SupprimerEmailCommand command = new() { EmailId = id };
+
+        AgenceEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Restituer un email
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/email/{id}/restituer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestituerEmail([Required][FromRoute] Guid id)
+    {
+        RestituerEmailCommand command = new() { EmailId = id };
 
         AgenceEmail result = await _mediator.Send(command);
 
