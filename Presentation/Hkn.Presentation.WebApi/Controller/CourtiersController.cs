@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Hkn.Application.Modules.Notes.Features;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -55,6 +56,24 @@ public class CourtiersController : ControllerBase
 
     //    return Ok(result);
     //}
+
+    /// <summary>
+    /// Récupérer des coordonnées bancaires via leur id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
+    {
+        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordoonneesBancairesId = id });
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// Ajouter des coordonnées bancaires à une agence

@@ -14,7 +14,7 @@ public class SupprimerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
 
-        public Handler(IHokenDbContext context, IMapper mapper, ICourtierService courtierService)
+        public Handler(IHokenDbContext context, ICourtierService courtierService)
         {
             _context = context;
             _courtiersServices = courtierService;
