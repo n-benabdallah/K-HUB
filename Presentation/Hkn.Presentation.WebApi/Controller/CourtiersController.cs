@@ -95,6 +95,26 @@ public class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Restituer des coordonnees bancaires
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}/restituer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestituerCoordonneesBancaires([Required][FromRoute] Guid id)
+    {
+        RestituerCoordonneesBancairesCommand command = new() { CoordonneesBancairesId = id };
+
+        AgenceCoordonneesBancaires result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Ajouter des coordonnées postales à une agence
     /// </summary>
     /// <param name="command"></param>
@@ -249,7 +269,6 @@ public class CourtiersController : ControllerBase
         AgenceTelephone result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
