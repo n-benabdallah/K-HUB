@@ -151,6 +151,7 @@ public class CourtiersController : ControllerBase
         return Ok(result);
 
     }
+
     /// <summary>
     /// Ajouter un numéro de téléphone à une agence
     /// </summary>
@@ -167,6 +168,27 @@ public class CourtiersController : ControllerBase
         AgenceTelephone result = await _mediator.Send(command);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer un telephone
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}/supprimer")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
+    {
+        SupprimerTelephoneCommand command = new() { TelephoneId = id };
+
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+
     }
 
     /// <summary>
