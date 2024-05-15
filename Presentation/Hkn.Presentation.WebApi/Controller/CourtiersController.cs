@@ -35,6 +35,24 @@ public class CourtiersController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// Récupérer une agence via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agence/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererAgence([FromRoute] Guid id)
+    {
+        Agence result = await _mediator.Send(new RecupererAgenceIdQuery() { Id = id });
+
+        return Ok(result);
+    }
+
     ///// <summary>
     ///// Supprimer une agence
     ///// </summary>
@@ -56,24 +74,6 @@ public class CourtiersController : ControllerBase
     //}
 
     /// <summary>
-    /// Récupérer des coordonnées bancaires via leur id
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
-    {
-        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
-
-        return Ok(result);
-    }
-
-    /// <summary>
     /// Ajouter des coordonnées bancaires à une agence
     /// </summary>
     /// <param name="command"></param>
@@ -87,6 +87,24 @@ public class CourtiersController : ControllerBase
     public async Task<IActionResult> AjouterCoordonneesBancaires([Required][FromBody] AjouterCoordonneesBancairesCommand command)
     {
         AgenceCoordonneesBancaires result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer des coordonnées bancaires via leur id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
+    {
+        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
 
         return Ok(result);
     }
