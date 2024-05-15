@@ -56,7 +56,7 @@ public class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Ajouter des coordonnées bancaires à une agence
+    /// Supprimer des coordonnées bancaires 
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
@@ -88,6 +88,26 @@ public class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterCoordonneesPostalesCommand command)
     {
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer des coordonnées postales 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}/supprimer")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerCoordonneesPostales([Required][FromRoute] Guid id)
+    {
+        SupprimerCoordonneesPostalesCommand command = new() { CoordoonneesPostalesId = id };
+
         AgenceCoordonneesPostales result = await _mediator.Send(command);
 
         return Ok(result);
