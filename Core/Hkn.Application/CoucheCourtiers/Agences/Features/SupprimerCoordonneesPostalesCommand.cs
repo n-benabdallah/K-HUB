@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
@@ -14,7 +13,7 @@ public class SupprimerCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPos
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
 
-        public Handler(IHokenDbContext context, IMapper mapper, ICourtierService courtierService)
+        public Handler(IHokenDbContext context, ICourtierService courtierService)
         {
             _context = context;
             _courtiersServices = courtierService;

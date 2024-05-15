@@ -132,6 +132,26 @@ public class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Supprimer un email
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/email/{id}/supprimer")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerEmail([Required][FromRoute] Guid id)
+    {
+        SupprimerEmailCommand command = new() { EmailId = id };
+
+        AgenceEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+    /// <summary>
     /// Ajouter un numéro de téléphone à une agence
     /// </summary>
     /// <param name="command"></param>
