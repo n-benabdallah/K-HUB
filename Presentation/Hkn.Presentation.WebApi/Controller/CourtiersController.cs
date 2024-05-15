@@ -1,7 +1,6 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
-using Hkn.Application.Modules.Notes.Features;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -60,7 +59,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}/supprimer")]
+    [Route("api/[controller]/coordonnees-bancaires/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -98,7 +97,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-postales/{id}/supprimer")]
+    [Route("api/[controller]/coordonnees-postales/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -136,7 +135,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}/supprimer")]
+    [Route("api/[controller]/email/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -175,7 +174,7 @@ public class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/telephone/{id}/supprimer")]
+    [Route("api/[controller]/telephone/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -225,5 +224,26 @@ public class CourtiersController : ControllerBase
         AgenceMomentCle result = await _mediator.Send(command);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer un moment clé
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/moment-cle/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceMomentCle), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerMomentCle([Required][FromRoute] Guid id)
+    {
+        SupprimerMomentCleCommand command = new() { MomentCleId = id };
+
+        AgenceMomentCle result = await _mediator.Send(command);
+
+        return Ok(result);
+
     }
 }

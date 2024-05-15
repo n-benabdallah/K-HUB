@@ -918,7 +918,11 @@ public partial class CourtierService : ICourtierService
                     "Ce moment clé n'existe pas.");
             }
 
+            AgenceEntity? agenceEntity = await _context.Agences.FirstOrDefaultAsync(e => e.MomentsClesIds != null && e.MomentsClesIds.Contains(moment.Id));
+
             _ = _context.AgenceMomentsCles.Remove(entity);
+
+            agenceEntity?.MomentsClesIds?.Remove(moment.Id);
 
             return _mapper.Map<AgenceMomentCle>(entity);
         }
