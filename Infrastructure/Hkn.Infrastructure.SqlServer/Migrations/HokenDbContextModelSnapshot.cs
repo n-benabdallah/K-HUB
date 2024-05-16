@@ -281,6 +281,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AgenceId");
+
                     b.ToTable("AgenceEmails", "Courtiers");
                 });
 
@@ -778,6 +780,22 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Taches", "Taches");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEmailEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("Emails")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
+                {
+                    b.Navigation("Emails");
                 });
 #pragma warning restore 612, 618
         }

@@ -26,5 +26,10 @@ public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEma
         _ = builder.Property(x => x.Fonction)
             .HasMaxLength(Constantes.Enum)
             .IsRequired();
+
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.Emails)
+            .HasForeignKey(x => x.AgenceId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

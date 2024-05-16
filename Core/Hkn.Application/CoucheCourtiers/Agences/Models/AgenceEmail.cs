@@ -9,4 +9,8 @@ public class AgenceEmail : IEmail
     public string? Libelle { get; set; }
     public string? AdresseMail { get; set; }
     public EmailFonction? Fonction { get; set; }
+
+    // TODO : faire le lien dans les autres models
+
+    public required Agence Agence { get; set; }
 }

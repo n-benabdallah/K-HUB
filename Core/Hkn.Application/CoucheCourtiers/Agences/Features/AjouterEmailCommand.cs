@@ -28,12 +28,14 @@ public class AjouterEmailCommand : IRequest<AgenceEmail>
 
         public async Task<AgenceEmail> Handle(AjouterEmailCommand request, CancellationToken cancellationToken)
         {
+            // TODO : sert à tester si l'agence existe
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
+            // TODO : lister les adresses mails selon id agence
             List<AgenceEmail> listeEmails = await _courtiersServices
                  .ListEmailsIdsAsync(
                      agence.EmailsIds,
@@ -55,6 +57,7 @@ public class AjouterEmailCommand : IRequest<AgenceEmail>
                      cancellationToken
                  );
 
+            // TODO : à supprimer
             agence.EmailsIds?.Add(email.Id);
 
             _ = await _courtiersServices

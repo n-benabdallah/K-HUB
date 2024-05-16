@@ -46,6 +46,8 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
         _ = builder.Property(x => x.RCS)
             .HasMaxLength(Constantes.StringLong);
 
+        // TODO : supprimer les listes et déclarer clé étrangère dans chaque autre entity + migration
+
         _ = builder.Property(x => x.CoordonneesPostalesIds)
             .IsRequired();
 

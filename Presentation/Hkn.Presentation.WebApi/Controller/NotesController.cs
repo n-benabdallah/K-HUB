@@ -36,7 +36,7 @@ public class NotesController : ControllerBase
     {
         Note result = await _mediator.Send(command);
 
-        return Ok(result);
+        return CreatedAtAction(nameof(RecupererNoteId), new { id = result.Id }, result);
     }
 
     /// <summary>

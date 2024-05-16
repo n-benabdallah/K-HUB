@@ -10,16 +10,22 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }
+    // TODO : faire lien compagnie
     public Guid? CompagnieId { get; set; }
     public AgenceStatutEnum Statut { get; set; }
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
+
+    // TODO : supprimer les listes
     public List<Guid>? CoordonneesPostalesIds { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }
     public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }
     public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
+
+    public AgenceCompagnieEntity? Compagnie { get; set; }
+    public List<AgenceEmailEntity>? Emails { get; set; }
 
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;

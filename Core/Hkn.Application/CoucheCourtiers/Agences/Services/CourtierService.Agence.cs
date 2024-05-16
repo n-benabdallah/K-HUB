@@ -10,6 +10,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
+            // TODO : à supprimer
             agence.CoordonneesBancairesIds = new List<Guid>();
             agence.CoordonneesPostalesIds = new List<Guid>();
             agence.EmailsIds = new List<Guid>();
@@ -590,6 +591,7 @@ public partial class CourtierService : ICourtierService
             AgenceEmailEntity emailEntity = _mapper.Map<AgenceEmailEntity>(email);
             _ = await _context.AgenceEmails.AddAsync(emailEntity, cancellationToken);
 
+            // TODO : à supprimer
             if (agenceEntity.EmailsIds != null)
             {
                 agenceEntity.EmailsIds.Add(emailEntity.Id);
@@ -708,6 +710,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    // TODO : à modifier en liste emails via agence id
     public async Task<List<AgenceEmail>> ListEmailsIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
     {
         try
