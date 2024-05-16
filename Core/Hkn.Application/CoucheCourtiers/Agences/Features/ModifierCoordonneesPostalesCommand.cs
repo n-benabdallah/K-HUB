@@ -1,0 +1,36 @@
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+
+namespace Hkn.Application.CoucheCourtiers.Agences.Features;
+public class ModifierCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPostales>
+{
+    public required AgenceCoordonneesPostales CoordonneesPostales { get; set; }
+
+    private class Handler : IRequestHandler<ModifierCoordonneesPostalesCommand, AgenceCoordonneesPostales>
+    {
+        private readonly IHokenDbContext _context;
+        private readonly ICourtierService _courtiersServices;
+
+        public Handler(IHokenDbContext context, ICourtierService courtierService)
+        {
+            _context = context;
+            _courtiersServices = courtierService;
+        }
+
+        public async Task<AgenceCoordonneesPostales> Handle(ModifierCoordonneesPostalesCommand request, CancellationToken cancellationToken)
+        {
+            AgenceCoordonneesPostales dtoCoordonneesPostales = request.CoordonneesPostales;
+
+            AgenceCoordonneesPostales coordonnees = await _courtiersServices
+                .UpdateCoordonneesPostalesAsync(
+                    dtoCoordonneesPostales,
+                    cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return coordonnees;
+        }
+    }
+}

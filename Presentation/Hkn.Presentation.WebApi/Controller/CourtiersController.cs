@@ -147,6 +147,7 @@ public class CourtiersController : ControllerBase
         return Ok(result);
 
     }
+
     /// <summary>
     /// Restituer des coordonnees bancaires
     /// </summary>
@@ -221,6 +222,25 @@ public class CourtiersController : ControllerBase
         AgenceCoordonneesPostales result = await _mediator.Send(command);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier des coordonnees postales
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierCoordonneesPostales([Required][FromBody] ModifierCoordonneesPostalesCommand command)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+
     }
 
     /// <summary>
