@@ -1,8 +1,9 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
-public class AgenceCoordonneesPostales : ICoordonneesPostales, IAuditable, IAuditableUser, IBornable
+public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
@@ -21,19 +22,11 @@ public class AgenceCoordonneesPostales : ICoordonneesPostales, IAuditable, IAudi
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    // IAuditable
-    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset ModificationDate { get; set; }
-    public bool EstSupprime { get; set; } = false;
-    public DateTimeOffset? SuppressionDate { get; set; }
-
-    // IAuditableUser
-    public Guid CreationUserId { get; set; }
-    public Guid ModificationUserId { get; set; }
-    public Guid SuppressionUserId { get; set; }
-
     // IBornable
+    [SwaggerSchema(ReadOnly = true)]
     public bool EstActif { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? DebutDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinDate { get; set; }
 }

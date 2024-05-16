@@ -130,6 +130,24 @@ public class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier des coordonnees bancaires
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierCoordonneesBancaires([Required][FromBody] ModifierCoordonneesBancairesCommand command)
+    {
+        AgenceCoordonneesBancaires result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+    /// <summary>
     /// Restituer des coordonnees bancaires
     /// </summary>
     /// <param name="id"></param>
