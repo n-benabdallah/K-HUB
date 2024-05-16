@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20240503091212_CourtiersCorrections")]
-    partial class CourtiersCorrections
+    [Migration("20240516134753_RemigrationTotale")]
+    partial class RemigrationTotale
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -223,6 +223,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("TypeVoie")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -279,6 +284,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AgenceId");
+
                     b.ToTable("AgenceEmails", "Courtiers");
                 });
 
@@ -308,10 +315,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("EmailsIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
@@ -375,6 +378,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CompagnieId");
 
                     b.ToTable("Agences", "Courtiers");
                 });
@@ -776,6 +781,31 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Taches", "Taches");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEmailEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("Emails")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", "Compagnie")
+                        .WithMany()
+                        .HasForeignKey("CompagnieId");
+
+                    b.Navigation("Compagnie");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
+                {
+                    b.Navigation("Emails");
                 });
 #pragma warning restore 612, 618
         }

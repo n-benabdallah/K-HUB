@@ -22,6 +22,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2656E619-E8A6-4FAA-8F19-FF9794E08324}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		.file.nesting.json = .file.nesting.json
 		.gitignore = .gitignore
 		Directory.Packages.props = Directory.Packages.props
 	EndProjectSection
@@ -53,9 +54,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Application.FunctionalT
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Infrastructure.Data", "Infrastructure\Hkn.Infrastructure.Data\Hkn.Infrastructure.Data.csproj", "{B7E0D09C-2C44-48FB-8182-F5677EEF48FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Relances.UnitTests", "Test\Core\Hkn.Module.Relances.UnitTests\Hkn.Module.Relances.UnitTests.csproj", "{2C687EEF-67C1-4115-BB0B-6FC22D837873}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Relances.UnitTests", "Test\Core\Hkn.Module.Relances.UnitTests\Hkn.Module.Relances.UnitTests.csproj", "{2C687EEF-67C1-4115-BB0B-6FC22D837873}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Taches.UnitTests", "Test\Core\Hkn.Module.Taches.UnitTests\Hkn.Module.Taches.UnitTests.csproj", "{82958771-2D53-4E31-AAC5-A95A3D6B3344}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hkn.Module.Taches.UnitTests", "Test\Core\Hkn.Module.Taches.UnitTests\Hkn.Module.Taches.UnitTests.csproj", "{82958771-2D53-4E31-AAC5-A95A3D6B3344}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

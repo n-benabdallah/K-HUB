@@ -13,6 +13,7 @@ public static class DependencyInjection
             {
                 JsonStringEnumConverter enumConverter = new();
                 opts.JsonSerializerOptions.Converters.Add(enumConverter);
+                opts.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
 
         _ = services.AddEndpointsApiExplorer();

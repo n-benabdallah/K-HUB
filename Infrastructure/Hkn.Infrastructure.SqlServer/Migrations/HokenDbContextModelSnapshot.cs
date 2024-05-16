@@ -313,10 +313,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("EmailsIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
@@ -379,6 +375,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CompagnieId");
 
                     b.ToTable("Agences", "Courtiers");
                 });
@@ -791,6 +789,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired();
 
                     b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", "Compagnie")
+                        .WithMany()
+                        .HasForeignKey("CompagnieId");
+
+                    b.Navigation("Compagnie");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>

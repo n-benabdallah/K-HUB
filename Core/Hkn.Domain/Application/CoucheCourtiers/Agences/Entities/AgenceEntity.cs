@@ -19,7 +19,6 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     // TODO : supprimer les listes
     public List<Guid>? CoordonneesPostalesIds { get; set; }
     public List<Guid>? CoordonneesBancairesIds { get; set; }
-    public List<Guid>? EmailsIds { get; set; }
     public List<Guid>? TelephonesIds { get; set; }
     public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }

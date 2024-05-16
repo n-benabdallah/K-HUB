@@ -1,0 +1,18 @@
+{
+  "root": true,
+  "dependentFileProviders": {
+    "add": {
+      "pathSegment": {},
+      "fileSuffixExtension": {
+        "add": {
+          "Service.cs": [
+            ".cs"
+          ],
+          "Controller.cs": [
+            ".cs"
+          ]
+        }
+      }
+    }
+  }
+}

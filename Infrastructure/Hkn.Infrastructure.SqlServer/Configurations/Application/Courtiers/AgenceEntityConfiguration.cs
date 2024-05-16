@@ -10,6 +10,8 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
     {
         _ = builder.ToTable(nameof(IHokenDbContext.Agences), HokenDbContext._schemaCoucheCourtiers);
 
+        _ = builder.Navigation(a => a.Emails).AutoInclude();
+
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.Type)
@@ -54,8 +56,8 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
         _ = builder.Property(x => x.CoordonneesBancairesIds)
             .IsRequired();
 
-        _ = builder.Property(x => x.EmailsIds)
-            .IsRequired();
+        //_ = builder.Property(x => x.EmailsIds)
+        //    .IsRequired();
 
         _ = builder.Property(x => x.TelephonesIds)
             .IsRequired();

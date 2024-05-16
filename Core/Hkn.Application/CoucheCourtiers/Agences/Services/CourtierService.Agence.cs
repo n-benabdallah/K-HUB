@@ -13,7 +13,7 @@ public partial class CourtierService : ICourtierService
             // TODO : à supprimer
             agence.CoordonneesBancairesIds = new List<Guid>();
             agence.CoordonneesPostalesIds = new List<Guid>();
-            agence.EmailsIds = new List<Guid>();
+            //agence.EmailsIds = new List<Guid>();
             agence.TelephonesIds = new List<Guid>();
             agence.MomentsClesIds = new List<Guid>();
             agence.Groupements_AgencesIds = new List<Guid>();
@@ -119,6 +119,8 @@ public partial class CourtierService : ICourtierService
         try
         {
             AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            //.Include(a => a.Emails)
+            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -592,10 +594,10 @@ public partial class CourtierService : ICourtierService
             _ = await _context.AgenceEmails.AddAsync(emailEntity, cancellationToken);
 
             // TODO : à supprimer
-            if (agenceEntity.EmailsIds != null)
-            {
-                agenceEntity.EmailsIds.Add(emailEntity.Id);
-            }
+            //if (agenceEntity.EmailsIds != null)
+            //{
+            //    agenceEntity.EmailsIds.Add(emailEntity.Id);
+            //}
 
             return _mapper.Map<AgenceEmail>(emailEntity);
         }

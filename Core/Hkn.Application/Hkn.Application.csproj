@@ -25,4 +25,9 @@
     <Folder Include="Modules\Notes\Services\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectCapability Include="DynamicDependentFile" />
+    <ProjectCapability Include="DynamicFileNesting" />
+</ItemGroup>
+
 </Project>
