@@ -10,7 +10,6 @@ public class AgenceEmailEntity : IEmailEntity, IAuditableEntity, IAuditableUserE
     public string? AdresseMail { get; set; }
     public EmailFonctionEnum? Fonction { get; set; }
 
-    // TODO : faire le lien dans les autres entités aussi
     public required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity

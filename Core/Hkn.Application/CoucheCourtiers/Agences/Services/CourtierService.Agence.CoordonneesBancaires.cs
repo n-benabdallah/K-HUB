@@ -21,10 +21,10 @@ public partial class CourtierService : ICourtierService
             AgenceCoordonneesBancairesEntity coordonneesEntity = _mapper.Map<AgenceCoordonneesBancairesEntity>(coordonnees);
             _ = await _context.AgenceCoordonneesBancaires.AddAsync(coordonneesEntity, cancellationToken);
 
-            if(agenceEntity.CoordonneesBancairesIds != null)
-            {
-                agenceEntity.CoordonneesBancairesIds.Add(coordonneesEntity.Id);
-            }
+            //if(agenceEntity.CoordonneesBancairesIds != null)
+            //{
+            //    agenceEntity.CoordonneesBancairesIds.Add(coordonneesEntity.Id);
+            //}
 
             return _mapper.Map<AgenceCoordonneesBancaires>(coordonneesEntity);
         }

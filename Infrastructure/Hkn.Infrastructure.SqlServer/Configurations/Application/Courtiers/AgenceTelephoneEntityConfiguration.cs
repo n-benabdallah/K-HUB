@@ -26,5 +26,10 @@ public class AgenceTelephoneEntityConfiguration : IEntityTypeConfiguration<Agenc
         _ = builder.Property(x => x.Fonction)
             .HasMaxLength(Constantes.Enum)
             .IsRequired();
+
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.Telephones)
+            .HasForeignKey(x => x.AgenceId)
+            .OnDelete(DeleteBehavior.ClientNoAction);
     }
 }

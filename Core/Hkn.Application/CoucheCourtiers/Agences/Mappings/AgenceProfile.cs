@@ -19,11 +19,11 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.CapitalSocial, o => o.MapFrom(n => n.CapitalSocial))
             .ForMember(e => e.RCS, o => o.MapFrom(n => n.RCS))
-            .ForMember(e => e.CoordonneesPostalesIds, o => o.MapFrom(n => n.CoordonneesPostalesIds))
-            .ForMember(e => e.CoordonneesBancairesIds, o => o.MapFrom(n => n.CoordonneesBancairesIds))
+            //.ForMember(e => e.CoordonneesPostalesIds, o => o.MapFrom(n => n.CoordonneesPostalesIds))
+            //.ForMember(e => e.CoordonneesBancairesIds, o => o.MapFrom(n => n.CoordonneesBancairesIds))
             //.ForMember(e => e.EmailsIds, o => o.MapFrom(n => n.EmailsIds))
-            .ForMember(e => e.TelephonesIds, o => o.MapFrom(n => n.TelephonesIds))
-            .ForMember(e => e.MomentsClesIds, o => o.MapFrom(n => n.MomentsClesIds))
+            //.ForMember(e => e.TelephonesIds, o => o.MapFrom(n => n.TelephonesIds))
+            //.ForMember(e => e.MomentsClesIds, o => o.MapFrom(n => n.MomentsClesIds))
             .ForMember(e => e.Groupements_AgencesIds, o => o.MapFrom(n => n.Groupements_AgencesIds))
             .ReverseMap();
 

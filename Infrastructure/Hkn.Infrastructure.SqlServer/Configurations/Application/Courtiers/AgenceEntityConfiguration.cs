@@ -12,6 +12,14 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
 
         _ = builder.Navigation(a => a.Emails).AutoInclude();
 
+        _ = builder.Navigation(a => a.Telephones).AutoInclude();
+
+        _ = builder.Navigation(a => a.CoordonneesBancaires).AutoInclude();
+
+        _ = builder.Navigation(a => a.CoordonneesPostales).AutoInclude();
+
+        _ = builder.Navigation(a => a.MomentsCles).AutoInclude();
+
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.Type)
@@ -50,20 +58,20 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
 
         // TODO : supprimer les listes et déclarer clé étrangère dans chaque autre entity + migration
 
-        _ = builder.Property(x => x.CoordonneesPostalesIds)
-            .IsRequired();
+        //_ = builder.Property(x => x.CoordonneesPostalesIds)
+        //    .IsRequired();
 
-        _ = builder.Property(x => x.CoordonneesBancairesIds)
-            .IsRequired();
+        //_ = builder.Property(x => x.CoordonneesBancairesIds)
+        //    .IsRequired();
 
         //_ = builder.Property(x => x.EmailsIds)
         //    .IsRequired();
 
-        _ = builder.Property(x => x.TelephonesIds)
-            .IsRequired();
+        //_ = builder.Property(x => x.TelephonesIds)
+        //    .IsRequired();
 
-        _ = builder.Property(x => x.MomentsClesIds)
-            .IsRequired();
+        //_ = builder.Property(x => x.MomentsClesIds)
+        //    .IsRequired();
 
         _ = builder.Property(x => x.Groupements_AgencesIds)
             .IsRequired();

@@ -15,12 +15,12 @@ public class Agence
     public string? RCS { get; set; }
 
     // TODO : supprimer les listes + liste d'objets à définir
-    public List<Guid>? CoordonneesPostalesIds { get; set; }
-    public List<Guid>? CoordonneesBancairesIds { get; set; }
-    public List<Guid>? TelephonesIds { get; set; }
-    public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
 
     public List<AgenceEmail>? Emails { get; set; }
+    public List<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
+    public List<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }
+    public List<AgenceTelephone>? Telephones { get; set; }
+    public List<AgenceMomentCle>? MomentsCles { get; set; }
 }
 

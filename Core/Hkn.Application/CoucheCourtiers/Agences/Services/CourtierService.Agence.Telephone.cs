@@ -21,10 +21,10 @@ public partial class CourtierService : ICourtierService
             AgenceTelephoneEntity telephoneEntity = _mapper.Map<AgenceTelephoneEntity>(telephone);
             _ = await _context.AgenceTelephones.AddAsync(telephoneEntity, cancellationToken);
 
-            if (agenceEntity.TelephonesIds != null)
-            {
-                agenceEntity.TelephonesIds.Add(telephoneEntity.Id);
-            }
+            //if (agenceEntity.TelephonesIds != null)
+            //{
+            //    agenceEntity.TelephonesIds.Add(telephoneEntity.Id);
+            //}
 
             return _mapper.Map<AgenceTelephone>(telephoneEntity);
         }

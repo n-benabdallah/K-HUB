@@ -17,14 +17,14 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public string? RCS { get; set; }
 
     // TODO : supprimer les listes
-    public List<Guid>? CoordonneesPostalesIds { get; set; }
-    public List<Guid>? CoordonneesBancairesIds { get; set; }
-    public List<Guid>? TelephonesIds { get; set; }
-    public List<Guid>? MomentsClesIds { get; set; }
     public List<Guid>? Groupements_AgencesIds { get; set; }
 
     public AgenceCompagnieEntity? Compagnie { get; set; }
     public List<AgenceEmailEntity>? Emails { get; set; }
+    public List<AgenceCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
+    public List<AgenceCoordonneesBancairesEntity>? CoordonneesBancaires { get; set; }
+    public List<AgenceTelephoneEntity>? Telephones { get; set; }
+    public List<AgenceMomentCleEntity>? MomentsCles { get; set; }
 
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;

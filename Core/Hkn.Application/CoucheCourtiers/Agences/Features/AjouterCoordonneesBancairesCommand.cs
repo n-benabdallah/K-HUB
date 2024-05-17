@@ -36,23 +36,23 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
                          cancellationToken
                      );
 
-                List<AgenceCoordonneesBancaires> listeCoordonnees = await _courtiersServices
-                     .ListCoordonneesBancairesIdsAsync(
-                         agence.CoordonneesBancairesIds,
-                         cancellationToken
-                     );
+                //List<AgenceCoordonneesBancaires> listeCoordonnees = await _courtiersServices
+                //     .ListCoordonneesBancairesIdsAsync(
+                //         agence.CoordonneesBancairesIds,
+                //         cancellationToken
+                //     );
 
-                List<AgenceCoordonneesBancaires>  compteEquivalent = listeCoordonnees.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
-                if (compteEquivalent.Count != 0)
-                {
-                    compteEquivalent[0].EstActif = false;
-                    compteEquivalent[0].FinDate = DateTime.Now;
+                //List<AgenceCoordonneesBancaires>  compteEquivalent = listeCoordonnees.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
+                //if (compteEquivalent.Count != 0)
+                //{
+                //    compteEquivalent[0].EstActif = false;
+                //    compteEquivalent[0].FinDate = DateTime.Now;
 
-                    _ = await _courtiersServices
-                    .UpdateCoordonneesBancairesAsync(
-                        compteEquivalent[0],
-                        cancellationToken);
-                }
+                //    _ = await _courtiersServices
+                //    .UpdateCoordonneesBancairesAsync(
+                //        compteEquivalent[0],
+                //        cancellationToken);
+                //}
 
                 AgenceCoordonneesBancaires dtoCoordonnees = _mapper.Map<AgenceCoordonneesBancaires>(request);
 
@@ -66,12 +66,12 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
                          cancellationToken
                      );
 
-                agence.CoordonneesBancairesIds?.Add(coordonnees.Id);
+                //agence.CoordonneesBancairesIds?.Add(coordonnees.Id);
 
-                _ = await _courtiersServices
-                    .UpdateAgenceAsync(
-                        agence,
-                        cancellationToken);
+                //_ = await _courtiersServices
+                //    .UpdateAgenceAsync(
+                //        agence,
+                //        cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 

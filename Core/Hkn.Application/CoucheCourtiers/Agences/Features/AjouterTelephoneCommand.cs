@@ -34,17 +34,17 @@ public class AjouterTelephoneCommand : IRequest<AgenceTelephone>
                      cancellationToken
                  );
 
-            List<AgenceTelephone> listeTelephones = await _courtiersServices
-                 .ListTelephonesIdsAsync(
-                     agence.TelephonesIds,
-                     cancellationToken
-                 );
+            //List<AgenceTelephone> listeTelephones = await _courtiersServices
+            //     .ListTelephonesIdsAsync(
+            //         agence.TelephonesIds,
+            //         cancellationToken
+            //     );
 
-            List<AgenceTelephone> telephoneEquivalent = listeTelephones.Where(e => e.AgenceId == request.AgenceId && request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
-            if (telephoneEquivalent.Count != 0)
-            {
-                throw new Exception("Un autre numéro de téléphone ayant la même fonction existe déjà.");
-            }
+            //List<AgenceTelephone> telephoneEquivalent = listeTelephones.Where(e => e.AgenceId == request.AgenceId && request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
+            //if (telephoneEquivalent.Count != 0)
+            //{
+            //    throw new Exception("Un autre numéro de téléphone ayant la même fonction existe déjà.");
+            //}
 
             AgenceTelephone dtoTelephone = _mapper.Map<AgenceTelephone>(request);
 
@@ -55,12 +55,12 @@ public class AjouterTelephoneCommand : IRequest<AgenceTelephone>
                      cancellationToken
                  );
 
-            agence.TelephonesIds?.Add(telephone.Id);
+            //agence.TelephonesIds?.Add(telephone.Id);
 
-            _ = await _courtiersServices
-                .UpdateAgenceAsync(
-                    agence,
-                    cancellationToken);
+            //_ = await _courtiersServices
+            //    .UpdateAgenceAsync(
+            //        agence,
+            //        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

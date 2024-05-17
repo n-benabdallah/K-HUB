@@ -21,10 +21,10 @@ public partial class CourtierService : ICourtierService
             AgenceCoordonneesPostalesEntity coordonneesEntity = _mapper.Map<AgenceCoordonneesPostalesEntity>(coordonnees);
             _ = await _context.AgenceCoordonneesPostales.AddAsync(coordonneesEntity, cancellationToken);
 
-            if (agenceEntity.CoordonneesPostalesIds != null)
-            {
-                agenceEntity.CoordonneesPostalesIds.Add(coordonneesEntity.Id);
-            }
+            //if (agenceEntity.CoordonneesPostalesIds != null)
+            //{
+            //    agenceEntity.CoordonneesPostalesIds.Add(coordonneesEntity.Id);
+            //}
 
             return _mapper.Map<AgenceCoordonneesPostales>(coordonneesEntity);
         }

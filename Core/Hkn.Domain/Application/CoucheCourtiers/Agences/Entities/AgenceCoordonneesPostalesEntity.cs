@@ -21,6 +21,8 @@ public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAudi
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
+    public required AgenceEntity Agence { get; set; }
+
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset ModificationDate { get; set; }

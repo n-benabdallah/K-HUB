@@ -9,5 +9,7 @@ public class AgenceTelephone : ITelephone
     public string? Libelle { get; set; }
     public int NumeroTelephone { get; set; }
     public TelephoneFonction? Fonction { get; set; }
+
+    public required Agence Agence { get; set; }
 }
 

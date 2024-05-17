@@ -128,6 +128,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AgenceId");
+
                     b.ToTable("AgenceCoordonneesBancaires", "Courtiers");
                 });
 
@@ -232,6 +234,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AgenceId");
+
                     b.ToTable("AgenceCoordonneesPostales", "Courtiers");
                 });
 
@@ -299,14 +303,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("CompagnieId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("CoordonneesBancairesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("CoordonneesPostalesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
 
@@ -325,10 +321,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid>("ModificationUserId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("MomentsClesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NomCommercial")
                         .IsRequired()
@@ -365,10 +357,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("TelephonesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -398,6 +386,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AgenceId");
 
                     b.ToTable("AgenceMomentsCles", "Courtiers");
                 });
@@ -446,6 +436,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AgenceId");
 
                     b.ToTable("AgenceTelephones", "Courtiers");
                 });
@@ -780,12 +772,34 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Taches", "Taches");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("CoordonneesBancaires")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesPostalesEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("CoordonneesPostales")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEmailEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("Emails")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.ClientNoAction)
                         .IsRequired();
 
                     b.Navigation("Agence");
@@ -800,9 +814,39 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Compagnie");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceMomentCleEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("MomentsCles")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceTelephoneEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("Telephones")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
                 {
+                    b.Navigation("CoordonneesBancaires");
+
+                    b.Navigation("CoordonneesPostales");
+
                     b.Navigation("Emails");
+
+                    b.Navigation("MomentsCles");
+
+                    b.Navigation("Telephones");
                 });
 #pragma warning restore 612, 618
         }

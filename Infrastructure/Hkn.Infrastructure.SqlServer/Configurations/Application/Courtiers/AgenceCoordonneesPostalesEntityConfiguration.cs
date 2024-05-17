@@ -61,5 +61,10 @@ public class AgenceCoordonneesPostalesEntityConfiguration : IEntityTypeConfigura
 
         _ = builder.Property(x => x.Longitude)
             .HasMaxLength(Constantes.StringLong);
+
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.CoordonneesPostales)
+            .HasForeignKey(x => x.AgenceId)
+            .OnDelete(DeleteBehavior.ClientNoAction);
     }
 }

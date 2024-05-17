@@ -21,5 +21,10 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
 
         _ = builder.Property(x => x.Date)
             .IsRequired();
+
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.MomentsCles)
+            .HasForeignKey(x => x.AgenceId)
+            .OnDelete(DeleteBehavior.ClientNoAction);
     }
 }

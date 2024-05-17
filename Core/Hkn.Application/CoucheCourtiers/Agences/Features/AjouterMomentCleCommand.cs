@@ -84,12 +84,12 @@ public class AjouterMomentCleCommand : IRequest<AgenceMomentCle>
                      cancellationToken
                  );
 
-            agence.MomentsClesIds?.Add(momentCle.Id);
+            //agence.MomentsClesIds?.Add(momentCle.Id);
 
-            _ = await _courtiersServices
-                .UpdateAgenceAsync(
-                    agence,
-                    cancellationToken);
+            //_ = await _courtiersServices
+            //    .UpdateAgenceAsync(
+            //        agence,
+            //        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

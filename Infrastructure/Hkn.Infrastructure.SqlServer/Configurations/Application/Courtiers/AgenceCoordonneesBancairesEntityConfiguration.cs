@@ -35,5 +35,10 @@ public class AgenceCoordonneesBancairesEntityConfiguration : IEntityTypeConfigur
         _ = builder.Property(x => x.Bic)
             .HasMaxLength(Constantes.StringCourt)
             .IsRequired();
+
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.CoordonneesBancaires)
+            .HasForeignKey(x => x.AgenceId)
+            .OnDelete(DeleteBehavior.ClientNoAction);
     }
 }

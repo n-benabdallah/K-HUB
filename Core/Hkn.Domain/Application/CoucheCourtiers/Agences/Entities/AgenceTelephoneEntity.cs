@@ -10,6 +10,8 @@ public class AgenceTelephoneEntity : ITelephoneEntity, IAuditableEntity, IAudita
     public int NumeroTelephone { get; set; }
     public TelephoneFonctionEnum? Fonction { get; set; }
 
+    public required AgenceEntity Agence { get; set; }
+
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset ModificationDate { get; set; }

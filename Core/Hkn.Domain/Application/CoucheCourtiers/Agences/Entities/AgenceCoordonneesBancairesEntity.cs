@@ -12,6 +12,8 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
     public string? Iban { get; set; }
     public string? Bic { get; set; }
 
+    public required AgenceEntity Agence { get; set; }
+
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset ModificationDate { get; set; }
