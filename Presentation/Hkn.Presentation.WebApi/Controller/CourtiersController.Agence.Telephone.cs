@@ -1,0 +1,86 @@
+﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Ajouter un numéro de téléphone à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterTelephone([Required][FromBody] AjouterTelephoneCommand command)
+    {
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer un téléphone via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererTelephone([FromRoute] Guid id)
+    {
+        AgenceTelephone result = await _mediator.Send(new RecupererTelephoneIdQuery() { TelephoneId = id });
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer un telephone
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
+    {
+        SupprimerTelephoneCommand command = new() { TelephoneId = id };
+
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Restituer un telephone
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}/restituer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestituerTelephone([Required][FromRoute] Guid id)
+    {
+        RestituerTelephoneCommand command = new() { TelephoneId = id };
+
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

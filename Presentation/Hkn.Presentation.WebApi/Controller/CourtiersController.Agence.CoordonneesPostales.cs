@@ -1,0 +1,105 @@
+﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Ajouter des coordonnées postales à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterCoordonneesPostalesCommand command)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer des coordonnées postales via leur id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererCoordonneesPostales([FromRoute] Guid id)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(new RecupererCoordonneesPostalesIdQuery() { CoordonneesPostalesId = id });
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer des coordonnées postales 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerCoordonneesPostales([Required][FromRoute] Guid id)
+    {
+        SupprimerCoordonneesPostalesCommand command = new() { CoordoonneesPostalesId = id };
+
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier des coordonnees postales
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierCoordonneesPostales([Required][FromBody] ModifierCoordonneesPostalesCommand command)
+    {
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Restituer des coordonnees postales
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}/restituer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestituerCoordonneesPostales([Required][FromRoute] Guid id)
+    {
+        RestituerCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
+
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

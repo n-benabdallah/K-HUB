@@ -1,0 +1,157 @@
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Hkn.Application.CoucheCourtiers.Agences.Services;
+public partial class CourtierService : ICourtierService
+{
+    public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+
+            if (agenceEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            AgenceCompagnieEntity compagnieEntity = _mapper.Map<AgenceCompagnieEntity>(compagnie);
+            _ = await _context.AgenceCompagnies.AddAsync(compagnieEntity, cancellationToken);
+
+            agenceEntity.CompagnieId = compagnieEntity.Id;
+
+            return _mapper.Map<AgenceCompagnie>(compagnieEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'ajout de la compagnie à l'agence.", ex);
+        }
+    }
+
+    public async Task<AgenceCompagnie> UpdateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie a été supprimée.");
+            }
+
+            _ = _mapper.Map(compagnie, entity);
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de la compagnie.", ex);
+        }
+    }
+
+    public async Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie a déjà été supprimée.");
+            }
+
+            _ = _context.AgenceCompagnies.Remove(entity);
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression de la compagnie.", ex);
+        }
+    }
+
+    public async Task<AgenceCompagnie> RestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? compagnieEntity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+
+            if (compagnieEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            if (!compagnieEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'a pas été supprimée.");
+            }
+
+            compagnieEntity.EstSupprime = false;
+            compagnieEntity.SuppressionDate = null;
+
+            return _mapper.Map<AgenceCompagnie>(compagnieEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de la compagnie.", ex);
+        }
+    }
+
+    public async Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette compagnie n'existe pas.");
+            }
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la compagnie par son Id.", ex);
+        }
+    }
+
+    public async Task<AgenceCompagnie?> GetCompagnieLibelleAsync(string libelle, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FirstOrDefaultAsync(s => s.Libelle == libelle);
+
+            if (entity == null)
+            {
+                return null;
+            }
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la compagnie par son libellé.", ex);
+        }
+    }
+}
