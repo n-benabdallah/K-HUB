@@ -31,6 +31,17 @@ public class AjouterCompagnieCommand : IRequest<AgenceCompagnie>
                      cancellationToken
                  );
 
+            bool estSupprimee = await _courtiersServices
+                 .IsAgenceDeletedAsync(
+                     agence.Id,
+                     cancellationToken
+                 );
+
+            if (estSupprimee)
+            {
+                throw new Exception("L'agence a été supprimée");
+            }
+
             AgenceCompagnie? compagnie = await _courtiersServices
                  .GetCompagnieLibelleAsync(
                      request.Libelle,

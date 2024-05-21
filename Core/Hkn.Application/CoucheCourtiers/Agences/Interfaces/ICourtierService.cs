@@ -9,11 +9,13 @@ public interface ICourtierService
     Task<Agence> DeleteAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> RestoreAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<bool> IsAgenceDeletedAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées bancaires
     Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> UpdateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
+    Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> RestoreCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> ReplaceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);

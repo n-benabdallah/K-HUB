@@ -30,52 +30,49 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
 
         public async Task<AgenceCoordonneesBancaires> Handle(AjouterCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
-                Agence agence = await _courtiersServices
-                     .GetAgenceIdAsync(
-                         request.AgenceId,
-                         cancellationToken
-                     );
+            Agence agence = await _courtiersServices
+                .GetAgenceIdAsync(
+                    request.AgenceId,
+                    cancellationToken
+                );
 
-                //List<AgenceCoordonneesBancaires> listeCoordonnees = await _courtiersServices
-                //     .ListCoordonneesBancairesIdsAsync(
-                //         agence.CoordonneesBancairesIds,
-                //         cancellationToken
-                //     );
+            bool estSupprimee = await _courtiersServices
+                .IsAgenceDeletedAsync(
+                    agence.Id,
+                    cancellationToken
+                );
 
-                //List<AgenceCoordonneesBancaires>  compteEquivalent = listeCoordonnees.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
-                //if (compteEquivalent.Count != 0)
-                //{
-                //    compteEquivalent[0].EstActif = false;
-                //    compteEquivalent[0].FinDate = DateTime.Now;
+            if (estSupprimee)
+            {
+                throw new Exception("L'agence a été supprimée");
+            }
 
-                //    _ = await _courtiersServices
-                //    .UpdateCoordonneesBancairesAsync(
-                //        compteEquivalent[0],
-                //        cancellationToken);
-                //}
+            if (agence.CoordonneesBancaires != null)
+            {
+                List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
+                if (compteEquivalent.Count != 0)
+                {
+                    _ = await _courtiersServices
+                    .DeactivateCoordonneesBancairesAsync(
+                        compteEquivalent[0],
+                        cancellationToken);
+                }
+            }
 
-                AgenceCoordonneesBancaires dtoCoordonnees = _mapper.Map<AgenceCoordonneesBancaires>(request);
+            AgenceCoordonneesBancaires dtoCoordonnees = _mapper.Map<AgenceCoordonneesBancaires>(request);
 
-                dtoCoordonnees.EstActif = true;
-                dtoCoordonnees.DebutDate = DateTimeOffset.Now;
+            dtoCoordonnees.EstActif = true;
+            dtoCoordonnees.DebutDate = DateTimeOffset.Now;
 
-                AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                     .AddCoordonneesBancairesAsync(
-                         dtoCoordonnees,
-                         request.AgenceId,
-                         cancellationToken
-                     );
+            AgenceCoordonneesBancaires coordonnees = await _courtiersServices
+                .AddCoordonneesBancairesAsync(
+                    dtoCoordonnees,
+                    request.AgenceId,
+                    cancellationToken
+                );
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
-                //agence.CoordonneesBancairesIds?.Add(coordonnees.Id);
-
-                //_ = await _courtiersServices
-                //    .UpdateAgenceAsync(
-                //        agence,
-                //        cancellationToken);
-
-                _ = await _context.SaveChangesAsync(cancellationToken);
-
-                return coordonnees;
+            return coordonnees;
         }
     }
 }

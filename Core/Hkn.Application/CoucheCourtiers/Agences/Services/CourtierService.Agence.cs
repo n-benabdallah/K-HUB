@@ -119,14 +119,13 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences
-                //.FindAsync([id], cancellationToken: cancellationToken);
-            .Include(a => a.Emails)
-            .Include(a => a.Telephones)
-            .Include(a => a.CoordonneesBancaires)
-            .Include(a => a.CoordonneesPostales)
-            .Include(a => a.MomentsCles)
-            .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            //.Include(a => a.Emails)
+            //.Include(a => a.Telephones)
+            //.Include(a => a.CoordonneesBancaires)
+            //.Include(a => a.CoordonneesPostales)
+            //.Include(a => a.MomentsCles)
+            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -139,6 +138,26 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération de l'agence par son Id.", ex);
+        }
+    }
+
+    public async Task<bool> IsAgenceDeletedAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            return entity.EstSupprime;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la vérification de la suppression de l'agence.", ex);
         }
     }
 }

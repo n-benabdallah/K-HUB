@@ -75,13 +75,10 @@ public partial class CourtierService : ICourtierService
                     "Cet email n'existe pas.");
             }
 
-            if (entity.EstSupprime)
+            if (!entity.EstSupprime)
             {
-                throw new ArgumentException(
-                    "Cet email a déjà été supprimé.");
+                _ = _context.AgenceEmails.Remove(entity);
             }
-
-            _ = _context.AgenceEmails.Remove(entity);
 
             return _mapper.Map<AgenceEmail>(entity);
         }

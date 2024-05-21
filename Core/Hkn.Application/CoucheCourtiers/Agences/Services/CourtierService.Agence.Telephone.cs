@@ -74,13 +74,10 @@ public partial class CourtierService : ICourtierService
                     "Ce telephone n'existe pas.");
             }
 
-            if (entity.EstSupprime)
+            if (!entity.EstSupprime)
             {
-                throw new ArgumentException(
-                    "Ce telephone a déjà été supprimé.");
+                _ = _context.AgenceTelephones.Remove(entity);
             }
-
-            _ = _context.AgenceTelephones.Remove(entity);
 
             return _mapper.Map<AgenceTelephone>(entity);
         }

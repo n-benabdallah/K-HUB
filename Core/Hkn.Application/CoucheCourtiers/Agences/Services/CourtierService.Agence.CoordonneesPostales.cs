@@ -74,13 +74,10 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnees postales n'existent pas.");
             }
 
-            if (entity.EstSupprime)
+            if (!entity.EstSupprime)
             {
-                throw new ArgumentException(
-                    "Ces coordonnees postales ont déjà été supprimées.");
+                _ = _context.AgenceCoordonneesPostales.Remove(entity);
             }
-
-            _ = _context.AgenceCoordonneesPostales.Remove(entity);
 
             return _mapper.Map<AgenceCoordonneesPostales>(entity);
         }

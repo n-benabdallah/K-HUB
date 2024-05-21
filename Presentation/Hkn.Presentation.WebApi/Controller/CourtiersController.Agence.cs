@@ -44,23 +44,23 @@ public partial class CourtiersController : ControllerBase
         return Ok(result);
     }
 
-    ///// <summary>
-    ///// Supprimer une agence
-    ///// </summary>
-    ///// <param name="id"></param>
-    ///// <returns></returns>
-    //[Route("api/[controller]/agence/{id}")]
-    //[HttpDelete]
-    //[ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
-    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    //public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
-    //{
-    //    SupprimerAgenceCommand command = new() { Id = id };
+    /// <summary>
+    /// Supprimer (logiquement) une agence ainsi que ses données en cascade
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agence/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
+    {
+        SupprimerAgenceCommand command = new() { Id = id };
 
-    //    Agence result = await _mediator.Send(command);
+        Agence result = await _mediator.Send(command);
 
-    //    return Ok(result);
-    //}
+        return Ok(result);
+    }
 }
