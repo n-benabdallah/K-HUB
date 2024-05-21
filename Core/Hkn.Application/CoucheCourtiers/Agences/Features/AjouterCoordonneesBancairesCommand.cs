@@ -49,7 +49,7 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
 
             if (agence.CoordonneesBancaires != null)
             {
-                List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
+                List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.EstActif && e.Type == request.Type).ToList();
                 if (compteEquivalent.Count != 0)
                 {
                     _ = await _courtiersServices

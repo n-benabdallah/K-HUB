@@ -58,7 +58,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
 
             if (agence.CoordonneesPostales != null)
             {
-                List<AgenceCoordonneesPostales> compteEquivalent = agence.CoordonneesPostales.Where(e => e.AgenceId == request.AgenceId && e.EstActif && e.Type == request.Type).ToList();
+                List<AgenceCoordonneesPostales> compteEquivalent = agence.CoordonneesPostales.Where(e => e.EstActif && e.Type == request.Type).ToList();
                 if (compteEquivalent.Count != 0)
                 {
                     _ = await _courtiersServices

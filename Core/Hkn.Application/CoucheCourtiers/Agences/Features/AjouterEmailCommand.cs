@@ -28,25 +28,31 @@ public class AjouterEmailCommand : IRequest<AgenceEmail>
 
         public async Task<AgenceEmail> Handle(AjouterEmailCommand request, CancellationToken cancellationToken)
         {
-            // TODO : sert à tester si l'agence existe
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
-            // TODO : lister les adresses mails selon id agence
-            //List<AgenceEmail> listeEmails = await _courtiersServices
-            //     .ListEmailsIdsAsync(
-            //         agence.EmailsIds,
-            //         cancellationToken
-            //     );
+            bool estSupprimee = await _courtiersServices
+                .IsAgenceDeletedAsync(
+                    agence.Id,
+                    cancellationToken
+                );
 
-            //List<AgenceEmail> emailEquivalent = listeEmails.Where(e => e.AgenceId == request.AgenceId && request.Fonction != EmailFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
-            //if (emailEquivalent.Count != 0)
-            //{
-            //    throw new Exception("Un autre email ayant la même fonction existe déjà.");
-            //}
+            if (estSupprimee)
+            {
+                throw new Exception("L'agence a été supprimée");
+            }
+
+            if (agence.Emails != null)
+            {
+                List<AgenceEmail> compteEquivalent = agence.Emails.Where(e => request.Fonction != EmailFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
+                if (compteEquivalent.Count != 0)
+                {
+                    throw new Exception("Un autre email ayant la même fonction existe déjà.");
+                }
+            }
 
             AgenceEmail dtoEmail = _mapper.Map<AgenceEmail>(request);
 
@@ -56,14 +62,6 @@ public class AjouterEmailCommand : IRequest<AgenceEmail>
                      request.AgenceId,
                      cancellationToken
                  );
-
-            // TODO : à supprimer
-            //agence.EmailsIds?.Add(email.Id);
-
-            //_ = await _courtiersServices
-            //    .UpdateAgenceAsync(
-            //        agence,
-            //        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 
