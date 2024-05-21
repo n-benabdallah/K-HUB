@@ -84,19 +84,19 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer des coordonnees bancaires
+    /// Restaurer des coordonnees bancaires
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}/restituer")]
+    [Route("api/[controller]/coordonnees-bancaires/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerCoordonneesBancaires([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerCoordonneesBancaires([Required][FromRoute] Guid id)
     {
-        RestituerCoordonneesBancairesCommand command = new() { CoordonneesBancairesId = id };
+        RestaurerCoordonneesBancairesCommand command = new() { CoordonneesBancairesId = id };
 
         AgenceCoordonneesBancaires result = await _mediator.Send(command);
 

@@ -195,19 +195,19 @@ public class TachesController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer une tâche qui a été supprimée
+    /// Restaurer une tâche qui a été supprimée
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/restituer")]
+    [Route("api/[controller]/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(Tache), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerTache([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerTache([Required][FromRoute] Guid id)
     {
-        RestituerTacheCommand command = new() { Id = id };
+        RestaurerTacheCommand command = new() { Id = id };
 
         Tache result = await _mediator.Send(command);
 

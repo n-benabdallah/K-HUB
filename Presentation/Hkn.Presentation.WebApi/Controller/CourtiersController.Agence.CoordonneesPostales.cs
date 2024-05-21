@@ -84,19 +84,19 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer des coordonnees postales
+    /// Restaurer des coordonnees postales
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-postales/{id}/restituer")]
+    [Route("api/[controller]/coordonnees-postales/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerCoordonneesPostales([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerCoordonneesPostales([Required][FromRoute] Guid id)
     {
-        RestituerCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
+        RestaurerCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
 
         AgenceCoordonneesPostales result = await _mediator.Send(command);
 

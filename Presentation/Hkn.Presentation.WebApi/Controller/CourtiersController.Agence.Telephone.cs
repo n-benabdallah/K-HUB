@@ -65,19 +65,19 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer un telephone
+    /// Restaurer un telephone
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/telephone/{id}/restituer")]
+    [Route("api/[controller]/telephone/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerTelephone([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerTelephone([Required][FromRoute] Guid id)
     {
-        RestituerTelephoneCommand command = new() { TelephoneId = id };
+        RestaurerTelephoneCommand command = new() { TelephoneId = id };
 
         AgenceTelephone result = await _mediator.Send(command);
 

@@ -158,19 +158,19 @@ public class NotesController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer une note qui a été supprimée
+    /// Restaurer une note qui a été supprimée
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/restituer")]
+    [Route("api/[controller]/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerNoteId([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerNoteId([Required][FromRoute] Guid id)
     {
-        RestituerNoteCommand command = new() { Id = id };
+        RestaurerNoteCommand command = new() { Id = id };
 
         Note result = await _mediator.Send(command);
 

@@ -8,11 +8,11 @@ using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Taches.Features;
-public class RestituerTacheCommand : IRequest<Tache>
+public class RestaurerTacheCommand : IRequest<Tache>
 {
     public required Guid Id { get; set; }
 
-    private class Handler : IRequestHandler<RestituerTacheCommand, Tache>
+    private class Handler : IRequestHandler<RestaurerTacheCommand, Tache>
     {
         private readonly ILiensTachesService _liensTachesServices;
         private readonly ITachesService _tachesServices;
@@ -29,7 +29,7 @@ public class RestituerTacheCommand : IRequest<Tache>
             _mediator = mediator;
         }
 
-        public async Task<Tache> Handle(RestituerTacheCommand request, CancellationToken cancellationToken)
+        public async Task<Tache> Handle(RestaurerTacheCommand request, CancellationToken cancellationToken)
         {
             LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
@@ -48,8 +48,8 @@ public class RestituerTacheCommand : IRequest<Tache>
 
                 foreach (LienNote lienNote in liensListe)
                 {
-                    RestituerNoteCommand restituerCommande = new RestituerNoteCommand() { Id = lienNote.Id };
-                    _ = await _mediator.Send(restituerCommande, cancellationToken);
+                    RestaurerNoteCommand restaurerCommande = new RestaurerNoteCommand() { Id = lienNote.Id };
+                    _ = await _mediator.Send(restaurerCommande, cancellationToken);
                 }
 
                 Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);

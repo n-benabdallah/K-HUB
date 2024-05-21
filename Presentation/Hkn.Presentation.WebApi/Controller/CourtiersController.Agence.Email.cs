@@ -66,19 +66,19 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Restituer un email
+    /// Restaurer un email
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}/restituer")]
+    [Route("api/[controller]/email/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestituerEmail([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerEmail([Required][FromRoute] Guid id)
     {
-        RestituerEmailCommand command = new() { EmailId = id };
+        RestaurerEmailCommand command = new() { EmailId = id };
 
         AgenceEmail result = await _mediator.Send(command);
 
