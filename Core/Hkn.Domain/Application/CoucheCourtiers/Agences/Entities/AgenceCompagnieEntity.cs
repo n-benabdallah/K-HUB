@@ -4,8 +4,9 @@ namespace Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 public class AgenceCompagnieEntity : IAuditableEntity, IAuditableUserEntity
 {
     public Guid Id { get; set; }
-    public Guid AgenceId { get; set; }
     public string? Libelle { get; set; }
+
+    public List<AgenceEntity>? Agences { get; set; }
 
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;

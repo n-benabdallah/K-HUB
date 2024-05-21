@@ -28,9 +28,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AgenceId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
 
@@ -60,6 +57,41 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("AgenceCompagnies", "Courtiers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("7476a95a-c624-4f20-bbbc-81361310989e"),
+                            CreationDate = new DateTimeOffset(new DateTime(2024, 5, 21, 10, 8, 56, 17, DateTimeKind.Unspecified).AddTicks(1730), new TimeSpan(0, 2, 0, 0, 0)),
+                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            EstSupprime = false,
+                            Libelle = "AXA",
+                            ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                        },
+                        new
+                        {
+                            Id = new Guid("ec48e34d-53ec-42a1-97c7-ae0307c8229c"),
+                            CreationDate = new DateTimeOffset(new DateTime(2024, 5, 21, 10, 8, 56, 17, DateTimeKind.Unspecified).AddTicks(1825), new TimeSpan(0, 2, 0, 0, 0)),
+                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            EstSupprime = false,
+                            Libelle = "ALLIANZ",
+                            ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                        },
+                        new
+                        {
+                            Id = new Guid("4ce6be9f-8a43-4103-a86a-5ddd75eef014"),
+                            CreationDate = new DateTimeOffset(new DateTime(2024, 5, 21, 10, 8, 56, 17, DateTimeKind.Unspecified).AddTicks(1832), new TimeSpan(0, 2, 0, 0, 0)),
+                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            EstSupprime = false,
+                            Libelle = "MATMUT",
+                            ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                        });
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
@@ -777,7 +809,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("CoordonneesBancaires")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Agence");
@@ -788,7 +820,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("CoordonneesPostales")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Agence");
@@ -799,7 +831,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("Emails")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Agence");
@@ -808,7 +840,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", "Compagnie")
-                        .WithMany()
+                        .WithMany("Agences")
                         .HasForeignKey("CompagnieId");
 
                     b.Navigation("Compagnie");
@@ -819,7 +851,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("MomentsCles")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Agence");
@@ -830,10 +862,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
                         .WithMany("Telephones")
                         .HasForeignKey("AgenceId")
-                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
+                {
+                    b.Navigation("Agences");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>

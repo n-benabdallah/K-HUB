@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20240517092133_SuppressionListesIds")]
-    partial class SuppressionListesIds
+    [Migration("20240517140552_CorrectionCompagnie")]
+    partial class CorrectionCompagnie
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -29,9 +29,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AgenceId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("CreationDate")
@@ -811,8 +808,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", "Compagnie")
-                        .WithMany()
-                        .HasForeignKey("CompagnieId");
+                        .WithMany("Agences")
+                        .HasForeignKey("CompagnieId")
+                        .OnDelete(DeleteBehavior.ClientNoAction);
 
                     b.Navigation("Compagnie");
                 });
@@ -837,6 +835,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired();
 
                     b.Navigation("Agence");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
+                {
+                    b.Navigation("Agences");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", b =>

@@ -13,7 +13,7 @@ public class CreerAgenceCommand : IRequest<Agence>
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }
-    public Guid? CompagnieId { get; set; }
+    //public Guid? CompagnieId { get; set; }
     public required AgenceStatut Statut { get; set; }
     public int CapitalSocial { get; set; }
     public string? RCS { get; set; }

@@ -29,7 +29,6 @@ public partial class RemigrationTotale : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Libelle = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                 CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                 ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
@@ -42,109 +41,6 @@ public partial class RemigrationTotale : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_AgenceCompagnies", x => x.Id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "AgenceCoordonneesBancaires",
-            schema: "Courtiers",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                Titulaire = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                Domiciliation = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                Iban = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                Bic = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
-                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                EstActif = table.Column<bool>(type: "bit", nullable: false),
-                DebutDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                FinDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AgenceCoordonneesBancaires", x => x.Id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "AgenceCoordonneesPostales",
-            schema: "Courtiers",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                NumeroVoie = table.Column<int>(type: "int", nullable: false),
-                Bis = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                TypeVoie = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                LibelleVoie = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                ComplementAdresse = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                CodeCommune = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                CodePostal = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                LibelleCommune = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                Cedex = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                CodePaysEtranger = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                Adresse = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                Latitude = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                Longitude = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
-                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                EstActif = table.Column<bool>(type: "bit", nullable: false),
-                DebutDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                FinDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AgenceCoordonneesPostales", x => x.Id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "AgenceMomentsCles",
-            schema: "Courtiers",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                Moment = table.Column<int>(type: "int", maxLength: 50, nullable: false),
-                Date = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AgenceMomentsCles", x => x.Id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "AgenceTelephones",
-            schema: "Courtiers",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                Libelle = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                NumeroTelephone = table.Column<int>(type: "int", maxLength: 50, nullable: false),
-                Fonction = table.Column<int>(type: "int", maxLength: 50, nullable: false),
-                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
-                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AgenceTelephones", x => x.Id);
             });
 
         migrationBuilder.CreateTable(
@@ -311,14 +207,9 @@ public partial class RemigrationTotale : Migration
                 NomCommercial = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                 Orias = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                 Siren = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                CompagnieId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Statut = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                 CapitalSocial = table.Column<int>(type: "int", maxLength: 50, nullable: true),
                 RCS = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                CoordonneesPostalesIds = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                CoordonneesBancairesIds = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                TelephonesIds = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                MomentsClesIds = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Groupements_AgencesIds = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                 ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
@@ -332,10 +223,87 @@ public partial class RemigrationTotale : Migration
             {
                 table.PrimaryKey("PK_Agences", x => x.Id);
                 table.ForeignKey(
-                    name: "FK_Agences_AgenceCompagnies_CompagnieId",
-                    column: x => x.CompagnieId,
+                    name: "FK_Agences_AgenceCompagnies_Id",
+                    column: x => x.Id,
                     principalSchema: "Courtiers",
                     principalTable: "AgenceCompagnies",
+                    principalColumn: "Id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "AgenceCoordonneesBancaires",
+            schema: "Courtiers",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                Titulaire = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                Domiciliation = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                Iban = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                Bic = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
+                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                EstActif = table.Column<bool>(type: "bit", nullable: false),
+                DebutDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                FinDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AgenceCoordonneesBancaires", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AgenceCoordonneesBancaires_Agences_AgenceId",
+                    column: x => x.AgenceId,
+                    principalSchema: "Courtiers",
+                    principalTable: "Agences",
+                    principalColumn: "Id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "AgenceCoordonneesPostales",
+            schema: "Courtiers",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Type = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                NumeroVoie = table.Column<int>(type: "int", nullable: false),
+                Bis = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                TypeVoie = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                LibelleVoie = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                ComplementAdresse = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                CodeCommune = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                CodePostal = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                LibelleCommune = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                Cedex = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                CodePaysEtranger = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                Adresse = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                Latitude = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                Longitude = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
+                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                EstActif = table.Column<bool>(type: "bit", nullable: false),
+                DebutDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                FinDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AgenceCoordonneesPostales", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AgenceCoordonneesPostales_Agences_AgenceId",
+                    column: x => x.AgenceId,
+                    principalSchema: "Courtiers",
+                    principalTable: "Agences",
                     principalColumn: "Id");
             });
 
@@ -365,9 +333,70 @@ public partial class RemigrationTotale : Migration
                     column: x => x.AgenceId,
                     principalSchema: "Courtiers",
                     principalTable: "Agences",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Cascade);
+                    principalColumn: "Id");
             });
+
+        migrationBuilder.CreateTable(
+            name: "AgenceMomentsCles",
+            schema: "Courtiers",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Moment = table.Column<int>(type: "int", maxLength: 50, nullable: false),
+                Date = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AgenceMomentsCles", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AgenceMomentsCles_Agences_AgenceId",
+                    column: x => x.AgenceId,
+                    principalSchema: "Courtiers",
+                    principalTable: "Agences",
+                    principalColumn: "Id");
+            });
+
+        migrationBuilder.CreateTable(
+            name: "AgenceTelephones",
+            schema: "Courtiers",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                AgenceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Libelle = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                NumeroTelephone = table.Column<int>(type: "int", maxLength: 50, nullable: false),
+                Fonction = table.Column<int>(type: "int", maxLength: 50, nullable: false),
+                CreationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                ModificationDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
+                EstSupprime = table.Column<bool>(type: "bit", nullable: false),
+                SuppressionDate = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                CreationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                ModificationUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                SuppressionUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AgenceTelephones", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AgenceTelephones_Agences_AgenceId",
+                    column: x => x.AgenceId,
+                    principalSchema: "Courtiers",
+                    principalTable: "Agences",
+                    principalColumn: "Id");
+            });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AgenceCoordonneesBancaires_AgenceId",
+            schema: "Courtiers",
+            table: "AgenceCoordonneesBancaires",
+            column: "AgenceId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AgenceCoordonneesPostales_AgenceId",
+            schema: "Courtiers",
+            table: "AgenceCoordonneesPostales",
+            column: "AgenceId");
 
         migrationBuilder.CreateIndex(
             name: "IX_AgenceEmails_AgenceId",
@@ -376,10 +405,16 @@ public partial class RemigrationTotale : Migration
             column: "AgenceId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Agences_CompagnieId",
+            name: "IX_AgenceMomentsCles_AgenceId",
             schema: "Courtiers",
-            table: "Agences",
-            column: "CompagnieId");
+            table: "AgenceMomentsCles",
+            column: "AgenceId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AgenceTelephones_AgenceId",
+            schema: "Courtiers",
+            table: "AgenceTelephones",
+            column: "AgenceId");
     }
 
     /// <inheritdoc />

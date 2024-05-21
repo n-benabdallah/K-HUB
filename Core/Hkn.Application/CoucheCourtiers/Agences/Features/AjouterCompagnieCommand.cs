@@ -39,27 +39,16 @@ public class AjouterCompagnieCommand : IRequest<AgenceCompagnie>
 
             if (compagnie == null)
             {
-                AgenceCompagnie dtoCompagnie = _mapper.Map<AgenceCompagnie>(request);
-
-                compagnie = await _courtiersServices
-                     .AddCompagnieAsync(
-                         dtoCompagnie,
-                         request.AgenceId,
-                         cancellationToken
-                     );
-
-                agence.CompagnieId = compagnie.Id;
+                throw new ArgumentNullException(nameof(compagnie));
             } 
-            else
-            {
-                agence.CompagnieId = compagnie.Id;
-            }
+          
+            agence.CompagnieId = compagnie.Id;
 
             _ = await _courtiersServices
                 .UpdateAgenceAsync(
                     agence,
                     cancellationToken);
-
+           
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return compagnie;

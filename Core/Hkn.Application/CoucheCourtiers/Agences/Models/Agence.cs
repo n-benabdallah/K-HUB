@@ -9,14 +9,15 @@ public class Agence
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }
-    public Guid? CompagnieId { get; set; }
     public AgenceStatut Statut { get; set; }
     public int CapitalSocial { get; set; }
     public string? RCS { get; set; }
+    public Guid? CompagnieId { get; set; }
 
     // TODO : supprimer les listes + liste d'objets à définir
     public List<Guid>? Groupements_AgencesIds { get; set; }
 
+    public AgenceCompagnie? Compagnie { get; set; }
     public List<AgenceEmail>? Emails { get; set; }
     public List<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
     public List<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }

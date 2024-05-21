@@ -64,7 +64,6 @@ public class AgenceCoordonneesPostalesEntityConfiguration : IEntityTypeConfigura
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.CoordonneesPostales)
-            .HasForeignKey(x => x.AgenceId)
-            .OnDelete(DeleteBehavior.ClientNoAction);
+            .HasForeignKey(x => x.AgenceId);
     }
 }

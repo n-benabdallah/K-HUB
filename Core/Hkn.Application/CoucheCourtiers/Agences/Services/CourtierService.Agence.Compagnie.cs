@@ -6,6 +6,22 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
+    public async Task<AgenceCompagnie> CreateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCompagnieEntity entity = _mapper.Map<AgenceCompagnieEntity>(compagnie);
+
+            _ = await _context.AgenceCompagnies.AddAsync(entity, cancellationToken);
+
+            return _mapper.Map<AgenceCompagnie>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la création de la compagnie.", ex);
+        }
+    }
+
     public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
@@ -21,7 +37,7 @@ public partial class CourtierService : ICourtierService
             AgenceCompagnieEntity compagnieEntity = _mapper.Map<AgenceCompagnieEntity>(compagnie);
             _ = await _context.AgenceCompagnies.AddAsync(compagnieEntity, cancellationToken);
 
-            agenceEntity.CompagnieId = compagnieEntity.Id;
+            //agenceEntity.CompagnieId = compagnieEntity.Id;
 
             return _mapper.Map<AgenceCompagnie>(compagnieEntity);
         }
@@ -140,7 +156,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FirstOrDefaultAsync(s => s.Libelle == libelle);
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FirstOrDefaultAsync(s => s.Libelle != null && s.Libelle.ToLower() == libelle.ToLower());
 
             if (entity == null)
             {

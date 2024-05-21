@@ -29,7 +29,6 @@ public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEma
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.Emails)
-            .HasForeignKey(x => x.AgenceId)
-            .OnDelete(DeleteBehavior.ClientNoAction);
+            .HasForeignKey(x => x.AgenceId);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -18,6 +19,7 @@ public partial class CourtierService : ICourtierService
             agence.Groupements_AgencesIds = new List<Guid>();
 
             AgenceEntity entity = _mapper.Map<AgenceEntity>(agence);
+            
             _ = await _context.Agences.AddAsync(entity, cancellationToken);
 
             return _mapper.Map<Agence>(entity);
@@ -60,7 +62,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FirstOrDefaultAsync(a => a.Id == agence.Id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -117,9 +119,14 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
-            //.Include(a => a.Emails)
-            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences
+                //.FindAsync([id], cancellationToken: cancellationToken);
+            .Include(a => a.Emails)
+            .Include(a => a.Telephones)
+            .Include(a => a.CoordonneesBancaires)
+            .Include(a => a.CoordonneesPostales)
+            .Include(a => a.MomentsCles)
+            .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

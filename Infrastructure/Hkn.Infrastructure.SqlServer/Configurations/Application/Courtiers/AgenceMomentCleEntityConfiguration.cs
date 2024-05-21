@@ -24,7 +24,6 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.MomentsCles)
-            .HasForeignKey(x => x.AgenceId)
-            .OnDelete(DeleteBehavior.ClientNoAction);
+            .HasForeignKey(x => x.AgenceId);
     }
 }
