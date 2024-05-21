@@ -87,6 +87,29 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<AgenceCoordonneesPostales> DeactivateCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            entity.EstActif = false;
+            entity.FinDate = DateTime.Now;
+
+            return _mapper.Map<AgenceCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la désactivation des coordonnees postales.", ex);
+        }
+    }
+
     public async Task<AgenceCoordonneesPostales> RestoreCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
     {
         try
