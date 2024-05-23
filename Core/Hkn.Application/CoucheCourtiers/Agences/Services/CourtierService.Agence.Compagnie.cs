@@ -75,7 +75,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, Guid suppressionToken,  CancellationToken cancellationToken = default)
     {
         try
         {
@@ -92,6 +92,8 @@ public partial class CourtierService : ICourtierService
                 throw new ArgumentException(
                     "Cette compagnie a déjà été supprimée.");
             }
+
+            entity.SuppressionToken = suppressionToken;
 
             _ = _context.AgenceCompagnies.Remove(entity);
 

@@ -116,7 +116,6 @@ public class LiensNotesService : ILiensNotesService
             lienEntity.EstSupprime = false;
             lienEntity.SuppressionDate = null;
             lienEntity.SuppressionToken = null;
-            //if (suppressionToken == null || lienEntity.SuppressionToken == suppressionToken)
 
             return _mapper.Map<LienNote>(lienEntity);
         }

@@ -7,6 +7,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class SupprimerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
 {
     public required Guid CoordoonneesBancairesId { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
     {
@@ -30,6 +31,7 @@ public class SupprimerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
                 .DeleteCoordonneesBancairesAsync(
                     dtoCoordonnees,
+                    request.SuppressionToken,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

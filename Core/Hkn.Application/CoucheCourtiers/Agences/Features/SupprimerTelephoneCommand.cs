@@ -7,6 +7,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class SupprimerTelephoneCommand : IRequest<AgenceTelephone>
 {
     public required Guid TelephoneId { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerTelephoneCommand, AgenceTelephone>
     {
@@ -30,6 +31,7 @@ public class SupprimerTelephoneCommand : IRequest<AgenceTelephone>
             AgenceTelephone telephone = await _courtiersServices
                 .DeleteTelephoneAsync(
                     dtoTelephone,
+                    request.SuppressionToken,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

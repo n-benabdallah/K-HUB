@@ -21,11 +21,6 @@ public partial class CourtierService : ICourtierService
             AgenceCoordonneesPostalesEntity coordonneesEntity = _mapper.Map<AgenceCoordonneesPostalesEntity>(coordonnees);
             _ = await _context.AgenceCoordonneesPostales.AddAsync(coordonneesEntity, cancellationToken);
 
-            //if (agenceEntity.CoordonneesPostalesIds != null)
-            //{
-            //    agenceEntity.CoordonneesPostalesIds.Add(coordonneesEntity.Id);
-            //}
-
             return _mapper.Map<AgenceCoordonneesPostales>(coordonneesEntity);
         }
         catch (Exception ex)
@@ -62,7 +57,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -74,10 +69,15 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnees postales n'existent pas.");
             }
 
-            if (!entity.EstSupprime)
+            if (entity.EstSupprime)
             {
-                _ = _context.AgenceCoordonneesPostales.Remove(entity);
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
             }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.AgenceCoordonneesPostales.Remove(entity);
 
             return _mapper.Map<AgenceCoordonneesPostales>(entity);
         }

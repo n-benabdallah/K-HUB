@@ -21,11 +21,6 @@ public partial class CourtierService : ICourtierService
             AgenceMomentCleEntity momentEntity = _mapper.Map<AgenceMomentCleEntity>(moment);
             _ = await _context.AgenceMomentsCles.AddAsync(momentEntity, cancellationToken);
 
-            //if (agenceEntity.MomentsClesIds != null)
-            //{
-            //    agenceEntity.MomentsClesIds.Add(momentEntity.Id);
-            //}
-
             return _mapper.Map<AgenceMomentCle>(momentEntity);
         }
         catch (Exception ex)
@@ -46,11 +41,7 @@ public partial class CourtierService : ICourtierService
                     "Ce moment clé n'existe pas.");
             }
 
-            //AgenceEntity? agenceEntity = await _context.Agences.FirstOrDefaultAsync(e => e.MomentsClesIds != null && e.MomentsClesIds.Contains(moment.Id));
-
             _ = _context.AgenceMomentsCles.Remove(entity);
-
-            //agenceEntity?.MomentsClesIds?.Remove(moment.Id);
 
             return _mapper.Map<AgenceMomentCle>(entity);
         }

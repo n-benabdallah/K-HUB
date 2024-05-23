@@ -21,11 +21,6 @@ public partial class CourtierService : ICourtierService
             AgenceTelephoneEntity telephoneEntity = _mapper.Map<AgenceTelephoneEntity>(telephone);
             _ = await _context.AgenceTelephones.AddAsync(telephoneEntity, cancellationToken);
 
-            //if (agenceEntity.TelephonesIds != null)
-            //{
-            //    agenceEntity.TelephonesIds.Add(telephoneEntity.Id);
-            //}
-
             return _mapper.Map<AgenceTelephone>(telephoneEntity);
         }
         catch (Exception ex)
@@ -62,7 +57,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> DeleteTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> DeleteTelephoneAsync(AgenceTelephone telephone, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -74,10 +69,15 @@ public partial class CourtierService : ICourtierService
                     "Ce telephone n'existe pas.");
             }
 
-            if (!entity.EstSupprime)
+            if (entity.EstSupprime)
             {
-                _ = _context.AgenceTelephones.Remove(entity);
+                throw new ArgumentException(
+                    "Ce telephone a déjà été supprimé.");
             }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.AgenceTelephones.Remove(entity);
 
             return _mapper.Map<AgenceTelephone>(entity);
         }

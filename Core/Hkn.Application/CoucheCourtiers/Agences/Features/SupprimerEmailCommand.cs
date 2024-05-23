@@ -7,6 +7,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class SupprimerEmailCommand : IRequest<AgenceEmail>
 {
     public required Guid EmailId { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerEmailCommand, AgenceEmail>
     {
@@ -30,6 +31,7 @@ public class SupprimerEmailCommand : IRequest<AgenceEmail>
             AgenceEmail email = await _courtiersServices
                 .DeleteEmailAsync(
                     dtoEmail,
+                    request.SuppressionToken,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
