@@ -7,20 +7,19 @@ namespace Hkn.Application.Modules.Relances.Features;
 public class SupprimerRelanceCommand : IRequest<Relance>
 {
     public required Guid Id { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerRelanceCommand, Relance>
     {
         private readonly ILiensRelancesService _liensRelancesServices;
         private readonly IRelancesService _relancesServices;
-        private readonly IHangfireService _hangfireService;
         private readonly IHokenDbContext _context;
 
-        public Handler(IRelancesService relancesService, ILiensRelancesService liensRelancesService, IHokenDbContext context, IHangfireService hangfireService)
+        public Handler(IRelancesService relancesService, ILiensRelancesService liensRelancesService, IHokenDbContext context)
         {
             _liensRelancesServices = liensRelancesService;
             _relancesServices = relancesService;
             _context = context;
-            _hangfireService = hangfireService;
         }
 
         public async Task<Relance> Handle(SupprimerRelanceCommand request, CancellationToken cancellationToken)
@@ -37,6 +36,7 @@ public class SupprimerRelanceCommand : IRequest<Relance>
             _ = await _liensRelancesServices
                 .DeleteLienRelanceAsync(
                     dtoLienRelance,
+                    request.SuppressionToken,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

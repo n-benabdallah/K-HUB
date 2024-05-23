@@ -25,13 +25,7 @@ public class FiltrerLiensRelancesQuery : IRequest<List<LienRelance>>
                     dto,
                     cancellationToken);
 
-            List<LienRelance> listeFinale = _liensRelancesServices
-                .FiltrerLiensAvecRelances(
-                    liste,
-                    request.Filtre.RelanceFiltre,
-                    cancellationToken);
-
-            return listeFinale;
+            return liste;
         }
     }
 }

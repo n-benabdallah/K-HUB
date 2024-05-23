@@ -11,5 +11,5 @@ public interface ILiensRelancesService
     Task<List<LienRelance>> FilterLiensRelancesAsync(LienRelanceFiltre? filtre, CancellationToken cancellationToken = default);
     List<LienRelance> FiltrerLiensAvecRelances(List<LienRelance> liens, RelanceFiltre? filtre, CancellationToken cancellationToken = default);
     List<LienRelance> GetLiensRelancesCoucheMetier(Guid idCoucheMetier, LienRelanceCoucheMetier coucheMetier, CancellationToken cancellationToken);
-    Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, CancellationToken cancellationToken = default);
+    Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, Guid suppressionToken, CancellationToken cancellationToken = default);
 }

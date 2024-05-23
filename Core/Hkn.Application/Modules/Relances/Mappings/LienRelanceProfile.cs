@@ -24,7 +24,8 @@ public class LienRelanceProfile : Profile
             .ForMember(e => e.Relance, o => o.MapFrom(n => n))
             .ForMember(e => e.CreationUserId, opt => opt.Ignore())
             .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore());
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
+            .ReverseMap();
 
         _ = CreateMap<LienRelanceCoucheMetier, LienRelanceCoucheMetierEnum>()
             .ReverseMap();

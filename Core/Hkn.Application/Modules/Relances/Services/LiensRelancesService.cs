@@ -117,6 +117,8 @@ public class LiensRelancesService : ILiensRelancesService
                     liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
                 if (filtre.CoucheMetier != null)
                     liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LienRelanceCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
             }
 
             List<LienRelance> liens = _mapper.Map<List<LienRelance>>(liste);
@@ -130,6 +132,8 @@ public class LiensRelancesService : ILiensRelancesService
             // https://medium.com/@musheikh47/optimized-looping-in-c-d7a96f74d55a
             // Parallel.ForEach(liens,l => l.Relance = relances.FirstOrDefault(t => t.Id == l.Id));
             liens.ForEach(l => l.Relance = relances.FirstOrDefault(t => t.Id == l.Id));
+
+            liens = FiltrerLiensAvecRelances(liens, filtre?.RelanceFiltre, cancellationToken);
 
             return liens;
         }
@@ -192,7 +196,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
     }
 
-    public async Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, CancellationToken cancellationToken = default)
+    public async Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -210,8 +214,9 @@ public class LiensRelancesService : ILiensRelancesService
                     "Ce lien de relance a déjà été supprimée.");
             }
 
+            lienEntity.SuppressionToken = suppressionToken;
+
             _ = _context.LiensRelances.Remove(lienEntity);
-            
 
             return _mapper.Map<LienRelance>(lienEntity);
         }
