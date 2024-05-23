@@ -1,7 +1,11 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Application.LienNotes.Entities;
+using Hkn.Domain.Application.LienNotes.Enums;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -134,21 +138,46 @@ public partial class CourtierService : ICourtierService
     }
 
     // TODO : à modifier en liste emails via agence id
-    public async Task<List<AgenceEmail>> ListEmailsIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceEmail>> FilterEmailsAsync(AgenceEmailFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (ids == null)
+            List<AgenceEmailEntity> liste = await _context.AgenceEmails.ToListAsync();
+
+            if (filtre != null)
             {
-                return new List<AgenceEmail>();
+                if (filtre.AgenceId != null)
+                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
+                if (filtre.Libelle != null)
+                    liste = liste.Where(x => x.Libelle?.ToLower() == filtre.Libelle.ToLower()).ToList();
+                if (filtre.AdresseMail != null)
+                    liste = liste.Where(x => x.AdresseMail?.ToLower() == filtre.AdresseMail.ToLower()).ToList();
+                if (filtre.Fonction != null)
+                    liste = liste.Where(x => _mapper.Map<EmailFonction>(x.Fonction) == filtre.Fonction).ToList();
+                if (filtre.CreationDate != null)
+                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.InclureSupprime is null or false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
+                if (filtre.CreationUserId != null)
+                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
+                if (filtre.ModificationUserId != null)
+                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
+                if (filtre.SuppressionUserId != null)
+                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
+
             }
 
-            List<AgenceEmailEntity> listeEntity = await _context.AgenceEmails.Where(i => ids.Contains(i.Id)).ToListAsync();
-            return _mapper.Map<List<AgenceEmail>>(listeEntity);
+            return _mapper.Map<List<AgenceEmail>>(liste);
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la liste d'emails à partir de leur Id.", ex);
+            throw new Exception("Erreur lors du filtrage des emails.", ex);
         }
     }
 }
