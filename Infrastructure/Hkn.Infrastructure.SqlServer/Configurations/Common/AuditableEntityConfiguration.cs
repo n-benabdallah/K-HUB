@@ -12,6 +12,7 @@ public static class AuditableEntityConfiguration
             .IsRequired();
 
         _ = entityTypeBuilder.Property(x => x.ModificationDate);
+        _ = entityTypeBuilder.Property(x => x.SuppressionToken);
 
         return entityTypeBuilder;
     }

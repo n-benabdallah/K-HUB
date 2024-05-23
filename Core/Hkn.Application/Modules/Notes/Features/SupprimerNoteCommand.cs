@@ -7,6 +7,7 @@ namespace Hkn.Application.Modules.Notes.Features;
 public class SupprimerNoteCommand : IRequest<Note>
 {
     public required Guid Id { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerNoteCommand, Note>
     {
@@ -33,9 +34,10 @@ public class SupprimerNoteCommand : IRequest<Note>
                     cancellationToken);
 
             _ = await _liensNotesServices
-                .DeleteLienNoteAsync(
-                    lienNote,
-                    cancellationToken);
+                    .DeleteLienNoteAsync(
+                        lienNote,
+                        request.SuppressionToken,
+                        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

@@ -336,3 +336,8 @@ ASALocalRun/
 /Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Societe.cs
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerCompagnieCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/RestaurerAgenceCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Models/Agence.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Services/CourtierService.Agence.Email.cs

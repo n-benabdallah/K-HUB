@@ -25,13 +25,7 @@ public class FiltrerLiensTachesQuery : IRequest<List<LienTache>>
                     dto,
                     cancellationToken);
 
-            List<LienTache> listeFinale = _liensTachesServices
-                .FiltrerLiensAvecTaches(
-                    liste,
-                    request.Filtre.TacheFiltre,
-            cancellationToken);
-
-            return listeFinale;
+            return liste;
         }
     }
 }

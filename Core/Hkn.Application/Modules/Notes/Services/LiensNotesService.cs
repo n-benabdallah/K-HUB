@@ -65,7 +65,7 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, CancellationToken cancellationToken = default)
+    public async Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -82,6 +82,8 @@ public class LiensNotesService : ILiensNotesService
                 throw new ArgumentException(
                     "Cette note a déjà été supprimée.");
             }
+
+            lienEntity.SuppressionToken = suppressionToken;
 
             _ = _context.LiensNotes.Remove(lienEntity);
 
@@ -113,6 +115,8 @@ public class LiensNotesService : ILiensNotesService
 
             lienEntity.EstSupprime = false;
             lienEntity.SuppressionDate = null;
+            lienEntity.SuppressionToken = null;
+            //if (suppressionToken == null || lienEntity.SuppressionToken == suppressionToken)
 
             return _mapper.Map<LienNote>(lienEntity);
         }
@@ -156,6 +160,8 @@ public class LiensNotesService : ILiensNotesService
                     liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
                 if (filtre.CoucheMetier != null)
                     liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
             }
 
             List<LienNote> liens = _mapper.Map<List<LienNote>>(liste);
@@ -169,6 +175,8 @@ public class LiensNotesService : ILiensNotesService
             // https://medium.com/@musheikh47/optimized-looping-in-c-d7a96f74d55a
             // Parallel.ForEach(liens,l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
             liens.ForEach(l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
+
+            liens = FiltrerLiensAvecNotes(liens, filtre?.NoteFiltre, cancellationToken);
 
             return liens;
         }

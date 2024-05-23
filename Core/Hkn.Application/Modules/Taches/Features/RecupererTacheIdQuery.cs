@@ -1,9 +1,8 @@
-﻿using MediatR;
-using Hkn.Application.Modules.Notes.Enums;
+﻿using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
+using MediatR;
 
 namespace Hkn.Application.Modules.Taches.Features;
 public class RecupererTacheIdQuery : IRequest<LienTache>
@@ -15,14 +14,12 @@ public class RecupererTacheIdQuery : IRequest<LienTache>
         private readonly ILiensTachesService _liensTachesServices;
         private readonly ILiensNotesService _liensNotesServices;
         private readonly ITachesService _tachesServices;
-        private readonly INotesService _notesServices;
 
-        public Handler(ILiensTachesService liensTachesService, ITachesService tachesServices, ILiensNotesService liensNotesServices, INotesService notesServices)
+        public Handler(ILiensTachesService liensTachesService, ITachesService tachesServices, ILiensNotesService liensNotesServices)
         {
             _liensTachesServices = liensTachesService;
             _liensNotesServices = liensNotesServices;
             _tachesServices = tachesServices;
-            _notesServices = notesServices;
         }
 
         public async Task<LienTache> Handle(RecupererTacheIdQuery request, CancellationToken cancellationToken)

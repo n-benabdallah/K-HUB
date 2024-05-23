@@ -1,8 +1,4 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Notes.Enums;
-using Hkn.Application.Modules.Notes.Features;
-using Hkn.Application.Modules.Notes.Interfaces;
-using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Interfaces;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
@@ -16,64 +12,34 @@ public class RestaurerTacheCommand : IRequest<Tache>
     {
         private readonly ILiensTachesService _liensTachesServices;
         private readonly ITachesService _tachesServices;
-        private readonly ILiensNotesService _liensNotesServices;
         private readonly IHokenDbContext _context;
-        private readonly IMediator _mediator;
 
-        public Handler(ITachesService tachesService, IHokenDbContext context, ILiensNotesService liensNotesService, ILiensTachesService liensTachesServices, IMediator mediator)
+        public Handler(ITachesService tachesService, IHokenDbContext context, ILiensTachesService liensTachesServices)
         {
             _tachesServices = tachesService;
-            _liensNotesServices = liensNotesService;
             _context = context;
             _liensTachesServices = liensTachesServices;
-            _mediator = mediator;
         }
 
         public async Task<Tache> Handle(RestaurerTacheCommand request, CancellationToken cancellationToken)
         {
             LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
 
-            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
-                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+            Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
 
-            try
-            {
-                // Récupération des notes associées
-                List<LienNote> liensListe = await _liensNotesServices.FilterLiensNotesAsync(
-                    new LienNoteFiltre() {
-                        CoucheMetier = LienNoteCoucheMetier.Tache, 
-                        CoucheMetierId = request.Id,
-                        NoteFiltre = new NoteFiltre() { InclureSupprime = false }
-                    });
+            Tache tache = await _tachesServices
+                .RestoreTacheAsync(
+                    dto,
+                    cancellationToken);
 
-                foreach (LienNote lienNote in liensListe)
-                {
-                    RestaurerNoteCommand restaurerCommande = new RestaurerNoteCommand() { Id = lienNote.Id };
-                    _ = await _mediator.Send(restaurerCommande, cancellationToken);
-                }
+            _ = await _liensTachesServices
+                .RestoreLienTacheAsync(
+                    lienTache,
+                    cancellationToken);
 
-                Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
-                Tache tache = await _tachesServices
-                    .RestoreTacheAsync(
-                        dto,
-                        cancellationToken);
-
-                _ = await _liensTachesServices
-                    .RestoreLienTacheAsync(
-                        lienTache,
-                        cancellationToken);
-
-                _ = await _context.SaveChangesAsync(cancellationToken);
-
-                return tache;
-            }
-            catch (Exception ex)
-            {
-                await transaction.RollbackAsync(cancellationToken);
-
-                throw new Exception(ex.Message);
-            }
+            return tache;
         }
     }
 }

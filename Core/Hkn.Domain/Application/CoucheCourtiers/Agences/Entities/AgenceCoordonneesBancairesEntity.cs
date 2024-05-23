@@ -19,6 +19,7 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
     public DateTimeOffset ModificationDate { get; set; }
     public bool EstSupprime { get; set; } = false;
     public DateTimeOffset? SuppressionDate { get; set; }
+    public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
     public Guid CreationUserId { get; set; }

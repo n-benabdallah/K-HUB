@@ -15,6 +15,7 @@ public class LienTacheEntity : IAuditableEntity, IAuditableUserEntity
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+    public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
     public Guid CreationUserId { get; set; }

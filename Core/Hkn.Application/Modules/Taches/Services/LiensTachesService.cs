@@ -67,7 +67,7 @@ public class LiensTachesService : ILiensTachesService
         }
     }
 
-    public async Task<LienTache> DeleteLienTacheAsync(LienTache tache, CancellationToken cancellationToken = default)
+    public async Task<LienTache> DeleteLienTacheAsync(LienTache tache, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -84,6 +84,8 @@ public class LiensTachesService : ILiensTachesService
                 throw new ArgumentException(
                     "Cette tache a déjà été supprimée.");
             }
+
+            lienEntity.SuppressionToken = suppressionToken;
 
             _ = _context.LiensTaches.Remove(lienEntity);
 
@@ -113,8 +115,10 @@ public class LiensTachesService : ILiensTachesService
                     "Cette tache n'a pas été supprimée.");
             }
 
+            //if (suppressionToken == null || lienEntity.SuppressionToken == suppressionToken)
             lienEntity.EstSupprime = false;
             lienEntity.SuppressionDate = null;
+            lienEntity.SuppressionToken = null;
 
             return _mapper.Map<LienTache>(lienEntity);
         }
@@ -170,6 +174,8 @@ public class LiensTachesService : ILiensTachesService
             // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
             liens.ForEach(l => l.Tache = taches.FirstOrDefault(t => t.Id == l.Id));
 
+            liens = FiltrerLiensAvecTaches(liens, filtre?.TacheFiltre, cancellationToken);
+
             return liens;
         }
         catch (Exception ex)
@@ -219,6 +225,26 @@ public class LiensTachesService : ILiensTachesService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors du filtrage des liens de tâches par un filtre de tâche.", ex);
+        }
+    }
+
+    public async Task<Guid?> GetLienTacheSuppressionTokenAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienTacheEntity? entity = await _context.LiensTaches.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette tache n'existe pas.");
+            }
+
+            return entity.SuppressionToken;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du token de suppression du lien tâche.", ex);
         }
     }
 }

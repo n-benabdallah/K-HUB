@@ -25,13 +25,7 @@ public class FiltrerLiensNotesQuery : IRequest<List<LienNote>>
                     dto,
                     cancellationToken);
 
-            List<LienNote> listeFinale = _liensNotesServices
-                .FiltrerLiensAvecNotes(
-                    liste,
-                    request.Filtre.NoteFiltre,
-                    cancellationToken);
-
-            return listeFinale;
+            return liste;
         }
     }
 }

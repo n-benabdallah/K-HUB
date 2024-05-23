@@ -5,4 +5,5 @@ public interface IAuditableEntity
     public DateTimeOffset ModificationDate { get; set; }
     public bool EstSupprime { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
+    public Guid? SuppressionToken { get; set; }
 }

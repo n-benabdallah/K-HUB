@@ -6,7 +6,7 @@ public interface ILiensNotesService
 {
     Task<LienNote> CreateLienNoteAsync(LienNote lien, CancellationToken cancellationToken = default);
     Task<LienNote> GetLienNoteIdAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, CancellationToken cancellationToken = default);
+    Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, Guid suppressionToken, CancellationToken cancellationToken = default);
     Task<LienNote> RestoreLienNoteAsync(LienNote note, CancellationToken cancellationToken = default);
     Task<List<LienNote>> FilterLiensNotesAsync(LienNoteFiltre filtre, CancellationToken cancellationToken = default);
     Task<LienNote> UpdateLienNoteAsync(LienNote lien, CancellationToken cancellationToken = default);

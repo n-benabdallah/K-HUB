@@ -207,7 +207,7 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RestaurerTache([Required][FromRoute] Guid id)
     {
-        RestaurerTacheCommand command = new() { Id = id };
+        RestaurerTacheCascadeCommand command = new() { Id = id };
 
         Tache result = await _mediator.Send(command);
 
@@ -228,7 +228,7 @@ public class TachesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerTache([Required][FromRoute] Guid id)
     {
-        SupprimerTacheCommand command = new() { Id = id };
+        SupprimerTacheCascadeCommand command = new() { Id = id };
 
         Tache result = await _mediator.Send(command);
 

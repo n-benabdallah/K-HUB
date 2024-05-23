@@ -10,7 +10,6 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }
-    // TODO : faire lien compagnie
     public Guid? CompagnieId { get; set; }
     public AgenceStatutEnum Statut { get; set; }
     public int? CapitalSocial { get; set; }
@@ -31,6 +30,7 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public DateTimeOffset ModificationDate { get; set; }
     public bool EstSupprime { get; set; } = false;
     public DateTimeOffset? SuppressionDate { get; set; }
+    public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
     public Guid CreationUserId { get; set; }
