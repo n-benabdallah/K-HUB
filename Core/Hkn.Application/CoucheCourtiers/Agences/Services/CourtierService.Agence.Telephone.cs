@@ -1,4 +1,5 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -136,21 +137,46 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceTelephone>> ListTelephonesIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceTelephone>> FilterTelephonesAsync(AgenceTelephoneFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (ids == null)
+            List<AgenceTelephoneEntity> liste = await _context.AgenceTelephones.ToListAsync();
+
+            if (filtre != null)
             {
-                return new List<AgenceTelephone>();
+                if (filtre.AgenceId != null)
+                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
+                if (filtre.Libelle != null)
+                    liste = liste.Where(x => x.Libelle?.ToLower() == filtre.Libelle.ToLower()).ToList();
+                if (filtre.NumeroTelephone != null)
+                    liste = liste.Where(x => x.NumeroTelephone == filtre.NumeroTelephone).ToList();
+                if (filtre.Fonction != null)
+                    liste = liste.Where(x => _mapper.Map<TelephoneFonction>(x.Fonction) == filtre.Fonction).ToList();
+                if (filtre.CreationDate != null)
+                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.InclureSupprime is null or false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
+                if (filtre.CreationUserId != null)
+                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
+                if (filtre.ModificationUserId != null)
+                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
+                if (filtre.SuppressionUserId != null)
+                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
+
             }
 
-            List<AgenceTelephoneEntity> listeEntity = await _context.AgenceTelephones.Where(i => ids.Contains(i.Id)).ToListAsync();
-            return _mapper.Map<List<AgenceTelephone>>(listeEntity);
+            return _mapper.Map<List<AgenceTelephone>>(liste);
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la liste de téléphones à partir de leur Id.", ex);
+            throw new Exception("Erreur lors du filtrage des telephones.", ex);
         }
     }
 }

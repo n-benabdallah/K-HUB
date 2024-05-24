@@ -26,24 +26,6 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Récupérer un email via son id
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/email/{id}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererEmail([FromRoute] Guid id)
-    {
-        AgenceEmail result = await _mediator.Send(new RecupererEmailIdQuery() { EmailId = id });
-
-        return Ok(result);
-    }
-
-    /// <summary>
     /// Supprimer un email
     /// </summary>
     /// <param name="id"></param>
@@ -62,6 +44,24 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
 
+    }
+
+    /// <summary>
+    /// Récupérer un email via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/email/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererEmail([FromRoute] Guid id)
+    {
+        AgenceEmail result = await _mediator.Send(new RecupererEmailIdQuery() { EmailId = id });
+
+        return Ok(result);
     }
 
     /// <summary>

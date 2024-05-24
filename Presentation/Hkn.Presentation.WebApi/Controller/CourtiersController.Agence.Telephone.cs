@@ -26,6 +26,27 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Supprimer un telephone
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
+    {
+        SupprimerTelephoneCommand command = new() { TelephoneId = id };
+
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
     /// Récupérer un téléphone via son id
     /// </summary>
     /// <param name="id"></param>
@@ -44,21 +65,20 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer un telephone
+    /// Filtrer les telephones
     /// </summary>
-    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/telephone/{id}")]
-    [HttpDelete]
-    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [Route("api/[controller]/telephone/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<AgenceTelephone>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
+    public async Task<IActionResult> FiltrerTelephones([FromQuery] AgenceTelephoneFiltre? filtre)
     {
-        SupprimerTelephoneCommand command = new() { TelephoneId = id };
+        FiltrerTelephonesQuery query = new() { Filtre = filtre };
 
-        AgenceTelephone result = await _mediator.Send(command);
+        List<AgenceTelephone> result = await _mediator.Send(query);
 
         return Ok(result);
 

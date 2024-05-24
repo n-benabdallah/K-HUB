@@ -137,7 +137,6 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : à modifier en liste emails via agence id
     public async Task<List<AgenceEmail>> FilterEmailsAsync(AgenceEmailFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try

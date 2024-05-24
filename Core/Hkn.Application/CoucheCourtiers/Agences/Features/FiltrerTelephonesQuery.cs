@@ -1,0 +1,31 @@
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+
+namespace Hkn.Application.CoucheCourtiers.Agences.Features;
+public class FiltrerTelephonesQuery : IRequest<List<AgenceTelephone>>
+{
+    public AgenceTelephoneFiltre? Filtre { get; set; }
+
+    public class Handler : IRequestHandler<FiltrerTelephonesQuery, List<AgenceTelephone>>
+    {
+        private readonly ICourtierService _courtiersServices;
+
+        public Handler(ICourtierService courtierService)
+        {
+            _courtiersServices = courtierService;
+        }
+
+        public async Task<List<AgenceTelephone>> Handle(FiltrerTelephonesQuery request, CancellationToken cancellationToken)
+        {
+            AgenceTelephoneFiltre? dto = request.Filtre;
+
+            List<AgenceTelephone> liste = await _courtiersServices
+                .FilterTelephonesAsync(
+                    dto,
+                    cancellationToken);
+
+            return liste;
+        }
+    }
+}
