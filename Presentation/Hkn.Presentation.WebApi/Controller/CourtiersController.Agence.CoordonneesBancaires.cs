@@ -27,24 +27,6 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Récupérer des coordonnées bancaires via leur id
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
-    {
-        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
-
-        return Ok(result);
-    }
-
-    /// <summary>
     /// Supprimer des coordonnées bancaires 
     /// </summary>
     /// <param name="id"></param>
@@ -82,6 +64,44 @@ public partial class CourtiersController : ControllerBase
         return Ok(result);
 
     }
+
+    /// <summary>
+    /// Récupérer des coordonnées bancaires via leur id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererCoordonneesBancaires([FromRoute] Guid id)
+    {
+        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les coordonnees bancaires
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<AgenceCoordonneesBancaires>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerCoordonneesBancairess([FromQuery] AgenceCoordonneesBancairesFiltre? filtre)
+    {
+        FiltrerCoordonneesBancairesQuery query = new() { Filtre = filtre };
+
+        List<AgenceCoordonneesBancaires> result = await _mediator.Send(query);
+
+        return Ok(result);
+
+    }    
 
     /// <summary>
     /// Restaurer des coordonnees bancaires
