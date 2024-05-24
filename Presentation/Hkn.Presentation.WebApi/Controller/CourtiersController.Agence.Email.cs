@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
@@ -60,6 +59,26 @@ public partial class CourtiersController : ControllerBase
         SupprimerEmailCommand command = new() { EmailId = id };
 
         AgenceEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Filtrer les emails
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/email/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<AgenceEmail>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerEmails([FromQuery] AgenceEmailFiltre? filtre)
+    {
+        FiltrerEmailsQuery query = new() { Filtre = filtre };
+
+        List<AgenceEmail> result = await _mediator.Send(query);
 
         return Ok(result);
 
