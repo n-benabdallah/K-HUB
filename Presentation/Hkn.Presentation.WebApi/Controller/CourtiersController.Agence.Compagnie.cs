@@ -62,4 +62,24 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Filtrer les compagnies
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/compagnies/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<AgenceCompagnie>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerCompagniess([FromQuery] AgenceCompagnieFiltre? filtre)
+    {
+        FiltrerAgenceCompagniesQuery query = new() { Filtre = filtre };
+
+        List<AgenceCompagnie> result = await _mediator.Send(query);
+
+        return Ok(result);
+
+    }
 }
