@@ -101,7 +101,7 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
 
-    }    
+    }
 
     /// <summary>
     /// Restaurer des coordonnees bancaires

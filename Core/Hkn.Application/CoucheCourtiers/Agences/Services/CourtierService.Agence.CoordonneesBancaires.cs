@@ -279,7 +279,7 @@ public partial class CourtierService : ICourtierService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du filtrage des coordonnees bancairess.", ex);
+            throw new Exception("Erreur lors du filtrage des coordonnees bancaires.", ex);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -229,21 +230,73 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCoordonneesPostales>> ListCoordonneesPostalesIdsAsync(List<Guid>? ids, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceCoordonneesPostales>> FilterCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (ids == null)
+            List<AgenceCoordonneesPostalesEntity> liste = await _context.AgenceCoordonneesPostales.ToListAsync();
+
+            if (filtre != null)
             {
-                return new List<AgenceCoordonneesPostales>();
+                if (filtre.AgenceId != null)
+                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
+                if (filtre.Type != null)
+                    liste = liste.Where(x => _mapper.Map<CoordonneesPostalesType>(x.Type) == filtre.Type).ToList();
+                if (filtre.NumeroVoie != null)
+                    liste = liste.Where(x => x.NumeroVoie == filtre.NumeroVoie).ToList();
+                if (filtre.Bis != null)
+                    liste = liste.Where(x => x.Bis?.ToLower() == filtre.Bis.ToLower()).ToList();
+                if (filtre.TypeVoie != null)
+                    liste = liste.Where(x => x.TypeVoie?.ToLower() == filtre.TypeVoie.ToLower()).ToList();
+                if (filtre.LibelleVoie != null)
+                    liste = liste.Where(x => x.LibelleVoie?.ToLower() == filtre.LibelleVoie.ToLower()).ToList();
+                if (filtre.ComplementAdresse != null)
+                    liste = liste.Where(x => x.ComplementAdresse?.ToLower() == filtre.ComplementAdresse.ToLower()).ToList();
+                if (filtre.CodeCommune != null)
+                    liste = liste.Where(x => x.CodeCommune?.ToLower() == filtre.CodeCommune.ToLower()).ToList();
+                if (filtre.CodePostal != null)
+                    liste = liste.Where(x => x.CodePostal?.ToLower() == filtre.CodePostal.ToLower()).ToList();
+                if (filtre.LibelleCommune != null)
+                    liste = liste.Where(x => x.LibelleCommune?.ToLower() == filtre.LibelleCommune.ToLower()).ToList();
+                if (filtre.Cedex != null)
+                    liste = liste.Where(x => x.Cedex?.ToLower() == filtre.Cedex.ToLower()).ToList();
+                if (filtre.CodePaysEtranger != null)
+                    liste = liste.Where(x => x.CodePaysEtranger?.ToLower() == filtre.CodePaysEtranger.ToLower()).ToList();
+                if (filtre.Adresse != null)
+                    liste = liste.Where(x => x.Adresse?.ToLower() == filtre.Adresse.ToLower()).ToList();
+                if (filtre.Latitude != null)
+                    liste = liste.Where(x => x.Latitude?.ToLower() == filtre.Latitude.ToLower()).ToList();
+                if (filtre.Longitude != null)
+                    liste = liste.Where(x => x.Longitude?.ToLower() == filtre.Longitude.ToLower()).ToList();
+                if (filtre.CreationDate != null)
+                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
+                if (filtre.ModificationDate != null)
+                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
+                if (filtre.InclureSupprime is null or false)
+                    liste = liste.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.SuppressionDate != null)
+                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
+                if (filtre.CreationUserId != null)
+                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
+                if (filtre.ModificationUserId != null)
+                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
+                if (filtre.SuppressionUserId != null)
+                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
+                if (filtre.InclureNonActif is null or false)
+                    liste = liste.Where(x => x.EstActif == true).ToList();
+                if (filtre.DebutDate != null)
+                    liste = liste.Where(x => x.DebutDate?.Date >= filtre.DebutDate.Value.Date).ToList();
+                if (filtre.FinDate != null)
+                    liste = liste.Where(x => x.FinDate?.Date <= filtre.FinDate.Value.Date).ToList();
             }
 
-            List<AgenceCoordonneesPostalesEntity> listeEntity = await _context.AgenceCoordonneesPostales.Where(i => ids.Contains(i.Id)).ToListAsync();
-            return _mapper.Map<List<AgenceCoordonneesPostales>>(listeEntity);
+            return _mapper.Map<List<AgenceCoordonneesPostales>>(liste);
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la liste de coordonnées postales  à partir de leur Id.", ex);
+            throw new Exception("Erreur lors du filtrage des coordonnees postales.", ex);
         }
     }
 }
