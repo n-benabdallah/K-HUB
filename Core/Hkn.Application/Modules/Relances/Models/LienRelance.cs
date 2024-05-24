@@ -16,6 +16,7 @@ public class LienRelance : IAuditable, IAuditableUser
     public DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public bool EstSupprime { get; set; } = false;
+    public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUser
     public Guid CreationUserId { get; set; }

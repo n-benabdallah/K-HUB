@@ -1,11 +1,10 @@
 ﻿using FluentValidation;
-using Hkn.Application.CoucheCourtiers.Agences.Features;
 using Hkn.Application.Common.Validators;
 
-namespace Hkn.Application.CoucheCourtiers.Agences.Validators;
-public class CreerAgenceValidator : AbstractValidator<CreerAgenceCommand>
+namespace Hkn.Application.CoucheCourtiers.Agences.Features;
+public class CreerAgenceCommandValidator : AbstractValidator<CreerAgenceCommand>
 {
-    public CreerAgenceValidator()
+    public CreerAgenceCommandValidator()
     {
         /* TODO : décommenter après avoir fini de debug
         RuleFor(command => command.Siren)

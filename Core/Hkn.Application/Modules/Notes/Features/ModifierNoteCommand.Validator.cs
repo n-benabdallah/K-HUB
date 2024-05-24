@@ -1,8 +1,7 @@
 ﻿using FluentValidation;
 using Hkn.Application.Modules.Notes.Enums;
-using Hkn.Application.Modules.Notes.Features;
 
-namespace Hkn.Application.Modules.Notes.Validators;
+namespace Hkn.Application.Modules.Notes.Features;
 public class ModifierNoteCommandValidator : AbstractValidator<ModifierNoteCommand>
 {
     public ModifierNoteCommandValidator()

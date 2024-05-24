@@ -1,7 +1,8 @@
 ﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Common.Interfaces;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
-public class AgenceEmailFiltre
+public class AgenceEmailFiltre : IAuditableFiltre, IAuditableUserFiltre
 {
     public Guid? AgenceId { get; set; }
     public string? Libelle { get; set; }

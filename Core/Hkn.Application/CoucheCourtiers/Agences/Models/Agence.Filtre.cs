@@ -1,7 +1,8 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Enums;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
-public class AgenceFiltre
+public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
 {
     public AgenceType? Type { get; set; }
     public string? RaisonSociale { get; set; }
@@ -17,6 +18,11 @@ public class AgenceFiltre
     public int? Telephone { get; set; }
     public string? Groupement { get; set; }
     public DateTimeOffset? CreationDate { get; set; }
-    public DateTimeOffset? SuppressionDate { get; set; }
     public DateTimeOffset? ModificationDate { get; set; }
+    public bool? InclureSupprime { get; set; } = false;
+    public DateTimeOffset? SuppressionDate { get; set; }
+    public Guid? SuppressionToken { get; set; }
+    public Guid? CreationUserId { get; set; }
+    public Guid? ModificationUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 }

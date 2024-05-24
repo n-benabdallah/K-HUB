@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
-using Hkn.Application.Modules.Notes.Features;
 
-namespace Hkn.Application.Modules.Notes.Validators;
+namespace Hkn.Application.Modules.Notes.Features;
 public class FiltrerNotesQueryValidator : AbstractValidator<FiltrerNotesQuery>
 {
     public FiltrerNotesQueryValidator()

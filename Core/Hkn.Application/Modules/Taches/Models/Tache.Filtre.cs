@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Notes.Models;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Enums;
 
 namespace Hkn.Application.Modules.Taches.Models;
@@ -19,4 +20,4 @@ public class TacheFiltre
     public DateTimeOffset? DebutTraitementDate { get; set; }
     public DateTimeOffset? FinTraitementDate { get; set; }
     public LienNoteFiltre? LienNoteFiltre { get; set; }
-}
+ }

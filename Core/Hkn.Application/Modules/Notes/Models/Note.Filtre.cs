@@ -1,7 +1,9 @@
-﻿using Hkn.Application.Modules.Notes.Enums;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Notes.Enums;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.Modules.Notes.Models;
-public class NoteFiltre
+public class NoteFiltre : IAuditableFiltre
 {
     public NoteStatut? Statut { get; set; }
     public NoteCriticite? Criticite { get; set; }
@@ -14,4 +16,6 @@ public class NoteFiltre
     public DateTimeOffset? PublicationDate { get; set; }
     public DateTimeOffset? IntervalleDateDebut { get; set; }
     public DateTimeOffset? IntervalleDateFin { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
+    public Guid? SuppressionToken { get; set; }
 }

@@ -1,7 +1,9 @@
-﻿using Hkn.Application.Modules.Relances.Enums;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Relances.Enums;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.Modules.Relances.Models;
-public class RelanceFiltre
+public class RelanceFiltre : IAuditableFiltre
 {
     public RelanceStatut? Statut { get; set; }
     public RelanceType? Type { get; set; }
@@ -13,4 +15,6 @@ public class RelanceFiltre
     public DateTimeOffset? CreationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public DateTimeOffset? ModificationDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
+    public Guid? SuppressionToken { get; set; }
 }

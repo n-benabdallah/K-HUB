@@ -1,8 +1,7 @@
 ﻿using FluentValidation;
 using Hkn.Application.Modules.Taches.Enums;
-using Hkn.Application.Modules.Taches.Features;
 
-namespace Hkn.Application.Modules.Taches.Validators;
+namespace Hkn.Application.Modules.Taches.Features;
 public class ModifierTacheCommandValidator : AbstractValidator<ModifierTacheCommand>
 {
     public ModifierTacheCommandValidator()
