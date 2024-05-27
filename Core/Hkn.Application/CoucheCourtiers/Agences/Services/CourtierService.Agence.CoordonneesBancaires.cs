@@ -3,7 +3,6 @@ using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.ComponentModel;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService

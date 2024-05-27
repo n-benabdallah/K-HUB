@@ -1,4 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -87,6 +89,33 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération des moments clés par leur id d'agence.", ex);
+        }
+    }
+
+    public async Task<List<AgenceMomentCle>> FilterMomentsClesAsync(AgenceMomentCleFiltre? filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            List<AgenceMomentCleEntity> liste = await _context.AgenceMomentsCles.ToListAsync();
+
+            if (filtre != null)
+            {
+                if (filtre.AgenceId != null)
+                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
+                if (filtre.Moment != null)
+                    liste = liste.Where(x => _mapper.Map<MomentCle>(x.Moment) == filtre.Moment).ToList();
+                if (filtre.DebutDate != null)
+                    liste = liste.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date).ToList();
+                if (filtre.FinDate != null)
+                    liste = liste.Where(x => x.Date.Date <= filtre.FinDate.Value.Date).ToList();
+
+            }
+
+            return _mapper.Map<List<AgenceMomentCle>>(liste);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des moments cles.", ex);
         }
     }
 }

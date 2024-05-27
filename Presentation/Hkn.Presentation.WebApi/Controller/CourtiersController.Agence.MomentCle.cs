@@ -45,4 +45,24 @@ public partial class CourtiersController : ControllerBase
         return Ok(result);
 
     }
+
+    /// <summary>
+    /// Filtrer les moments clés
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/moment-cle/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<AgenceMomentCle>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerEmails([FromQuery] AgenceMomentCleFiltre? filtre)
+    {
+        FiltrerAgenceMomentsClesQuery query = new() { Filtre = filtre };
+
+        List<AgenceMomentCle> result = await _mediator.Send(query);
+
+        return Ok(result);
+
+    }
 }

@@ -54,6 +54,7 @@ public interface ICourtierService
     Task<AgenceMomentCle> DeleteMomentCleAsync(AgenceMomentCle moment, CancellationToken cancellationToken = default);
     Task<AgenceMomentCle> GetMomentCleIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<AgenceMomentCle>?> GetMomentsClesAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default);
+    Task<List<AgenceMomentCle>> FilterMomentsClesAsync(AgenceMomentCleFiltre? filtre, CancellationToken cancellationToken = default);
 
     // Compagnie
     //Task<AgenceCompagnie> CreateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default);
