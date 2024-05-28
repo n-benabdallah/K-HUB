@@ -230,51 +230,51 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCoordonneesBancaires>> FilterCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre? filtre, CancellationToken cancellationToken = default)
+    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
+    public async Task<List<AgenceCoordonneesBancaires>> FilterCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            List<AgenceCoordonneesBancairesEntity> liste = await _context.AgenceCoordonneesBancaires.ToListAsync();
+            IQueryable<AgenceCoordonneesBancairesEntity> query = _context.AgenceCoordonneesBancaires.Where(x => true);
 
-            if (filtre != null)
-            {
-                if (filtre.AgenceId != null)
-                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
-                if (filtre.Type != null)
-                    liste = liste.Where(x => _mapper.Map<CoordonneesBancairesType>(x.Type) == filtre.Type).ToList();
-                if (filtre.Titulaire != null)
-                    liste = liste.Where(x => x.Titulaire?.ToLower() == filtre.Titulaire.ToLower()).ToList();
-                if (filtre.Domiciliation != null)
-                    liste = liste.Where(x => x.Domiciliation?.ToLower() == filtre.Domiciliation.ToLower()).ToList();
-                if (filtre.Iban != null)
-                    liste = liste.Where(x => x.Iban?.ToLower() == filtre.Iban.ToLower()).ToList();
-                if (filtre.Bic != null)
-                    liste = liste.Where(x => x.Bic?.ToLower() == filtre.Bic.ToLower()).ToList();
-                if (filtre.CreationDate != null)
-                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-                if (filtre.ModificationDate != null)
-                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    liste = liste.Where(x => x.EstSupprime == false).ToList();
-                if (filtre.SuppressionDate != null)
-                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-                if (filtre.SuppressionToken != null)
-                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
-                if (filtre.CreationUserId != null)
-                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
-                if (filtre.ModificationUserId != null)
-                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
-                if (filtre.SuppressionUserId != null)
-                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
-                if (filtre.InclureNonActif is null or false)
-                    liste = liste.Where(x => x.EstActif == true).ToList();
-                if (filtre.DebutDate != null)
-                    liste = liste.Where(x => x.DebutDate?.Date >= filtre.DebutDate.Value.Date).ToList();
-                if (filtre.FinDate != null)
-                    liste = liste.Where(x => x.FinDate?.Date <= filtre.FinDate.Value.Date).ToList();
-            }
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+            if (filtre.Type != null)
+                query = query.Where(x => _mapper.Map<CoordonneesBancairesType>(x.Type) == filtre.Type);
+            if (filtre.Titulaire != null)
+                query = query.Where(x => x.Titulaire == filtre.Titulaire);
+            if (filtre.Domiciliation != null)
+                query = query.Where(x => EF.Functions.Like(x.Domiciliation, $"%{filtre.Domiciliation}%"));
+            if (filtre.Iban != null)
+                query = query.Where(x => x.Iban == filtre.Iban);
+            if (filtre.Bic != null)
+                query = query.Where(x => x.Bic == filtre.Bic);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationUserId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+            if (filtre.ModificationUserId != null)
+                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+            if (filtre.SuppressionUserId != null)
+                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.InclureNonActif is null or false)
+                query = query.Where(x => x.EstActif == true);
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.DebutDate >= filtre.DebutDate);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.FinDate <= filtre.FinDate);
 
-            return _mapper.Map<List<AgenceCoordonneesBancaires>>(liste);
+            List<AgenceCoordonneesBancairesEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<AgenceCoordonneesBancaires>>(listeEntity);
         }
         catch (Exception ex)
         {

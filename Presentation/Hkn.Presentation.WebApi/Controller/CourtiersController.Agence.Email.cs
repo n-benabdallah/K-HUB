@@ -74,7 +74,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerEmails([FromQuery] AgenceEmailFiltre? filtre)
+    public async Task<IActionResult> FiltrerEmails([FromQuery] AgenceEmailFiltre filtre)
     {
         FiltrerEmailsQuery query = new() { Filtre = filtre };
 

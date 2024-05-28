@@ -27,6 +27,26 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Supprimer (logiquement) une agence ainsi que ses données en cascade
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agence/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
+    {
+        SupprimerAgenceCommand command = new() { Id = id };
+
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Récupérer une agence via son id
     /// </summary>
     /// <param name="id"></param>
@@ -45,21 +65,20 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer (logiquement) une agence ainsi que ses données en cascade
+    /// Filtrer les agences
     /// </summary>
-    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agence/{id}")]
-    [HttpDelete]
-    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [Route("api/[controller]/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> FiltrerAgences([FromQuery] AgenceFiltre filtre)
     {
-        SupprimerAgenceCommand command = new() { Id = id };
+        FiltrerAgencesQuery query = new() { Filtre = filtre };
 
-        Agence result = await _mediator.Send(command);
+        List<Agence> result = await _mediator.Send(query);
 
         return Ok(result);
     }

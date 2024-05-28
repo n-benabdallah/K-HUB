@@ -5,7 +5,7 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class FiltrerAgenceCompagniesQuery : IRequest<List<AgenceCompagnie>>
 {
-    public AgenceCompagnieFiltre? Filtre { get; set; }
+    public required AgenceCompagnieFiltre Filtre { get; set; }
 
     public class Handler : IRequestHandler<FiltrerAgenceCompagniesQuery, List<AgenceCompagnie>>
     {

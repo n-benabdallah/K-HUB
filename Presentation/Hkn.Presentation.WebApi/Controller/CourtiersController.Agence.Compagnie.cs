@@ -73,13 +73,12 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerCompagniess([FromQuery] AgenceCompagnieFiltre? filtre)
+    public async Task<IActionResult> FiltrerCompagnies([FromQuery] AgenceCompagnieFiltre filtre)
     {
         FiltrerAgenceCompagniesQuery query = new() { Filtre = filtre };
 
         List<AgenceCompagnie> result = await _mediator.Send(query);
 
         return Ok(result);
-
     }
 }

@@ -93,7 +93,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerCoordonneesPostaless([FromQuery] AgenceCoordonneesPostalesFiltre? filtre)
+    public async Task<IActionResult> FiltrerCoordonneesPostaless([FromQuery] AgenceCoordonneesPostalesFiltre filtre)
     {
         FiltrerCoordonneesPostalesQuery query = new() { Filtre = filtre };
 

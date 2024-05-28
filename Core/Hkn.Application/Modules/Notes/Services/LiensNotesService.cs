@@ -3,6 +3,7 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -145,25 +146,22 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<List<LienNote>> FilterLiensNotesAsync(LienNoteFiltre? filtre, CancellationToken cancellationToken = default)
+    public async Task<List<LienNote>> FilterLiensNotesAsync(LienNoteFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            List<LienNoteEntity> liste = await _context.LiensNotes.ToListAsync();
+            IQueryable<LienNoteEntity> query = _context.LiensNotes.Where(x => true);
 
-            if (filtre != null)
-            {
-                if (filtre.CreateurId != null)
-                    liste = liste.Where(x => x.CreationUserId == filtre.CreateurId).ToList();
-                if (filtre.CoucheMetierId != null)
-                    liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
-                if (filtre.CoucheMetier != null)
-                    liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
-                if (filtre.SuppressionToken != null)
-                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
-            }
+            if (filtre.CreateurId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreateurId);
+            if (filtre.CoucheMetierId != null)
+                query = query.Where(x => x.CoucheMetierId == filtre.CoucheMetierId);
+            if (filtre.CoucheMetier != null)
+                query = query.Where(x => x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(filtre.CoucheMetier));
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
 
-            List<LienNote> liens = _mapper.Map<List<LienNote>>(liste);
+            List<LienNote> liens = _mapper.Map<List<LienNote>>(await query.ToListAsync());
 
             // lister notes
             IEnumerable<Guid> ids = liens.Select(l => l.Id);
@@ -175,7 +173,7 @@ public class LiensNotesService : ILiensNotesService
             // Parallel.ForEach(liens,l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
             liens.ForEach(l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
 
-            liens = FiltrerLiensAvecNotes(liens, filtre?.NoteFiltre, cancellationToken);
+            liens = FiltrerLiensAvecNotes(liens, filtre.NoteFiltre, cancellationToken);
 
             return liens;
         }
@@ -185,12 +183,13 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public List<LienNote> FiltrerLiensAvecNotes(List<LienNote> liens, NoteFiltre? filtre, CancellationToken cancellationToken = default)
+    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
+    private List<LienNote> FiltrerLiensAvecNotes(List<LienNote> liens, NoteFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (filtre != null)
-            {
+            if (filtre != null) 
+            { 
                 if (filtre.Statut != null)
                     liens = liens.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
                 if (filtre.Criticite != null)
@@ -198,7 +197,7 @@ public class LiensNotesService : ILiensNotesService
                 if (filtre.Visibilite != null)
                     liens = liens.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
                 if (filtre.Commentaire != null)
-                    liens = liens.Where(x => x.Note?.Commentaire != null && x.Note.Commentaire.Contains(filtre.Commentaire, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                    liens = liens.Where(x => x.Note?.Commentaire != null && EF.Functions.Like(x.Note.Commentaire, $"%{filtre.Commentaire}%")).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)

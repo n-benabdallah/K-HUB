@@ -92,26 +92,24 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceMomentCle>> FilterMomentsClesAsync(AgenceMomentCleFiltre? filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceMomentCle>> FilterMomentsClesAsync(AgenceMomentCleFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            List<AgenceMomentCleEntity> liste = await _context.AgenceMomentsCles.ToListAsync();
+            IQueryable<AgenceMomentCleEntity> query = _context.AgenceMomentsCles.Where(x => true);
 
-            if (filtre != null)
-            {
-                if (filtre.AgenceId != null)
-                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
-                if (filtre.Moment != null)
-                    liste = liste.Where(x => _mapper.Map<MomentCle>(x.Moment) == filtre.Moment).ToList();
-                if (filtre.DebutDate != null)
-                    liste = liste.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date).ToList();
-                if (filtre.FinDate != null)
-                    liste = liste.Where(x => x.Date.Date <= filtre.FinDate.Value.Date).ToList();
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+            if (filtre.Moment != null)
+                query = query.Where(x => _mapper.Map<MomentCle>(x.Moment) == filtre.Moment);
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.Date.Date <= filtre.FinDate.Value.Date);
 
-            }
+            List<AgenceMomentCleEntity> listeEntity = await query.ToListAsync();
 
-            return _mapper.Map<List<AgenceMomentCle>>(liste);
+            return _mapper.Map<List<AgenceMomentCle>>(listeEntity);
         }
         catch (Exception ex)
         {

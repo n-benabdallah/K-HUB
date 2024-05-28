@@ -230,69 +230,68 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCoordonneesPostales>> FilterCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre? filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceCoordonneesPostales>> FilterCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            List<AgenceCoordonneesPostalesEntity> liste = await _context.AgenceCoordonneesPostales.ToListAsync();
+            IQueryable<AgenceCoordonneesPostalesEntity> query = _context.AgenceCoordonneesPostales.Where(x => true);
 
-            if (filtre != null)
-            {
-                if (filtre.AgenceId != null)
-                    liste = liste.Where(x => x.AgenceId == filtre.AgenceId).ToList();
-                if (filtre.Type != null)
-                    liste = liste.Where(x => _mapper.Map<CoordonneesPostalesType>(x.Type) == filtre.Type).ToList();
-                if (filtre.NumeroVoie != null)
-                    liste = liste.Where(x => x.NumeroVoie == filtre.NumeroVoie).ToList();
-                if (filtre.Bis != null)
-                    liste = liste.Where(x => x.Bis?.ToLower() == filtre.Bis.ToLower()).ToList();
-                if (filtre.TypeVoie != null)
-                    liste = liste.Where(x => x.TypeVoie?.ToLower() == filtre.TypeVoie.ToLower()).ToList();
-                if (filtre.LibelleVoie != null)
-                    liste = liste.Where(x => x.LibelleVoie?.ToLower() == filtre.LibelleVoie.ToLower()).ToList();
-                if (filtre.ComplementAdresse != null)
-                    liste = liste.Where(x => x.ComplementAdresse?.ToLower() == filtre.ComplementAdresse.ToLower()).ToList();
-                if (filtre.CodeCommune != null)
-                    liste = liste.Where(x => x.CodeCommune?.ToLower() == filtre.CodeCommune.ToLower()).ToList();
-                if (filtre.CodePostal != null)
-                    liste = liste.Where(x => x.CodePostal?.ToLower() == filtre.CodePostal.ToLower()).ToList();
-                if (filtre.LibelleCommune != null)
-                    liste = liste.Where(x => x.LibelleCommune?.ToLower() == filtre.LibelleCommune.ToLower()).ToList();
-                if (filtre.Cedex != null)
-                    liste = liste.Where(x => x.Cedex?.ToLower() == filtre.Cedex.ToLower()).ToList();
-                if (filtre.CodePaysEtranger != null)
-                    liste = liste.Where(x => x.CodePaysEtranger?.ToLower() == filtre.CodePaysEtranger.ToLower()).ToList();
-                if (filtre.Adresse != null)
-                    liste = liste.Where(x => x.Adresse?.ToLower() == filtre.Adresse.ToLower()).ToList();
-                if (filtre.Latitude != null)
-                    liste = liste.Where(x => x.Latitude?.ToLower() == filtre.Latitude.ToLower()).ToList();
-                if (filtre.Longitude != null)
-                    liste = liste.Where(x => x.Longitude?.ToLower() == filtre.Longitude.ToLower()).ToList();
-                if (filtre.CreationDate != null)
-                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-                if (filtre.ModificationDate != null)
-                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    liste = liste.Where(x => x.EstSupprime == false).ToList();
-                if (filtre.SuppressionDate != null)
-                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-                if (filtre.SuppressionToken != null)
-                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
-                if (filtre.CreationUserId != null)
-                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
-                if (filtre.ModificationUserId != null)
-                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
-                if (filtre.SuppressionUserId != null)
-                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
-                if (filtre.InclureNonActif is null or false)
-                    liste = liste.Where(x => x.EstActif == true).ToList();
-                if (filtre.DebutDate != null)
-                    liste = liste.Where(x => x.DebutDate?.Date >= filtre.DebutDate.Value.Date).ToList();
-                if (filtre.FinDate != null)
-                    liste = liste.Where(x => x.FinDate?.Date <= filtre.FinDate.Value.Date).ToList();
-            }
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+            if (filtre.Type != null)
+                query = query.Where(x => _mapper.Map<CoordonneesPostalesType>(x.Type) == filtre.Type);
+            if (filtre.NumeroVoie != null)
+                query = query.Where(x => x.NumeroVoie == filtre.NumeroVoie);
+            if (filtre.Bis != null)
+                query = query.Where(x => x.Bis == filtre.Bis);
+            if (filtre.TypeVoie != null)
+                query = query.Where(x => x.TypeVoie == filtre.TypeVoie);
+            if (filtre.LibelleVoie != null)
+                query = query.Where(x => EF.Functions.Like(x.LibelleVoie, $"%{filtre.LibelleVoie}%"));
+            if (filtre.ComplementAdresse != null)
+                query = query.Where(x => EF.Functions.Like(x.ComplementAdresse, $"%{filtre.ComplementAdresse}%"));
+            if (filtre.CodeCommune != null)
+                query = query.Where(x => x.CodeCommune == filtre.CodeCommune);
+            if (filtre.CodePostal != null)
+                query = query.Where(x => x.CodePostal == filtre.CodePostal);
+            if (filtre.LibelleCommune != null)
+                query = query.Where(x => EF.Functions.Like(x.LibelleCommune, $"%{filtre.LibelleCommune}%"));
+            if (filtre.Cedex != null)
+                query = query.Where(x => x.Cedex == filtre.Cedex);
+            if (filtre.CodePaysEtranger != null)
+                query = query.Where(x => x.CodePaysEtranger == filtre.CodePaysEtranger);
+            if (filtre.Adresse != null)
+                query = query.Where(x => EF.Functions.Like(x.Adresse, $"%{filtre.Adresse}%"));
+            if (filtre.Latitude != null)
+                query = query.Where(x => x.Latitude == filtre.Latitude);
+            if (filtre.Longitude != null)
+                query = query.Where(x => x.Longitude == filtre.Longitude);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationUserId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+            if (filtre.ModificationUserId != null)
+                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+            if (filtre.SuppressionUserId != null)
+                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.InclureNonActif is null or false)
+                query = query.Where(x => x.EstActif == true);
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.DebutDate >= filtre.DebutDate.Value.Date);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.FinDate <= filtre.FinDate.Value.Date);
 
-            return _mapper.Map<List<AgenceCoordonneesPostales>>(liste);
+            List<AgenceCoordonneesPostalesEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<AgenceCoordonneesPostales>>(listeEntity);
         }
         catch (Exception ex)
         {

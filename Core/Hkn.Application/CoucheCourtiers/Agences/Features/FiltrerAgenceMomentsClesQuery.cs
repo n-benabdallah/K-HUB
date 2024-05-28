@@ -5,12 +5,12 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class FiltrerAgenceMomentsClesQuery : IRequest<List<AgenceMomentCle>>
 {
-    public AgenceMomentCleFiltre? Filtre { get; set; }
+    public required AgenceMomentCleFiltre Filtre { get; set; }
 
     public class Handler : IRequestHandler<FiltrerAgenceMomentsClesQuery, List<AgenceMomentCle>>
     {
         private readonly ICourtierService _courtiersServices;
-
+        
         public Handler(ICourtierService courtierService)
         {
             _courtiersServices = courtierService;
@@ -18,7 +18,7 @@ public class FiltrerAgenceMomentsClesQuery : IRequest<List<AgenceMomentCle>>
 
         public async Task<List<AgenceMomentCle>> Handle(FiltrerAgenceMomentsClesQuery request, CancellationToken cancellationToken)
         {
-            AgenceMomentCleFiltre? dto = request.Filtre;
+            AgenceMomentCleFiltre dto = request.Filtre;
 
             List<AgenceMomentCle> liste = await _courtiersServices
                 .FilterMomentsClesAsync(

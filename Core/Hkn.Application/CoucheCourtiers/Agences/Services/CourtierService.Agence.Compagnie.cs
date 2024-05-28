@@ -174,35 +174,35 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCompagnie>> FilterCompagniesAsync(AgenceCompagnieFiltre? filtre, CancellationToken cancellationToken = default)
+    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
+    public async Task<List<AgenceCompagnie>> FilterCompagniesAsync(AgenceCompagnieFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            List<AgenceCompagnieEntity> liste = await _context.AgenceCompagnies.ToListAsync();
+            IQueryable<AgenceCompagnieEntity> query = _context.AgenceCompagnies.Where(x => true);
 
-            if (filtre != null)
-            {
-                if (filtre.Libelle != null)
-                    liste = liste.Where(x => x.Libelle?.ToLower() == filtre.Libelle.ToLower()).ToList();
-                if (filtre.CreationDate != null)
-                    liste = liste.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
-                if (filtre.ModificationDate != null)
-                    liste = liste.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    liste = liste.Where(x => x.EstSupprime == false).ToList();
-                if (filtre.SuppressionDate != null)
-                    liste = liste.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
-                if (filtre.SuppressionToken != null)
-                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
-                if (filtre.CreationUserId != null)
-                    liste = liste.Where(x => x.CreationUserId == filtre.CreationUserId).ToList();
-                if (filtre.ModificationUserId != null)
-                    liste = liste.Where(x => x.ModificationUserId == filtre.ModificationUserId).ToList();
-                if (filtre.SuppressionUserId != null)
-                    liste = liste.Where(x => x.SuppressionUserId == filtre.SuppressionUserId).ToList();
-            }
+            if (filtre.Libelle != null)
+                query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationUserId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+            if (filtre.ModificationUserId != null)
+                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+            if (filtre.SuppressionUserId != null)
+                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
 
-            return _mapper.Map<List<AgenceCompagnie>>(liste);
+            List<AgenceCompagnieEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<AgenceCompagnie>>(listeEntity);
         }
         catch (Exception ex)
         {

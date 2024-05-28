@@ -10,6 +10,6 @@ public interface ILiensNotesService
     Task<LienNote> RestoreLienNoteAsync(LienNote note, CancellationToken cancellationToken = default);
     Task<List<LienNote>> FilterLiensNotesAsync(LienNoteFiltre filtre, CancellationToken cancellationToken = default);
     Task<LienNote> UpdateLienNoteAsync(LienNote lien, CancellationToken cancellationToken = default);
-    List<LienNote> FiltrerLiensAvecNotes(List<LienNote> liens, NoteFiltre? filtre, CancellationToken cancellationToken = default);
+    //List<LienNote> FiltrerLiensAvecNotes(List<LienNote> liens, NoteFiltre filtre, CancellationToken cancellationToken = default);
     Task<List<LienNote>> GetLiensNotesCoucheMetierAsync(Guid idCoucheMetier, LienNoteCoucheMetier coucheMetier, CancellationToken cancellationToken);
 }
