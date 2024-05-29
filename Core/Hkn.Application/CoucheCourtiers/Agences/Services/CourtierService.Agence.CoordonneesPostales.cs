@@ -2,6 +2,7 @@
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Common.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
@@ -239,7 +240,7 @@ public partial class CourtierService : ICourtierService
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);
             if (filtre.Type != null)
-                query = query.Where(x => _mapper.Map<CoordonneesPostalesType>(x.Type) == filtre.Type);
+                query = query.Where(x => x.Type == _mapper.Map<CoordonneesPostalesTypeEnum>(filtre.Type));
             if (filtre.NumeroVoie != null)
                 query = query.Where(x => x.NumeroVoie == filtre.NumeroVoie);
             if (filtre.Bis != null)

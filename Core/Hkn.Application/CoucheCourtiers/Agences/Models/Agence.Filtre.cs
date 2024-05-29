@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Enums;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
@@ -13,13 +14,20 @@ public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
     public AgenceStatut? Statut { get; set; }
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
+    [BindNever]
     public DateTimeOffset? CreationDate { get; set; }
+    [BindNever]
     public DateTimeOffset? ModificationDate { get; set; }
     public bool? InclureSupprime { get; set; } = false;
+    [BindNever]
     public DateTimeOffset? SuppressionDate { get; set; }
+    [BindNever]
     public Guid? SuppressionToken { get; set; }
+    [BindNever]
     public Guid? CreationUserId { get; set; }
+    [BindNever]
     public Guid? ModificationUserId { get; set; }
+    [BindNever]
     public Guid? SuppressionUserId { get; set; }
 
     public AgenceEmailFiltre? EmailFiltre { get; set; }

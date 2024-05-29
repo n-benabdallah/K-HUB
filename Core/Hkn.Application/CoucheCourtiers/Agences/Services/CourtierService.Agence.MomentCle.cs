@@ -3,6 +3,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
@@ -101,7 +102,7 @@ public partial class CourtierService : ICourtierService
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);
             if (filtre.Moment != null)
-                query = query.Where(x => _mapper.Map<MomentCle>(x.Moment) == filtre.Moment);
+                query = query.Where(x => x.Moment == _mapper.Map<MomentCleEnum>(filtre.Moment));
             if (filtre.DebutDate != null)
                 query = query.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date);
             if (filtre.FinDate != null)

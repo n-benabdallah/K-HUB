@@ -4,6 +4,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
+using Hkn.Domain.Common.Enums;
 using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel;
@@ -163,7 +164,7 @@ public partial class CourtierService : ICourtierService
             if (filtre.AdresseMail != null)
                 query = query.Where(x => x.AdresseMail == filtre.AdresseMail);
             if (filtre.Fonction != null)
-                query = query.Where(x => _mapper.Map<EmailFonction>(x.Fonction) == filtre.Fonction);
+                query = query.Where(x => x.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction));
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
@@ -205,7 +206,7 @@ public partial class CourtierService : ICourtierService
                 if (email.AdresseMail != filtre.AdresseMail)
                     return false;
             if (filtre.Fonction != null)
-                if (_mapper.Map<EmailFonction>(email.Fonction) != filtre.Fonction)
+                if (email.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction))
                     return false;
             if (filtre.CreationDate != null)
                 if (email.CreationDate.Date != filtre.CreationDate.Value.Date)
