@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
@@ -12,12 +11,12 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
     private class Handler : IRequestHandler<SupprimerAgenceCascadeCommand, Agence>
     {
         private readonly IHokenDbContext _context;
-        private readonly ICourtierService _courtiersServices;
+        private readonly IMediator _mediator;
 
-        public Handler(IHokenDbContext context, ICourtierService courtierService)
+        public Handler(IHokenDbContext context, IMediator mediator)
         {
             _context = context;
-            _courtiersServices = courtierService;
+            _mediator = mediator;
         }
 
         public async Task<Agence> Handle(SupprimerAgenceCascadeCommand request, CancellationToken cancellationToken)
@@ -27,65 +26,80 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
             try
             {
-                Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
-                     request.Id,
-                     cancellationToken
-                 );
-
-                if (agenceDto.CoordonneesBancaires != null)
+                FiltrerCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerCoordonneesBancairesQuery()
                 {
-                    foreach (AgenceCoordonneesBancaires coordonnee in agenceDto.CoordonneesBancaires)
+                    Filtre =
+                    new AgenceCoordonneesBancairesFiltre()
                     {
-                        _ = await _courtiersServices
-                            .DeleteCoordonneesBancairesAsync(
-                                coordonnee,
-                                request.SuppressionToken,
-                                cancellationToken);
+                        AgenceId = request.Id,
+                        InclureSupprime = false
                     }
+                };
+
+                List<AgenceCoordonneesBancaires> coordonneesBancairesListe = await _mediator.Send(filtrerCoordonneesBancairesQuery, cancellationToken);
+                
+                foreach (AgenceCoordonneesBancaires coordonnee in coordonneesBancairesListe)
+                {
+                    SupprimerCoordonneesBancairesCommand supprimerCoordonneesBancairesCommande = new SupprimerCoordonneesBancairesCommand() { CoordoonneesBancairesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    _ = await _mediator.Send(supprimerCoordonneesBancairesCommande, cancellationToken);
                 }
 
-                if (agenceDto.CoordonneesPostales != null)
+                FiltrerCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerCoordonneesPostalesQuery()
                 {
-                    foreach (AgenceCoordonneesPostales coordonnee in agenceDto.CoordonneesPostales)
+                    Filtre =
+                    new AgenceCoordonneesPostalesFiltre()
                     {
-                        _ = await _courtiersServices
-                            .DeleteCoordonneesPostalesAsync(
-                                coordonnee,
-                                request.SuppressionToken,
-                                cancellationToken);
+                        AgenceId = request.Id,
+                        InclureSupprime = false
                     }
+                };
+
+                List<AgenceCoordonneesPostales> coordonneesPostalesListe = await _mediator.Send(filtrerCoordonneesPostalesQuery, cancellationToken);
+
+                foreach (AgenceCoordonneesPostales coordonnee in coordonneesPostalesListe)
+                {
+                    SupprimerCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    _ = await _mediator.Send(supprimerCoordonneesPostalesCommande, cancellationToken);
                 }
 
-                if (agenceDto.Emails != null)
+                FiltrerEmailsQuery filtrerEmailsQuery = new FiltrerEmailsQuery()
                 {
-                    foreach (AgenceEmail email in agenceDto.Emails)
+                    Filtre =
+                    new AgenceEmailFiltre()
                     {
-                        _ = await _courtiersServices
-                            .DeleteEmailAsync(
-                                email,
-                                request.SuppressionToken,
-                                cancellationToken);
+                        AgenceId = request.Id,
+                        InclureSupprime = false
                     }
+                };
+
+                List<AgenceEmail> emailsListe = await _mediator.Send(filtrerEmailsQuery, cancellationToken);
+
+                foreach (AgenceEmail telephone in emailsListe)
+                {
+                    SupprimerEmailCommand supprimerEmailsCommande = new SupprimerEmailCommand() { EmailId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    _ = await _mediator.Send(supprimerEmailsCommande, cancellationToken);
                 }
 
-                if (agenceDto.Telephones != null)
+                FiltrerTelephonesQuery filtrerTelephonesQuery = new FiltrerTelephonesQuery()
                 {
-                    foreach (AgenceTelephone telephone in agenceDto.Telephones)
+                    Filtre =
+                    new AgenceTelephoneFiltre()
                     {
-                        _ = await _courtiersServices
-                            .DeleteTelephoneAsync(
-                                telephone,
-                                request.SuppressionToken,
-                                cancellationToken);
+                        AgenceId = request.Id,
+                        InclureSupprime = false
                     }
+                };
+
+                List<AgenceTelephone> telephonesListe = await _mediator.Send(filtrerTelephonesQuery, cancellationToken);
+
+                foreach (AgenceTelephone telephone in telephonesListe)
+                {
+                    SupprimerTelephoneCommand supprimerTelephonesCommande = new SupprimerTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    _ = await _mediator.Send(supprimerTelephonesCommande, cancellationToken);
                 }
 
-                Agence agence = await _courtiersServices
-                    .DeleteAgenceAsync(
-                        agenceDto,
-                        request.SuppressionToken,
-                        cancellationToken);
+                SupprimerAgenceCommand supprimerAgenceCommande = new SupprimerAgenceCommand() { Id = request.Id, SuppressionToken = request.SuppressionToken };
+                Agence agence = await _mediator.Send(supprimerAgenceCommande, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 

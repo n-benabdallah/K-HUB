@@ -39,7 +39,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
     {
-        SupprimerAgenceCommand command = new() { Id = id };
+        SupprimerAgenceCascadeCommand command = new() { Id = id };
 
         Agence result = await _mediator.Send(command);
 

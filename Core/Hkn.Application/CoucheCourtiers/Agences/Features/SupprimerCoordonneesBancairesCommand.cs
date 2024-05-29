@@ -29,6 +29,11 @@ public class SupprimerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
                  );
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
+                .DeactivateCoordonneesBancairesAsync(
+                    dtoCoordonnees,
+                    cancellationToken);
+
+            coordonnees = await _courtiersServices
                 .DeleteCoordonneesBancairesAsync(
                     dtoCoordonnees,
                     request.SuppressionToken,
