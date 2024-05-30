@@ -28,12 +28,12 @@ public class SupprimerCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPos
                      cancellationToken
                  );
 
-            AgenceCoordonneesPostales coordonnees = await _courtiersServices
+             _ = await _courtiersServices
                 .DeactivateCoordonneesPostalesAsync(
                     dtoCoordonnees,
                     cancellationToken);
 
-            coordonnees = await _courtiersServices
+            AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .DeleteCoordonneesPostalesAsync(
                     dtoCoordonnees,
                     request.SuppressionToken,

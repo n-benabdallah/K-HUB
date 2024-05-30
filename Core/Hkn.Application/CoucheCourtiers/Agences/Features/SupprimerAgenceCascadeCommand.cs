@@ -32,6 +32,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     new AgenceCoordonneesBancairesFiltre()
                     {
                         AgenceId = request.Id,
+                        InclureNonActif = true,
                         InclureSupprime = false
                     }
                 };
@@ -50,6 +51,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     new AgenceCoordonneesPostalesFiltre()
                     {
                         AgenceId = request.Id,
+                        InclureNonActif = true,
                         InclureSupprime = false
                     }
                 };
