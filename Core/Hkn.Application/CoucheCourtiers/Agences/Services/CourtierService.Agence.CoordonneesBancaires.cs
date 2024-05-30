@@ -101,6 +101,12 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnees bancaires n'existent pas.");
             }
 
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees bancaires ont déjà été désactivées.");
+            }
+
             entity.EstActif = false; 
             entity.FinDate = DateTime.Now;
 

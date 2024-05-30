@@ -122,4 +122,24 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Désactiver des coordonnees postales
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-postales/{id}/desactiver")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> DesactiverCoordonneesPostales([Required][FromRoute] Guid id)
+    {
+        DesactiverCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
+
+        AgenceCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

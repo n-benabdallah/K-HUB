@@ -101,6 +101,12 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnees postales n'existent pas.");
             }
 
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été désactivées.");
+            }
+
             entity.EstActif = false;
             entity.FinDate = DateTime.Now;
 

@@ -122,4 +122,24 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Désactiver des coordonnees bancaires
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/coordonnees-bancaires/{id}/desactiver")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> DesactiverCoordonneesBancaires([Required][FromRoute] Guid id)
+    {
+        DesactiverCoordonneesBancairesCommand command = new() { CoordonneesBancairesId = id };
+
+        AgenceCoordonneesBancaires result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }
