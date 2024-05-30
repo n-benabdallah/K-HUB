@@ -6,9 +6,12 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceEmailFiltre : IAuditableFiltre, IAuditableUserFiltre
 {
     public Guid? AgenceId { get; set; }
+    [BindNever]
     public string? Libelle { get; set; }
     public string? AdresseMail { get; set; }
+    [BindNever]
     public EmailFonction? Fonction { get; set; }
+    [BindNever]
     public DateTimeOffset? CreationDate { get; set; }
     [BindNever]
     public DateTimeOffset? ModificationDate { get; set; }

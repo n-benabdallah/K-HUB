@@ -20,6 +20,7 @@ public class AgenceCoordonneesPostalesFiltre : IAuditableFiltre, IAuditableUserF
     public string? Adresse { get; set; }
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
+    [BindNever]
     public DateTimeOffset? CreationDate { get; set; }
     [BindNever]
     public DateTimeOffset? ModificationDate { get; set; }

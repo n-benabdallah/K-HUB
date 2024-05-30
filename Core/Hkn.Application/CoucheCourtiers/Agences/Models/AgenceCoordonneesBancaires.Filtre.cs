@@ -6,11 +6,16 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCoordonneesBancairesFiltre : IAuditableFiltre, IAuditableUserFiltre, IBornableFiltre
 {
     public Guid? AgenceId { get; set; }
+    [BindNever]
     public CoordonneesBancairesType? Type { get; set; }
+    [BindNever]
     public string? Titulaire { get; set; }
+    [BindNever]
     public string? Domiciliation { get; set; }
     public string? Iban { get; set; }
+    [BindNever]
     public string? Bic { get; set; }
+    [BindNever]
     public DateTimeOffset? CreationDate { get; set; }
     [BindNever] // [SwaggerSchema(ReadOnly = true)] ne fonctionne pas pour les attributs [FromQuery]
     public DateTimeOffset? ModificationDate { get; set; }

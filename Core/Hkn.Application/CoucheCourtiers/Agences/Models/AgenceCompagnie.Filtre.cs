@@ -5,6 +5,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCompagnieFiltre : IAuditableFiltre, IAuditableUserFiltre
 {
     public string? Libelle { get; set; }
+    [BindNever]
     public DateTimeOffset? CreationDate { get; set; }
     [BindNever]
     public DateTimeOffset? ModificationDate { get; set; }
@@ -19,5 +20,4 @@ public class AgenceCompagnieFiltre : IAuditableFiltre, IAuditableUserFiltre
     public Guid? ModificationUserId { get; set; }
     [BindNever]
     public Guid? SuppressionUserId { get; set; }
-    public AgenceFiltre? AgenceFiltre { get; set; }
 }
