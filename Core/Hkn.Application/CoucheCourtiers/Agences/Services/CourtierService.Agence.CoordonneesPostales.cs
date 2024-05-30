@@ -132,6 +132,7 @@ public partial class CourtierService : ICourtierService
 
             coordonneesEntity.EstSupprime = false;
             coordonneesEntity.SuppressionDate = null;
+            coordonneesEntity.SuppressionToken = null;
 
             return _mapper.Map<AgenceCoordonneesPostales>(coordonneesEntity);
         }

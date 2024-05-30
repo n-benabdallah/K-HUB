@@ -126,6 +126,7 @@ public partial class CourtierService : ICourtierService
 
             compagnieEntity.EstSupprime = false;
             compagnieEntity.SuppressionDate = null;
+            compagnieEntity.SuppressionToken = null;
 
             return _mapper.Map<AgenceCompagnie>(compagnieEntity);
         }

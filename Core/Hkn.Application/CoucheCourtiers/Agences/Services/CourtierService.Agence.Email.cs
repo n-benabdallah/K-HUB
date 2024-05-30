@@ -110,6 +110,7 @@ public partial class CourtierService : ICourtierService
 
             emailEntity.EstSupprime = false;
             emailEntity.SuppressionDate = null;
+            emailEntity.SuppressionToken = null;
 
             return _mapper.Map<AgenceEmail>(emailEntity);
         }

@@ -3,6 +3,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Common.Enums;
+using Hkn.Domain.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
@@ -109,6 +110,7 @@ public partial class CourtierService : ICourtierService
 
             telephoneEntity.EstSupprime = false;
             telephoneEntity.SuppressionDate = null;
+            telephoneEntity.SuppressionToken = null;
 
             return _mapper.Map<AgenceTelephone>(telephoneEntity);
         }

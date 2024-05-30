@@ -32,7 +32,9 @@ public class RestaurerTacheCascadeCommand : IRequest<Tache>
                 Guid? suppressionToken = await _mediator.Send(recupererTokenQuery, cancellationToken);
 
                 // Récupération des notes associées
-                FiltrerLiensNotesQuery filtrerNotesQuery = new FiltrerLiensNotesQuery() { Filtre = 
+                FiltrerLiensNotesQuery filtrerNotesQuery = new FiltrerLiensNotesQuery() 
+                { 
+                    Filtre = 
                     new LienNoteFiltre()
                     {
                         CoucheMetier = LienNoteCoucheMetier.Tache,

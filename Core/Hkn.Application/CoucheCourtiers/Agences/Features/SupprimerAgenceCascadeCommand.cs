@@ -26,6 +26,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
             try
             {
+                // Suppression des coordonnées bancaires associées
                 FiltrerCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerCoordonneesBancairesQuery()
                 {
                     Filtre =
@@ -45,6 +46,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     _ = await _mediator.Send(supprimerCoordonneesBancairesCommande, cancellationToken);
                 }
 
+                // Suppression des coordonnées postales associées
                 FiltrerCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerCoordonneesPostalesQuery()
                 {
                     Filtre =
@@ -64,6 +66,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     _ = await _mediator.Send(supprimerCoordonneesPostalesCommande, cancellationToken);
                 }
 
+                // Suppression des emails associés
                 FiltrerEmailsQuery filtrerEmailsQuery = new FiltrerEmailsQuery()
                 {
                     Filtre =
@@ -82,6 +85,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     _ = await _mediator.Send(supprimerEmailsCommande, cancellationToken);
                 }
 
+                // Suppression des téléphones associés
                 FiltrerTelephonesQuery filtrerTelephonesQuery = new FiltrerTelephonesQuery()
                 {
                     Filtre =
@@ -100,6 +104,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                     _ = await _mediator.Send(supprimerTelephonesCommande, cancellationToken);
                 }
 
+                // Restauration de l'agence
                 SupprimerAgenceCommand supprimerAgenceCommande = new SupprimerAgenceCommand() { Id = request.Id, SuppressionToken = request.SuppressionToken };
                 Agence agence = await _mediator.Send(supprimerAgenceCommande, cancellationToken);
 

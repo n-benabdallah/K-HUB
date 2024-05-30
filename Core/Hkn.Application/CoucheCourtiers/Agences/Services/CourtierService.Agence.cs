@@ -1,14 +1,9 @@
-﻿using Hkn.Application.Common.Enums;
-using Hkn.Application.Common.Interfaces;
-using Hkn.Application.CoucheCourtiers.Agences.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Domain.Common.Enums;
 using Microsoft.EntityFrameworkCore;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -110,6 +105,7 @@ public partial class CourtierService : ICourtierService
 
             agenceEntity.EstSupprime = false;
             agenceEntity.SuppressionDate = null;
+            agenceEntity.SuppressionToken = null;
 
             return _mapper.Map<Agence>(agenceEntity);
         }
@@ -365,5 +361,25 @@ public partial class CourtierService : ICourtierService
         ));
 
         return queryAgences;
+    }
+
+    public async Task<Guid?> GetAgenceSuppressionTokenAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette agence n'existe pas.");
+            }
+
+            return entity.SuppressionToken;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du token de suppression de l'agence.", ex);
+        }
     }
 }

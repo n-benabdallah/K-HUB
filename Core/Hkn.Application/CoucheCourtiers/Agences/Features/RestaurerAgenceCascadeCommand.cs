@@ -1,4 +1,127 @@
-﻿namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-internal class RestaurerAgenceCascadeCommand
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+
+namespace Hkn.Application.CoucheCourtiers.Agences.Features;
+public class RestaurerAgenceCascadeCommand : IRequest<Agence>
 {
+    public required Guid Id { get; set; }
+
+    private class Handler : IRequestHandler<RestaurerAgenceCascadeCommand, Agence>
+    {
+        private readonly IHokenDbContext _context;
+        private readonly IMediator _mediator;
+
+        public Handler(IHokenDbContext context, IMediator mediator)
+        {
+            _context = context;
+            _mediator = mediator;
+        }
+
+        public async Task<Agence> Handle(RestaurerAgenceCascadeCommand request, CancellationToken cancellationToken)
+        {
+            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
+                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+
+            try
+            {
+                RecupererAgenceSuppressionTokenQuery recupererTokenQuery = new RecupererAgenceSuppressionTokenQuery() { Id = request.Id };
+                Guid? suppressionToken = await _mediator.Send(recupererTokenQuery, cancellationToken);
+
+                // Restauration des emails associés
+                FiltrerEmailsQuery filtrerEmailsQuery = new FiltrerEmailsQuery()
+                {
+                    Filtre =
+                    new AgenceEmailFiltre()
+                    {
+                        AgenceId = request.Id,
+                        InclureSupprime = true,
+                        SuppressionToken = suppressionToken
+                    }
+                };
+                List<AgenceEmail> emailsListe = await _mediator.Send(filtrerEmailsQuery, cancellationToken);
+
+                foreach (AgenceEmail email in emailsListe)
+                {
+                    RestaurerEmailCommand restaurerEmailCommande = new RestaurerEmailCommand() { EmailId = email.Id };
+                    _ = await _mediator.Send(restaurerEmailCommande, cancellationToken);
+                }
+
+                // Restauration des téléphones associés
+                FiltrerTelephonesQuery filtrerTelephonesQuery = new FiltrerTelephonesQuery()
+                {
+                    Filtre =
+                    new AgenceTelephoneFiltre()
+                    {
+                        AgenceId = request.Id,
+                        InclureSupprime = true,
+                        SuppressionToken = suppressionToken
+                    }
+                };
+                List<AgenceTelephone> telephonesListe = await _mediator.Send(filtrerTelephonesQuery, cancellationToken);
+
+                foreach (AgenceTelephone telephone in telephonesListe)
+                {
+                    RestaurerTelephoneCommand restaurerTelephoneCommande = new RestaurerTelephoneCommand() { TelephoneId = telephone.Id };
+                    _ = await _mediator.Send(restaurerTelephoneCommande, cancellationToken);
+                }
+
+                // Restauration des coordonnées bancaires associées
+                FiltrerCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerCoordonneesBancairesQuery()
+                {
+                    Filtre =
+                    new AgenceCoordonneesBancairesFiltre()
+                    {
+                        AgenceId = request.Id,
+                        InclureSupprime = true,
+                        InclureNonActif = true,
+                        SuppressionToken = suppressionToken
+                    }
+                };
+                List<AgenceCoordonneesBancaires> coordonneesBancairesListe = await _mediator.Send(filtrerCoordonneesBancairesQuery, cancellationToken);
+
+                foreach (AgenceCoordonneesBancaires coordonnees in coordonneesBancairesListe)
+                {
+                    RestaurerCoordonneesBancairesCommand restaurerCoordonneesBancairesCommande = new RestaurerCoordonneesBancairesCommand() { CoordonneesBancairesId = coordonnees.Id };
+                    _ = await _mediator.Send(restaurerCoordonneesBancairesCommande, cancellationToken);
+                }
+
+                // Restauration des coordonnées postales associées
+                FiltrerCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerCoordonneesPostalesQuery()
+                {
+                    Filtre =
+                    new AgenceCoordonneesPostalesFiltre()
+                    {
+                        AgenceId = request.Id,
+                        InclureSupprime = true,
+                        InclureNonActif = true,
+                        SuppressionToken = suppressionToken
+                    }
+                };
+                List<AgenceCoordonneesPostales> coordonneesPostalesListe = await _mediator.Send(filtrerCoordonneesPostalesQuery, cancellationToken);
+
+                foreach (AgenceCoordonneesPostales coordonnees in coordonneesPostalesListe)
+                {
+                    RestaurerCoordonneesPostalesCommand restaurerCoordonneesPostalesCommande = new RestaurerCoordonneesPostalesCommand() { CoordonneesPostalesId = coordonnees.Id };
+                    _ = await _mediator.Send(restaurerCoordonneesPostalesCommande, cancellationToken);
+                }
+
+                // Restauration de l'agence
+                RestaurerAgenceCommand restaurerAgenceCommande = new RestaurerAgenceCommand() { Id = request.Id };
+                Agence agence = await _mediator.Send(restaurerAgenceCommande, cancellationToken);
+
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                await transaction.CommitAsync(cancellationToken);
+
+                return agence;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(cancellationToken);
+
+                throw new Exception(ex.Message);
+            }
+        }
+    }
 }

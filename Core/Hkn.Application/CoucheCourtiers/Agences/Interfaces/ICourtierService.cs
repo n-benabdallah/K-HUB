@@ -11,6 +11,7 @@ public interface ICourtierService
     Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<bool> IsAgenceDeletedAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, CancellationToken cancellationToken = default);
+    Task<Guid?> GetAgenceSuppressionTokenAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées bancaires
     Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default);

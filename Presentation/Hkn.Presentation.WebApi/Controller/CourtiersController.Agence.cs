@@ -82,4 +82,24 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Restaurer une agence
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}/restaurer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestaurerAgence([Required][FromRoute] Guid id)
+    {
+        RestaurerAgenceCascadeCommand command = new() { Id = id };
+
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }
