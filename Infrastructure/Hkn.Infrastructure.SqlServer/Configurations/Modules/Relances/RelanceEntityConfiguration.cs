@@ -18,22 +18,22 @@ public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Type)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Frequence)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Methode)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         //_ = builder.Property(x => x.Data)
         //    .IsRequired();

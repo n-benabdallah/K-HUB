@@ -24,6 +24,7 @@ public class AgenceTelephoneEntityConfiguration : IEntityTypeConfiguration<Agenc
             .IsRequired();
 
         _ = builder.Property(x => x.Fonction)
+            .HasConversion<string>()
             .HasMaxLength(Constantes.Enum)
             .IsRequired();
 

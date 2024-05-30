@@ -15,12 +15,12 @@ public class LienTacheEntityConfiguration : IEntityTypeConfiguration<LienTacheEn
         _ = builder.Property(x => x.Module)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.CoucheMetier)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.CoucheMetierId)
             .IsRequired();

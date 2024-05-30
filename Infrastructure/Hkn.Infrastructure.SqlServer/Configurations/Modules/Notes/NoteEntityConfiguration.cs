@@ -19,17 +19,17 @@ public class NoteEntityConfiguration : IEntityTypeConfiguration<NoteEntity>
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Criticite)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Visibilite)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Commentaire)
             .IsRequired();

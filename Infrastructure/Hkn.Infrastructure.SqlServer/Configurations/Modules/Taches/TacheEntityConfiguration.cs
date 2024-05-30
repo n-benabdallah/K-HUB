@@ -18,7 +18,7 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
 
         _ = builder.Property(x => x.Titre)
             .IsRequired()
-            .HasMaxLength(100);
+            .HasMaxLength(Constantes.StringLong);
 
         _ = builder.Property(x => x.Description)
             .IsRequired();
@@ -26,22 +26,22 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
         _ = builder.Property(x => x.Statut)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Criticite)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Type)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Categorie)
             .HasConversion<string>()
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.PersonneAffecteeId);
             // Vérifier si il a pas la valeur par défault d'un GUID (empty);
