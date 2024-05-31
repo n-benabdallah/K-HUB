@@ -22,7 +22,7 @@ public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    public required Agence Agence { get; set; }
+    public Agence? Agence { get; set; }
 
     // IBornable
     [SwaggerSchema(ReadOnly = true)]

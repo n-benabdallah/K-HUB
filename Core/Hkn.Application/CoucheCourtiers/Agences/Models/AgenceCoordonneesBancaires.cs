@@ -13,7 +13,8 @@ public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IBornable
     public string? Iban { get; set; }
     public string? Bic { get; set; }
 
-    public required Agence Agence { get; set; }
+    public Agence? Agence { get; set; }
+    // public required Agence Agence { get; set; }
 
     // IBornable
     [SwaggerSchema(ReadOnly = true)]

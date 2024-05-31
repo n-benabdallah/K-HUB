@@ -10,6 +10,6 @@ public class AgenceTelephone : ITelephone
     public int NumeroTelephone { get; set; }
     public TelephoneFonction? Fonction { get; set; }
 
-    public required Agence Agence { get; set; }
+    public Agence? Agence { get; set; }
 }
 

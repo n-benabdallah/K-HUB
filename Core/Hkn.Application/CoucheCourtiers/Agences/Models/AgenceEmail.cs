@@ -10,5 +10,5 @@ public class AgenceEmail : IEmail
     public string? AdresseMail { get; set; }
     public EmailFonction? Fonction { get; set; }
 
-    public required Agence Agence { get; set; }
+    public Agence? Agence { get; set; }
 }
