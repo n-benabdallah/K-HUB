@@ -76,7 +76,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> DeleteCompagnieAsync(AgenceCompagnie compagnie, Guid suppressionToken,  CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> SoftDeleteCompagnieAsync(AgenceCompagnie compagnie, Guid suppressionToken,  CancellationToken cancellationToken = default)
     {
         try
         {
@@ -106,7 +106,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> RestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> SoftRestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
     {
         try
         {

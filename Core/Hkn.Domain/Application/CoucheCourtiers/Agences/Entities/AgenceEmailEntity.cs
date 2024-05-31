@@ -10,7 +10,7 @@ public class AgenceEmailEntity : IEmailEntity, IAuditableEntity, IAuditableUserE
     public string? AdresseMail { get; set; }
     public EmailFonctionEnum? Fonction { get; set; }
 
-    public required AgenceEntity Agence { get; set; }
+    public AgenceEntity? Agence { get; set; }
 
     // IAuditableEntity
     public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;

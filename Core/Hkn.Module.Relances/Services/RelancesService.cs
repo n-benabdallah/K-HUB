@@ -239,6 +239,7 @@ public class RelancesService : IRelancesService
         }
     }
 
+    // TODO : à configurer une fois les types de relances définis
     public async Task<Relance> ExecuteRelanceAsync(Relance relance, CancellationToken cancellationToken)
     {
         switch (relance.Type)

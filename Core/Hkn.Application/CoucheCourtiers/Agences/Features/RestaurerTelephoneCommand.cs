@@ -28,7 +28,7 @@ public class RestaurerTelephoneCommand : IRequest<AgenceTelephone>
                  );
 
             AgenceTelephone telephone = await _courtiersServices
-                .RestoreTelephoneAsync(
+                .SoftRestoreTelephoneAsync(
                     dtoTelephone,
                     cancellationToken);
 

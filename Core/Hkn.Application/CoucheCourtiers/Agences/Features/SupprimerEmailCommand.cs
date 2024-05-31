@@ -29,7 +29,7 @@ public class SupprimerEmailCommand : IRequest<AgenceEmail>
                  );
 
             AgenceEmail email = await _courtiersServices
-                .DeleteEmailAsync(
+                .SoftDeleteEmailAsync(
                     dtoEmail,
                     request.SuppressionToken,
                     cancellationToken);

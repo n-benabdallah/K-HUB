@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
+using System.Text.Json.Serialization;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceEmail : IEmail
@@ -10,5 +11,6 @@ public class AgenceEmail : IEmail
     public string? AdresseMail { get; set; }
     public EmailFonction? Fonction { get; set; }
 
-    public Agence? Agence { get; set; }
+    [JsonIgnore]
+    public required Agence Agence { get; set; }
 }

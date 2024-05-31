@@ -28,7 +28,7 @@ public class RestaurerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
                  );
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .RestoreCoordonneesBancairesAsync(
+                .SoftRestoreCoordonneesBancairesAsync(
                     dtoCoordonneesBancaires,
                     cancellationToken);
 

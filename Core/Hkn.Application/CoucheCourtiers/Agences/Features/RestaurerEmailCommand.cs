@@ -28,7 +28,7 @@ public class RestaurerEmailCommand : IRequest<AgenceEmail>
                  );
 
             AgenceEmail email = await _courtiersServices
-                .RestoreEmailAsync(
+                .SoftRestoreEmailAsync(
                     dtoEmail,
                     cancellationToken);
 

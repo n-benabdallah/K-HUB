@@ -28,7 +28,7 @@ public class RestaurerCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPos
                  );
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
-                .RestoreCoordonneesPostalesAsync(
+                .SoftRestoreCoordonneesPostalesAsync(
                     dtoCoordonneesPostales,
                     cancellationToken);
 

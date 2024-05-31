@@ -49,6 +49,12 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnées bancaires ont été supprimées.");
             }
 
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées bancaires ont été désactivées.");
+            }
+
             _ = _mapper.Map(coordonnees, entity);
 
             return _mapper.Map<AgenceCoordonneesBancaires>(entity);
@@ -59,7 +65,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> DeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftDeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -118,7 +124,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> RestoreCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftRestoreCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {

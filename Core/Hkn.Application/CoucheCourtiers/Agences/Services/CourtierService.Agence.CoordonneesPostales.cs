@@ -49,6 +49,12 @@ public partial class CourtierService : ICourtierService
                     "Ces coordonnées postales ont été supprimées.");
             }
 
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées postales ont été désactivées.");
+            }
+
             _ = _mapper.Map(coordonnees, entity);
 
             return _mapper.Map<AgenceCoordonneesPostales>(entity);
@@ -59,7 +65,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> DeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> SoftDeleteCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -118,7 +124,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> RestoreCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> SoftRestoreCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {

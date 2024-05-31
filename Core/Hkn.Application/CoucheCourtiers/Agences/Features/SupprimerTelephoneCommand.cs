@@ -29,7 +29,7 @@ public class SupprimerTelephoneCommand : IRequest<AgenceTelephone>
                  );
 
             AgenceTelephone telephone = await _courtiersServices
-                .DeleteTelephoneAsync(
+                .SoftDeleteTelephoneAsync(
                     dtoTelephone,
                     request.SuppressionToken,
                     cancellationToken);

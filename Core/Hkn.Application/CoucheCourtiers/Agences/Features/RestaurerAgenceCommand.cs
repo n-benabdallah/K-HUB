@@ -28,7 +28,7 @@ public class RestaurerAgenceCommand : IRequest<Agence>
                  );
 
             Agence agence = await _courtiersServices
-                .RestoreAgenceAsync(
+                .SoftRestoreAgenceAsync(
                     agenceDto,
                     cancellationToken);
 

@@ -29,7 +29,7 @@ public class SupprimerAgenceCommand : IRequest<Agence>
                  );
 
             Agence agence = await _courtiersServices
-                .DeleteAgenceAsync(
+                .SoftDeleteAgenceAsync(
                     agenceDto,
                     request.SuppressionToken,
                     cancellationToken);

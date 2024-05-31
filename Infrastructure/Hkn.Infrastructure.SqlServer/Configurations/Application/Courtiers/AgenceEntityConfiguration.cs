@@ -10,15 +10,15 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
     {
         _ = builder.ToTable(nameof(IHokenDbContext.Agences), HokenDbContext._schemaCoucheCourtiers);
 
-        _ = builder.Navigation(a => a.Emails).AutoInclude();
+        //_ = builder.Navigation(a => a.Emails).AutoInclude();
 
-        _ = builder.Navigation(a => a.Telephones).AutoInclude();
+        //_ = builder.Navigation(a => a.Telephones).AutoInclude();
 
-        _ = builder.Navigation(a => a.CoordonneesBancaires).AutoInclude();
+        //_ = builder.Navigation(a => a.CoordonneesBancaires).AutoInclude();
 
-        _ = builder.Navigation(a => a.CoordonneesPostales).AutoInclude();
+        //_ = builder.Navigation(a => a.CoordonneesPostales).AutoInclude();
 
-        _ = builder.Navigation(a => a.MomentsCles).AutoInclude();
+        //_ = builder.Navigation(a => a.MomentsCles).AutoInclude();
 
         _ = builder.HasKey(x => x.Id);
 

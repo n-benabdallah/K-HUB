@@ -34,7 +34,7 @@ public class SupprimerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
              //       cancellationToken);
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .DeleteCoordonneesBancairesAsync(
+                .SoftDeleteCoordonneesBancairesAsync(
                     dtoCoordonnees,
                     request.SuppressionToken,
                     cancellationToken);

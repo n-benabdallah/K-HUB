@@ -60,7 +60,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> DeleteTelephoneAsync(AgenceTelephone telephone, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftDeleteTelephoneAsync(AgenceTelephone telephone, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -90,7 +90,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> RestoreTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftRestoreTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
     {
         try
         {

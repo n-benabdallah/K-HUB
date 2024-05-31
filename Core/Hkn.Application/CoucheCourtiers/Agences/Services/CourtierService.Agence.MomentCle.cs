@@ -32,7 +32,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceMomentCle> DeleteMomentCleAsync(AgenceMomentCle moment, CancellationToken cancellationToken = default)
+    public async Task<AgenceMomentCle> SoftDeleteMomentCleAsync(AgenceMomentCle moment, CancellationToken cancellationToken = default)
     {
         try
         {

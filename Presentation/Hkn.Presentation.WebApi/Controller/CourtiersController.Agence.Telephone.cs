@@ -47,6 +47,25 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier un telephone
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/telephone/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierTelephone([Required][FromBody] ModifierTelephoneCommand command)
+    {
+        AgenceTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
     /// Récupérer un téléphone via son id
     /// </summary>
     /// <param name="id"></param>

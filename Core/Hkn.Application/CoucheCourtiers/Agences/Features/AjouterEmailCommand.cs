@@ -45,13 +45,10 @@ public class AjouterEmailCommand : IRequest<AgenceEmail>
                 throw new Exception("L'agence a été supprimée");
             }
 
-            if (agence.Emails != null)
+            if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
             {
-                List<AgenceEmail> compteEquivalent = agence.Emails.Where(e => request.Fonction != EmailFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
-                if (compteEquivalent.Count != 0)
-                {
+                if (agence.Emails!.Any(x => x.Fonction == request.Fonction))
                     throw new Exception("Un autre email ayant la même fonction existe déjà.");
-                }
             }
 
             AgenceEmail dtoEmail = _mapper.Map<AgenceEmail>(request);

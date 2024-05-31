@@ -47,6 +47,25 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier un email
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/email/{id}/modifier")]
+    [HttpPut]
+    [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierEmail([Required][FromBody] ModifierEmailCommand command)
+    {
+        AgenceEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
     /// Récupérer un email via son id
     /// </summary>
     /// <param name="id"></param>

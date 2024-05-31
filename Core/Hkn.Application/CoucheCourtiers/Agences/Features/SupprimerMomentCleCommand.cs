@@ -28,7 +28,7 @@ public class SupprimerMomentCleCommand : IRequest<AgenceMomentCle>
                  );
 
             AgenceMomentCle moment = await _courtiersServices
-                .DeleteMomentCleAsync(
+                .SoftDeleteMomentCleAsync(
                     dtoMomentCle,
                     cancellationToken);
 

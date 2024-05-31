@@ -63,7 +63,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> DeleteEmailAsync(AgenceEmail email, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftDeleteEmailAsync(AgenceEmail email, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -92,7 +92,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> RestoreEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftRestoreEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
     {
         try
         {

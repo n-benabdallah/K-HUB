@@ -10,7 +10,7 @@ public class AgenceCompagnieEntityConfiguration : IEntityTypeConfiguration<Agenc
     {
         _ = builder.ToTable(nameof(IHokenDbContext.AgenceCompagnies), HokenDbContext._schemaCoucheCourtiers);
 
-        _ = builder.Navigation(a => a.Agences).AutoInclude();
+        //_ = builder.Navigation(a => a.Agences).AutoInclude();
 
         _ = builder.HasKey(x => x.Id);
 
