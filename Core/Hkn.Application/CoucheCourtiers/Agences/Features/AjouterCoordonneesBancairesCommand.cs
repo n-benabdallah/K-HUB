@@ -54,7 +54,7 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
                 {
                     _ = await _courtiersServices
                     .DeactivateCoordonneesBancairesAsync(
-                        compteEquivalent[0],
+                        compteEquivalent[0].Id,
                         cancellationToken);
                 }
             }

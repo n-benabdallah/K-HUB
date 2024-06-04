@@ -22,26 +22,20 @@ public class ModifierTelephoneCommand : IRequest<AgenceTelephone>
 
         public async Task<AgenceTelephone> Handle(ModifierTelephoneCommand request, CancellationToken cancellationToken)
         {
-            Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
-                     request.Telephone.AgenceId,
+            AgenceTelephone telephone = await _courtiersServices
+                 .GetTelephoneIdAsync(
+                     request.Telephone.Id,
                      cancellationToken
                  );
 
-            if (agence.Telephones != null)
+            if (telephone.Fonction != request.Telephone.Fonction)
             {
-                List<AgenceTelephone> compteEquivalent = agence.Telephones.Where(e => request.Telephone.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Telephone.Fonction && e.Id != request.Telephone.Id).ToList();
-                if (compteEquivalent.Count != 0)
-                {
-                    throw new Exception("Un autre téléphone ayant la même fonction existe déjà.");
-                }
+                throw new Exception("On ne peut pas modifier la fonction du telephone");
             }
-
-            AgenceTelephone dtoTelephone = request.Telephone;
 
             AgenceTelephone coordonnees = await _courtiersServices
                 .UpdateTelephoneAsync(
-                    dtoTelephone,
+                    request.Telephone,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

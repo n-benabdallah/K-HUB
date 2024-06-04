@@ -22,20 +22,9 @@ public class SupprimerCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPos
 
         public async Task<AgenceCoordonneesPostales> Handle(SupprimerCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
-            AgenceCoordonneesPostales dtoCoordonnees = await _courtiersServices
-                 .GetCoordonneesPostalesIdAsync(
-                     request.CoordoonneesPostalesId,
-                     cancellationToken
-                 );
-
-             //_ = await _courtiersServices
-             //   .DeactivateCoordonneesPostalesAsync(
-             //       dtoCoordonnees,
-             //       cancellationToken);
-
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .SoftDeleteCoordonneesPostalesAsync(
-                    dtoCoordonnees,
+                    request.CoordoonneesPostalesId,
                     request.SuppressionToken,
                     cancellationToken);
 

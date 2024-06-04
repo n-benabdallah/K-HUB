@@ -21,14 +21,9 @@ public class DesactiverCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPo
 
         public async Task<AgenceCoordonneesPostales> Handle(DesactiverCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
-            AgenceCoordonneesPostales dtoCoordonnees = await _courtiersServices
-                .GetCoordonneesPostalesIdAsync(
-                    request.CoordonneesPostalesId,
-                    cancellationToken);
-
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .DeactivateCoordonneesPostalesAsync(
-                    dtoCoordonnees,
+                    request.CoordonneesPostalesId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

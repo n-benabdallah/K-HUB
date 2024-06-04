@@ -21,11 +21,20 @@ public class ModifierCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPost
 
         public async Task<AgenceCoordonneesPostales> Handle(ModifierCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
-            AgenceCoordonneesPostales dtoCoordonneesPostales = request.CoordonneesPostales;
+            AgenceCoordonneesPostales coordonneesPostales = await _courtiersServices
+                 .GetCoordonneesPostalesIdAsync(
+                     request.CoordonneesPostales.Id,
+                     cancellationToken
+                 );
+
+            if (coordonneesPostales.Type != request.CoordonneesPostales.Type)
+            {
+                throw new ArgumentException("On ne peut pas modifier le type des coordonnées postales");
+            }
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .UpdateCoordonneesPostalesAsync(
-                    dtoCoordonneesPostales,
+                    request.CoordonneesPostales,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

@@ -1,13 +1,8 @@
-﻿using Hkn.Application.Common.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Application.LienNotes.Entities;
-using Hkn.Domain.Application.LienNotes.Enums;
 using Hkn.Domain.Common.Enums;
-using Hkn.Domain.Modules.Notes.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.ComponentModel;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
@@ -40,6 +35,8 @@ public partial class CourtierService : ICourtierService
         try
         {
             AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+                //.IgnoreAutoIncludes()
+                //.FirstOrDefaultAsync(a => a.Id == email.Id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -63,11 +60,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> SoftDeleteEmailAsync(AgenceEmail email, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftDeleteEmailAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+            AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -92,11 +89,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> SoftRestoreEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftRestoreEmailAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEmailEntity? emailEntity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+            AgenceEmailEntity? emailEntity = await _context.AgenceEmails.FindAsync([id], cancellationToken: cancellationToken);
 
             if (emailEntity == null)
             {
@@ -125,6 +122,8 @@ public partial class CourtierService : ICourtierService
         try
         {
             AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([id], cancellationToken: cancellationToken);
+            //.Include(a => a.Agence)
+            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

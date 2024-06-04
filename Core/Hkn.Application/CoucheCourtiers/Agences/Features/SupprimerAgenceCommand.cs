@@ -22,15 +22,9 @@ public class SupprimerAgenceCommand : IRequest<Agence>
 
         public async Task<Agence> Handle(SupprimerAgenceCommand request, CancellationToken cancellationToken)
         {
-            Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
-                     request.Id,
-                     cancellationToken
-                 );
-
             Agence agence = await _courtiersServices
                 .SoftDeleteAgenceAsync(
-                    agenceDto,
+                    request.Id,
                     request.SuppressionToken,
                     cancellationToken);
 

@@ -21,15 +21,9 @@ public class RestaurerEmailCommand : IRequest<AgenceEmail>
 
         public async Task<AgenceEmail> Handle(RestaurerEmailCommand request, CancellationToken cancellationToken)
         {
-            AgenceEmail dtoEmail = await _courtiersServices
-                 .GetEmailIdAsync(
-                     request.EmailId,
-                     cancellationToken
-                 );
-
             AgenceEmail email = await _courtiersServices
                 .SoftRestoreEmailAsync(
-                    dtoEmail,
+                    request.EmailId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

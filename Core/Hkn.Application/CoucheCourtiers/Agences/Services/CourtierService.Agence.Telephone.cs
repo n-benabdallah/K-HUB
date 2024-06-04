@@ -60,11 +60,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> SoftDeleteTelephoneAsync(AgenceTelephone telephone, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftDeleteTelephoneAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([telephone.Id], cancellationToken: cancellationToken);
+            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -90,11 +90,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> SoftRestoreTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftRestoreTelephoneAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceTelephoneEntity? telephoneEntity = await _context.AgenceTelephones.FindAsync([telephone.Id], cancellationToken: cancellationToken);
+            AgenceTelephoneEntity? telephoneEntity = await _context.AgenceTelephones.FindAsync([id], cancellationToken: cancellationToken);
 
             if (telephoneEntity == null)
             {

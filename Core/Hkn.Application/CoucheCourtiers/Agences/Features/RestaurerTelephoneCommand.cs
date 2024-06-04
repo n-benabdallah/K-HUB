@@ -21,15 +21,9 @@ public class RestaurerTelephoneCommand : IRequest<AgenceTelephone>
 
         public async Task<AgenceTelephone> Handle(RestaurerTelephoneCommand request, CancellationToken cancellationToken)
         {
-            AgenceTelephone dtoTelephone = await _courtiersServices
-                 .GetTelephoneIdAsync(
-                     request.TelephoneId,
-                     cancellationToken
-                 );
-
             AgenceTelephone telephone = await _courtiersServices
                 .SoftRestoreTelephoneAsync(
-                    dtoTelephone,
+                    request.TelephoneId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

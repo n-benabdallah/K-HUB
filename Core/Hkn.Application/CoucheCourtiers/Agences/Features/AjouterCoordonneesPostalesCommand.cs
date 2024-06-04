@@ -63,7 +63,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
                 {
                     _ = await _courtiersServices
                     .DeactivateCoordonneesPostalesAsync(
-                        compteEquivalent[0],
+                        compteEquivalent[0].Id,
                         cancellationToken);
                 }
             }

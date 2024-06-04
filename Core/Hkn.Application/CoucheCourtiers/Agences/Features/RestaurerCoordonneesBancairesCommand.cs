@@ -21,15 +21,9 @@ public class RestaurerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
 
         public async Task<AgenceCoordonneesBancaires> Handle(RestaurerCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
-            AgenceCoordonneesBancaires dtoCoordonneesBancaires = await _courtiersServices
-                 .GetCoordonneesBancairesIdAsync(
-                     request.CoordonneesBancairesId,
-                     cancellationToken
-                 );
-
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
                 .SoftRestoreCoordonneesBancairesAsync(
-                    dtoCoordonneesBancaires,
+                    request.CoordonneesBancairesId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

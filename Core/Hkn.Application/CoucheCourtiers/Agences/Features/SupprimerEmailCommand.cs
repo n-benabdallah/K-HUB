@@ -22,15 +22,9 @@ public class SupprimerEmailCommand : IRequest<AgenceEmail>
 
         public async Task<AgenceEmail> Handle(SupprimerEmailCommand request, CancellationToken cancellationToken)
         {
-            AgenceEmail dtoEmail = await _courtiersServices
-                 .GetEmailIdAsync(
-                     request.EmailId,
-                     cancellationToken
-                 );
-
             AgenceEmail email = await _courtiersServices
                 .SoftDeleteEmailAsync(
-                    dtoEmail,
+                    request.EmailId,
                     request.SuppressionToken,
                     cancellationToken);
 

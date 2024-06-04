@@ -22,28 +22,20 @@ public class ModifierEmailCommand : IRequest<AgenceEmail>
 
         public async Task<AgenceEmail> Handle(ModifierEmailCommand request, CancellationToken cancellationToken)
         {
-            AgenceEmail agenceEmail = await _courtiersServices
+            AgenceEmail email = await _courtiersServices
                  .GetEmailIdAsync(
                      request.Email.Id,
                      cancellationToken
                  );
 
-            if(agenceEmail == null)
+            if (email.Fonction != request.Email.Fonction)
             {
-                throw new Exception();
+                throw new Exception("On ne peut pas modifier la fonction de l'email");
             }
-
-            if (request.Email.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
-            {
-                if (agenceEmail.Agence.Emails!.Any(x => x.Id != request.Email.Id && agenceEmail.Fonction == request.Email.Fonction))
-                    throw new Exception();
-            }
-
-            AgenceEmail dtoEmail = request.Email;
 
             AgenceEmail coordonnees = await _courtiersServices
                 .UpdateEmailAsync(
-                    dtoEmail,
+                    request.Email,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

@@ -32,11 +32,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceMomentCle> SoftDeleteMomentCleAsync(AgenceMomentCle moment, CancellationToken cancellationToken = default)
+    public async Task<AgenceMomentCle> SoftDeleteMomentCleAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.FindAsync([moment.Id], cancellationToken: cancellationToken);
+            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {

@@ -12,5 +12,5 @@ public class AgenceEmail : IEmail
     public EmailFonction? Fonction { get; set; }
 
     [JsonIgnore]
-    public required Agence Agence { get; set; }
+    public Agence? Agence { get; set; }
 }

@@ -21,15 +21,9 @@ public class SupprimerMomentCleCommand : IRequest<AgenceMomentCle>
 
         public async Task<AgenceMomentCle> Handle(SupprimerMomentCleCommand request, CancellationToken cancellationToken)
         {
-            AgenceMomentCle dtoMomentCle = await _courtiersServices
-                 .GetMomentCleIdAsync(
-                     request.MomentCleId,
-                     cancellationToken
-                 );
-
             AgenceMomentCle moment = await _courtiersServices
                 .SoftDeleteMomentCleAsync(
-                    dtoMomentCle,
+                    request.MomentCleId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

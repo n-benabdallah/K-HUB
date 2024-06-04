@@ -3,6 +3,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Common.Enums;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
@@ -65,11 +66,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> SoftDeleteCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftDeleteCoordonneesBancairesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -95,40 +96,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftRestoreCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
-
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees bancaires n'existent pas.");
-            }
-
-            if (!entity.EstActif)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees bancaires ont déjà été désactivées.");
-            }
-
-            entity.EstActif = false; 
-            entity.FinDate = DateTime.Now;
-
-            return _mapper.Map<AgenceCoordonneesBancaires>(entity);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors de la désactivation des coordonnees bancaires.", ex);
-        }
-    }
-
-    public async Task<AgenceCoordonneesBancaires> SoftRestoreCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            AgenceCoordonneesBancairesEntity? coordonneesEntity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? coordonneesEntity = await _context.AgenceCoordonneesBancaires.FindAsync([id], cancellationToken: cancellationToken);
 
             if (coordonneesEntity == null)
             {
@@ -154,22 +126,16 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> RemoveCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
                 throw new ArgumentException(
                     "Ces coordonnees bancaires n'existent pas.");
-            }
-
-            if (entity.EstSupprime)
-            {
-                throw new ArgumentException(
-                    "Ces coordonnees bancaires ont déjà été supprimées.");
             }
 
             if (!entity.EstActif)
@@ -179,7 +145,7 @@ public partial class CourtierService : ICourtierService
             }
 
             entity.EstActif = false;
-            entity.FinDate = DateTime.UtcNow;
+            entity.FinDate = DateTime.Now;
 
             return _mapper.Map<AgenceCoordonneesBancaires>(entity);
         }
@@ -189,11 +155,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> ReplaceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> ReactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {

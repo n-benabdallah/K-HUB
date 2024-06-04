@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
+using System.Text.Json.Serialization;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
@@ -22,11 +23,12 @@ public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
+    [JsonIgnore]
     public Agence? Agence { get; set; }
 
     // IBornable
     [SwaggerSchema(ReadOnly = true)]
-    public bool EstActif { get; set; }
+    public required bool EstActif { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? DebutDate { get; set; }
     [SwaggerSchema(ReadOnly = true)]

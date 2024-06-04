@@ -21,15 +21,9 @@ public class RestaurerAgenceCommand : IRequest<Agence>
 
         public async Task<Agence> Handle(RestaurerAgenceCommand request, CancellationToken cancellationToken)
         {
-            Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
-                     request.Id,
-                     cancellationToken
-                 );
-
             Agence agence = await _courtiersServices
                 .SoftRestoreAgenceAsync(
-                    agenceDto,
+                    request.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

@@ -76,11 +76,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> SoftDeleteCompagnieAsync(AgenceCompagnie compagnie, Guid suppressionToken,  CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> SoftDeleteCompagnieAsync(Guid id, Guid suppressionToken,  CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -106,11 +106,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> SoftRestoreCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> SoftRestoreCompagnieAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceCompagnieEntity? compagnieEntity = await _context.AgenceCompagnies.FindAsync([compagnie.Id], cancellationToken: cancellationToken);
+            AgenceCompagnieEntity? compagnieEntity = await _context.AgenceCompagnies.FindAsync([id], cancellationToken: cancellationToken);
 
             if (compagnieEntity == null)
             {
