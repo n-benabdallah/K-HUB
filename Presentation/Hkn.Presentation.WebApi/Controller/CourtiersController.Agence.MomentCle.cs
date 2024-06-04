@@ -38,7 +38,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerMomentCle([Required][FromRoute] Guid id)
     {
-        SupprimerMomentCleCommand command = new() { MomentCleId = id };
+        SupprimerAgenceMomentCleCommand command = new() { MomentCleId = id };
 
         AgenceMomentCle result = await _mediator.Send(command);
 

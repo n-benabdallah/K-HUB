@@ -18,7 +18,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterTelephone([Required][FromBody] AjouterTelephoneCommand command)
+    public async Task<IActionResult> AjouterTelephone([Required][FromBody] AjouterAgenceTelephoneCommand command)
     {
         AgenceTelephone result = await _mediator.Send(command);
 
@@ -38,7 +38,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
     {
-        SupprimerTelephoneCommand command = new() { TelephoneId = id };
+        SupprimerAgenceTelephoneCommand command = new() { TelephoneId = id };
 
         AgenceTelephone result = await _mediator.Send(command);
 
@@ -57,7 +57,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTelephone([Required][FromBody] ModifierTelephoneCommand command)
+    public async Task<IActionResult> ModifierTelephone([Required][FromBody] ModifierAgenceTelephoneCommand command)
     {
         AgenceTelephone result = await _mediator.Send(command);
 
@@ -78,7 +78,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererTelephone([FromRoute] Guid id)
     {
-        AgenceTelephone result = await _mediator.Send(new RecupererTelephoneIdQuery() { TelephoneId = id });
+        AgenceTelephone result = await _mediator.Send(new RecupererAgenceTelephoneIdQuery() { TelephoneId = id });
 
         return Ok(result);
     }
@@ -95,7 +95,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> FiltrerTelephones([FromQuery] AgenceTelephoneFiltre filtre)
     {
-        FiltrerTelephonesQuery query = new() { Filtre = filtre };
+        FiltrerAgenceTelephonesQuery query = new() { Filtre = filtre };
 
         List<AgenceTelephone> result = await _mediator.Send(query);
 
@@ -116,7 +116,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RestaurerTelephone([Required][FromRoute] Guid id)
     {
-        RestaurerTelephoneCommand command = new() { TelephoneId = id };
+        RestaurerAgenceTelephoneCommand command = new() { TelephoneId = id };
 
         AgenceTelephone result = await _mediator.Send(command);
 

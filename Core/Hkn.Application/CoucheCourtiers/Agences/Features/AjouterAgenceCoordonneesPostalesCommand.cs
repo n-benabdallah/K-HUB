@@ -6,7 +6,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPostales>
+public class AjouterAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPostales>
 {
     public required Guid AgenceId { get; set; }
     public required int NumeroVoie { get; set; }
@@ -24,7 +24,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    private class Handler : IRequestHandler<AjouterCoordonneesPostalesCommand, AgenceCoordonneesPostales>
+    private class Handler : IRequestHandler<AjouterAgenceCoordonneesPostalesCommand, AgenceCoordonneesPostales>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -37,7 +37,7 @@ public class AjouterCoordonneesPostalesCommand : IRequest<AgenceCoordonneesPosta
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceCoordonneesPostales> Handle(AjouterCoordonneesPostalesCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceCoordonneesPostales> Handle(AjouterAgenceCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(

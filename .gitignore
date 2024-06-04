@@ -344,3 +344,6 @@ ASALocalRun/
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/FiltrerEmailsQuery.cs
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/DesactiverCoordonneesBancairesCommand.cs
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerCompagnieCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/ModifierAgenceCommand.cs
+/Presentation/Hkn.Presentation.WebApi/Controller/CourtiersController.Agence.cs
+/Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerAgenceCompagnieCommand.cs

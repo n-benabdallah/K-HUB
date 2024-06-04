@@ -6,14 +6,14 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterTelephoneCommand : IRequest<AgenceTelephone>
+public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
 {
     public required Guid AgenceId { get; set; }
     public required string Libelle { get; set; }
     public required int NumeroTelephone { get; set; }
     public required TelephoneFonction Fonction { get; set; }
 
-    private class Handler : IRequestHandler<AjouterTelephoneCommand, AgenceTelephone>
+    private class Handler : IRequestHandler<AjouterAgenceTelephoneCommand, AgenceTelephone>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -26,7 +26,7 @@ public class AjouterTelephoneCommand : IRequest<AgenceTelephone>
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceTelephone> Handle(AjouterTelephoneCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceTelephone> Handle(AjouterAgenceTelephoneCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(

@@ -4,11 +4,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class RestaurerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
+public class RestaurerAgenceTelephoneCommand : IRequest<AgenceTelephone>
 {
-    public required Guid CoordonneesBancairesId { get; set; }
+    public required Guid TelephoneId { get; set; }
 
-    private class Handler : IRequestHandler<RestaurerCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
+    private class Handler : IRequestHandler<RestaurerAgenceTelephoneCommand, AgenceTelephone>
     {
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
@@ -19,16 +19,16 @@ public class RestaurerCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBa
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceCoordonneesBancaires> Handle(RestaurerCoordonneesBancairesCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceTelephone> Handle(RestaurerAgenceTelephoneCommand request, CancellationToken cancellationToken)
         {
-            AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .SoftRestoreCoordonneesBancairesAsync(
-                    request.CoordonneesBancairesId,
+            AgenceTelephone telephone = await _courtiersServices
+                .SoftRestoreTelephoneAsync(
+                    request.TelephoneId,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 
-            return coordonnees;
+            return telephone;
         }
     }
 }

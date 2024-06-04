@@ -38,7 +38,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterCompagnieCommand command)
+    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterAgenceCompagnieCommand command)
     {
         AgenceCompagnie result = await _mediator.Send(command);
 
@@ -58,7 +58,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererCompagnie([FromRoute] Guid id)
     {
-        AgenceCompagnie result = await _mediator.Send(new RecupererCompagnieIdQuery() { CompagnieId = id });
+        AgenceCompagnie result = await _mediator.Send(new RecupererAgenceCompagnieIdQuery() { CompagnieId = id });
 
         return Ok(result);
     }

@@ -33,25 +33,25 @@ public class AgenceProfile : Profile
         //_ = CreateMap<CreerCompagnieCommand, AgenceCompagnie>()
         //    .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterCoordonneesBancairesCommand, AgenceCoordonneesBancaires>()
+        _ = CreateMap<AjouterAgenceCoordonneesBancairesCommand, AgenceCoordonneesBancaires>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterCoordonneesPostalesCommand, AgenceCoordonneesPostales>()
+        _ = CreateMap<AjouterAgenceCoordonneesPostalesCommand, AgenceCoordonneesPostales>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterEmailCommand, AgenceEmail>()
+        _ = CreateMap<AjouterAgenceEmailCommand, AgenceEmail>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterTelephoneCommand, AgenceTelephone>()
+        _ = CreateMap<AjouterAgenceTelephoneCommand, AgenceTelephone>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterCompagnieCommand, AgenceCompagnie>()
+        _ = CreateMap<AjouterAgenceCompagnieCommand, AgenceCompagnie>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterCompagnieCommand, AgenceCompagnie>()
+        _ = CreateMap<AjouterAgenceCompagnieCommand, AgenceCompagnie>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
-        _ = CreateMap<AjouterMomentCleCommand, AgenceMomentCle>()
+        _ = CreateMap<AjouterAgenceMomentCleCommand, AgenceMomentCle>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ReverseMap();
 

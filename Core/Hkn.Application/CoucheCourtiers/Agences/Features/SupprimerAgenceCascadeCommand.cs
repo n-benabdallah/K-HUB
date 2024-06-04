@@ -27,7 +27,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
             try
             {
                 // Suppression des coordonnées bancaires associées
-                FiltrerCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerCoordonneesBancairesQuery()
+                FiltrerAgenceCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerAgenceCoordonneesBancairesQuery()
                 {
                     Filtre =
                     new AgenceCoordonneesBancairesFiltre()
@@ -42,12 +42,12 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                 
                 foreach (AgenceCoordonneesBancaires coordonnee in coordonneesBancairesListe)
                 {
-                    SupprimerCoordonneesBancairesCommand supprimerCoordonneesBancairesCommande = new SupprimerCoordonneesBancairesCommand() { CoordoonneesBancairesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceCoordonneesBancairesCommand supprimerCoordonneesBancairesCommande = new SupprimerAgenceCoordonneesBancairesCommand() { CoordoonneesBancairesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerCoordonneesBancairesCommande, cancellationToken);
                 }
 
                 // Suppression des coordonnées postales associées
-                FiltrerCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerCoordonneesPostalesQuery()
+                FiltrerAgenceCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerAgenceCoordonneesPostalesQuery()
                 {
                     Filtre =
                     new AgenceCoordonneesPostalesFiltre()
@@ -62,12 +62,12 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceCoordonneesPostales coordonnee in coordonneesPostalesListe)
                 {
-                    SupprimerCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerAgenceCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerCoordonneesPostalesCommande, cancellationToken);
                 }
 
                 // Suppression des emails associés
-                FiltrerEmailsQuery filtrerEmailsQuery = new FiltrerEmailsQuery()
+                FiltrerAgenceEmailsQuery filtrerEmailsQuery = new FiltrerAgenceEmailsQuery()
                 {
                     Filtre =
                     new AgenceEmailFiltre()
@@ -81,12 +81,12 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceEmail telephone in emailsListe)
                 {
-                    SupprimerEmailCommand supprimerEmailsCommande = new SupprimerEmailCommand() { EmailId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceEmailCommand supprimerEmailsCommande = new SupprimerAgenceEmailCommand() { EmailId = telephone.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerEmailsCommande, cancellationToken);
                 }
 
                 // Suppression des téléphones associés
-                FiltrerTelephonesQuery filtrerTelephonesQuery = new FiltrerTelephonesQuery()
+                FiltrerAgenceTelephonesQuery filtrerTelephonesQuery = new FiltrerAgenceTelephonesQuery()
                 {
                     Filtre =
                     new AgenceTelephoneFiltre()
@@ -100,7 +100,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceTelephone telephone in telephonesListe)
                 {
-                    SupprimerTelephoneCommand supprimerTelephonesCommande = new SupprimerTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceTelephoneCommand supprimerTelephonesCommande = new SupprimerAgenceTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerTelephonesCommande, cancellationToken);
                 }
 

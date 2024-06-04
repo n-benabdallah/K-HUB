@@ -5,11 +5,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class ModifierEmailCommand : IRequest<AgenceEmail>
+public class ModifierAgenceEmailCommand : IRequest<AgenceEmail>
 {
     public required AgenceEmail Email { get; set; }
 
-    private class Handler : IRequestHandler<ModifierEmailCommand, AgenceEmail>
+    private class Handler : IRequestHandler<ModifierAgenceEmailCommand, AgenceEmail>
     {
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
@@ -20,7 +20,7 @@ public class ModifierEmailCommand : IRequest<AgenceEmail>
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceEmail> Handle(ModifierEmailCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceEmail> Handle(ModifierAgenceEmailCommand request, CancellationToken cancellationToken)
         {
             AgenceEmail email = await _courtiersServices
                  .GetEmailIdAsync(

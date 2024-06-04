@@ -2,14 +2,13 @@
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class ModifierCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
+public class ModifierAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
 {
     public required AgenceCoordonneesBancaires CoordonneesBancaires { get; set; }
 
-    private class Handler : IRequestHandler<ModifierCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
+    private class Handler : IRequestHandler<ModifierAgenceCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
     {
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
@@ -20,7 +19,7 @@ public class ModifierCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBan
             _courtiersServices = courtierService; 
         }
 
-        public async Task<AgenceCoordonneesBancaires> Handle(ModifierCoordonneesBancairesCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceCoordonneesBancaires> Handle(ModifierAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesBancaires coordonneesBancaires = await _courtiersServices
                  .GetCoordonneesBancairesIdAsync(

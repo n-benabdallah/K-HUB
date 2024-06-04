@@ -3,11 +3,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class FiltrerTelephonesQuery : IRequest<List<AgenceTelephone>>
+public class FiltrerAgenceEmailsQuery : IRequest<List<AgenceEmail>>
 {
-    public required AgenceTelephoneFiltre Filtre { get; set; }
+    public required AgenceEmailFiltre Filtre { get; set; }
 
-    public class Handler : IRequestHandler<FiltrerTelephonesQuery, List<AgenceTelephone>>
+    public class Handler : IRequestHandler<FiltrerAgenceEmailsQuery, List<AgenceEmail>>
     {
         private readonly ICourtierService _courtiersServices;
 
@@ -16,12 +16,12 @@ public class FiltrerTelephonesQuery : IRequest<List<AgenceTelephone>>
             _courtiersServices = courtierService;
         }
 
-        public async Task<List<AgenceTelephone>> Handle(FiltrerTelephonesQuery request, CancellationToken cancellationToken)
+        public async Task<List<AgenceEmail>> Handle(FiltrerAgenceEmailsQuery request, CancellationToken cancellationToken)
         {
-            AgenceTelephoneFiltre dto = request.Filtre;
+            AgenceEmailFiltre? dto = request.Filtre;
 
-            List<AgenceTelephone> liste = await _courtiersServices
-                .FilterTelephonesAsync(
+            List<AgenceEmail> liste = await _courtiersServices
+                .FilterEmailsAsync(
                     dto,
                     cancellationToken);
 

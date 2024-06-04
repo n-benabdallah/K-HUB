@@ -29,7 +29,7 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
                 Guid? suppressionToken = await _mediator.Send(recupererTokenQuery, cancellationToken);
 
                 // Restauration des emails associés
-                FiltrerEmailsQuery filtrerEmailsQuery = new FiltrerEmailsQuery()
+                FiltrerAgenceEmailsQuery filtrerEmailsQuery = new FiltrerAgenceEmailsQuery()
                 {
                     Filtre =
                     new AgenceEmailFiltre()
@@ -43,12 +43,12 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceEmail email in emailsListe)
                 {
-                    RestaurerEmailCommand restaurerEmailCommande = new RestaurerEmailCommand() { EmailId = email.Id };
+                    RestaurerAgenceEmailCommand restaurerEmailCommande = new RestaurerAgenceEmailCommand() { EmailId = email.Id };
                     _ = await _mediator.Send(restaurerEmailCommande, cancellationToken);
                 }
 
                 // Restauration des téléphones associés
-                FiltrerTelephonesQuery filtrerTelephonesQuery = new FiltrerTelephonesQuery()
+                FiltrerAgenceTelephonesQuery filtrerTelephonesQuery = new FiltrerAgenceTelephonesQuery()
                 {
                     Filtre =
                     new AgenceTelephoneFiltre()
@@ -62,12 +62,12 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceTelephone telephone in telephonesListe)
                 {
-                    RestaurerTelephoneCommand restaurerTelephoneCommande = new RestaurerTelephoneCommand() { TelephoneId = telephone.Id };
+                    RestaurerAgenceTelephoneCommand restaurerTelephoneCommande = new RestaurerAgenceTelephoneCommand() { TelephoneId = telephone.Id };
                     _ = await _mediator.Send(restaurerTelephoneCommande, cancellationToken);
                 }
 
                 // Restauration des coordonnées bancaires associées
-                FiltrerCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerCoordonneesBancairesQuery()
+                FiltrerAgenceCoordonneesBancairesQuery filtrerCoordonneesBancairesQuery = new FiltrerAgenceCoordonneesBancairesQuery()
                 {
                     Filtre =
                     new AgenceCoordonneesBancairesFiltre()
@@ -82,12 +82,12 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceCoordonneesBancaires coordonnees in coordonneesBancairesListe)
                 {
-                    RestaurerCoordonneesBancairesCommand restaurerCoordonneesBancairesCommande = new RestaurerCoordonneesBancairesCommand() { CoordonneesBancairesId = coordonnees.Id };
+                    RestaurerAgenceCoordonneesBancairesCommand restaurerCoordonneesBancairesCommande = new RestaurerAgenceCoordonneesBancairesCommand() { CoordonneesBancairesId = coordonnees.Id };
                     _ = await _mediator.Send(restaurerCoordonneesBancairesCommande, cancellationToken);
                 }
 
                 // Restauration des coordonnées postales associées
-                FiltrerCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerCoordonneesPostalesQuery()
+                FiltrerAgenceCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerAgenceCoordonneesPostalesQuery()
                 {
                     Filtre =
                     new AgenceCoordonneesPostalesFiltre()
@@ -102,7 +102,7 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceCoordonneesPostales coordonnees in coordonneesPostalesListe)
                 {
-                    RestaurerCoordonneesPostalesCommand restaurerCoordonneesPostalesCommande = new RestaurerCoordonneesPostalesCommand() { CoordonneesPostalesId = coordonnees.Id };
+                    RestaurerAgenceCoordonneesPostalesCommand restaurerCoordonneesPostalesCommande = new RestaurerAgenceCoordonneesPostalesCommand() { CoordonneesPostalesId = coordonnees.Id };
                     _ = await _mediator.Send(restaurerCoordonneesPostalesCommande, cancellationToken);
                 }
 

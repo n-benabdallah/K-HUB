@@ -1,16 +1,19 @@
 ﻿using AutoMapper;
+using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterCompagnieCommand : IRequest<AgenceCompagnie>
+public class AjouterAgenceEmailCommand : IRequest<AgenceEmail>
 {
     public required Guid AgenceId { get; set; }
     public required string Libelle { get; set; }
+    public required string AdresseMail { get; set; }
+    public required EmailFonction Fonction { get; set; }
 
-    private class Handler : IRequestHandler<AjouterCompagnieCommand, AgenceCompagnie>
+    private class Handler : IRequestHandler<AjouterAgenceEmailCommand, AgenceEmail>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -23,7 +26,7 @@ public class AjouterCompagnieCommand : IRequest<AgenceCompagnie>
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceCompagnie> Handle(AjouterCompagnieCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceEmail> Handle(AjouterAgenceEmailCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(
@@ -32,37 +35,34 @@ public class AjouterCompagnieCommand : IRequest<AgenceCompagnie>
                  );
 
             bool estSupprimee = await _courtiersServices
-                 .IsAgenceDeletedAsync(
-                     agence.Id,
-                     cancellationToken
-                 );
+                .IsAgenceDeletedAsync(
+                    agence.Id,
+                    cancellationToken
+                );
 
             if (estSupprimee)
             {
                 throw new Exception("L'agence a été supprimée");
             }
 
-            AgenceCompagnie? compagnie = await _courtiersServices
-                 .GetCompagnieLibelleAsync(
-                     request.Libelle,
+            if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
+            {
+                if (agence.Emails!.Any(x => x.Fonction == request.Fonction))
+                    throw new Exception("Un autre email ayant la même fonction existe déjà.");
+            }
+
+            AgenceEmail dtoEmail = _mapper.Map<AgenceEmail>(request);
+
+            AgenceEmail email = await _courtiersServices
+                 .AddEmailAsync(
+                     dtoEmail,
+                     request.AgenceId,
                      cancellationToken
                  );
 
-            if (compagnie == null)
-            {
-                throw new ArgumentNullException(nameof(compagnie));
-            } 
-          
-            agence.CompagnieId = compagnie.Id;
-
-            _ = await _courtiersServices
-                .UpdateAgenceAsync(
-                    agence,
-                    cancellationToken);
-           
             _ = await _context.SaveChangesAsync(cancellationToken);
 
-            return compagnie;
+            return email;
         }
     }
 }

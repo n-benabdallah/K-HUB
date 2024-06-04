@@ -3,11 +3,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class FiltrerCoordonneesBancairesQuery : IRequest<List<AgenceCoordonneesBancaires>>
+public class FiltrerAgenceCoordonneesBancairesQuery : IRequest<List<AgenceCoordonneesBancaires>>
 {
     public required AgenceCoordonneesBancairesFiltre Filtre { get; set; }
 
-    public class Handler : IRequestHandler<FiltrerCoordonneesBancairesQuery, List<AgenceCoordonneesBancaires>>
+    public class Handler : IRequestHandler<FiltrerAgenceCoordonneesBancairesQuery, List<AgenceCoordonneesBancaires>>
     {
         private readonly ICourtierService _courtiersServices;
 
@@ -16,7 +16,7 @@ public class FiltrerCoordonneesBancairesQuery : IRequest<List<AgenceCoordonneesB
             _courtiersServices = courtierService;
         }
 
-        public async Task<List<AgenceCoordonneesBancaires>> Handle(FiltrerCoordonneesBancairesQuery request, CancellationToken cancellationToken)
+        public async Task<List<AgenceCoordonneesBancaires>> Handle(FiltrerAgenceCoordonneesBancairesQuery request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesBancairesFiltre dto = request.Filtre;
 

@@ -6,13 +6,13 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterMomentCleCommand : IRequest<AgenceMomentCle>
+public class AjouterAgenceMomentCleCommand : IRequest<AgenceMomentCle>
 {
     public required Guid AgenceId { get; set; }
     public required MomentCle Moment { get; set; }
     public DateTimeOffset Date { get; set; } = DateTimeOffset.Now;
 
-    private class Handler : IRequestHandler<AjouterMomentCleCommand, AgenceMomentCle>
+    private class Handler : IRequestHandler<AjouterAgenceMomentCleCommand, AgenceMomentCle>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -25,7 +25,7 @@ public class AjouterMomentCleCommand : IRequest<AgenceMomentCle>
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceMomentCle> Handle(AjouterMomentCleCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceMomentCle> Handle(AjouterAgenceMomentCleCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(

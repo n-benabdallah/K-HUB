@@ -4,11 +4,12 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class DesactiverCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
+public class SupprimerAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
 {
-    public required Guid CoordonneesBancairesId { get; set; }
+    public required Guid CoordoonneesBancairesId { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
-    private class Handler : IRequestHandler<DesactiverCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
+    private class Handler : IRequestHandler<SupprimerAgenceCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
     {
         private readonly IHokenDbContext _context;
         private readonly ICourtierService _courtiersServices;
@@ -19,11 +20,12 @@ public class DesactiverCoordonneesBancairesCommand : IRequest<AgenceCoordonneesB
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceCoordonneesBancaires> Handle(DesactiverCoordonneesBancairesCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceCoordonneesBancaires> Handle(SupprimerAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .DeactivateCoordonneesBancairesAsync(
-                    request.CoordonneesBancairesId,
+                .SoftDeleteCoordonneesBancairesAsync(
+                    request.CoordoonneesBancairesId,
+                    request.SuppressionToken,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

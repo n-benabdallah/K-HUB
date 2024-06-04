@@ -6,7 +6,7 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
+public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBancaires>
 {
     public required Guid AgenceId { get; set; }
     public required CoordonneesBancairesType Type { get; set; }
@@ -15,7 +15,7 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
     public required string Iban { get; set; }
     public required string Bic { get; set; }
 
-    private class Handler : IRequestHandler<AjouterCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
+    private class Handler : IRequestHandler<AjouterAgenceCoordonneesBancairesCommand, AgenceCoordonneesBancaires>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -28,7 +28,7 @@ public class AjouterCoordonneesBancairesCommand : IRequest<AgenceCoordonneesBanc
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceCoordonneesBancaires> Handle(AjouterCoordonneesBancairesCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceCoordonneesBancaires> Handle(AjouterAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                 .GetAgenceIdAsync(
