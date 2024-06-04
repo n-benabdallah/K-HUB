@@ -1,0 +1,48 @@
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Models;
+using MediatR;
+
+namespace Hkn.Application.CoucheCourtiers.Agences.Features;
+public class ModifierAgenceCommand : IRequest<Agence>
+{
+    public required Agence Agence { get; set; }
+
+    private class Handler : IRequestHandler<ModifierAgenceCommand, Agence>
+    {
+        private readonly IHokenDbContext _context;
+        private readonly ICourtierService _courtiersServices;
+
+        public Handler(IHokenDbContext context, ICourtierService courtierService)
+        {
+            _context = context;
+            _courtiersServices = courtierService;
+        }
+
+        public async Task<Agence> Handle(ModifierAgenceCommand request, CancellationToken cancellationToken)
+        {
+            Agence agenceDto = request.Agence;
+
+            Agence agence = await _courtiersServices
+                 .GetAgenceIdAsync(
+                     request.Agence.Id,
+                     cancellationToken
+                 );
+
+            agenceDto.CoordonneesBancaires = agence.CoordonneesBancaires;
+            agenceDto.CoordonneesPostales = agence.CoordonneesPostales;
+            agenceDto.Emails = agence.Emails;
+            agenceDto.Telephones = agence.Telephones;
+            agenceDto.MomentsCles = agence.MomentsCles;
+
+            Agence agenceRes = await _courtiersServices
+                .UpdateAgenceAsync(
+                    agenceDto,
+                    cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return agenceRes;
+        }
+    }
+}

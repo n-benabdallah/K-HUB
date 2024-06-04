@@ -13,7 +13,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -31,7 +31,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -51,7 +51,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/{id}")]
     [HttpPut]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -70,7 +70,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -87,7 +87,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les coordonnees bancaires
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/filter")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCoordonneesBancaires>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -108,7 +108,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}/restaurer")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -128,7 +128,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/coordonnees-bancaires/{id}/desactiver")]
+    [Route("api/[controller]/courtiers/agences/coordonnees-bancaires/{id}/desactiver")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCoordonneesBancaires), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

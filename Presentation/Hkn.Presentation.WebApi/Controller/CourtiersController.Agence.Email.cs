@@ -30,7 +30,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}")]
+    [Route("api/[controller]/courtiers/agences/email/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -51,7 +51,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}/modifier")]
+    [Route("api/[controller]/courtiers/agences/email/{id}/modifier")]
     [HttpPut]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -70,7 +70,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}")]
+    [Route("api/[controller]/courtiers/agences/email/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -87,7 +87,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les emails
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/email/filter")]
+    [Route("api/[controller]/courtiers/agences/email/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceEmail>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -108,7 +108,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email/{id}/restaurer")]
+    [Route("api/[controller]/courtiers/agences/email/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
