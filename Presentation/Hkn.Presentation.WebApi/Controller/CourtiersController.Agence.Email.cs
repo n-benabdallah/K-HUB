@@ -12,7 +12,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/email")]
+    [Route("api/[controller]/courtiers/agences/email")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

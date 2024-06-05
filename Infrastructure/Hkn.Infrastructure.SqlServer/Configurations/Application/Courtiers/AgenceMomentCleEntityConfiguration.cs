@@ -17,6 +17,7 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
 
         _ = builder.Property(x => x.Moment)
             .IsRequired()
+            .HasConversion<string>()
             .HasMaxLength(Constantes.Enum);
 
         _ = builder.Property(x => x.Date)

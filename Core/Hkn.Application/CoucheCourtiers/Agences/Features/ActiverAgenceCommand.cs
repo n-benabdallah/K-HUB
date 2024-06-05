@@ -28,15 +28,20 @@ public class ActiverAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
-            List<AgenceMomentCle> activationPrecedente = await _courtiersServices
-                 .FilterMomentsClesAsync(
-                     new AgenceMomentCleFiltre() { AgenceId = request.AgenceId , Moment = MomentCle.Activation},
-                     cancellationToken
-                 );         
-
             if (agenceDto.Statut is AgenceStatut.Actif or AgenceStatut.Radie)
             {
                 throw new Exception("L'agence est déjà active ou radiée");
+            }
+
+            List<AgenceMomentCle> activationPrecedente = await _courtiersServices
+                .FilterMomentsClesAsync(
+                    new AgenceMomentCleFiltre() { AgenceId = request.AgenceId, Moment = MomentCle.Activation },
+                    cancellationToken
+                );
+
+            if (activationPrecedente.Any())
+            {
+                throw new Exception("L'agence a déjà été activée");
             }
 
             agenceDto.Statut = AgenceStatut.Actif;
@@ -46,28 +51,14 @@ public class ActiverAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            if (activationPrecedente.Any())
-            {
-                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Reactivation };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Activation };
 
-                _ = await _courtiersServices
-                    .AddMomentCleAsync(
-                        dtoMoment,
-                        agence.Id,
-                        cancellationToken);
-            } 
-            else
-            {
-                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Activation };
+            _ = await _courtiersServices
+                .AddMomentCleAsync(
+                    dtoMoment,
+                    agence.Id,
+                    cancellationToken);
 
-                _ = await _courtiersServices
-                    .AddMomentCleAsync(
-                        dtoMoment,
-                        agence.Id,
-                        cancellationToken);
-
-            }
-            
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return agence;
