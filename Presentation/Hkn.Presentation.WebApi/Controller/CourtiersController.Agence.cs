@@ -107,7 +107,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/{id}/restaurer")]
+    [Route("api/[controller]/courtiers/agences/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -120,5 +120,81 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Suspendre une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/courtiers/agences/{id}/suspendre")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SuspendreAgence([Required][FromQuery] SuspendreAgenceCommand command)
+    {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Fermer une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/courtiers/agences/{id}/fermer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FermerAgence([Required][FromQuery] FermerAgenceCommand command)
+    {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Radier une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/courtiers/agences/{id}/radier")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RadierAgence([Required][FromQuery] RadierAgenceCommand command)
+    {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+
+    }
+
+    /// <summary>
+    /// Activer ou reactiver une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/courtiers/agences/{id}/activer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ActiverAgence([Required][FromQuery] ActiverAgenceCommand command)
+    {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+
     }
 }
