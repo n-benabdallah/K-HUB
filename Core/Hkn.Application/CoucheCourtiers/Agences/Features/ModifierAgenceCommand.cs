@@ -29,6 +29,16 @@ public class ModifierAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
+            if (agence.Statut != request.Agence.Statut)
+            {
+                throw new ArgumentException("On ne peut pas changer le statut d'une agence");
+            }
+
+            if (agence.Type != request.Agence.Type)
+            {
+                throw new ArgumentException("On ne peut pas changer le type d'une agence");
+            }
+
             agenceDto.CoordonneesBancaires = agence.CoordonneesBancaires;
             agenceDto.CoordonneesPostales = agence.CoordonneesPostales;
             agenceDto.Emails = agence.Emails;

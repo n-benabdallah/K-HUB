@@ -18,10 +18,15 @@ public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IAuditable, IBo
     public Agence? Agence { get; set; }
 
     // IAuditable
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset CreationDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset ModificationDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? SuppressionDate { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
     public bool EstSupprime { get; set; } = false;
+    [SwaggerSchema(ReadOnly = true)]
     public Guid? SuppressionToken { get; set; } = null;
 
     // IBornable
