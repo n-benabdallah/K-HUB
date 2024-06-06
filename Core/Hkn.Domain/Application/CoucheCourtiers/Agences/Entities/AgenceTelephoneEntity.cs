@@ -7,7 +7,7 @@ public class AgenceTelephoneEntity : ITelephoneEntity, IAuditableEntity, IAudita
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
     public string? Libelle { get; set; }
-    public int NumeroTelephone { get; set; }
+    public required string NumeroTelephone { get; set; }
     public TelephoneFonctionEnum? Fonction { get; set; }
 
     public AgenceEntity? Agence { get; set; }

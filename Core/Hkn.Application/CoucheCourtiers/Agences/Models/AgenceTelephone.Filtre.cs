@@ -8,7 +8,7 @@ public class AgenceTelephoneFiltre : IAuditableFiltre, IAuditableUserFiltre
     public Guid? AgenceId { get; set; }
     [BindNever]
     public string? Libelle { get; set; }
-    public int? NumeroTelephone { get; set; } // TODO : chaine de caracteres
+    public string? NumeroTelephone { get; set; } 
     [BindNever]
     public TelephoneFonction? Fonction { get; set; }
     public DateTimeOffset? CreationDate { get; set; }

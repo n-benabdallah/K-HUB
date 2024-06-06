@@ -6,7 +6,6 @@ public class CreerAgenceCommandValidator : AbstractValidator<CreerAgenceCommand>
 {
     public CreerAgenceCommandValidator()
     {
-        /* TODO : décommenter après avoir fini de debug
         RuleFor(command => command.Siren)
             .Must(siren => siren != null ? siren.SirenEstValide() : true)
             .WithMessage("Le siren entré n'est pas valide");
@@ -14,6 +13,13 @@ public class CreerAgenceCommandValidator : AbstractValidator<CreerAgenceCommand>
         RuleFor(command => command.Orias)
             .Must(orias => orias != null ? orias.OriasEstValide() : true)
             .WithMessage("L'orias entré n'est pas valide");
-        */
+
+        RuleFor(command => command.Type)
+            .IsInEnum()
+            .WithMessage("Ce type d'agence 'n'existe pas.");
+
+        RuleFor(command => command.Statut)
+            .IsInEnum()
+            .WithMessage("Ce type de statut 'n'existe pas.");
     }
 }

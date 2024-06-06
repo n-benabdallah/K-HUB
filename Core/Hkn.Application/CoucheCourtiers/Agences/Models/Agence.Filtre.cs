@@ -5,9 +5,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
 {
-    //public Guid? CompagnieId { get; set; } // à remplacer
     public AgenceType? Type { get; set; }
-    public string? RaisonSociale { get; set; } // à fusionner pour le filtre
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }

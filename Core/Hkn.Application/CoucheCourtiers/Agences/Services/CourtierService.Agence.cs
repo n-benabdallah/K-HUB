@@ -171,10 +171,8 @@ public partial class CourtierService : ICourtierService
 
             if (filtre.Type != null)
                 query = query.Where(x => x.Type == _mapper.Map<AgenceTypeEnum>(filtre.Type));
-            if (filtre.RaisonSociale != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.RaisonSociale) && EF.Functions.Like(x.RaisonSociale, $"%{filtre.RaisonSociale}%"));
             if (filtre.NomCommercial != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.NomCommercial) && EF.Functions.Like(x.NomCommercial, $"%{filtre.NomCommercial}%"));
+                query = query.Where(x => !string.IsNullOrWhiteSpace(x.NomCommercial) && (EF.Functions.Like(x.NomCommercial, $"%{filtre.NomCommercial}%") || EF.Functions.Like(x.RaisonSociale, $"%{filtre.NomCommercial}%")));
             if (filtre.Orias != null)
                 query = query.Where(x => !string.IsNullOrWhiteSpace(x.Orias) && x.Orias == filtre.Orias);
             if (filtre.Siren != null)

@@ -10,7 +10,7 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
 {
     public required Guid AgenceId { get; set; }
     public required string Libelle { get; set; }
-    public required int NumeroTelephone { get; set; }
+    public required string NumeroTelephone { get; set; }
     public required TelephoneFonction Fonction { get; set; }
 
     private class Handler : IRequestHandler<AjouterAgenceTelephoneCommand, AgenceTelephone>

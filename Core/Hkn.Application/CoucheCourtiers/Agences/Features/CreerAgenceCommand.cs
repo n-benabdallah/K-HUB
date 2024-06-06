@@ -40,7 +40,7 @@ public class CreerAgenceCommand : IRequest<Agence>
                      dtoAgence,
                      cancellationToken
                  );
-            // TODO : revoir comment gérer le fait de créer un moment clé sans remplir le paramètre Agence?
+            
             AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Inscription };
 
             _ = await _courtiersServices
