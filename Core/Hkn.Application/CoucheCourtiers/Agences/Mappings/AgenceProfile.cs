@@ -26,6 +26,14 @@ public class AgenceProfile : Profile
             .ForMember(e => e.CoordonneesBancaires, o => o.MapFrom(n => n.CoordonneesBancaires))
             .ForMember(e => e.Telephones, o => o.MapFrom(n => n.Telephones))
             .ForMember(e => e.MomentsCles, o => o.MapFrom(n => n.MomentsCles))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken))
+            .ForMember(e => e.CreationUserId, o => o.MapFrom(n => n.CreationUserId))
+            .ForMember(e => e.ModificationUserId, o => o.MapFrom(n => n.ModificationUserId))
+            .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
             .ReverseMap();
 
         _ = CreateMap<CreerAgenceCommand, Agence>()
@@ -45,7 +53,15 @@ public class AgenceProfile : Profile
             .ForMember(e => e.CoordonneesBancaires, opt => opt.Ignore())
             .ForMember(e => e.Telephones, opt => opt.Ignore())
             .ForMember(e => e.MomentsCles, opt => opt.Ignore())
-            .ForMember(e => e.Groupements_AgencesIds, opt => opt.Ignore());
+            .ForMember(e => e.Groupements_AgencesIds, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceCoordonneesBancairesCommand, AgenceCoordonneesBancaires>()
             .ForMember(e => e.Id, opt => opt.Ignore())
@@ -55,7 +71,15 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
             .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban))
             .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic))
-            .ForMember(e => e.Agence, opt => opt.Ignore());
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.EstActif, opt => opt.Ignore())
+            .ForMember(e => e.DebutDate, opt => opt.Ignore())
+            .ForMember(e => e.FinDate, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceCoordonneesPostalesCommand, AgenceCoordonneesPostales>()
             .ForMember(e => e.Id, opt => opt.Ignore())
@@ -74,7 +98,10 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
             .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
-            .ForMember(e => e.Agence, opt => opt.Ignore());
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.EstActif, opt => opt.Ignore())
+            .ForMember(e => e.DebutDate, opt => opt.Ignore())
+            .ForMember(e => e.FinDate, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceEmailCommand, AgenceEmail>()
             .ForMember(e => e.Id, opt => opt.Ignore())
@@ -112,7 +139,18 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
             .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban))
             .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic))
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
             .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
+            .ForMember(e => e.EstActif, opt => opt.Ignore())
+            .ForMember(e => e.DebutDate, opt => opt.Ignore())
+            .ForMember(e => e.FinDate, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceCoordonneesPostales, AgenceCoordonneesPostalesEntity>()
@@ -133,6 +171,17 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
             .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
             .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
+            .ForMember(e => e.EstActif, opt => opt.Ignore())
+            .ForMember(e => e.DebutDate, opt => opt.Ignore())
+            .ForMember(e => e.FinDate, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceEmail, AgenceEmailEntity>()
@@ -142,6 +191,15 @@ public class AgenceProfile : Profile
             .ForMember(e => e.AdresseMail, o => o.MapFrom(n => n.AdresseMail))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
             .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceTelephone, AgenceTelephoneEntity>()
@@ -151,12 +209,29 @@ public class AgenceProfile : Profile
             .ForMember(e => e.NumeroTelephone, o => o.MapFrom(n => n.NumeroTelephone))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
             .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceCompagnie, AgenceCompagnieEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.Agences, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
             .ReverseMap();
 
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
@@ -164,6 +239,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.Moment, o => o.MapFrom(n => n.Moment))
             .ForMember(e => e.Date, o => o.MapFrom(n => n.Date))
+            .ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.Agence, opt => opt.Ignore())
             .ReverseMap();
     }

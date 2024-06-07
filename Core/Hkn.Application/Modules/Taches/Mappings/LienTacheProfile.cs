@@ -22,6 +22,7 @@ public class LienTacheProfile : Profile
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
             .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
             .ForMember(e => e.Tache, o => o.MapFrom(n => n))
             .ForMember(e => e.LiensNotes, opt => opt.Ignore())
             .ForMember(e => e.CreationUserId, opt => opt.Ignore())
