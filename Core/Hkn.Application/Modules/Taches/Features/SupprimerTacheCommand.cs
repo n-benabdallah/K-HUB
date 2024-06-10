@@ -30,12 +30,12 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
             Tache tache = await _tachesServices
                 .DeleteTacheAsync(
-                    dto,
+                    dto.ModuleId,
                     cancellationToken);
 
             _ = await _liensTachesServices
                 .DeleteLienTacheAsync(
-                    lienTache,
+                    lienTache.Id,
                     request.SuppressionToken,
                     cancellationToken);
 

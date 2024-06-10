@@ -30,12 +30,12 @@ public class SupprimerNoteCommand : IRequest<Note>
 
             Note note = await _notesServices
                 .DeleteNoteAsync(
-                    dto,
+                    dto.ModuleId,
                     cancellationToken);
 
             _ = await _liensNotesServices
                     .DeleteLienNoteAsync(
-                        lienNote,
+                        request.Id,
                         request.SuppressionToken,
                         cancellationToken);
 

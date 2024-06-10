@@ -18,8 +18,8 @@ public interface ICourtierService
     Task<AgenceCoordonneesBancaires> UpdateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesBancaires> SoftDeleteCoordonneesBancairesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default); 
     Task<AgenceCoordonneesBancaires> SoftRestoreCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default); // TODO renommer
-    Task<AgenceCoordonneesBancaires> ReactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default); // TODO renommer
+    Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default); // TODO renommer ?
+    Task<AgenceCoordonneesBancaires> ReactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default); // TODO renommer ?
     Task<AgenceCoordonneesBancaires> GetCoordonneesBancairesIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<AgenceCoordonneesBancaires>> FilterCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre filtre, CancellationToken cancellationToken = default);
     
@@ -28,8 +28,8 @@ public interface ICourtierService
     Task<AgenceCoordonneesPostales> UpdateCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
     Task<AgenceCoordonneesPostales> SoftDeleteCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default); 
     Task<AgenceCoordonneesPostales> SoftRestoreCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<AgenceCoordonneesPostales> DeactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default); // TODO   renommer
-    Task<AgenceCoordonneesPostales> ReactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default); // TODO  renommer
+    Task<AgenceCoordonneesPostales> DeactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default); // TODO   renommer ?
+    Task<AgenceCoordonneesPostales> ReactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default); // TODO  renommer ?
     Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<AgenceCoordonneesPostales>> FilterCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default);
 

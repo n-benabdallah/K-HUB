@@ -4,8 +4,8 @@ namespace Hkn.Application.Modules.Notes.Interfaces;
 public interface INotesService
 {
     Task<Note> CreateNoteAsync(Note note, CancellationToken cancellationToken = default);
-    Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default); // TODO via id
-    Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default); // TODO via id
+    Task<Note> DeleteNoteAsync(Guid id, CancellationToken cancellationToken = default); 
+    Task<Note> RestoreNoteAsync(Guid id, CancellationToken cancellationToken = default); 
     Task<Note> UpdateNoteAsync(Note note, CancellationToken cancellationToken = default);
     Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Note> GetNoteApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default);

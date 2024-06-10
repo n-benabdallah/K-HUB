@@ -29,12 +29,12 @@ public class RestaurerNoteCommand : IRequest<Note>
 
             Note note = await _notesServices
                 .RestoreNoteAsync(
-                    dto,
+                    dto.ModuleId,
                     cancellationToken);
 
             _ = await _liensNotesServices
                 .RestoreLienNoteAsync(
-                    lienNote,
+                    request.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

@@ -30,12 +30,12 @@ public class SupprimerRelanceCommand : IRequest<Relance>
 
             Relance relance = await _relancesServices
                 .DeleteRelanceAsync(
-                    dtoRelance,
+                    dtoRelance.ModuleId,
                     cancellationToken);
 
             _ = await _liensRelancesServices
                 .DeleteLienRelanceAsync(
-                    dtoLienRelance,
+                    dtoLienRelance.Id,
                     request.SuppressionToken,
                     cancellationToken);
 

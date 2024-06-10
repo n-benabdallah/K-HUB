@@ -13,7 +13,7 @@ public class RelanceProfile : Profile
 
         _ = CreateMap<Relance, CreerRelanceCommand>()
             .ForMember(e => e.CoucheMetier, o => o.Ignore())
-            .ForMember(e => e.CoucheMetierId, o => o.Ignore()) // TODO : vérifier pertinence du mapping (ignore? )
+            .ForMember(e => e.CoucheMetierId, o => o.Ignore()) 
             .ForMember(e => e.Module, opt => opt.Ignore());
     }
 }

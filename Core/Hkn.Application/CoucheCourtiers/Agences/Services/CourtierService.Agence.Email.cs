@@ -139,38 +139,18 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
     public async Task<List<AgenceEmail>> FilterEmailsAsync(AgenceEmailFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
-            /*
-            List<AgenceEmailEntity> listeEntity;
-            if (liste == null)
-            {
-                listeEntity = await _context.AgenceEmails.ToListAsync();
-            }
-            else
-            {
-                IEnumerable<Guid> ids = liste.Select(l => l.Id);
-                listeEntity = await _context.AgenceEmails.Where(i => ids.Contains(i.Id)).ToListAsync();
-            }*/
             IQueryable<AgenceEmailEntity> query = _context.AgenceEmails.Where(x => true);
 
-            if (filtre.AgenceId != null)
-                query = query.Where(x => x.AgenceId == filtre.AgenceId);
-            if (filtre.Libelle != null)
-                query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
-            if (filtre.AdresseMail != null)
-                query = query.Where(x => x.AdresseMail == filtre.AdresseMail);
-            if (filtre.Fonction != null)
-                query = query.Where(x => x.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction));
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
                 query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
             if (filtre.SuppressionDate != null)
                 query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
             if (filtre.SuppressionToken != null)
@@ -181,6 +161,14 @@ public partial class CourtierService : ICourtierService
                 query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
             if (filtre.SuppressionUserId != null)
                 query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+            if (filtre.AdresseMail != null)
+                query = query.Where(x => x.AdresseMail == filtre.AdresseMail);
+            if (filtre.Fonction != null)
+                query = query.Where(x => x.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction));
+            if (filtre.Libelle != null)
+                query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
 
             List<AgenceEmailEntity> listeEntity = await query.ToListAsync();
 
@@ -191,53 +179,4 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors du filtrage des emails.", ex);
         }
     }
-    /*
-    private bool ValidateFilter(AgenceEmailEntity email, AgenceEmailFiltre filtre)
-    {
-        try
-        {
-            if (filtre.AgenceId != null)
-                if (email.AgenceId != filtre.AgenceId)
-                    return false;
-            if (filtre.Libelle != null)
-                if (!EF.Functions.Like(email.Libelle, $"%{filtre.Libelle}%"))
-                    return false;
-            if (filtre.AdresseMail != null)
-                if (email.AdresseMail != filtre.AdresseMail)
-                    return false;
-            if (filtre.Fonction != null)
-                if (email.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction))
-                    return false;
-            if (filtre.CreationDate != null)
-                if (email.CreationDate.Date != filtre.CreationDate.Value.Date)
-                    return false;
-            if (filtre.ModificationDate != null)
-                if (email.ModificationDate.Date != filtre.ModificationDate.Value.Date)
-                    return false;
-            if (filtre.InclureSupprime is null or false)
-                if (email.EstSupprime != false)
-                    return false;
-            if (filtre.SuppressionDate != null)
-                if (!email.SuppressionDate.HasValue || email.SuppressionDate.Value.Date != filtre.SuppressionDate.Value.Date)
-                    return false;
-            if (filtre.SuppressionToken != null)
-                if (email.SuppressionToken != filtre.SuppressionToken)
-                    return false;
-            if (filtre.CreationUserId != null)
-                if (email.CreationUserId != filtre.CreationUserId)
-                    return false;
-            if (filtre.ModificationUserId != null)
-                if (email.ModificationUserId != filtre.ModificationUserId)
-                    return false;
-            if (filtre.SuppressionUserId != null)
-                if (email.SuppressionUserId != filtre.SuppressionUserId)
-                    return false;
-
-            return true;
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors du filtrage d'un email.", ex);
-        }
-    }*/
 }

@@ -16,7 +16,6 @@ public class Agence : IAuditable, IAuditableUser
     public string? RCS { get; set; }
     public Guid? CompagnieId { get; set; }
 
-    // TODO : supprimer les listes + liste d'objets à définir
     [SwaggerSchema(ReadOnly = true)]
     public List<Guid>? Groupements_AgencesIds { get; set; }
 

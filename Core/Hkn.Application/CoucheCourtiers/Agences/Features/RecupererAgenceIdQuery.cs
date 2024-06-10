@@ -18,7 +18,6 @@ public class RecupererAgenceIdQuery : IRequest<Agence>
 
         public async Task<Agence> Handle(RecupererAgenceIdQuery request, CancellationToken cancellationToken)
         {
-            // TODO : renvoyer les coordonnées, email, tel etc avec les infos d'une agence ?
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(
                      request.Id,

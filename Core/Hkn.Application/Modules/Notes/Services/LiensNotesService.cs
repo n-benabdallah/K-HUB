@@ -66,11 +66,11 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<LienNote> DeleteLienNoteAsync(LienNote lienNote, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<LienNote> DeleteLienNoteAsync(Guid lienNoteId, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([lienNote.Id], cancellationToken: cancellationToken);
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([lienNoteId], cancellationToken: cancellationToken);
 
             if (lienEntity == null)
             {
@@ -96,11 +96,11 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<LienNote> RestoreLienNoteAsync(LienNote note, CancellationToken cancellationToken = default)
+    public async Task<LienNote> RestoreLienNoteAsync(Guid noteId, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([note.Id], cancellationToken: cancellationToken);
+            LienNoteEntity? lienEntity = await _context.LiensNotes.FindAsync([noteId], cancellationToken: cancellationToken);
 
             if (lienEntity == null)
             {
@@ -183,21 +183,12 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
     private List<LienNote> FiltrerLiensAvecNotes(List<LienNote> liens, NoteFiltre? filtre, CancellationToken cancellationToken = default)
     {
         try
         {
             if (filtre != null) 
             { 
-                if (filtre.Statut != null)
-                    liens = liens.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
-                if (filtre.Criticite != null)
-                    liens = liens.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
-                if (filtre.Visibilite != null)
-                    liens = liens.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
-                if (filtre.Commentaire != null)
-                    liens = liens.Where(x => x.Note?.Commentaire != null && EF.Functions.Like(x.Note.Commentaire, $"%{filtre.Commentaire}%")).ToList();
                 if (filtre.InclureSupprime is null or false)
                     liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
@@ -212,6 +203,14 @@ public class LiensNotesService : ILiensNotesService
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
                 if (filtre.IntervalleDateFin != null)
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
+                if (filtre.Statut != null)
+                    liens = liens.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
+                if (filtre.Criticite != null)
+                    liens = liens.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
+                if (filtre.Visibilite != null)
+                    liens = liens.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
+                if (filtre.Commentaire != null)
+                    liens = liens.Where(x => x.Note?.Commentaire != null && EF.Functions.Like(x.Note.Commentaire, $"%{filtre.Commentaire}%")).ToList();
             }
 
             return liens;

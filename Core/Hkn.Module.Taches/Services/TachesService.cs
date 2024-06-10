@@ -128,11 +128,11 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<Tache> DeleteTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    public async Task<Tache> DeleteTacheAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
-            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
+            TacheEntity? tacheEntity = await _context.Taches.FindAsync([moduleId], cancellationToken: cancellationToken);
             
             if (tacheEntity == null)
             {
@@ -156,11 +156,11 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<Tache> RestoreTacheAsync(Tache tache, CancellationToken cancellationToken = default)
+    public async Task<Tache> RestoreTacheAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
-            TacheEntity? tacheEntity = await _context.Taches.FindAsync([tache.ModuleId], cancellationToken: cancellationToken);
+            TacheEntity? tacheEntity = await _context.Taches.FindAsync([moduleId], cancellationToken: cancellationToken);
 
             if (tacheEntity == null)
             {

@@ -67,11 +67,11 @@ public class RelancesService : IRelancesService
         }
     }
 
-    public async Task<Relance> DeleteRelanceAsync(Relance relance, CancellationToken cancellationToken = default)
+    public async Task<Relance> DeleteRelanceAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
-            RelanceEntity? relanceEntity = await _context.Relances.FindAsync([relance.ModuleId], cancellationToken: cancellationToken);
+            RelanceEntity? relanceEntity = await _context.Relances.FindAsync([moduleId], cancellationToken: cancellationToken);
 
             if (relanceEntity == null)
             {

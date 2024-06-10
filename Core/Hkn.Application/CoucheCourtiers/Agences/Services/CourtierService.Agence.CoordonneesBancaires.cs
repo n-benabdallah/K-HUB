@@ -210,33 +210,28 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
     public async Task<List<AgenceCoordonneesBancaires>> FilterCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
             IQueryable<AgenceCoordonneesBancairesEntity> query = _context.AgenceCoordonneesBancaires.Where(x => true);
 
-            if (filtre.AgenceId != null)
-                query = query.Where(x => x.AgenceId == filtre.AgenceId);
-            if (filtre.Type != null)
-                query = query.Where(x => x.Type == _mapper.Map<CoordonneesBancairesTypeEnum>(filtre.Type));
-            if (filtre.Titulaire != null)
-                query = query.Where(x => x.Titulaire == filtre.Titulaire);
-            if (filtre.Domiciliation != null)
-                query = query.Where(x => EF.Functions.Like(x.Domiciliation, $"%{filtre.Domiciliation}%"));
-            if (filtre.Iban != null)
-                query = query.Where(x => x.Iban == filtre.Iban);
-            if (filtre.Bic != null)
-                query = query.Where(x => x.Bic == filtre.Bic);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.InclureNonActif is null or false)
+                query = query.Where(x => x.EstActif == true);
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
                 query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
             if (filtre.SuppressionDate != null)
                 query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.DebutDate >= filtre.DebutDate);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.FinDate <= filtre.FinDate);
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
             if (filtre.SuppressionToken != null)
                 query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
             if (filtre.CreationUserId != null)
@@ -245,12 +240,16 @@ public partial class CourtierService : ICourtierService
                 query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
             if (filtre.SuppressionUserId != null)
                 query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
-            if (filtre.InclureNonActif is null or false)
-                query = query.Where(x => x.EstActif == true);
-            if (filtre.DebutDate != null)
-                query = query.Where(x => x.DebutDate >= filtre.DebutDate);
-            if (filtre.FinDate != null)
-                query = query.Where(x => x.FinDate <= filtre.FinDate);
+            if (filtre.Iban != null)
+                query = query.Where(x => x.Iban == filtre.Iban);
+            if (filtre.Bic != null)
+                query = query.Where(x => x.Bic == filtre.Bic);
+            if (filtre.Titulaire != null)
+                query = query.Where(x => x.Titulaire == filtre.Titulaire);
+            if (filtre.Type != null)
+                query = query.Where(x => x.Type == _mapper.Map<CoordonneesBancairesTypeEnum>(filtre.Type));
+            if (filtre.Domiciliation != null)
+                query = query.Where(x => EF.Functions.Like(x.Domiciliation, $"%{filtre.Domiciliation}%"));
 
             List<AgenceCoordonneesBancairesEntity> listeEntity = await query.ToListAsync();
 

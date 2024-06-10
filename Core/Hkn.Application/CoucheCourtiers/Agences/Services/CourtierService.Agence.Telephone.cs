@@ -140,27 +140,18 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
     public async Task<List<AgenceTelephone>> FilterTelephonesAsync(AgenceTelephoneFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
             IQueryable<AgenceTelephoneEntity> query = _context.AgenceTelephones.Where(x => true);
 
-            if (filtre.AgenceId != null)
-                query = query.Where(x => x.AgenceId == filtre.AgenceId);
-            if (filtre.Libelle != null)
-                query = query.Where(x => x.Libelle == filtre.Libelle);
-            if (filtre.NumeroTelephone != null)
-                query = query.Where(x => x.NumeroTelephone == filtre.NumeroTelephone);
-            if (filtre.Fonction != null)
-                query = query.Where(x => x.Fonction == _mapper.Map<TelephoneFonctionEnum>(filtre.Fonction));
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
                 query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
             if (filtre.SuppressionDate != null)
                 query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
             if (filtre.SuppressionToken != null)
@@ -171,6 +162,14 @@ public partial class CourtierService : ICourtierService
                 query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
             if (filtre.SuppressionUserId != null)
                 query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+            if (filtre.Libelle != null)
+                query = query.Where(x => x.Libelle == filtre.Libelle);
+            if (filtre.NumeroTelephone != null)
+                query = query.Where(x => x.NumeroTelephone == filtre.NumeroTelephone);
+            if (filtre.Fonction != null)
+                query = query.Where(x => x.Fonction == _mapper.Map<TelephoneFonctionEnum>(filtre.Fonction));
 
             List<AgenceTelephoneEntity> listeEntity = await query.ToListAsync();
 

@@ -175,21 +175,20 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : réorganiser l'ordre des filtres du moins gourmand au + gourmand 
     public async Task<List<AgenceCompagnie>> FilterCompagniesAsync(AgenceCompagnieFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
             IQueryable<AgenceCompagnieEntity> query = _context.AgenceCompagnies.Where(x => true);
 
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
             if (filtre.Libelle != null)
                 query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
                 query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
             if (filtre.SuppressionDate != null)
                 query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
             if (filtre.SuppressionToken != null)

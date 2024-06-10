@@ -67,11 +67,11 @@ public class LiensTachesService : ILiensTachesService
         }
     }
 
-    public async Task<LienTache> DeleteLienTacheAsync(LienTache tache, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<LienTache> DeleteLienTacheAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([id], cancellationToken: cancellationToken);
 
             if (lienEntity == null)
             {
@@ -97,11 +97,11 @@ public class LiensTachesService : ILiensTachesService
         }
     }
 
-    public async Task<LienTache> RestoreLienTacheAsync(LienTache tache, CancellationToken cancellationToken = default)
+    public async Task<LienTache> RestoreLienTacheAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([tache.Id], cancellationToken: cancellationToken);
+            LienTacheEntity? lienEntity = await _context.LiensTaches.FindAsync([id], cancellationToken: cancellationToken);
 
             if (lienEntity == null)
             {

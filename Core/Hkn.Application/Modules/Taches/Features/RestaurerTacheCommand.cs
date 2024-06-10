@@ -29,12 +29,12 @@ public class RestaurerTacheCommand : IRequest<Tache>
 
             Tache tache = await _tachesServices
                 .RestoreTacheAsync(
-                    dto,
+                    dto.ModuleId,
                     cancellationToken);
 
             _ = await _liensTachesServices
                 .RestoreLienTacheAsync(
-                    lienTache,
+                    lienTache.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

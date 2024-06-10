@@ -78,11 +78,11 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<Note> DeleteNoteAsync(Note note, CancellationToken cancellationToken = default)
+    public async Task<Note> DeleteNoteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
 
             if (noteEntity == null)
             {
@@ -106,11 +106,11 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<Note> RestoreNoteAsync(Note note, CancellationToken cancellationToken = default)
+    public async Task<Note> RestoreNoteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            NoteEntity? noteEntity = await _context.Notes.FindAsync([note.ModuleId], cancellationToken: cancellationToken);
+            NoteEntity? noteEntity = await _context.Notes.FindAsync([id], cancellationToken: cancellationToken);
 
             if (noteEntity == null)
             {

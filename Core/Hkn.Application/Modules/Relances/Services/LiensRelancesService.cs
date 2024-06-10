@@ -196,11 +196,11 @@ public class LiensRelancesService : ILiensRelancesService
         }
     }
 
-    public async Task<LienRelance> DeleteLienRelanceAsync(LienRelance LienRelance, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<LienRelance> DeleteLienRelanceAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienRelanceEntity? lienEntity = await _context.LiensRelances.FindAsync([LienRelance.Id], cancellationToken: cancellationToken);
+            LienRelanceEntity? lienEntity = await _context.LiensRelances.FindAsync([id], cancellationToken: cancellationToken);
 
             if (lienEntity == null)
             {
