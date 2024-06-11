@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Notes.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -37,8 +38,6 @@ public class NoteEntityConfiguration : IEntityTypeConfiguration<NoteEntity>
         _ = builder.Property(x => x.PublicationDate);
         // Définir le datatype à multiline aussi.
 
-        //_ = builder.ConfigureAuditable();
-
-        //_ = builder.ConfigureSupprimable();
+        _ = builder.ConfigureAuditableEntity();
     }
 }

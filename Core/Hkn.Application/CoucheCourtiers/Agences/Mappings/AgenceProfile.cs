@@ -19,7 +19,6 @@ public class AgenceProfile : Profile
             .ForMember(e => e.CapitalSocial, o => o.MapFrom(n => n.CapitalSocial))
             .ForMember(e => e.RCS, o => o.MapFrom(n => n.RCS))
             .ForMember(e => e.CompagnieId, o => o.MapFrom(n => n.CompagnieId))
-            .ForMember(e => e.Groupements_AgencesIds, o => o.MapFrom(n => n.Groupements_AgencesIds))
             .ForMember(e => e.Compagnie, o => o.MapFrom(n => n.Compagnie))
             .ForMember(e => e.Emails, o => o.MapFrom(n => n.Emails))
             .ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n.CoordonneesPostales))

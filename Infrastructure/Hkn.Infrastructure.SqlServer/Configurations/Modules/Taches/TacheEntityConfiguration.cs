@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -56,8 +57,6 @@ public class TacheEntityConfiguration : IEntityTypeConfiguration<TacheEntity>
 
         // Définir le datatype à multiline aussi.
 
-        //_ = builder.ConfigureAuditable();
-
-        //_ = builder.ConfigureSupprimable();
+        _ = builder.ConfigureAuditableEntity();
     }
 }

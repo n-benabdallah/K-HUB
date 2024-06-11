@@ -6,15 +6,17 @@ public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAudi
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
-    public CoordonneesPostalesTypeEnum Type { get; set; }
-    public int? NumeroVoie { get; set; }
+
+    // ICoordonneesPostalesEntity
+    public required CoordonneesPostalesTypeEnum Type { get; set; } = CoordonneesPostalesTypeEnum.Defaut;
+    public required int NumeroVoie { get; set; }
     public string? Bis { get; set; }
-    public string? TypeVoie { get; set; }
-    public string? LibelleVoie { get; set; }
+    public required string TypeVoie { get; set; }
+    public required string LibelleVoie { get; set; }
     public string? ComplementAdresse { get; set; }
     public string? CodeCommune { get; set; }
-    public string? CodePostal { get; set; }
-    public string? LibelleCommune { get; set; }
+    public required string CodePostal { get; set; }
+    public required string LibelleCommune { get; set; }
     public string? Cedex { get; set; }
     public string? CodePaysEtranger { get; set; }
     public string? Adresse { get; set; }
@@ -24,19 +26,19 @@ public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAudi
     public required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
-    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset ModificationDate { get; set; }
-    public bool EstSupprime { get; set; } = false;
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
-    public Guid CreationUserId { get; set; }
-    public Guid ModificationUserId { get; set; }
-    public Guid SuppressionUserId { get; set; }
+    public required Guid CreationUserId { get; set; }
+    public required Guid ModificationUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 
     // IBornableEntity
-    public bool EstActif { get; set; }
-    public DateTimeOffset? DebutDate { get; set; }
+    public required bool EstActif { get; set; }
+    public required DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset? FinDate { get; set; }
 }

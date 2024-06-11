@@ -54,7 +54,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -65,35 +65,32 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         new
                         {
                             Id = new Guid("7476a95a-c624-4f20-bbbc-81361310989e"),
-                            CreationDate = new DateTimeOffset(new DateTime(2024, 6, 6, 11, 0, 33, 338, DateTimeKind.Unspecified).AddTicks(7876), new TimeSpan(0, 2, 0, 0, 0)),
-                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            CreationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a"),
                             EstSupprime = false,
                             Libelle = "AXA",
                             ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
-                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                            ModificationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a")
                         },
                         new
                         {
                             Id = new Guid("ec48e34d-53ec-42a1-97c7-ae0307c8229c"),
-                            CreationDate = new DateTimeOffset(new DateTime(2024, 6, 6, 11, 0, 33, 338, DateTimeKind.Unspecified).AddTicks(7971), new TimeSpan(0, 2, 0, 0, 0)),
-                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            CreationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a"),
                             EstSupprime = false,
                             Libelle = "ALLIANZ",
                             ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
-                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                            ModificationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a")
                         },
                         new
                         {
                             Id = new Guid("4ce6be9f-8a43-4103-a86a-5ddd75eef014"),
-                            CreationDate = new DateTimeOffset(new DateTime(2024, 6, 6, 11, 0, 33, 338, DateTimeKind.Unspecified).AddTicks(7976), new TimeSpan(0, 2, 0, 0, 0)),
-                            CreationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            CreationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a"),
                             EstSupprime = false,
                             Libelle = "MATMUT",
                             ModificationDate = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            ModificationUserId = new Guid("00000000-0000-0000-0000-000000000000"),
-                            SuppressionUserId = new Guid("00000000-0000-0000-0000-000000000000")
+                            ModificationUserId = new Guid("5e2f5e8b-7380-49d4-8ea4-40a40c99995a")
                         });
                 });
 
@@ -108,8 +105,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<string>("Bic")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(11)
+                        .HasColumnType("nvarchar(11)");
 
                     b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
@@ -117,7 +114,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset?>("DebutDate")
+                    b.Property<DateTimeOffset>("DebutDate")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Domiciliation")
@@ -136,8 +133,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<string>("Iban")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(34)
+                        .HasColumnType("nvarchar(34)");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
@@ -151,7 +148,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Titulaire")
@@ -215,7 +212,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset?>("DebutDate")
+                    b.Property<DateTimeOffset>("DebutDate")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<bool>("EstActif")
@@ -232,6 +229,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("LibelleCommune")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -250,8 +248,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("ModificationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("NumeroVoie")
-                        .IsRequired()
+                    b.Property<int>("NumeroVoie")
                         .HasColumnType("int");
 
                     b.Property<DateTimeOffset?>("SuppressionDate")
@@ -260,7 +257,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Type")
@@ -309,7 +306,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Libelle")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -325,7 +321,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -356,10 +352,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
-
-                    b.Property<string>("Groupements_AgencesIds")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTimeOffset>("ModificationDate")
                         .HasColumnType("datetimeoffset");
@@ -402,7 +394,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Type")
@@ -465,7 +457,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Libelle")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -477,8 +468,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<string>("NumeroTelephone")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTimeOffset?>("SuppressionDate")
                         .HasColumnType("datetimeoffset");
@@ -486,7 +477,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -539,7 +530,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -590,7 +581,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -641,7 +632,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid?>("SuppressionToken")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SuppressionUserId")
+                    b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");

@@ -5,5 +5,5 @@ public interface ITelephoneEntity
 {
     public string? Libelle { get; set; }
     public string NumeroTelephone { get; set; }
-    public TelephoneFonctionEnum? Fonction { get; set; }
+    public TelephoneFonctionEnum Fonction { get; set; }
 }

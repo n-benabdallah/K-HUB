@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -48,5 +49,7 @@ public class RelanceEntityConfiguration : IEntityTypeConfiguration<RelanceEntity
 
         _ = builder.Property(x => x.FinDate)
            .IsRequired();
+
+        _ = builder.ConfigureAuditableEntity();
     }
 }

@@ -5,18 +5,15 @@ namespace Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
 {
     public Guid Id { get; set; }
-    public AgenceTypeEnum Type { get; set; }
-    public string? RaisonSociale { get; set; }
-    public string? NomCommercial { get; set; }
-    public string? Orias { get; set; }
-    public string? Siren { get; set; }
+    public required AgenceTypeEnum Type { get; set; }
+    public required string RaisonSociale { get; set; }
+    public required string NomCommercial { get; set; }
+    public required string Orias { get; set; }
+    public required string Siren { get; set; }
     public Guid? CompagnieId { get; set; }
-    public AgenceStatutEnum Statut { get; set; }
+    public required AgenceStatutEnum Statut { get; set; } = AgenceStatutEnum.Inscrit;
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
-
-    // TODO : supprimer les listes
-    public List<Guid>? Groupements_AgencesIds { get; set; }
 
     public AgenceCompagnieEntity? Compagnie { get; set; }
     public List<AgenceEmailEntity>? Emails { get; set; }
@@ -26,14 +23,14 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public List<AgenceMomentCleEntity>? MomentsCles { get; set; }
 
     // IAuditableEntity
-    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset ModificationDate { get; set; }
-    public bool EstSupprime { get; set; } = false;
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
-    public Guid CreationUserId { get; set; }
-    public Guid ModificationUserId { get; set; }
-    public Guid SuppressionUserId { get; set; }
+    public required Guid CreationUserId { get; set; }
+    public required Guid ModificationUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 }

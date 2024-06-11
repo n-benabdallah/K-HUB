@@ -20,9 +20,9 @@ public class TacheEntity : IAuditableEntity
     public DateTimeOffset? FinTraitementDate { get; set; }
 
     // IAuditableEntity
-    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset ModificationDate { get; set; }
-    public bool EstSupprime { get; set; } = false;
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
 }

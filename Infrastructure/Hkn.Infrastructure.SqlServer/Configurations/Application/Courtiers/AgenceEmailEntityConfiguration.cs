@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
 public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEmailEntity>
@@ -15,12 +16,12 @@ public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEma
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
+        // TODO : créer une configuration partagée
         _ = builder.Property(x => x.Libelle)
-            .HasMaxLength(Constantes.StringLong)
-            .IsRequired();
+            .HasMaxLength(Constantes.StringLong);
 
         _ = builder.Property(x => x.AdresseMail)
-            .HasMaxLength(Constantes.StringCourt)
+            .HasMaxLength(Constantes.AdresseEmail)
             .IsRequired();
 
         _ = builder.Property(x => x.Fonction)
@@ -28,8 +29,14 @@ public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEma
             .HasMaxLength(Constantes.Enum)
             .IsRequired();
 
+        //_ = builder.ConfigureEmailEntity();
+
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.Emails)
             .HasForeignKey(x => x.AgenceId);
+
+        _ = builder.ConfigureAuditableEntity();
+
+        _ = builder.ConfigureAuditableUserEntity();
     }
 }

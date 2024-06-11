@@ -6,28 +6,30 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
 {
     public Guid Id { get; set; }
     public Guid AgenceId { get; set; }
-    public CoordonneesBancairesTypeEnum? Type { get; set; }
-    public string? Titulaire { get; set; }
-    public string? Domiciliation { get; set; }
-    public string? Iban { get; set; }
-    public string? Bic { get; set; }
+
+    // ICoordonneesBancairesEntity
+    public required CoordonneesBancairesTypeEnum Type { get; set; } = CoordonneesBancairesTypeEnum.Defaut;
+    public required string Titulaire { get; set; }
+    public required string Domiciliation { get; set; }
+    public required string Iban { get; set; }
+    public required string Bic { get; set; }
 
     public required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
-    public DateTimeOffset CreationDate { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset ModificationDate { get; set; }
-    public bool EstSupprime { get; set; } = false;
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
 
     // IAuditableUserEntity
-    public Guid CreationUserId { get; set; }
-    public Guid ModificationUserId { get; set; }
-    public Guid SuppressionUserId { get; set; }
+    public required Guid CreationUserId { get; set; }
+    public required Guid ModificationUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 
     // IBornableEntity
-    public bool EstActif { get; set; }
-    public DateTimeOffset? DebutDate { get; set; }
+    public required bool EstActif { get; set; }
+    public required DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset? FinDate { get; set; }
 }

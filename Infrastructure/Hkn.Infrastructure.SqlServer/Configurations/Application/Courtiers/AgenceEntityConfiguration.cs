@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -56,11 +57,12 @@ public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
         _ = builder.Property(x => x.RCS)
             .HasMaxLength(Constantes.StringLong);
 
-        _ = builder.Property(x => x.Groupements_AgencesIds)
-            .IsRequired();
-
         _ = builder.HasOne(x => x.Compagnie)
             .WithMany(x => x.Agences)
             .HasForeignKey(x => x.CompagnieId);
+
+        _ = builder.ConfigureAuditableEntity();
+
+        _ = builder.ConfigureAuditableUserEntity();
     }
 }

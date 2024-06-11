@@ -102,7 +102,7 @@ public partial class CourtierService : ICourtierService
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);
             if (filtre.Moment != null)
-                query = query.Where(x => x.Moment == _mapper.Map<MomentCleEnum>(filtre.Moment));
+                query = query.Where(x => x.Moment == _mapper.Map<AgenceMomentCleEnum>(filtre.Moment));
             if (filtre.DebutDate != null)
                 query = query.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date);
             if (filtre.FinDate != null)

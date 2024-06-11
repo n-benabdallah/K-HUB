@@ -373,7 +373,7 @@ public partial class CourtierService : ICourtierService
         queryAgences = queryAgences.Include(x => x.MomentsCles);
         queryAgences = queryAgences.Where(x => x.MomentsCles!.Any(e =>
             ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-            && (filtre.Moment == null || e.Moment == _mapper.Map<MomentCleEnum>(filtre.Moment))
+            && (filtre.Moment == null || e.Moment == _mapper.Map<AgenceMomentCleEnum>(filtre.Moment))
             && (filtre.DebutDate == null || e.Date.Date >= filtre.DebutDate.Value.Date)
             && (filtre.FinDate == null || e.Date.Date <= filtre.FinDate.Value.Date))
             ? true

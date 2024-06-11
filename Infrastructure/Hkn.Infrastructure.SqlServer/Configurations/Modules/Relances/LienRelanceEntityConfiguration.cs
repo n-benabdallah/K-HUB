@@ -1,4 +1,5 @@
 ﻿using Hkn.Domain.Application.LienRelances.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -24,5 +25,9 @@ public class LienRelanceEntityConfiguration : IEntityTypeConfiguration<LienRelan
 
         _ = builder.Property(x => x.CoucheMetierId)
             .IsRequired();
+
+        _ = builder.ConfigureAuditableEntity();
+
+        _ = builder.ConfigureAuditableUserEntity();
     }
 }
