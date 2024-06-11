@@ -6,13 +6,13 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class AjouterAgenceMomentCleCommand : IRequest<Models.AgenceMomentCle>
+public class AjouterAgenceMomentCleCommand : IRequest<AgenceMomentCle>
 {
     public required Guid AgenceId { get; set; }
     public required AgenceEvenement Moment { get; set; }
     public DateTimeOffset Date { get; set; } = DateTimeOffset.Now;
 
-    private class Handler : IRequestHandler<AjouterAgenceMomentCleCommand, Models.AgenceMomentCle>
+    private class Handler : IRequestHandler<AjouterAgenceMomentCleCommand, AgenceMomentCle>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -25,7 +25,7 @@ public class AjouterAgenceMomentCleCommand : IRequest<Models.AgenceMomentCle>
             _courtiersServices = courtierService;
         }
 
-        public async Task<Models.AgenceMomentCle> Handle(AjouterAgenceMomentCleCommand request, CancellationToken cancellationToken)
+        public async Task<AgenceMomentCle> Handle(AjouterAgenceMomentCleCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceIdAsync(
@@ -33,7 +33,12 @@ public class AjouterAgenceMomentCleCommand : IRequest<Models.AgenceMomentCle>
                      cancellationToken
                  );
 
-            List<Models.AgenceMomentCle>? listeMomentsCles = await _courtiersServices
+            if (agence.EstSupprime)
+            {
+                throw new Exception("L'agence a été supprimée");
+            }
+
+            List<AgenceMomentCle>? listeMomentsCles = await _courtiersServices
                      .GetMomentsClesAgenceAsync(
                          agence.Id,
                          cancellationToken
@@ -46,9 +51,9 @@ public class AjouterAgenceMomentCleCommand : IRequest<Models.AgenceMomentCle>
 
             if(listeMomentsCles != null)
             {
-                Models.AgenceMomentCle? inscription = listeMomentsCles.FirstOrDefault(e => e.Moment == AgenceEvenement.Inscription);
+                AgenceMomentCle? inscription = listeMomentsCles.FirstOrDefault(e => e.Evenement == AgenceEvenement.Inscription);
 
-                Models.AgenceMomentCle? activation = listeMomentsCles.FirstOrDefault(e => e.Moment == AgenceEvenement.Activation);
+                AgenceMomentCle? activation = listeMomentsCles.FirstOrDefault(e => e.Evenement == AgenceEvenement.Activation);
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
                 if (inscription == null)
                 {
@@ -75,21 +80,14 @@ public class AjouterAgenceMomentCleCommand : IRequest<Models.AgenceMomentCle>
                 }
             }
 
-            Models.AgenceMomentCle dtoMomentCle = _mapper.Map<Models.AgenceMomentCle>(request);
+            AgenceMomentCle dtoMomentCle = _mapper.Map<AgenceMomentCle>(request);
 
-            Models.AgenceMomentCle momentCle = await _courtiersServices
+            AgenceMomentCle momentCle = await _courtiersServices
                  .AddMomentCleAsync(
                      dtoMomentCle,
                      request.AgenceId,
                      cancellationToken
                  );
-
-            //agence.MomentsClesIds?.Add(momentCle.Id);
-
-            //_ = await _courtiersServices
-            //    .UpdateAgenceAsync(
-            //        agence,
-            //        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

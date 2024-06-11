@@ -34,19 +34,15 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
                      cancellationToken
                  );
 
-            bool estSupprimee = await _courtiersServices
-                .IsAgenceDeletedAsync(
-                    agence.Id,
-                    cancellationToken
-                );
-
-            if (estSupprimee)
+            if (agence.EstSupprime)
             {
                 throw new Exception("L'agence a été supprimée");
             }
 
             if (agence.Telephones != null)
             {
+                // TODO : foreach / firstordefault + tester les fonctions de téléphone qui sont uniques (inverse de différent de supplémentaire)
+                // s'inspirer de emails
                 List<AgenceTelephone> compteEquivalent = agence.Telephones.Where(e => request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
                 if (compteEquivalent.Count != 0)
                 {

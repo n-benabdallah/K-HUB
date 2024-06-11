@@ -34,13 +34,7 @@ public class AjouterAgenceEmailCommand : IRequest<AgenceEmail>
                      cancellationToken
                  );
 
-            bool estSupprimee = await _courtiersServices
-                .IsAgenceDeletedAsync(
-                    agence.Id,
-                    cancellationToken
-                );
-
-            if (estSupprimee)
+            if (agence.EstSupprime)
             {
                 throw new Exception("L'agence a été supprimée");
             }

@@ -40,7 +40,7 @@ public class RadierAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Radiation };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Radiation };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

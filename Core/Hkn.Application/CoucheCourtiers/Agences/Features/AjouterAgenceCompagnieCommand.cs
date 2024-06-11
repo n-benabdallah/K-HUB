@@ -8,6 +8,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class AjouterAgenceCompagnieCommand : IRequest<AgenceCompagnie>
 {
     public required Guid AgenceId { get; set; }
+    // TODO : changer en CompagnieId
     public required string Libelle { get; set; }
 
     private class Handler : IRequestHandler<AjouterAgenceCompagnieCommand, AgenceCompagnie>
@@ -31,28 +32,14 @@ public class AjouterAgenceCompagnieCommand : IRequest<AgenceCompagnie>
                      cancellationToken
                  );
 
-            bool estSupprimee = await _courtiersServices
-                 .IsAgenceDeletedAsync(
-                     agence.Id,
-                     cancellationToken
-                 );
-
-            if (estSupprimee)
-            {
-                throw new Exception("L'agence a été supprimée");
-            }
-
+            // TODO : changer en GetCompagnieById
             AgenceCompagnie? compagnie = await _courtiersServices
                  .GetCompagnieLibelleAsync(
                      request.Libelle,
                      cancellationToken
                  );
 
-            if (compagnie == null)
-            {
-                throw new ArgumentNullException(nameof(compagnie));
-            } 
-          
+            // TODO : CompagnieId si type = agent
             agence.CompagnieId = compagnie.Id;
 
             _ = await _courtiersServices

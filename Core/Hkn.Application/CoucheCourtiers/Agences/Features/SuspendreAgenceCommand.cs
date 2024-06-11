@@ -28,6 +28,7 @@ public class SuspendreAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
+            // TODO : séparer les messages
             if (agenceDto.Statut is AgenceStatut.Suspendu or AgenceStatut.Ferme or AgenceStatut.Radie)
             {
                 throw new Exception("L'agence est déjà suspendue, fermée ou radiée");
@@ -40,7 +41,7 @@ public class SuspendreAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Suspension };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Suspension };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

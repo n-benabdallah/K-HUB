@@ -36,31 +36,27 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
                     cancellationToken
                 );
 
-            bool estSupprimee = await _courtiersServices
-                .IsAgenceDeletedAsync(
-                    agence.Id,
-                    cancellationToken
-                );
-
-            if (estSupprimee)
+            if (agence.EstSupprime)
             {
                 throw new Exception("L'agence a été supprimée");
             }
 
             if (agence.CoordonneesBancaires != null)
             {
+                // TODO : firstordefault sinon
                 List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.EstActif && e.Type == request.Type).ToList();
-                if (compteEquivalent.Count != 0)
+                foreach (AgenceCoordonneesBancaires compte in compteEquivalent)
                 {
                     _ = await _courtiersServices
                     .DeactivateCoordonneesBancairesAsync(
-                        compteEquivalent[0].Id,
+                        compte.Id,
                         cancellationToken);
                 }
             }
 
             AgenceCoordonneesBancaires dtoCoordonnees = _mapper.Map<AgenceCoordonneesBancaires>(request);
 
+            // TODO : tester l'activation des coordonnées après l'add
             dtoCoordonnees.EstActif = true;
             dtoCoordonnees.DebutDate = DateTimeOffset.Now;
 
@@ -70,6 +66,7 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
                     request.AgenceId,
                     cancellationToken
                 );
+
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return coordonnees;

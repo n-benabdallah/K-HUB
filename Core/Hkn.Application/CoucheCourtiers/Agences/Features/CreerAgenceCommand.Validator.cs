@@ -16,10 +16,10 @@ public class CreerAgenceCommandValidator : AbstractValidator<CreerAgenceCommand>
 
         RuleFor(command => command.Type)
             .IsInEnum()
-            .WithMessage("Ce type d'agence 'n'existe pas.");
+            .WithMessage("Ce type d'agence n'existe pas.");
 
         RuleFor(command => command.Statut)
             .IsInEnum()
-            .WithMessage("Ce type de statut 'n'existe pas.");
+            .WithMessage("Ce type de statut n'existe pas.");
     }
 }

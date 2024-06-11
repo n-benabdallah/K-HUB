@@ -45,19 +45,14 @@ public class AjouterAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonnee
                      cancellationToken
                  );
 
-            bool estSupprimee = await _courtiersServices
-                .IsAgenceDeletedAsync(
-                    agence.Id,
-                    cancellationToken
-                );
-
-            if (estSupprimee)
+            if (agence.EstSupprime)
             {
                 throw new Exception("L'agence a été supprimée");
             }
 
             if (agence.CoordonneesPostales != null)
             {
+                // TODO : foreach / firstordefault
                 List<AgenceCoordonneesPostales> compteEquivalent = agence.CoordonneesPostales.Where(e => e.EstActif && e.Type == request.Type).ToList();
                 if (compteEquivalent.Count != 0)
                 {

@@ -125,7 +125,7 @@ public class AgenceProfile : Profile
         _ = CreateMap<AjouterAgenceMomentCleCommand, AgenceMomentCle>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
-            .ForMember(e => e.Moment, o => o.MapFrom(n => n.Moment))
+            .ForMember(e => e.Evenement, o => o.MapFrom(n => n.Moment))
             .ForMember(e => e.EvenementDate, o => o.MapFrom(n => n.Date))
             .ForMember(e => e.Agence, opt => opt.Ignore());
 
@@ -235,7 +235,7 @@ public class AgenceProfile : Profile
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
-            .ForMember(e => e.Moment, o => o.MapFrom(n => n.Moment))
+            .ForMember(e => e.Moment, o => o.MapFrom(n => n.Evenement))
             .ForMember(e => e.Date, o => o.MapFrom(n => n.EvenementDate))
             .ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.Agence, opt => opt.Ignore())

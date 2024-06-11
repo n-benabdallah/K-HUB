@@ -28,12 +28,14 @@ public class ActiverAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
+            // TODO : séparer les messages
             if (agenceDto.Statut is AgenceStatut.Actif or AgenceStatut.Radie)
             {
                 throw new Exception("L'agence est déjà active ou radiée");
             }
 
-            List<Models.AgenceMomentCle> activationPrecedente = await _courtiersServices
+            // TODO : moment clé modifié lors de la réactivation
+            List<AgenceMomentCle> activationPrecedente = await _courtiersServices
                 .FilterMomentsClesAsync(
                     new AgenceMomentCleFiltre() { AgenceId = request.AgenceId, Moment = AgenceEvenement.Activation },
                     cancellationToken
@@ -51,7 +53,7 @@ public class ActiverAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Activation };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Activation };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

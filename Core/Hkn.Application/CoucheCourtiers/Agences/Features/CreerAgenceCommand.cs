@@ -9,13 +9,13 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class CreerAgenceCommand : IRequest<Agence>
 {
     public required AgenceType Type { get; set; }
-    public string? RaisonSociale { get; set; }
+    public required string RaisonSociale { get; set; }
     public string? NomCommercial { get; set; }
-    public string? Orias { get; set; }
-    public string? Siren { get; set; }
-    //public Guid? CompagnieId { get; set; }
+    public required string Orias { get; set; }
+    public required string Siren { get; set; }
+    public Guid? CompagnieId { get; set; }
     public required AgenceStatut Statut { get; set; }
-    public int CapitalSocial { get; set; }
+    public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
 
     private class Handler : IRequestHandler<CreerAgenceCommand, Agence>
@@ -35,13 +35,14 @@ public class CreerAgenceCommand : IRequest<Agence>
         {
             Agence dtoAgence = _mapper.Map<Agence>(request);
 
+            // TODO : test si type agent, alors compagnie id non null
             Agence agence = await _courtiersServices
                  .CreateAgenceAsync(
                      dtoAgence,
                      cancellationToken
                  );
 
-            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Inscription };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Inscription };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

@@ -21,6 +21,8 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
         public async Task<Agence> Handle(SupprimerAgenceCascadeCommand request, CancellationToken cancellationToken)
         {
+            // TODO : mettre le token ici
+
             await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
                 await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
