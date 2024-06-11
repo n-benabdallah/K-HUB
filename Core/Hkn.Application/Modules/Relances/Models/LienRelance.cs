@@ -21,5 +21,5 @@ public class LienRelance : IAuditable, IAuditableUser
     // IAuditableUser
     public Guid CreationUserId { get; set; }
     public Guid ModificationUserId { get; set; }
-    public Guid SuppressionUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 }

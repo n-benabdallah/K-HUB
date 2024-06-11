@@ -6,18 +6,15 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class Agence : IAuditable, IAuditableUser
 {
     public Guid Id { get; set; }
-    public AgenceType Type { get; set; }
+    public AgenceType? Type { get; set; }
     public string? RaisonSociale { get; set; }
     public string? NomCommercial { get; set; }
     public string? Orias { get; set; }
     public string? Siren { get; set; }
-    public AgenceStatut Statut { get; set; }
-    public int CapitalSocial { get; set; }
+    public AgenceStatut? Statut { get; set; } = AgenceStatut.Inscrit;
+    public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
     public Guid? CompagnieId { get; set; }
-
-    [SwaggerSchema(ReadOnly = true)]
-    public List<Guid>? Groupements_AgencesIds { get; set; }
 
     [SwaggerSchema(ReadOnly = true)]
     public AgenceCompagnie? Compagnie { get; set; }
@@ -50,6 +47,6 @@ public class Agence : IAuditable, IAuditableUser
     [SwaggerSchema(ReadOnly = true)]
     public Guid ModificationUserId { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public Guid SuppressionUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
 }
 

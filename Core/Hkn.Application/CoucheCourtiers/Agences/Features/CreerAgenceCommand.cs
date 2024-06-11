@@ -40,8 +40,8 @@ public class CreerAgenceCommand : IRequest<Agence>
                      dtoAgence,
                      cancellationToken
                  );
-            
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Inscription };
+
+            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Inscription };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

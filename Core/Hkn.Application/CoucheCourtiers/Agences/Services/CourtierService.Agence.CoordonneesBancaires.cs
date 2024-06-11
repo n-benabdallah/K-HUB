@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceCoordonneesBancaires> AddCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> AddAgenceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -32,7 +32,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> UpdateCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> UpdateAgenceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {

@@ -65,7 +65,7 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
             dtoCoordonnees.DebutDate = DateTimeOffset.Now;
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .AddCoordonneesBancairesAsync(
+                .AddAgenceCoordonneesBancairesAsync(
                     dtoCoordonnees,
                     request.AgenceId,
                     cancellationToken

@@ -7,8 +7,8 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
 {
     public Guid Id { get; set; }
-    public Guid AgenceId { get; set; }
-    public CoordonneesPostalesType? Type { get; set; }
+    public required Guid AgenceId { get; set; }
+    public CoordonneesPostalesType? Type { get; set; } = CoordonneesPostalesType.Defaut;
     public int? NumeroVoie { get; set; }
     public string? Bis { get; set; }
     public string? TypeVoie { get; set; }
@@ -30,7 +30,7 @@ public class AgenceCoordonneesPostales : ICoordonneesPostales, IBornable
     [SwaggerSchema(ReadOnly = true)]
     public required bool EstActif { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public DateTimeOffset? DebutDate { get; set; }
+    public required DateTimeOffset DebutDate { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinDate { get; set; }
 }

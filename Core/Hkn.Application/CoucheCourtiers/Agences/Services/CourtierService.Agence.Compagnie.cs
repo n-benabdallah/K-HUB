@@ -1,5 +1,4 @@
-﻿using Hkn.Application.Common.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -23,30 +22,30 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+    //public async Task<AgenceCompagnie> AddCompagnieAsync(AgenceCompagnie compagnie, Guid agenceId, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+    //        AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
 
-            if (agenceEntity == null)
-            {
-                throw new ArgumentException(
-                    "Cette agence n'existe pas.");
-            }
+    //        if (agenceEntity == null)
+    //        {
+    //            throw new ArgumentException(
+    //                "Cette agence n'existe pas.");
+    //        }
 
-            AgenceCompagnieEntity compagnieEntity = _mapper.Map<AgenceCompagnieEntity>(compagnie);
-            _ = await _context.AgenceCompagnies.AddAsync(compagnieEntity, cancellationToken);
+    //        AgenceCompagnieEntity compagnieEntity = _mapper.Map<AgenceCompagnieEntity>(compagnie);
+    //        _ = await _context.AgenceCompagnies.AddAsync(compagnieEntity, cancellationToken);
 
-            //agenceEntity.CompagnieId = compagnieEntity.Id;
+    //        //agenceEntity.CompagnieId = compagnieEntity.Id;
 
-            return _mapper.Map<AgenceCompagnie>(compagnieEntity);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors de l'ajout de la compagnie à l'agence.", ex);
-        }
-    }
+    //        return _mapper.Map<AgenceCompagnie>(compagnieEntity);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors de l'ajout de la compagnie à l'agence.", ex);
+    //    }
+    //}
 
     public async Task<AgenceCompagnie> UpdateCompagnieAsync(AgenceCompagnie compagnie, CancellationToken cancellationToken = default)
     {

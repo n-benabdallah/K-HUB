@@ -5,9 +5,10 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceMomentCle
 {
     public Guid Id { get; set; }
-    public Guid AgenceId { get; set; }
-    public MomentCle Moment { get; set; }
-    public DateTimeOffset Date { get; set; }
+    public required Guid AgenceId { get; set; }
+    // TODO : changer la propriété en Evenement
+    public required AgenceEvenement Moment { get; set; }
+    public required DateTimeOffset EvenementDate { get; set; }
 
     [JsonIgnore]
     public Agence? Agence { get; set; }

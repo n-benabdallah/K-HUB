@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Application.CoucheCourtiers.Agences.Enums;
-public enum MomentCle
+public enum AgenceEvenement
 {
     Inscription,
     Activation,

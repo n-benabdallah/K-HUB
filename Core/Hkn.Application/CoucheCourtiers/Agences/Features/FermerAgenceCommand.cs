@@ -40,7 +40,7 @@ public class FermerAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, Date = DateTimeOffset.Now, Moment = MomentCle.Fermeture };
+            Models.AgenceMomentCle dtoMoment = new Models.AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Moment = AgenceEvenement.Fermeture };
 
             _ = await _courtiersServices
                 .AddMomentCleAsync(

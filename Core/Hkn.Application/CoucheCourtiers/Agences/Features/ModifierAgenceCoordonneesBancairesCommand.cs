@@ -33,7 +33,7 @@ public class ModifierAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonn
             }
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .UpdateCoordonneesBancairesAsync(
+                .UpdateAgenceCoordonneesBancairesAsync(
                     request.CoordonneesBancaires,
                     cancellationToken);
 

@@ -6,10 +6,10 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceEmail : IEmail
 {
     public Guid Id { get; set; }
-    public Guid AgenceId { get; set; }
+    public required Guid AgenceId { get; set; }
     public string? Libelle { get; set; }
-    public string? AdresseMail { get; set; }
-    public EmailFonction? Fonction { get; set; }
+    public required string AdresseMail { get; set; }
+    public required EmailFonction Fonction { get; set; } = EmailFonction.Defaut;
 
     [JsonIgnore]
     public Agence? Agence { get; set; }

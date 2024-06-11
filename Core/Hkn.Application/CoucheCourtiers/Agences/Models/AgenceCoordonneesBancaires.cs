@@ -7,12 +7,12 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Models;
 public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IAuditable, IBornable 
 {
     public Guid Id { get; set; }
-    public Guid AgenceId { get; set; }
-    public CoordonneesBancairesType? Type { get; set; }
-    public string? Titulaire { get; set; }
-    public string? Domiciliation { get; set; }
-    public string? Iban { get; set; }
-    public string? Bic { get; set; }
+    public required Guid AgenceId { get; set; }
+    public required CoordonneesBancairesType Type { get; set; } = CoordonneesBancairesType.Defaut;
+    public required string Titulaire { get; set; }
+    public required string Domiciliation { get; set; }
+    public required string Iban { get; set; }
+    public required string Bic { get; set; }
 
     [JsonIgnore]
     public Agence? Agence { get; set; }
@@ -33,7 +33,7 @@ public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IAuditable, IBo
     [SwaggerSchema(ReadOnly = true)]
     public required bool EstActif { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public DateTimeOffset? DebutDate { get; set; }
+    public required DateTimeOffset DebutDate { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? FinDate { get; set; }
 }
