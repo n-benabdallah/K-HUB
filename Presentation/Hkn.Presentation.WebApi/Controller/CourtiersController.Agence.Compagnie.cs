@@ -32,7 +32,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/courtiers/agences/compagnie/ajouter")]
+    [Route("api/[controller]/agences/compagnie/ajouter")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -50,7 +50,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/courtiers/agences/compagnie/{id}")]
+    [Route("api/[controller]/agences/compagnie/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -67,7 +67,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les compagnies
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/courtiers/agences/compagnies/filter")]
+    [Route("api/[controller]/agences/compagnies/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCompagnie>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

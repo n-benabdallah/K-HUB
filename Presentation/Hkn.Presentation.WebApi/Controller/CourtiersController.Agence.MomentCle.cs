@@ -30,7 +30,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/courtiers/agences/moment-cle/{id}")]
+    [Route("api/[controller]/agences/moment-cle/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceMomentCle), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -50,7 +50,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les moments clés
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/courtiers/agences/moment-cle/filter")]
+    [Route("api/[controller]/agences/moment-cle/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceMomentCle>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
