@@ -16,7 +16,6 @@ public class CreerNoteCommand : IRequest<Note>
     public required string? Commentaire { get; set; }
 
     // Lien Note
-    public required Guid CreateurId { get; set; } = new Guid();
     public required LienNoteCoucheMetier CoucheMetier { get; set; }
     public required Guid CoucheMetierId { get; set; }
     public required LienNoteModule Module { get; set; } = LienNoteModule.ModuleNotes;

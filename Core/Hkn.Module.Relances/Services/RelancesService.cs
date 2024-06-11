@@ -87,7 +87,7 @@ public class RelancesService : IRelancesService
 
             _ = _context.Relances.Remove(relanceEntity);
 
-            SuppressionRelanceHangfire(relance.ModuleId);
+            SuppressionRelanceHangfire(moduleId);
 
             return _mapper.Map<Relance>(relanceEntity);
         }
