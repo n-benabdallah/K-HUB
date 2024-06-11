@@ -27,30 +27,13 @@ public partial class CourtiersController : ControllerBase
         return Ok(result);
     }
     */
-    /// <summary>
-    /// Ajouter une compagnie à une agence
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/agences/compagnie/ajouter")]
-    [HttpPost]
-    [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterAgenceCompagnieCommand command)
-    {
-        AgenceCompagnie result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
 
     /// <summary>
     /// Récupérer une compagnie via son id
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/compagnie/{id}")]
+    [Route("api/[controller]/compagnies/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -67,7 +50,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les compagnies
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/compagnies/filter")]
+    [Route("api/[controller]/compagnies/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCompagnie>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

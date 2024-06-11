@@ -8,6 +8,7 @@ namespace Hkn.Presentation.WebApi.Controller;
 
 public partial class CourtiersController : ControllerBase
 {
+    // TODO : mettre agenceId dans les routes
     /// <summary>
     /// Ajouter des coordonnées postales à une agence
     /// </summary>
