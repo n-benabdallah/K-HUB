@@ -4,7 +4,7 @@ using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
+namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers.Agence;
 public class AgenceEntityConfiguration : IEntityTypeConfiguration<AgenceEntity>
 {
     public void Configure(EntityTypeBuilder<AgenceEntity> builder)

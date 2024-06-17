@@ -4,22 +4,22 @@ using Microsoft.EntityFrameworkCore;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Infrastructure.SqlServer.Configurations.Common;
 
-namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
-public class AgenceTelephoneEntityConfiguration : IEntityTypeConfiguration<AgenceTelephoneEntity>
+namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers.Agence;
+public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEmailEntity>
 {
-    public void Configure(EntityTypeBuilder<AgenceTelephoneEntity> builder)
+    public void Configure(EntityTypeBuilder<AgenceEmailEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.AgenceTelephones), HokenDbContext._schemaCoucheCourtiers);
+        _ = builder.ToTable(nameof(IHokenDbContext.AgenceEmails), HokenDbContext._schemaCoucheCourtiers);
 
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
-        _ = builder.ConfigureTelephoneEntity();
+        _ = builder.ConfigureEmailEntity();
 
         _ = builder.HasOne(x => x.Agence)
-            .WithMany(x => x.Telephones)
+            .WithMany(x => x.Emails)
             .HasForeignKey(x => x.AgenceId);
 
         _ = builder.ConfigureAuditableEntity();

@@ -7,6 +7,7 @@ using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext
@@ -65,6 +66,22 @@ public interface IHokenDbContext
 
     #region Courtiers.AgenceTelephones 
     DbSet<AgenceTelephoneEntity> AgenceTelephones { get; }
+    #endregion
+
+    #region Courtiers.Interlocuteurs 
+    DbSet<InterlocuteurEntity> Interlocuteurs { get; }
+    #endregion
+
+    #region Courtiers.InterlocuteurCoordonneesPostales
+    DbSet<InterlocuteurCoordonneesPostalesEntity> InterlocuteurCoordonneesPostales { get; }
+    #endregion
+
+    #region Courtiers.InterlocuteurEmails
+    DbSet<InterlocuteurEmailEntity> InterlocuteurEmails { get; }
+    #endregion
+
+    #region Courtiers.InterlocuteurTelephones 
+    DbSet<InterlocuteurTelephoneEntity> InterlocuteurTelephones { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

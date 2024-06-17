@@ -12,7 +12,7 @@ public class InterlocuteurTelephoneEntity : ITelephoneEntity, IAuditableEntity, 
     public required string NumeroTelephone { get; set; }
     public required TelephoneFonctionEnum Fonction { get; set; } = TelephoneFonctionEnum.Defaut;
 
-    //public required InterlocuteurEntity Interlocuteur { get; set; }
+    public required InterlocuteurEntity Interlocuteur { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

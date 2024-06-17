@@ -487,6 +487,286 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("AgenceTelephones", "Courtiers");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurCoordonneesPostalesEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Adresse")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Bis")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Cedex")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodeCommune")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodePaysEtranger")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodePostal")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ComplementAdresse")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("InterlocuteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Latitude")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("LibelleCommune")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("LibelleVoie")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Longitude")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("NumeroVoie")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("TypeVoie")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterlocuteurId");
+
+                    b.ToTable("InterlocuteurCoordonneesPostales", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AdresseMail")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Fonction")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("InterlocuteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Libelle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterlocuteurId");
+
+                    b.ToTable("InterlocuteurEmails", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Civilite")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Prenom")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Interlocuteurs", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurTelephoneEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Fonction")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("InterlocuteurId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Libelle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("NumeroTelephone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterlocuteurId");
+
+                    b.ToTable("InterlocuteurTelephones", "Courtiers");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.LienNotes.Entities.LienNoteEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -899,6 +1179,39 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Agence");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurCoordonneesPostalesEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
+                        .WithMany("CoordonneesPostales")
+                        .HasForeignKey("InterlocuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Interlocuteur");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
+                        .WithMany("Emails")
+                        .HasForeignKey("InterlocuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Interlocuteur");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurTelephoneEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
+                        .WithMany("Telephones")
+                        .HasForeignKey("InterlocuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Interlocuteur");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
                 {
                     b.Navigation("Agences");
@@ -913,6 +1226,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Emails");
 
                     b.Navigation("MomentsCles");
+
+                    b.Navigation("Telephones");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", b =>
+                {
+                    b.Navigation("CoordonneesPostales");
+
+                    b.Navigation("Emails");
 
                     b.Navigation("Telephones");
                 });

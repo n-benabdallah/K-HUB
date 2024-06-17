@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Infrastructure.SqlServer.Configurations.Common;
 
-namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
+namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers.Agence;
 public class AgenceCoordonneesPostalesEntityConfiguration : IEntityTypeConfiguration<AgenceCoordonneesPostalesEntity>
 {
     public void Configure(EntityTypeBuilder<AgenceCoordonneesPostalesEntity> builder)

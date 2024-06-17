@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 
-namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers;
+namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers.Agence;
 public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<AgenceMomentCleEntity>
 {
     public void Configure(EntityTypeBuilder<AgenceMomentCleEntity> builder)
