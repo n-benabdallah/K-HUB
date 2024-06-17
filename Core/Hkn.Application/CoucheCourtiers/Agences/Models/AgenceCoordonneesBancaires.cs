@@ -11,8 +11,8 @@ public class AgenceCoordonneesBancaires : ICoordonneesBancaires, IAuditable, IBo
     public required CoordonneesBancairesType Type { get; set; } = CoordonneesBancairesType.Defaut;
     public required string Titulaire { get; set; }
     public required string Domiciliation { get; set; }
-    public required string Iban { get; set; }
-    public required string Bic { get; set; }
+    public required string Iban { get; set; } // FR1420041010050500013M02606
+    public required string Bic { get; set; } // CMCIFRPP
 
     [JsonIgnore]
     public Agence? Agence { get; set; }

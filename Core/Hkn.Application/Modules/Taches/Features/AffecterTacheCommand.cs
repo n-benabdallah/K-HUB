@@ -24,9 +24,9 @@ public class AffecterTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(AffecterTacheCommand request, CancellationToken cancellationToken)
         {
-            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.TacheId, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheByIdAsync(request.TacheId, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheByIdAsync(lien.ModuleId, cancellationToken);
 
             dto.PersonneAffecteeId = request.PersonneAffecteeId;
 

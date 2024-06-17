@@ -21,7 +21,7 @@ public class FiltrerAgenceCoordonneesBancairesQuery : IRequest<List<AgenceCoordo
             AgenceCoordonneesBancairesFiltre dto = request.Filtre;
 
             List<AgenceCoordonneesBancaires> liste = await _courtiersServices
-                .FilterCoordonneesBancairesAsync(
+                .FilterAgenceCoordonneesBancairesAsync(
                     dto,
                     cancellationToken);
 

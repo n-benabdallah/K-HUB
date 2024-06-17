@@ -1,5 +1,5 @@
 ﻿namespace Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
-public enum AgenceMomentCleEnum
+public enum AgenceEvenementEnum
 {
     Inscription,
     Activation,

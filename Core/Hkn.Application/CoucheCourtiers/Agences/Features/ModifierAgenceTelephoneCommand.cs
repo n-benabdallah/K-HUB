@@ -23,7 +23,7 @@ public class ModifierAgenceTelephoneCommand : IRequest<AgenceTelephone>
         public async Task<AgenceTelephone> Handle(ModifierAgenceTelephoneCommand request, CancellationToken cancellationToken)
         {
             AgenceTelephone telephone = await _courtiersServices
-                 .GetTelephoneIdAsync(
+                 .GetAgenceTelephoneByIdAsync(
                      request.Telephone.Id,
                      cancellationToken
                  );
@@ -34,7 +34,7 @@ public class ModifierAgenceTelephoneCommand : IRequest<AgenceTelephone>
             }
 
             AgenceTelephone coordonnees = await _courtiersServices
-                .UpdateTelephoneAsync(
+                .UpdateAgenceTelephoneAsync(
                     request.Telephone,
                     cancellationToken);
 

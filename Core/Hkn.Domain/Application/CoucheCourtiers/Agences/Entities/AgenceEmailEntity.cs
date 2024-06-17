@@ -12,8 +12,7 @@ public class AgenceEmailEntity : IEmailEntity, IAuditableEntity, IAuditableUserE
     public required string AdresseMail { get; set; }
     public required EmailFonctionEnum Fonction { get; set; } = EmailFonctionEnum.Defaut;
 
-    // TODO : required ?
-    public AgenceEntity? Agence { get; set; }
+    public required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

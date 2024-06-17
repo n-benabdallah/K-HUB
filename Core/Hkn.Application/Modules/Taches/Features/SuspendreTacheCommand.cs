@@ -22,9 +22,9 @@ public class SuspendreTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(SuspendreTacheCommand request, CancellationToken cancellationToken)
         {
-            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheByIdAsync(request.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheByIdAsync(lien.ModuleId, cancellationToken);
             dto.Statut = Enums.TacheStatut.EnAttente;
 
             Tache tache = await _tachesServices

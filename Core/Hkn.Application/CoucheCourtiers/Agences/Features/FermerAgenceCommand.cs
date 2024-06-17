@@ -23,17 +23,21 @@ public class FermerAgenceCommand : IRequest<Agence>
         public async Task<Agence> Handle(FermerAgenceCommand request, CancellationToken cancellationToken)
         {
             Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
-            // TODO : séparer les messages 
-            if (agenceDto.Statut is AgenceStatut.Ferme or AgenceStatut.Radie)
+            if (agenceDto.Statut is AgenceStatut.Ferme)
             {
-                throw new Exception("L'agence est déjà fermée ou radiée");
+                throw new Exception("L'agence est déjà fermée");
             }
 
+            if (agenceDto.Statut is AgenceStatut.Radie)
+            {
+                throw new Exception("L'agence est radiée");
+            }
+            
             agenceDto.Statut = AgenceStatut.Ferme;
 
             Agence agence = await _courtiersServices
@@ -41,12 +45,11 @@ public class FermerAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Fermeture };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Fermeture, Agence = agence };
 
             _ = await _courtiersServices
-                .AddMomentCleAsync(
+                .AddAgenceMomentCleAsync(
                     dtoMoment,
-                    agence.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

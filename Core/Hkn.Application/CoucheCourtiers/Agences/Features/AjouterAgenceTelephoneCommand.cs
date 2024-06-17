@@ -29,7 +29,7 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
         public async Task<AgenceTelephone> Handle(AjouterAgenceTelephoneCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
@@ -39,23 +39,26 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
                 throw new Exception("L'agence a été supprimée");
             }
 
-            if (agence.Telephones != null)
+            //if (agence.Telephones != null)
+            //{
+            //    AgenceTelephone? compteEquivalent = agence.Telephones.FirstOrDefault(e => request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction && e.EstSupprime == false);
+
+            //    if (compteEquivalent != null)
+            //    {
+            //        throw new Exception("Un autre téléphone ayant la même fonction existe déjà.");
+            //    }
+            //}
+            if (request.Fonction is TelephoneFonction.Defaut or TelephoneFonction.Affichage)
             {
-                // TODO : foreach / firstordefault + tester les fonctions de téléphone qui sont uniques (inverse de différent de supplémentaire)
-                // s'inspirer de emails
-                List<AgenceTelephone> compteEquivalent = agence.Telephones.Where(e => request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction).ToList();
-                if (compteEquivalent.Count != 0)
-                {
-                    throw new Exception("Un autre téléphone ayant la même fonction existe déjà.");
-                }
+                if (agence.Telephones != null && agence.Telephones.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                    throw new Exception("Un autre telephone ayant la même fonction existe déjà.");
             }
 
             AgenceTelephone dtoTelephone = _mapper.Map<AgenceTelephone>(request);
 
             AgenceTelephone telephone = await _courtiersServices
-                 .AddTelephoneAsync(
+                 .AddAgenceTelephoneAsync(
                      dtoTelephone,
-                     request.AgenceId,
                      cancellationToken
                  );
 

@@ -9,8 +9,8 @@ public class Agence : IAuditable, IAuditableUser
     public AgenceType? Type { get; set; }
     public string? RaisonSociale { get; set; }
     public string? NomCommercial { get; set; }
-    public string? Orias { get; set; }
-    public string? Siren { get; set; }
+    public string? Orias { get; set; } // 16001879
+    public string? Siren { get; set; } // 380129866
     public AgenceStatut? Statut { get; set; } = AgenceStatut.Inscrit;
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }

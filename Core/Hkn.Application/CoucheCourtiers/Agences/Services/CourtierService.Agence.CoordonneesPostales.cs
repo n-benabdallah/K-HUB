@@ -8,11 +8,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceCoordonneesPostales> AddCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> AddAgenceCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([coordonnees.AgenceId], cancellationToken: cancellationToken);
 
             if (agenceEntity == null)
             {
@@ -31,7 +31,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> UpdateCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> UpdateAgenceCoordonneesPostalesAsync(AgenceCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -65,7 +65,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> SoftDeleteCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> SoftDeleteAgenceCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -95,7 +95,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> SoftRestoreCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> SoftRestoreAgenceCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -125,7 +125,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> DeactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> DeactivateAgenceCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -154,7 +154,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> ReactivateCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> ReactivateAgenceCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -180,6 +180,9 @@ public partial class CourtierService : ICourtierService
 
             entity.EstActif = true;
             entity.FinDate = null;
+            // TODO : faut-il remettre une nouvelle debutDate à chaque réactivation ou conserver l'ancienne? 
+            // Quid de l'ajout de coordonnées qui passe par cette fonciton (initialisation de DebutDate si on le fait pas ici)
+            entity.DebutDate = DateTime.Now;
 
             return _mapper.Map<AgenceCoordonneesPostales>(entity);
         }
@@ -189,7 +192,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesPostales> GetCoordonneesPostalesIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesPostales> GetAgenceCoordonneesPostalesByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -209,7 +212,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCoordonneesPostales>> FilterCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceCoordonneesPostales>> FilterAgenceCoordonneesPostalesAsync(AgenceCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {

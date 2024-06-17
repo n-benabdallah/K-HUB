@@ -22,7 +22,7 @@ public class DesactiverAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordon
         public async Task<AgenceCoordonneesPostales> Handle(DesactiverAgenceCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
-                .DeactivateCoordonneesPostalesAsync(
+                .DeactivateAgenceCoordonneesPostalesAsync(
                     request.CoordonneesPostalesId,
                     cancellationToken);
 

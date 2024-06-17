@@ -21,7 +21,7 @@ public class FiltrerAgenceMomentsClesQuery : IRequest<List<AgenceMomentCle>>
             AgenceMomentCleFiltre dto = request.Filtre;
 
             List<AgenceMomentCle> liste = await _courtiersServices
-                .FilterMomentsClesAsync(
+                .FilterAgenceMomentsClesAsync(
                     dto,
                     cancellationToken);
 

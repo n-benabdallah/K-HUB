@@ -124,8 +124,8 @@ public class MappingTests
     [TestCase(typeof(AgenceStatut), typeof(AgenceStatutEnum))]
     [TestCase(typeof(AgenceTypeEnum), typeof(AgenceType))]
     [TestCase(typeof(AgenceType), typeof(AgenceTypeEnum))]
-    [TestCase(typeof(AgenceMomentCleEnum), typeof(AgenceEvenement))]
-    [TestCase(typeof(AgenceEvenement), typeof(AgenceMomentCleEnum))]
+    [TestCase(typeof(AgenceEvenementEnum), typeof(AgenceEvenement))]
+    [TestCase(typeof(AgenceEvenement), typeof(AgenceEvenementEnum))]
     public void AgencesMapping_Should_SupportMappingFromSourceToDestination(Type source, Type destination)
     {
         object instance = GetInstanceOf(source);

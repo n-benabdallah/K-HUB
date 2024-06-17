@@ -12,7 +12,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/email")]
+    [Route("api/[controller]/agences/{agenceId}/email")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -30,7 +30,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/email/{id}")]
+    [Route("api/[controller]/agences/{agenceId}/email/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -51,7 +51,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/email/{id}/modifier")]
+    [Route("api/[controller]/agences/{agenceId}/email/{id}/modifier")]
     [HttpPut]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -70,7 +70,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/email/{id}")]
+    [Route("api/[controller]/agences/{agenceId}/email/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -78,7 +78,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererEmail([FromRoute] Guid id)
     {
-        AgenceEmail result = await _mediator.Send(new RecupererAgenceEmailIdQuery() { EmailId = id });
+        AgenceEmail result = await _mediator.Send(new RecupererAgenceEmailParIdQuery() { EmailId = id });
 
         return Ok(result);
     }
@@ -108,7 +108,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/email/{id}/restaurer")]
+    [Route("api/[controller]/agences/{agenceId}/email/{id}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceEmail), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

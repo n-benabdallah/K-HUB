@@ -28,7 +28,7 @@ public class ReprogrammerRelanceCommand : IRequest<Relance>
 
             try
             {
-                RecupererRelanceIdQuery recupererLienCommand = new RecupererRelanceIdQuery() { Id = request.Relance.Id };
+                RecupererRelanceParIdQuery recupererLienCommand = new RecupererRelanceParIdQuery() { Id = request.Relance.Id };
                 LienRelance lien = await _mediator.Send(recupererLienCommand, cancellationToken);
                 lien.Relance = _mapper.Map<Relance>(request.Relance);
 

@@ -29,7 +29,7 @@ public class AjouterAgenceEmailCommand : IRequest<AgenceEmail>
         public async Task<AgenceEmail> Handle(AjouterAgenceEmailCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
@@ -41,16 +41,15 @@ public class AjouterAgenceEmailCommand : IRequest<AgenceEmail>
 
             if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
             {
-                if (agence.Emails!.Any(x => x.Fonction == request.Fonction))
+                if (agence.Emails != null && agence.Emails.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
                     throw new Exception("Un autre email ayant la même fonction existe déjà.");
             }
 
             AgenceEmail dtoEmail = _mapper.Map<AgenceEmail>(request);
 
             AgenceEmail email = await _courtiersServices
-                 .AddEmailAsync(
+                 .AddAgenceEmailAsync(
                      dtoEmail,
-                     request.AgenceId,
                      cancellationToken
                  );
 

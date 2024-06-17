@@ -21,10 +21,42 @@ public class RestaurerAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordon
 
         public async Task<AgenceCoordonneesBancaires> Handle(RestaurerAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
+            AgenceCoordonneesBancaires coordonneesBancaires = await _courtiersServices
+                .GetAgenceCoordonneesBancairesByIdAsync(
+                    request.CoordonneesBancairesId,
+                    cancellationToken
+                );
+
+            Agence agence = await _courtiersServices
+                .GetAgenceByIdAsync(
+                    coordonneesBancaires.AgenceId,
+                    cancellationToken
+                );
+
+            if (agence.EstSupprime && agence.SuppressionToken != coordonneesBancaires.SuppressionToken)
+            {
+                throw new Exception("L'agence a été supprimée");
+            }
+
+            if (agence.CoordonneesBancaires == null)
+            {
+                throw new Exception("Les coordonnées bancaires de l'agence n'ont pas été retrouvées");
+            }
+
+            AgenceCoordonneesBancaires? compteEquivalent = agence.CoordonneesBancaires.FirstOrDefault(e => e.EstActif && e.Type == coordonneesBancaires.Type && e.EstSupprime == false);
+
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
-                .SoftRestoreCoordonneesBancairesAsync(
+                .SoftRestoreAgenceCoordonneesBancairesAsync(
                     request.CoordonneesBancairesId,
                     cancellationToken);
+
+            if (compteEquivalent != null)
+            {
+                _ = await _courtiersServices
+                .DeactivateAgenceCoordonneesBancairesAsync(
+                    request.CoordonneesBancairesId,
+                    cancellationToken);
+            }
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

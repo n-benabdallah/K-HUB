@@ -23,7 +23,7 @@ public class RadierAgenceCommand : IRequest<Agence>
         public async Task<Agence> Handle(RadierAgenceCommand request, CancellationToken cancellationToken)
         {
             Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
@@ -40,12 +40,11 @@ public class RadierAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Radiation };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Radiation, Agence = agence };
 
             _ = await _courtiersServices
-                .AddMomentCleAsync(
+                .AddAgenceMomentCleAsync(
                     dtoMoment,
-                    agence.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

@@ -135,7 +135,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie> GetCompagnieIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie> GetCompagnieByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -155,7 +155,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCompagnie?> GetCompagnieLibelleAsync(string libelle, CancellationToken cancellationToken = default)
+    public async Task<AgenceCompagnie?> GetCompagnieByLibelleAsync(string libelle, CancellationToken cancellationToken = default)
     {
         try
         {

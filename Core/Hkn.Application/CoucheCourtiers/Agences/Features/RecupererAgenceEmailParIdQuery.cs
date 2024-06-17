@@ -3,11 +3,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class RecupererAgenceEmailIdQuery : IRequest<AgenceEmail>
+public class RecupererAgenceEmailParIdQuery : IRequest<AgenceEmail>
 {
     public required Guid EmailId { get; set; }
 
-    private class Handler : IRequestHandler<RecupererAgenceEmailIdQuery, AgenceEmail>
+    private class Handler : IRequestHandler<RecupererAgenceEmailParIdQuery, AgenceEmail>
     {
         private readonly ICourtierService _courtiersServices;
 
@@ -16,10 +16,10 @@ public class RecupererAgenceEmailIdQuery : IRequest<AgenceEmail>
             _courtiersServices = courtierService;
         }
 
-        public async Task<AgenceEmail> Handle(RecupererAgenceEmailIdQuery request, CancellationToken cancellationToken)
+        public async Task<AgenceEmail> Handle(RecupererAgenceEmailParIdQuery request, CancellationToken cancellationToken)
         {
             AgenceEmail coordonnees = await _courtiersServices
-                 .GetEmailIdAsync(
+                 .GetAgenceEmailByIdAsync(
                      request.EmailId,
                      cancellationToken
                  );

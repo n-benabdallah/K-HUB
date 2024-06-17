@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceEmail> AddEmailAsync(AgenceEmail email, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> AddAgenceEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([email.AgenceId], cancellationToken: cancellationToken);
 
             if (agenceEntity == null)
             {
@@ -30,7 +30,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> UpdateEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> UpdateAgenceEmailAsync(AgenceEmail email, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -60,7 +60,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> SoftDeleteEmailAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftDeleteAgenceEmailAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -89,7 +89,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> SoftRestoreEmailAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> SoftRestoreAgenceEmailAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -117,7 +117,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceEmail> GetEmailIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceEmail> GetAgenceEmailByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -139,7 +139,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceEmail>> FilterEmailsAsync(AgenceEmailFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceEmail>> FilterAgenceEmailsAsync(AgenceEmailFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {

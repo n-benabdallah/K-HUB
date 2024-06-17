@@ -24,9 +24,9 @@ public class SupprimerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(SupprimerTacheCommand request, CancellationToken cancellationToken)
         {
-            LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
+            LienTache lienTache = await _liensTachesServices.GetLienTacheByIdAsync(request.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheByIdAsync(lienTache.ModuleId, cancellationToken);
 
             Tache tache = await _tachesServices
                 .DeleteTacheAsync(

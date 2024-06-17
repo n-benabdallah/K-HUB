@@ -40,7 +40,7 @@ public class AjouterAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonnee
         public async Task<AgenceCoordonneesPostales> Handle(AjouterAgenceCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
@@ -52,28 +52,39 @@ public class AjouterAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonnee
 
             if (agence.CoordonneesPostales != null)
             {
-                // TODO : foreach / firstordefault
-                List<AgenceCoordonneesPostales> compteEquivalent = agence.CoordonneesPostales.Where(e => e.EstActif && e.Type == request.Type).ToList();
-                if (compteEquivalent.Count != 0)
+                AgenceCoordonneesPostales? compteEquivalent = agence.CoordonneesPostales.FirstOrDefault(e => e.EstActif && e.Type == request.Type && e.EstSupprime == false);
+                if (compteEquivalent != null)
                 {
                     _ = await _courtiersServices
-                    .DeactivateCoordonneesPostalesAsync(
-                        compteEquivalent[0].Id,
+                    .DeactivateAgenceCoordonneesPostalesAsync(
+                        compteEquivalent.Id,
                         cancellationToken);
                 }
+                //List<AgenceCoordonneesPostales> compteEquivalent = agence.CoordonneesPostales.Where(e => e.EstActif && e.Type == request.Type).ToList();
+                //if (compteEquivalent.Count != 0)
+                //{
+                //    _ = await _courtiersServices
+                //    .DeactivateCoordonneesPostalesAsync(
+                //        compteEquivalent[0].Id,
+                //        cancellationToken);
+                //}
             }
 
             AgenceCoordonneesPostales dtoCoordonnees = _mapper.Map<AgenceCoordonneesPostales>(request);
 
-            dtoCoordonnees.EstActif = true;
-            dtoCoordonnees.DebutDate = DateTimeOffset.Now;
+            // dtoCoordonnees.EstActif = true;
+            //dtoCoordonnees.DebutDate = DateTimeOffset.Now;
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
-                 .AddCoordonneesPostalesAsync(
+                 .AddAgenceCoordonneesPostalesAsync(
                      dtoCoordonnees,
-                     request.AgenceId,
                      cancellationToken
                  );
+
+            _ = await _courtiersServices
+                    .ReactivateAgenceCoordonneesPostalesAsync(
+                        coordonnees.Id,
+                        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

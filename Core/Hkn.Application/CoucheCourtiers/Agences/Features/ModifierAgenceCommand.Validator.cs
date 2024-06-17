@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Validators;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class ModifierAgenceCommandValidator : AbstractValidator<ModifierAgenceCommand>
@@ -21,5 +22,15 @@ public class ModifierAgenceCommandValidator : AbstractValidator<ModifierAgenceCo
         RuleFor(command => command.Agence.Statut)
             .IsInEnum()
             .WithMessage("Ce type de statut 'n'existe pas.");
+
+        RuleFor(command => command.Agence.CompagnieId)
+            .NotNull()
+            .When(command => command.Agence.Type == AgenceType.Agent)
+            .WithMessage("Un agent doit appartenir à une compagnie.");
+
+        RuleFor(command => command.Agence.CompagnieId)
+            .Null()
+            .When(command => command.Agence.Type == AgenceType.Courtier)
+            .WithMessage("Un courtier ne peut pas appartenir à une compagnie.");
     }
 }

@@ -88,7 +88,7 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<Tache> GetTacheIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Tache> GetTacheByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -108,7 +108,7 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<Tache> GetTacheApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
+    public async Task<Tache> GetTacheByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -203,8 +203,6 @@ public class TachesService : ITachesService
                     liste = liste.Where(x => x.Type == _mapper.Map<TacheTypeEnum>(filtre.Type)).ToList();
                 if (filtre.Categorie != null)
                     liste = liste.Where(x => x.Categorie == _mapper.Map<TacheCategorieEnum>(filtre.Categorie)).ToList();
-                if (filtre.Titre != null)
-                    liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
                 if (filtre.PersonneAffecteeId != null)
                     liste = liste.Where(x => x.PersonneAffecteeId != null && x.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
                 if (filtre.PublicationDate != null)
@@ -221,6 +219,8 @@ public class TachesService : ITachesService
                     liste = liste.Where(x => x.DebutTraitementDate.HasValue && x.DebutTraitementDate.Value.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
                 if (filtre.FinTraitementDate != null)
                     liste = liste.Where(x => x.FinTraitementDate.HasValue && x.FinTraitementDate.Value.Date <= filtre.FinTraitementDate.Value.Date).ToList();
+                if (filtre.Titre != null)
+                    liste = liste.Where(x => x.Titre != null && x.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
             }
 
             return _mapper.Map<List<Tache>>(liste);
@@ -231,7 +231,7 @@ public class TachesService : ITachesService
         }
     }
 
-    public async Task<List<Tache>> ListTachesApplicationIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    public async Task<List<Tache>> ListTachesByApplicationIdsAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
     {
         try
         {

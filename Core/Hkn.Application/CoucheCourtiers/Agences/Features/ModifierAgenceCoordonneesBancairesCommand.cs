@@ -22,7 +22,7 @@ public class ModifierAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonn
         public async Task<AgenceCoordonneesBancaires> Handle(ModifierAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesBancaires coordonneesBancaires = await _courtiersServices
-                 .GetCoordonneesBancairesIdAsync(
+                 .GetAgenceCoordonneesBancairesByIdAsync(
                      request.CoordonneesBancaires.Id,
                      cancellationToken
                  );

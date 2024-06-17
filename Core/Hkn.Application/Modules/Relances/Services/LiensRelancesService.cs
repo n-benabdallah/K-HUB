@@ -65,7 +65,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
     }
 
-    public async Task<LienRelance> GetLienRelanceIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LienRelance> GetLienRelanceByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -85,7 +85,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
     }
 
-    public async Task<LienRelance> GetLienRelanceExterneIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LienRelance> GetLienRelanceByExterneIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -113,12 +113,12 @@ public class LiensRelancesService : ILiensRelancesService
 
             if (filtre != null)
             {
+                if (filtre.SuppressionToken != null)
+                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
                 if (filtre.CoucheMetierId != null)
                     liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
                 if (filtre.CoucheMetier != null)
                     liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LienRelanceCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
-                if (filtre.SuppressionToken != null)
-                    liste = liste.Where(x => x.SuppressionToken == filtre.SuppressionToken).ToList();
             }
 
             List<LienRelance> liens = _mapper.Map<List<LienRelance>>(liste);
@@ -149,6 +149,8 @@ public class LiensRelancesService : ILiensRelancesService
         {
             if (filtre != null)
             {
+                if (filtre.InclureSupprime is null or false)
+                    liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.Statut != null)
                     liens = liens.Where(x => x.Relance?.Statut == _mapper.Map<RelanceStatut>(filtre.Statut)).ToList();
                 if (filtre.Type != null)
@@ -157,8 +159,6 @@ public class LiensRelancesService : ILiensRelancesService
                     liens = liens.Where(x => x.Relance?.Frequence == _mapper.Map<RelanceFrequence>(filtre.Frequence)).ToList();
                 if (filtre.Methode != null)
                     liens = liens.Where(x => x.Relance?.Methode == _mapper.Map<RelanceMethode>(filtre.Methode)).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
                     liens = liens.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
                 if (filtre.ModificationDate != null)
@@ -179,7 +179,7 @@ public class LiensRelancesService : ILiensRelancesService
         }
     }
 
-    public List<LienRelance> GetLiensRelancesCoucheMetier(Guid idCoucheMetier, LienRelanceCoucheMetier coucheMetier, CancellationToken cancellationToken)
+    public List<LienRelance> GetLiensRelancesByCoucheMetier(Guid idCoucheMetier, LienRelanceCoucheMetier coucheMetier, CancellationToken cancellationToken)
     {
         try
         {

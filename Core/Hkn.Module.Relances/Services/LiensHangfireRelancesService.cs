@@ -38,7 +38,7 @@ public class LiensHangfireRelancesService : ILiensHangfireRelancesService
         }
     }
 
-    public async Task<LienHangfireRelance> GetLienHangfireRelanceIdsAsync(string hangfireId, Guid moduleId, CancellationToken cancellationToken = default)
+    public async Task<LienHangfireRelance> GetLienHangfireRelanceByIdsAsync(string hangfireId, Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {

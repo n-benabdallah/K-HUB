@@ -14,7 +14,7 @@ public class CreerAgenceCommand : IRequest<Agence>
     public required string Orias { get; set; }
     public required string Siren { get; set; }
     public Guid? CompagnieId { get; set; }
-    public required AgenceStatut Statut { get; set; }
+    public AgenceStatut Statut { get; set; } = AgenceStatut.Inscrit;
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
 
@@ -35,19 +35,27 @@ public class CreerAgenceCommand : IRequest<Agence>
         {
             Agence dtoAgence = _mapper.Map<Agence>(request);
 
-            // TODO : test si type agent, alors compagnie id non null
+            if (request.NomCommercial == null || request.NomCommercial.Replace(" ", "") == string.Empty)
+            {
+                dtoAgence.NomCommercial = request.RaisonSociale;
+            }
+
+            if (request.CompagnieId != null)
+            {
+                _ = _courtiersServices.GetCompagnieByIdAsync(request.CompagnieId.Value, cancellationToken);
+            }
+
             Agence agence = await _courtiersServices
                  .CreateAgenceAsync(
                      dtoAgence,
                      cancellationToken
                  );
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Inscription };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Inscription, Agence = agence };
 
             _ = await _courtiersServices
-                .AddMomentCleAsync(
+                .AddAgenceMomentCleAsync(
                     dtoMoment,
-                    agence.Id,
                     cancellationToken);
             
             _ = await _context.SaveChangesAsync(cancellationToken);

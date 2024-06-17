@@ -22,7 +22,7 @@ public class ModifierAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonne
         public async Task<AgenceCoordonneesPostales> Handle(ModifierAgenceCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
             AgenceCoordonneesPostales coordonneesPostales = await _courtiersServices
-                 .GetCoordonneesPostalesIdAsync(
+                 .GetAgenceCoordonneesPostalesByIdAsync(
                      request.CoordonneesPostales.Id,
                      cancellationToken
                  );
@@ -33,7 +33,7 @@ public class ModifierAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonne
             }
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
-                .UpdateCoordonneesPostalesAsync(
+                .UpdateAgenceCoordonneesPostalesAsync(
                     request.CoordonneesPostales,
                     cancellationToken);
 

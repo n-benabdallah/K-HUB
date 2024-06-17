@@ -29,17 +29,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Supprimer (logiquement) une agence ainsi que ses données en cascade
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}")]
+    [Route("api/[controller]/agences/{agenceId}")]
     [HttpDelete]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid agenceId)
     {
-        SupprimerAgenceCascadeCommand command = new() { Id = id };
+        SupprimerAgenceCascadeCommand command = new() { Id = agenceId };
 
         Agence result = await _mediator.Send(command);
 
@@ -49,16 +49,15 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Modifier une agence
     /// </summary>
-    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/modifier")]
+    [Route("api/[controller]/agences/{agenceId}/modifier")]
     [HttpPut]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierAgence([Required][FromRoute] Guid id, [Required][FromBody] ModifierAgenceCommand command)
+    public async Task<IActionResult> ModifierAgence([Required][FromBody] ModifierAgenceCommand command)
     {
         Agence result = await _mediator.Send(command);
 
@@ -69,17 +68,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Récupérer une agence via son id
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}")]
+    [Route("api/[controller]/agences/{agenceId}")]
     [HttpGet]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererAgence([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererAgence([FromRoute] Guid agenceId)
     {
-        Agence result = await _mediator.Send(new RecupererAgenceIdQuery() { Id = id });
+        Agence result = await _mediator.Send(new RecupererAgenceParIdQuery() { Id = agenceId });
 
         return Ok(result);
     }
@@ -106,17 +105,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Restaurer une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/restaurer")]
+    [Route("api/[controller]/agences/{agenceId}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestaurerAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerAgence([Required][FromRoute] Guid agenceId)
     {
-        RestaurerAgenceCascadeCommand command = new() { Id = id };
+        RestaurerAgenceCascadeCommand command = new() { Id = agenceId };
 
         Agence result = await _mediator.Send(command);
 
@@ -126,17 +125,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Suspendre une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/suspendre")]
+    [Route("api/[controller]/agences/{agenceId}/suspendre")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SuspendreAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> SuspendreAgence([Required][FromRoute] Guid agenceId)
     {
-        SuspendreAgenceCommand command = new() { AgenceId = id };
+        SuspendreAgenceCommand command = new() { AgenceId = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -146,17 +145,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Fermer une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/fermer")]
+    [Route("api/[controller]/agences/{agenceId}/fermer")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FermerAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> FermerAgence([Required][FromRoute] Guid agenceId)
     {
-        FermerAgenceCommand command = new() { AgenceId = id };
+        FermerAgenceCommand command = new() { AgenceId = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -166,17 +165,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Radier une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/radier")]
+    [Route("api/[controller]/agences/{agenceId}/radier")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RadierAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RadierAgence([Required][FromRoute] Guid agenceId)
     {
-        RadierAgenceCommand command = new() { AgenceId = id };
+        RadierAgenceCommand command = new() { AgenceId = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -186,17 +185,17 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Activer une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/activer")]
+    [Route("api/[controller]/agences/{agenceId}/activer")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ActiverAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> ActiverAgence([Required][FromRoute] Guid agenceId)
     {
-        ActiverAgenceCommand command = new() { AgenceId = id };
+        ActiverAgenceCommand command = new() { AgenceId = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -206,39 +205,38 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Reactiver une agence
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="agenceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{id}/reactiver")]
+    [Route("api/[controller]/agences/{agenceId}/reactiver")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ReactiverAgence([Required][FromRoute] Guid id)
+    public async Task<IActionResult> ReactiverAgence([Required][FromRoute] Guid agenceId)
     {
-        ReactiverAgenceCommand command = new() { AgenceId = id };
+        ReactiverAgenceCommand command = new() { AgenceId = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
 
     }
 
-    //// TODO : déplacer dans agence
-    ///// <summary>
-    ///// Ajouter une compagnie à une agence
-    ///// </summary>
-    ///// <param name="command"></param>
-    ///// <returns></returns>
-    //[Route("api/[controller]/agences/compagnies/ajouter")]
-    //[HttpPost]
-    //[ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
-    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    //public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterAgenceCompagnieCommand command)
-    //{
-    //    AgenceCompagnie result = await _mediator.Send(command);
+    /// <summary>
+    /// Ajouter une compagnie à une agence
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/compagnies/ajouter")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterAgenceCompagnieCommand command)
+    {
+        AgenceCompagnie result = await _mediator.Send(command);
 
-    //    return Ok(result);
-    //}
+        return Ok(result);
+    }
 }

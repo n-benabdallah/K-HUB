@@ -23,15 +23,19 @@ public class ReactiverAgenceCommand : IRequest<Agence>
         public async Task<Agence> Handle(ReactiverAgenceCommand request, CancellationToken cancellationToken)
         {
             Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
-            // TODO : séparer les messages
-            if (agenceDto.Statut is AgenceStatut.Actif or AgenceStatut.Radie)
+            if (agenceDto.Statut is AgenceStatut.Actif)
             {
-                throw new Exception("L'agence est déjà active ou radiée");
+                throw new Exception("L'agence est déjà active");
+            }
+            
+            if (agenceDto.Statut is AgenceStatut.Radie)
+            {
+                throw new Exception("L'agence est radiée");
             }
 
             agenceDto.Statut = AgenceStatut.Actif;
@@ -41,12 +45,11 @@ public class ReactiverAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Reactivation };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Reactivation, Agence = agence };
 
             _ = await _courtiersServices
-                .AddMomentCleAsync(
+                .AddAgenceMomentCleAsync(
                     dtoMoment,
-                    agence.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

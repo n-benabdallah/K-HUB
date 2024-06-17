@@ -16,29 +16,7 @@ public class AgenceCoordonneesBancairesEntityConfiguration : IEntityTypeConfigur
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
-        // TODO : créer une configuration partagée
-        _ = builder.Property(x => x.Type)
-            .HasConversion<string>()
-            .IsRequired()
-            .HasMaxLength(Constantes.Enum);
-
-        _ = builder.Property(x => x.Titulaire)
-            .HasMaxLength(Constantes.StringLong)
-            .IsRequired();
-
-        _ = builder.Property(x => x.Domiciliation)
-            .HasMaxLength(Constantes.StringLong)
-            .IsRequired();
-
-        _ = builder.Property(x => x.Iban)
-            .HasMaxLength(Constantes.Iban)
-            .IsRequired();
-
-        _ = builder.Property(x => x.Bic)
-            .HasMaxLength(Constantes.Bic)
-            .IsRequired();
-
-        //_ = builder.ConfigureCoordonneesBancairesEntity();
+        _ = builder.ConfigureCoordonneesBancairesEntity();
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.CoordonneesBancaires)

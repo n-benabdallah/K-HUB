@@ -82,7 +82,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererCoordonneesBancaires([Required][FromRoute] Guid agenceId, [FromRoute] Guid id)
     {
-        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererAgenceCoordonneesBancairesIdQuery() { CoordonneesBancairesId = id });
+        AgenceCoordonneesBancaires result = await _mediator.Send(new RecupererAgenceCoordonneesBancairesParIdQuery() { CoordonneesBancairesId = id });
 
         return Ok(result);
     }
@@ -93,7 +93,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/coordonnees-bancaires/filter")]
+    [Route("api/[controller]/agences/coordonnees-bancaires/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCoordonneesBancaires>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

@@ -23,8 +23,8 @@ public class TerminerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(TerminerTacheCommand request, CancellationToken cancellationToken)
         {
-            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
-            Tache dto = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheByIdAsync(request.Id, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheByIdAsync(lien.ModuleId, cancellationToken);
 
             if (dto.Statut is TacheStatut.Termine)
             {

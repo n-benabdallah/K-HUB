@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceCoordonneesBancaires> AddAgenceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> AddAgenceCoordonneesBancairesAsync(AgenceCoordonneesBancaires coordonnees, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([coordonnees.AgenceId], cancellationToken: cancellationToken);
 
             if (agenceEntity == null)
             {
@@ -66,7 +66,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> SoftDeleteCoordonneesBancairesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftDeleteAgenceCoordonneesBancairesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -96,7 +96,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> SoftRestoreCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> SoftRestoreAgenceCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -126,7 +126,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> DeactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> DeactivateAgenceCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -155,7 +155,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> ReactivateCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> ReactivateAgenceCoordonneesBancairesAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -181,6 +181,9 @@ public partial class CourtierService : ICourtierService
 
             entity.EstActif = true;
             entity.FinDate = null;
+            // TODO : faut-il remettre une nouvelle debutDate à chaque réactivation ou conserver l'ancienne? 
+            // Quid de l'ajout de coordonnées qui passe par cette fonciton (initialisation de DebutDate si on le fait pas ici)
+            entity.DebutDate = DateTime.Now;
 
             return _mapper.Map<AgenceCoordonneesBancaires>(entity);
         }
@@ -190,7 +193,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceCoordonneesBancaires> GetCoordonneesBancairesIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceCoordonneesBancaires> GetAgenceCoordonneesBancairesByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -210,7 +213,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceCoordonneesBancaires>> FilterCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceCoordonneesBancaires>> FilterAgenceCoordonneesBancairesAsync(AgenceCoordonneesBancairesFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {

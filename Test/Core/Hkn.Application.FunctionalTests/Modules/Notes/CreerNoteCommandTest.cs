@@ -43,7 +43,7 @@ public class CreerNoteCommandTest
         };
         Note note = await SendAsync(command);
 
-    LienNote result = await SendAsync(new RecupererNoteIdQuery() { Id = note.Id });
+    LienNote result = await SendAsync(new RecupererNoteParIdQuery() { Id = note.Id });
 
         _ = result.Should().NotBeNull();
         _ = result.Id.Should().Be(note.Id);

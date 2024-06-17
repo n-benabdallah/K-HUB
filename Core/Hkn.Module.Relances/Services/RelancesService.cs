@@ -97,7 +97,7 @@ public class RelancesService : IRelancesService
         }
     }
 
-    public async Task<Relance> GetRelanceIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Relance> GetRelanceByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -117,7 +117,7 @@ public class RelancesService : IRelancesService
         }
     }
 
-    public async Task<Relance> GetRelanceApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
+    public async Task<Relance> GetRelanceByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -196,6 +196,8 @@ public class RelancesService : IRelancesService
 
             if (filtre != null)
             {
+                if (filtre.InclureSupprime is null or false)
+                    listeEntity = listeEntity.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.Statut != null)
                     listeEntity = listeEntity.Where(x => x.Statut == _mapper.Map<RelanceStatutEnum>(filtre.Statut)).ToList();
                 if (filtre.Type != null)
@@ -204,8 +206,6 @@ public class RelancesService : IRelancesService
                     listeEntity = listeEntity.Where(x => x.Frequence == _mapper.Map<RelanceFrequenceEnum>(filtre.Frequence)).ToList();
                 if (filtre.Methode != null)
                     listeEntity = listeEntity.Where(x => x.Methode == _mapper.Map<RelanceMethodeEnum>(filtre.Methode)).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    listeEntity = listeEntity.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.CreationDate != null)
                     listeEntity = listeEntity.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
                 if (filtre.ModificationDate != null)

@@ -418,13 +418,13 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("AgenceId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset>("Date")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Moment")
+                    b.Property<string>("Evenement")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("MomentDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
 

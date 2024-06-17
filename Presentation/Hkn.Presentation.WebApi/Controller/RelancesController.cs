@@ -51,7 +51,7 @@ public class RelancesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererRelanceId([FromRoute] Guid id)
     {
-        LienRelance lienRelance = await _mediator.Send(new RecupererRelanceIdQuery() { Id = id });
+        LienRelance lienRelance = await _mediator.Send(new RecupererRelanceParIdQuery() { Id = id });
         Relance? result = lienRelance.Relance;
         return Ok(result);
     }

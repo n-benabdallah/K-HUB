@@ -24,7 +24,7 @@ public class ModifierAgenceCommand : IRequest<Agence>
             Agence agenceDto = request.Agence;
 
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.Agence.Id,
                      cancellationToken
                  );
@@ -33,9 +33,6 @@ public class ModifierAgenceCommand : IRequest<Agence>
             {
                 throw new ArgumentException("On ne peut pas changer le statut d'une agence");
             }
-
-            // TODO : test si type agent, alors compagnie id non null
-            // si courtier, compagnie id à null
 
             //if (agence.Type != request.Agence.Type)
             //{

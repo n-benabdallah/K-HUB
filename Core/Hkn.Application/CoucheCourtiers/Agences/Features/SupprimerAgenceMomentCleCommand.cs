@@ -22,7 +22,7 @@ public class SupprimerAgenceMomentCleCommand : IRequest<AgenceMomentCle>
         public async Task<AgenceMomentCle> Handle(SupprimerAgenceMomentCleCommand request, CancellationToken cancellationToken)
         {
             AgenceMomentCle moment = await _courtiersServices
-                .SoftDeleteMomentCleAsync(
+                .SoftDeleteAgenceMomentCleAsync(
                     request.MomentCleId,
                     cancellationToken);
 

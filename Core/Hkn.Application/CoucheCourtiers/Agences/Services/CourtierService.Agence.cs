@@ -112,18 +112,18 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Agence> GetAgenceIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Agence> GetAgenceByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
-            //AgenceEntity? entity = await _context.Agences.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
-            //.Include(a => a.Emails)
-            //.Include(a => a.Telephones)
-            //.Include(a => a.CoordonneesBancaires)
-            //.Include(a => a.CoordonneesPostales)
-            //.Include(a => a.MomentsCles)
-            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            //AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences//.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken)
+            .Include(a => a.Emails)
+            .Include(a => a.Telephones)
+            .Include(a => a.CoordonneesBancaires)
+            .Include(a => a.CoordonneesPostales)
+            .Include(a => a.MomentsCles)
+            .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -159,7 +159,6 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    // TODO : filter par ordre d'importance / recherche + type des propriété > bool, guid, string ==, date, string %
     public async Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
@@ -247,16 +246,16 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.Compagnie);
         queryAgences = queryAgences.Where(e => 
-                (((filtre.Libelle == null || (e.Compagnie != null && EF.Functions.Like(e.Compagnie.Libelle, $"%{filtre.Libelle}%")))
-                && (filtre.ModificationDate == null || (e.Compagnie != null && e.Compagnie.ModificationDate.Date == filtre.ModificationDate.Value.Date))
-                && (filtre.InclureSupprime == true || (e.Compagnie != null && e.Compagnie.EstSupprime == false))
-                && (filtre.SuppressionDate == null || (e.Compagnie != null && (e.Compagnie.SuppressionDate.HasValue && e.Compagnie.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date)))
+                ((filtre.InclureSupprime == true || (e.Compagnie != null && e.Compagnie.EstSupprime == false))
                 && (filtre.SuppressionToken == null || (e.Compagnie != null && e.Compagnie.SuppressionToken == filtre.SuppressionToken))
                 && (filtre.CreationUserId == null || (e.Compagnie != null && e.Compagnie.CreationUserId == filtre.CreationUserId))
                 && (filtre.ModificationUserId == null || (e.Compagnie != null && e.Compagnie.ModificationUserId == filtre.ModificationUserId))
-                && (filtre.SuppressionUserId == null || (e.Compagnie != null && e.Compagnie.SuppressionUserId == filtre.SuppressionUserId))))
-            ? true
-            : false
+                && (filtre.SuppressionUserId == null || (e.Compagnie != null && e.Compagnie.SuppressionUserId == filtre.SuppressionUserId))
+                && (filtre.ModificationDate == null || (e.Compagnie != null && e.Compagnie.ModificationDate.Date == filtre.ModificationDate.Value.Date))
+                && (filtre.SuppressionDate == null || (e.Compagnie != null && (e.Compagnie.SuppressionDate.HasValue && e.Compagnie.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date)))
+                && (filtre.Libelle == null || (e.Compagnie != null && EF.Functions.Like(e.Compagnie.Libelle, $"%{filtre.Libelle}%"))))
+                ? true
+                : false
         );
 
         return queryAgences;
@@ -266,23 +265,21 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.Emails);
         queryAgences = queryAgences.Where(x => x.Emails!.Any(e =>
-                ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-                && (filtre.Libelle == null || EF.Functions.Like(e.Libelle, $"%{filtre.Libelle}%"))
+                ((filtre.InclureSupprime == true || e.EstSupprime == false)
+                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
+                && (filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
                 && (filtre.AdresseMail == null || e.AdresseMail == filtre.AdresseMail)
                 && (filtre.Fonction == null || e.Fonction == _mapper.Map<EmailFonctionEnum>(filtre.Fonction))
-                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
-                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
-                && (filtre.InclureSupprime == true || e.EstSupprime == false)
-                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
-                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
                 && (filtre.CreationUserId == null || (filtre.CreationUserId != null && e.CreationUserId == filtre.CreationUserId))
                 && (filtre.ModificationUserId == null || (filtre.ModificationUserId != null && e.ModificationUserId == filtre.ModificationUserId))
-                && (filtre.SuppressionUserId == null || (filtre.SuppressionUserId != null && e.SuppressionUserId == filtre.SuppressionUserId)))
+                && (filtre.SuppressionUserId == null || (filtre.SuppressionUserId != null && e.SuppressionUserId == filtre.SuppressionUserId))
+                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
+                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
+                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
+                && (filtre.Libelle == null || EF.Functions.Like(e.Libelle, $"%{filtre.Libelle}%")))
                 ? true
                 : false
         ));
-        //queryAgences = queryAgences.Where(x => x.Emails!.Any(e => ValidateFilter(e, filtre)));
-        //queryAgences = queryAgences.Where(x => x.Emails!.Any(e => !string.IsNullOrWhiteSpace(e.AdresseMail) && e.AdresseMail.ToLower() == filtre.AdresseMail.ToLower()));
 
         return queryAgences;
     }
@@ -291,18 +288,18 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.Telephones);
         queryAgences = queryAgences.Where(x => x.Telephones!.Any(e =>
-                ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-                && (filtre.Libelle == null || EF.Functions.Like(e.Libelle, $"%{filtre.Libelle}%"))
+                ((filtre.InclureSupprime == true || e.EstSupprime == false)
+                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
+                && (filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
                 && (filtre.NumeroTelephone == null || e.NumeroTelephone == filtre.NumeroTelephone)
                 && (filtre.Fonction == null || e.Fonction == _mapper.Map<TelephoneFonctionEnum>(filtre.Fonction))
-                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
-                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
-                && (filtre.InclureSupprime == true || e.EstSupprime == false)
-                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
-                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
                 && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
                 && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
-                && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId))
+                && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId)
+                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
+                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
+                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
+                && (filtre.Libelle == null || EF.Functions.Like(e.Libelle, $"%{filtre.Libelle}%")))
                 ? true
                 : false
         ));
@@ -314,22 +311,23 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.CoordonneesBancaires);
         queryAgences = queryAgences.Where(x => x.CoordonneesBancaires!.Any(e =>
-            ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-            && (filtre.Type == null || e.Type == _mapper.Map<CoordonneesBancairesTypeEnum>(filtre.Type))
-            && (filtre.Titulaire == null || e.Titulaire == filtre.Titulaire)
-            && (filtre.Domiciliation == null || EF.Functions.Like(e.Domiciliation, $"%{filtre.Domiciliation}%"))
-            && (filtre.Iban == null || e.Iban == filtre.Iban)
-            && (filtre.Bic == null || e.Bic == filtre.Bic)
-            && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
-            && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
-            && (filtre.InclureSupprime == true || e.EstSupprime == false)
-            && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
-            && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
-            && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
-            && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
-            && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId))
-            ? true
-            : false
+                ((filtre.InclureSupprime == true || e.EstSupprime == false)
+                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
+                && (filtre.InclureNonActif == true || e.EstActif == true)
+                && (filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
+                && (filtre.Iban == null || e.Iban == filtre.Iban)
+                && (filtre.Type == null || e.Type == _mapper.Map<CoordonneesBancairesTypeEnum>(filtre.Type))
+                && (filtre.Titulaire == null || e.Titulaire == filtre.Titulaire)
+                && (filtre.Bic == null || e.Bic == filtre.Bic)
+                && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
+                && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
+                && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId)
+                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
+                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
+                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
+                && (filtre.Domiciliation == null || EF.Functions.Like(e.Domiciliation, $"%{filtre.Domiciliation}%")))
+                ? true
+                : false
         ));
 
         return queryAgences;
@@ -339,34 +337,34 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.CoordonneesPostales);
         queryAgences = queryAgences.Where(x => x.CoordonneesPostales!.Any(e =>
-            ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-            && (filtre.Type == null || e.Type == _mapper.Map<CoordonneesPostalesTypeEnum>(filtre.Type))
-            && (filtre.NumeroVoie == null || e.NumeroVoie == filtre.NumeroVoie)
-            && (filtre.Bis == null || e.Bis == filtre.Bis)
-            && (filtre.TypeVoie == null || e.TypeVoie == filtre.TypeVoie)
-            && (filtre.LibelleVoie == null || EF.Functions.Like(e.LibelleVoie, $"%{filtre.LibelleVoie}%"))
-            && (filtre.ComplementAdresse == null || EF.Functions.Like(e.ComplementAdresse, $"%{filtre.ComplementAdresse}%"))
-            && (filtre.CodeCommune == null || e.CodeCommune == filtre.CodeCommune)
-            && (filtre.CodePostal == null || e.CodePostal == filtre.CodePostal)
-            && (filtre.LibelleCommune == null || EF.Functions.Like(e.LibelleCommune, $"%{filtre.LibelleCommune}%"))
-            && (filtre.Cedex == null || e.Cedex == filtre.Cedex)
-            && (filtre.CodePaysEtranger == null || e.CodePaysEtranger == filtre.CodePaysEtranger)
-            && (filtre.Adresse == null || EF.Functions.Like(e.Adresse, $"%{filtre.Adresse}%"))
-            && (filtre.Latitude == null || e.Latitude == filtre.Latitude)
-            && (filtre.Longitude == null || e.Longitude == filtre.Longitude)
-            && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
-            && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
-            && (filtre.InclureSupprime == true || e.EstSupprime == false)
-            && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
-            && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
-            && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
-            && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
-            && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId)
-            && (filtre.InclureNonActif == true || e.EstActif == true)
-            && (filtre.DebutDate == null || e.DebutDate >= filtre.DebutDate.Value.Date)
-            && (filtre.FinDate == null || e.FinDate <= filtre.FinDate.Value.Date))
-            ? true
-            : false
+                ((filtre.InclureSupprime == true || e.EstSupprime == false)
+                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
+                && (filtre.InclureNonActif == true || e.EstActif == true)
+                && (filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
+                && (filtre.Type == null || e.Type == _mapper.Map<CoordonneesPostalesTypeEnum>(filtre.Type))
+                && (filtre.NumeroVoie == null || e.NumeroVoie == filtre.NumeroVoie)
+                && (filtre.Bis == null || e.Bis == filtre.Bis)
+                && (filtre.TypeVoie == null || e.TypeVoie == filtre.TypeVoie)
+                && (filtre.CodeCommune == null || e.CodeCommune == filtre.CodeCommune)
+                && (filtre.CodePostal == null || e.CodePostal == filtre.CodePostal)
+                && (filtre.Cedex == null || e.Cedex == filtre.Cedex)
+                && (filtre.CodePaysEtranger == null || e.CodePaysEtranger == filtre.CodePaysEtranger)
+                && (filtre.Latitude == null || e.Latitude == filtre.Latitude)
+                && (filtre.Longitude == null || e.Longitude == filtre.Longitude)
+                && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
+                && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
+                && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId)
+                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
+                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
+                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
+                && (filtre.DebutDate == null || e.DebutDate >= filtre.DebutDate.Value.Date)
+                && (filtre.FinDate == null || e.FinDate <= filtre.FinDate.Value.Date)
+                && (filtre.Adresse == null || EF.Functions.Like(e.Adresse, $"%{filtre.Adresse}%"))
+                && (filtre.LibelleVoie == null || EF.Functions.Like(e.LibelleVoie, $"%{filtre.LibelleVoie}%"))
+                && (filtre.LibelleCommune == null || EF.Functions.Like(e.LibelleCommune, $"%{filtre.LibelleCommune}%"))
+                && (filtre.ComplementAdresse == null || EF.Functions.Like(e.ComplementAdresse, $"%{filtre.ComplementAdresse}%")))
+                ? true
+                : false
         ));
 
         return queryAgences;
@@ -376,12 +374,12 @@ public partial class CourtierService : ICourtierService
     {
         queryAgences = queryAgences.Include(x => x.MomentsCles);
         queryAgences = queryAgences.Where(x => x.MomentsCles!.Any(e =>
-            ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
-            && (filtre.Moment == null || e.Moment == _mapper.Map<AgenceMomentCleEnum>(filtre.Moment))
-            && (filtre.DebutDate == null || e.Date.Date >= filtre.DebutDate.Value.Date)
-            && (filtre.FinDate == null || e.Date.Date <= filtre.FinDate.Value.Date))
-            ? true
-            : false
+                ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
+                && (filtre.Moment == null || e.Evenement == _mapper.Map<AgenceEvenementEnum>(filtre.Moment))
+                && (filtre.DebutDate == null || e.MomentDate.Date >= filtre.DebutDate.Value.Date)
+                && (filtre.FinDate == null || e.MomentDate.Date <= filtre.FinDate.Value.Date))
+                ? true
+                : false
         ));
 
         return queryAgences;

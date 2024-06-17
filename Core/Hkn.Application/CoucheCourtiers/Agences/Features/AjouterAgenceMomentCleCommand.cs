@@ -28,7 +28,7 @@ public class AjouterAgenceMomentCleCommand : IRequest<AgenceMomentCle>
         public async Task<AgenceMomentCle> Handle(AjouterAgenceMomentCleCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
@@ -39,7 +39,7 @@ public class AjouterAgenceMomentCleCommand : IRequest<AgenceMomentCle>
             }
 
             List<AgenceMomentCle>? listeMomentsCles = await _courtiersServices
-                     .GetMomentsClesAgenceAsync(
+                     .GetAgenceMomentsClesByAgenceIdAsync(
                          agence.Id,
                          cancellationToken
                      );
@@ -83,9 +83,8 @@ public class AjouterAgenceMomentCleCommand : IRequest<AgenceMomentCle>
             AgenceMomentCle dtoMomentCle = _mapper.Map<AgenceMomentCle>(request);
 
             AgenceMomentCle momentCle = await _courtiersServices
-                 .AddMomentCleAsync(
+                 .AddAgenceMomentCleAsync(
                      dtoMomentCle,
-                     request.AgenceId,
                      cancellationToken
                  );
 

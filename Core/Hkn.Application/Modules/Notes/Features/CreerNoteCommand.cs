@@ -41,7 +41,7 @@ public class CreerNoteCommand : IRequest<Note>
         { 
             if (request.CoucheMetier == LienNoteCoucheMetier.Tache && request.CoucheMetierId != Guid.Empty)
             {
-                LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.CoucheMetierId, cancellationToken);
+                LienTache lienTache = await _liensTachesServices.GetLienTacheByIdAsync(request.CoucheMetierId, cancellationToken);
                 if (lienTache.EstSupprime)
                 {
                     throw new ArgumentException("On ne peut pas ajouter une note à une tâche supprimée.");

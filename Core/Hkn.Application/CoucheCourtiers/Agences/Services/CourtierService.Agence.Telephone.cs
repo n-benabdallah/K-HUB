@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceTelephone> AddTelephoneAsync(AgenceTelephone telephone, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> AddAgenceTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([telephone.AgenceId], cancellationToken: cancellationToken);
 
             if (agenceEntity == null)
             {
@@ -32,7 +32,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> UpdateTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> UpdateAgenceTelephoneAsync(AgenceTelephone telephone, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -60,7 +60,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> SoftDeleteTelephoneAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftDeleteAgenceTelephoneAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -90,7 +90,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> SoftRestoreTelephoneAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> SoftRestoreAgenceTelephoneAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -120,7 +120,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceTelephone> GetTelephoneIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceTelephone> GetAgenceTelephoneByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -140,7 +140,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceTelephone>> FilterTelephonesAsync(AgenceTelephoneFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceTelephone>> FilterAgenceTelephonesAsync(AgenceTelephoneFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {

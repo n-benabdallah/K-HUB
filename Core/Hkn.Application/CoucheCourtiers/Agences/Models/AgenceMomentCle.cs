@@ -6,7 +6,6 @@ public class AgenceMomentCle
 {
     public Guid Id { get; set; }
     public required Guid AgenceId { get; set; }
-    // TODO : changer la propriété en Evenement
     public required AgenceEvenement Evenement { get; set; }
     public required DateTimeOffset EvenementDate { get; set; }
 

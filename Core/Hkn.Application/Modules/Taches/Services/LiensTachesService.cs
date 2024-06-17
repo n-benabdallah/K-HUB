@@ -128,7 +128,7 @@ public class LiensTachesService : ILiensTachesService
         }
     }
 
-    public async Task<LienTache> GetLienTacheIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LienTache> GetLienTacheByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -156,12 +156,12 @@ public class LiensTachesService : ILiensTachesService
 
             if (filtre != null)
             {
-                if (filtre.CreateurId != null)
-                    liste = liste.Where(x => x.CreationUserId == filtre.CreateurId).ToList();
                 if (filtre.CoucheMetierId != null)
                     liste = liste.Where(x => x.CoucheMetierId == filtre.CoucheMetierId).ToList();
                 if (filtre.CoucheMetier != null)
                     liste = liste.Where(x => x.CoucheMetier == _mapper.Map<LienTacheCoucheMetierEnum>(filtre.CoucheMetier)).ToList();
+                if (filtre.CreateurId != null)
+                    liste = liste.Where(x => x.CreationUserId == filtre.CreateurId).ToList();
             }
 
             List<LienTache> liens = _mapper.Map<List<LienTache>>(liste);
@@ -169,7 +169,7 @@ public class LiensTachesService : ILiensTachesService
             // lister taches
             IEnumerable<Guid> ids = liens.Select(l => l.Id);
 
-            List<Tache> taches = await _tachesService.ListTachesApplicationIdAsync(ids, cancellationToken);
+            List<Tache> taches = await _tachesService.ListTachesByApplicationIdsAsync(ids, cancellationToken);
 
             // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
             liens.ForEach(l => l.Tache = taches.FirstOrDefault(t => t.Id == l.Id));
@@ -190,6 +190,8 @@ public class LiensTachesService : ILiensTachesService
         {
             if (filtre != null)
             {
+                if (filtre.InclureSupprime is null or false)
+                    liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.Statut != null)
                     liens = liens.Where(x => x.Tache?.Statut == _mapper.Map<TacheStatut>(filtre.Statut)).ToList();
                 if (filtre.Criticite != null)
@@ -198,12 +200,8 @@ public class LiensTachesService : ILiensTachesService
                     liens = liens.Where(x => x.Tache?.Type == _mapper.Map<TacheType>(filtre.Type)).ToList();
                 if (filtre.Categorie != null)
                     liens = liens.Where(x => x.Tache?.Categorie == _mapper.Map<TacheCategorie>(filtre.Categorie)).ToList();
-                if (filtre.Titre != null)
-                    liens = liens.Where(x => x.Tache?.Titre != null && x.Tache.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
                 if (filtre.PersonneAffecteeId != null)
                     liens = liens.Where(x => x.Tache?.PersonneAffecteeId != null && x.Tache.PersonneAffecteeId == filtre.PersonneAffecteeId).ToList();
-                if (filtre.InclureSupprime is null or false)
-                    liens = liens.Where(x => x.EstSupprime == false).ToList();
                 if (filtre.SuppressionDate != null)
                     liens = liens.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date).ToList();
                 if (filtre.PublicationDate != null)
@@ -218,6 +216,8 @@ public class LiensTachesService : ILiensTachesService
                     liens = liens.Where(x => x.Tache?.DebutTraitementDate?.Date >= filtre.DebutTraitementDate.Value.Date).ToList();
                 if (filtre.FinTraitementDate != null)
                     liens = liens.Where(x => x.Tache?.FinTraitementDate?.Date <= filtre.FinTraitementDate.Value.Date).ToList();
+                if (filtre.Titre != null)
+                    liens = liens.Where(x => x.Tache?.Titre != null && x.Tache.Titre.Contains(filtre.Titre, StringComparison.CurrentCultureIgnoreCase)).ToList();
             }
 
             return liens;

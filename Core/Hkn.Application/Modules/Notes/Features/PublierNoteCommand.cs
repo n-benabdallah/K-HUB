@@ -24,9 +24,9 @@ public class PublierNoteCommand : IRequest<Note>
 
         public async Task<Note> Handle(PublierNoteCommand request, CancellationToken cancellationToken)
         {
-            LienNote lien = await _liensNotesServices.GetLienNoteIdAsync(request.Id, cancellationToken);
+            LienNote lien = await _liensNotesServices.GetLienNoteByIdAsync(request.Id, cancellationToken);
 
-            Note dto = await _notesServices.GetNoteIdAsync(lien.ModuleId, cancellationToken);
+            Note dto = await _notesServices.GetNoteByIdAsync(lien.ModuleId, cancellationToken);
 
             dto.Statut = NoteStatut.Publie;
 

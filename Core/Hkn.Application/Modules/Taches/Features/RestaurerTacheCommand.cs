@@ -23,9 +23,9 @@ public class RestaurerTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(RestaurerTacheCommand request, CancellationToken cancellationToken)
         {
-            LienTache lienTache = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
+            LienTache lienTache = await _liensTachesServices.GetLienTacheByIdAsync(request.Id, cancellationToken);
 
-            Tache dto = await _tachesServices.GetTacheIdAsync(lienTache.ModuleId, cancellationToken);
+            Tache dto = await _tachesServices.GetTacheByIdAsync(lienTache.ModuleId, cancellationToken);
 
             Tache tache = await _tachesServices
                 .RestoreTacheAsync(

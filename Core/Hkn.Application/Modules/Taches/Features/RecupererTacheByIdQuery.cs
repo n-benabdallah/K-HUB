@@ -5,11 +5,11 @@ using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Taches.Features;
-public class RecupererTacheIdQuery : IRequest<LienTache>
+public class RecupererTacheByIdQuery : IRequest<LienTache>
 {
     public required Guid Id { get; set; }
 
-    public class Handler : IRequestHandler<RecupererTacheIdQuery, LienTache>
+    public class Handler : IRequestHandler<RecupererTacheByIdQuery, LienTache>
     {
         private readonly ILiensTachesService _liensTachesServices;
         private readonly ILiensNotesService _liensNotesServices;
@@ -22,11 +22,11 @@ public class RecupererTacheIdQuery : IRequest<LienTache>
             _tachesServices = tachesServices;
         }
 
-        public async Task<LienTache> Handle(RecupererTacheIdQuery request, CancellationToken cancellationToken)
+        public async Task<LienTache> Handle(RecupererTacheByIdQuery request, CancellationToken cancellationToken)
         {
-            LienTache lien = await _liensTachesServices.GetLienTacheIdAsync(request.Id, cancellationToken);
-            lien.Tache = await _tachesServices.GetTacheIdAsync(lien.ModuleId, cancellationToken);
-            lien.LiensNotes = await _liensNotesServices.GetLiensNotesCoucheMetierAsync(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
+            LienTache lien = await _liensTachesServices.GetLienTacheByIdAsync(request.Id, cancellationToken);
+            lien.Tache = await _tachesServices.GetTacheByIdAsync(lien.ModuleId, cancellationToken);
+            lien.LiensNotes = await _liensNotesServices.GetLiensNotesByCoucheMetierAsync(lien.Tache.Id, LienNoteCoucheMetier.Tache, cancellationToken);
 
             return lien;
         }

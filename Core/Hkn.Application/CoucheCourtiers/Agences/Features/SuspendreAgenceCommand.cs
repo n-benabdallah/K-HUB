@@ -23,15 +23,24 @@ public class SuspendreAgenceCommand : IRequest<Agence>
         public async Task<Agence> Handle(SuspendreAgenceCommand request, CancellationToken cancellationToken)
         {
             Agence agenceDto = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
-            // TODO : séparer les messages
-            if (agenceDto.Statut is AgenceStatut.Suspendu or AgenceStatut.Ferme or AgenceStatut.Radie)
+            if (agenceDto.Statut is AgenceStatut.Suspendu)
             {
-                throw new Exception("L'agence est déjà suspendue, fermée ou radiée");
+                throw new Exception("L'agence est déjà suspendue");
+            }
+            
+            if (agenceDto.Statut is AgenceStatut.Ferme)
+            {
+                throw new Exception("L'agence est fermée");
+            }
+
+            if (agenceDto.Statut is AgenceStatut.Radie)
+            {
+                throw new Exception("L'agence est radiée");
             }
 
             agenceDto.Statut = AgenceStatut.Suspendu;
@@ -41,12 +50,11 @@ public class SuspendreAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Suspension };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Suspension, Agence = agence };
 
             _ = await _courtiersServices
-                .AddMomentCleAsync(
+                .AddAgenceMomentCleAsync(
                     dtoMoment,
-                    agence.Id,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

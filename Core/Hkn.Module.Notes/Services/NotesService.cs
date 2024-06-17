@@ -135,7 +135,7 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<Note> GetNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Note> GetNoteByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -155,7 +155,7 @@ public class NotesService : INotesService
         }
     }
 
-    public async Task<Note> GetNoteApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
+    public async Task<Note> GetNoteByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -181,16 +181,14 @@ public class NotesService : INotesService
         {
             IQueryable<NoteEntity> query = _context.Notes.Where(x => true);
 
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
             if (filtre.Statut != null)
                 query = query.Where(x => x.Statut == _mapper.Map<NoteStatutEnum>(filtre.Statut));
             if (filtre.Criticite != null)
                 query = query.Where(x => x.Criticite == _mapper.Map<NoteCriticiteEnum>(filtre.Criticite));
             if (filtre.Visibilite != null)
                 query = query.Where(x => x.Visibilite == _mapper.Map<NoteVisibiliteEnum>(filtre.Visibilite));
-            if (filtre.Commentaire != null)
-                query = query.Where(x => x.Commentaire != null && EF.Functions.Like(x.Commentaire, $"%{filtre.Commentaire}%"));
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
             if (filtre.CreationDate != null)
                 query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
@@ -203,6 +201,8 @@ public class NotesService : INotesService
                 query = query.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date >= filtre.IntervalleDateDebut.Value.Date);
             if (filtre.IntervalleDateFin != null)
                 query = query.Where(x => x.PublicationDate.HasValue && x.PublicationDate.Value.Date <= filtre.IntervalleDateFin.Value.Date);
+            if (filtre.Commentaire != null)
+                query = query.Where(x => x.Commentaire != null && EF.Functions.Like(x.Commentaire, $"%{filtre.Commentaire}%"));
 
             List<NoteEntity> listeEntity = await query.ToListAsync();
 
@@ -214,7 +214,7 @@ public class NotesService : INotesService
         }        
     }
 
-    public async Task<List<Note>> ListNotesIdAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
+    public async Task<List<Note>> ListNotesByIdsAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
     {
         try
         {

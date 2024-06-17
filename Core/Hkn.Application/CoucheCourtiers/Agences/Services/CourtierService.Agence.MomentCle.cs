@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Hkn.Application.CoucheCourtiers.Agences.Services;
 public partial class CourtierService : ICourtierService
 {
-    public async Task<AgenceMomentCle> AddMomentCleAsync(AgenceMomentCle moment, Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<AgenceMomentCle> AddAgenceMomentCleAsync(AgenceMomentCle moment, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([agenceId], cancellationToken: cancellationToken);
+            AgenceEntity? agenceEntity = await _context.Agences.FindAsync([moment.AgenceId], cancellationToken: cancellationToken);
 
             if (agenceEntity == null)
             {
@@ -32,7 +32,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceMomentCle> SoftDeleteMomentCleAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceMomentCle> SoftDeleteAgenceMomentCleAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -54,7 +54,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<AgenceMomentCle> GetMomentCleIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<AgenceMomentCle> GetAgenceMomentCleByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -74,7 +74,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceMomentCle>?> GetMomentsClesAgenceAsync(Guid agenceId, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceMomentCle>?> GetAgenceMomentsClesByAgenceIdAsync(Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -93,7 +93,7 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<AgenceMomentCle>> FilterMomentsClesAsync(AgenceMomentCleFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<AgenceMomentCle>> FilterAgenceMomentsClesAsync(AgenceMomentCleFiltre filtre, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -102,11 +102,11 @@ public partial class CourtierService : ICourtierService
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);
             if (filtre.Moment != null)
-                query = query.Where(x => x.Moment == _mapper.Map<AgenceMomentCleEnum>(filtre.Moment));
+                query = query.Where(x => x.Evenement == _mapper.Map<AgenceEvenementEnum>(filtre.Moment));
             if (filtre.DebutDate != null)
-                query = query.Where(x => x.Date.Date >= filtre.DebutDate.Value.Date);
+                query = query.Where(x => x.MomentDate.Date >= filtre.DebutDate.Value.Date);
             if (filtre.FinDate != null)
-                query = query.Where(x => x.Date.Date <= filtre.FinDate.Value.Date);
+                query = query.Where(x => x.MomentDate.Date <= filtre.FinDate.Value.Date);
 
             List<AgenceMomentCleEntity> listeEntity = await query.ToListAsync();
 

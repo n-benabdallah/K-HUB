@@ -23,7 +23,7 @@ public class SupprimerAgenceTelephoneCommand : IRequest<AgenceTelephone>
         public async Task<AgenceTelephone> Handle(SupprimerAgenceTelephoneCommand request, CancellationToken cancellationToken)
         {
             AgenceTelephone telephone = await _courtiersServices
-                .SoftDeleteTelephoneAsync(
+                .SoftDeleteAgenceTelephoneAsync(
                     request.TelephoneId,
                     request.SuppressionToken,
                     cancellationToken);

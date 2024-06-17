@@ -16,20 +16,7 @@ public class AgenceTelephoneEntityConfiguration : IEntityTypeConfiguration<Agenc
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
-        // TODO : créer une configuration partagée
-        _ = builder.Property(x => x.Libelle)
-            .HasMaxLength(Constantes.StringLong);
-
-        _ = builder.Property(x => x.NumeroTelephone)
-            .HasMaxLength(Constantes.NumeroTelephone)
-            .IsRequired();
-
-        _ = builder.Property(x => x.Fonction)
-            .HasConversion<string>()
-            .HasMaxLength(Constantes.Enum)
-            .IsRequired();
-
-        //_ = builder.ConfigureTelephoneEntity();
+        _ = builder.ConfigureTelephoneEntity();
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.Telephones)

@@ -126,7 +126,7 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<LienNote> GetLienNoteIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<LienNote> GetLienNoteByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -152,21 +152,21 @@ public class LiensNotesService : ILiensNotesService
         {
             IQueryable<LienNoteEntity> query = _context.LiensNotes.Where(x => true);
 
-            if (filtre.CreateurId != null)
-                query = query.Where(x => x.CreationUserId == filtre.CreateurId);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
             if (filtre.CoucheMetierId != null)
                 query = query.Where(x => x.CoucheMetierId == filtre.CoucheMetierId);
             if (filtre.CoucheMetier != null)
                 query = query.Where(x => x.CoucheMetier == _mapper.Map<LienNoteCoucheMetierEnum>(filtre.CoucheMetier));
-            if (filtre.SuppressionToken != null)
-                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreateurId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreateurId);
 
             List<LienNote> liens = _mapper.Map<List<LienNote>>(await query.ToListAsync());
 
             // lister notes
             IEnumerable<Guid> ids = liens.Select(l => l.Id);
 
-            List<Note> notes = await _notesService.ListNotesIdAsync(ids, cancellationToken);
+            List<Note> notes = await _notesService.ListNotesByIdsAsync(ids, cancellationToken);
 
             // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
             // https://medium.com/@musheikh47/optimized-looping-in-c-d7a96f74d55a
@@ -191,6 +191,12 @@ public class LiensNotesService : ILiensNotesService
             { 
                 if (filtre.InclureSupprime is null or false)
                     liens = liens.Where(x => x.EstSupprime == false).ToList();
+                if (filtre.Statut != null)
+                    liens = liens.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
+                if (filtre.Criticite != null)
+                    liens = liens.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
+                if (filtre.Visibilite != null)
+                    liens = liens.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
                 if (filtre.CreationDate != null)
                     liens = liens.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date).ToList();
                 if (filtre.ModificationDate != null)
@@ -203,12 +209,6 @@ public class LiensNotesService : ILiensNotesService
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date >= filtre.IntervalleDateDebut.Value.Date).ToList();
                 if (filtre.IntervalleDateFin != null)
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
-                if (filtre.Statut != null)
-                    liens = liens.Where(x => x.Note?.Statut == _mapper.Map<NoteStatut>(filtre.Statut)).ToList();
-                if (filtre.Criticite != null)
-                    liens = liens.Where(x => x.Note?.Criticite == _mapper.Map<NoteCriticite>(filtre.Criticite)).ToList();
-                if (filtre.Visibilite != null)
-                    liens = liens.Where(x => x.Note?.Visibilite == _mapper.Map<NoteVisibilite>(filtre.Visibilite)).ToList();
                 if (filtre.Commentaire != null)
                     liens = liens.Where(x => x.Note?.Commentaire != null && EF.Functions.Like(x.Note.Commentaire, $"%{filtre.Commentaire}%")).ToList();
             }
@@ -221,7 +221,7 @@ public class LiensNotesService : ILiensNotesService
         }
     }
 
-    public async Task<List<LienNote>> GetLiensNotesCoucheMetierAsync(Guid idCoucheMetier, LienNoteCoucheMetier coucheMetier, CancellationToken cancellationToken)
+    public async Task<List<LienNote>> GetLiensNotesByCoucheMetierAsync(Guid idCoucheMetier, LienNoteCoucheMetier coucheMetier, CancellationToken cancellationToken)
     {
         try
         {
@@ -233,7 +233,7 @@ public class LiensNotesService : ILiensNotesService
 
             foreach (LienNote lienNote in lienNoteListe)
             {
-                lienNote.Note = await _notesService.GetNoteIdAsync(lienNote.ModuleId, cancellationToken);
+                lienNote.Note = await _notesService.GetNoteByIdAsync(lienNote.ModuleId, cancellationToken);
             }
 
             return lienNoteListe;

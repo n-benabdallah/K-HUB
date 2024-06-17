@@ -24,9 +24,9 @@ public class TerminerRelanceCommand : IRequest<Relance>
 
         public async Task<Relance> Handle(TerminerRelanceCommand request, CancellationToken cancellationToken)
         {
-            LienRelance lien = await _liensRelancesServices.GetLienRelanceIdAsync(request.Id, cancellationToken);
+            LienRelance lien = await _liensRelancesServices.GetLienRelanceByIdAsync(request.Id, cancellationToken);
 
-            Relance dto = await _relancesServices.GetRelanceIdAsync(lien.ModuleId, cancellationToken);
+            Relance dto = await _relancesServices.GetRelanceByIdAsync(lien.ModuleId, cancellationToken);
 
             if (dto.Statut is RelanceStatut.Cree or RelanceStatut.Prevu)
             {

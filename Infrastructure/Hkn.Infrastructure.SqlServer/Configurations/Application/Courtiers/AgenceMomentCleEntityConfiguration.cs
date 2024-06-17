@@ -15,12 +15,12 @@ public class AgenceMomentCleEntityConfiguration : IEntityTypeConfiguration<Agenc
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
-        _ = builder.Property(x => x.Moment)
+        _ = builder.Property(x => x.Evenement)
             .IsRequired()
             .HasConversion<string>()
             .HasMaxLength(Constantes.Enum);
 
-        _ = builder.Property(x => x.Date)
+        _ = builder.Property(x => x.MomentDate)
             .IsRequired();
 
         _ = builder.HasOne(x => x.Agence)

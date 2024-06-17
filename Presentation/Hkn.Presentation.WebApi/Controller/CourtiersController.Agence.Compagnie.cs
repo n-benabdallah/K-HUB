@@ -41,7 +41,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererCompagnie([FromRoute] Guid id)
     {
-        AgenceCompagnie result = await _mediator.Send(new RecupererAgenceCompagnieIdQuery() { CompagnieId = id });
+        AgenceCompagnie result = await _mediator.Send(new RecupererAgenceCompagnieParIdQuery() { CompagnieId = id });
 
         return Ok(result);
     }

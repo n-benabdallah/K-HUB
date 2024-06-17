@@ -31,7 +31,7 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
         public async Task<AgenceCoordonneesBancaires> Handle(AjouterAgenceCoordonneesBancairesCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                .GetAgenceIdAsync(
+                .GetAgenceByIdAsync(
                     request.AgenceId,
                     cancellationToken
                 );
@@ -43,29 +43,46 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
 
             if (agence.CoordonneesBancaires != null)
             {
-                // TODO : firstordefault sinon
-                List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.EstActif && e.Type == request.Type).ToList();
-                foreach (AgenceCoordonneesBancaires compte in compteEquivalent)
+                AgenceCoordonneesBancaires? compteEquivalent = agence.CoordonneesBancaires.FirstOrDefault(e => e.EstActif && e.Type == request.Type && e.EstSupprime == false);
+                if (compteEquivalent != null)
                 {
                     _ = await _courtiersServices
-                    .DeactivateCoordonneesBancairesAsync(
-                        compte.Id,
+                    .DeactivateAgenceCoordonneesBancairesAsync(
+                        compteEquivalent.Id,
                         cancellationToken);
                 }
             }
 
+            //if (agence.CoordonneesBancaires != null)
+            //{
+            //    // TODO : firstordefault sinon
+            //    List<AgenceCoordonneesBancaires> compteEquivalent = agence.CoordonneesBancaires.Where(e => e.EstActif && e.Type == request.Type).ToList();
+            //    foreach (AgenceCoordonneesBancaires compte in compteEquivalent)
+            //    {
+            //        _ = await _courtiersServices
+            //        .DeactivateAgenceCoordonneesBancairesAsync(
+            //            compte.Id,
+            //            cancellationToken);
+            //    }
+            //}
+
             AgenceCoordonneesBancaires dtoCoordonnees = _mapper.Map<AgenceCoordonneesBancaires>(request);
 
             // TODO : tester l'activation des coordonnées après l'add
-            dtoCoordonnees.EstActif = true;
-            dtoCoordonnees.DebutDate = DateTimeOffset.Now;
+            // çàd faire un service à part pour l'activation ? 
+            //dtoCoordonnees.EstActif = true;
+            //dtoCoordonnees.DebutDate = DateTimeOffset.Now;
 
             AgenceCoordonneesBancaires coordonnees = await _courtiersServices
                 .AddAgenceCoordonneesBancairesAsync(
                     dtoCoordonnees,
-                    request.AgenceId,
                     cancellationToken
                 );
+
+            _ = await _courtiersServices
+                    .ReactivateAgenceCoordonneesBancairesAsync(
+                        coordonnees.Id,
+                        cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

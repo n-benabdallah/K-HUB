@@ -3,11 +3,11 @@ using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Features;
-public class RecupererAgenceIdQuery : IRequest<Agence>
+public class RecupererAgenceParIdQuery : IRequest<Agence>
 {
     public required Guid Id { get; set; }
 
-    private class Handler : IRequestHandler<RecupererAgenceIdQuery, Agence>
+    private class Handler : IRequestHandler<RecupererAgenceParIdQuery, Agence>
     {
         private readonly ICourtierService _courtiersServices;
 
@@ -16,10 +16,10 @@ public class RecupererAgenceIdQuery : IRequest<Agence>
             _courtiersServices = courtierService;
         }
 
-        public async Task<Agence> Handle(RecupererAgenceIdQuery request, CancellationToken cancellationToken)
+        public async Task<Agence> Handle(RecupererAgenceParIdQuery request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.Id,
                      cancellationToken
                  );

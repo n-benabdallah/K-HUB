@@ -23,7 +23,7 @@ public class ModifierTacheCommand : IRequest<Tache>
 
         public async Task<Tache> Handle(ModifierTacheCommand request, CancellationToken cancellationToken)
         {
-            _ = await _liensTachesServices.GetLienTacheIdAsync(request.Tache.Id, cancellationToken);
+            _ = await _liensTachesServices.GetLienTacheByIdAsync(request.Tache.Id, cancellationToken);
 
             Tache dto = request.Tache;
 

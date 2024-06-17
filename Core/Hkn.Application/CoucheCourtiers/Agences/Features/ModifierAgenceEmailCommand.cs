@@ -23,7 +23,7 @@ public class ModifierAgenceEmailCommand : IRequest<AgenceEmail>
         public async Task<AgenceEmail> Handle(ModifierAgenceEmailCommand request, CancellationToken cancellationToken)
         {
             AgenceEmail email = await _courtiersServices
-                 .GetEmailIdAsync(
+                 .GetAgenceEmailByIdAsync(
                      request.Email.Id,
                      cancellationToken
                  );
@@ -34,7 +34,7 @@ public class ModifierAgenceEmailCommand : IRequest<AgenceEmail>
             }
 
             AgenceEmail coordonnees = await _courtiersServices
-                .UpdateEmailAsync(
+                .UpdateAgenceEmailAsync(
                     request.Email,
                     cancellationToken);
 

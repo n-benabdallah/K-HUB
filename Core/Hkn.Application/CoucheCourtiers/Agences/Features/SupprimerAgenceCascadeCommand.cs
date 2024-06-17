@@ -6,7 +6,6 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 {
     public required Guid Id { get; set; }
-    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerAgenceCascadeCommand, Agence>
     {
@@ -21,7 +20,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
         public async Task<Agence> Handle(SupprimerAgenceCascadeCommand request, CancellationToken cancellationToken)
         {
-            // TODO : mettre le token ici
+            Guid suppressionToken = Guid.NewGuid();
 
             await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
                 await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
@@ -44,7 +43,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
                 
                 foreach (AgenceCoordonneesBancaires coordonnee in coordonneesBancairesListe)
                 {
-                    SupprimerAgenceCoordonneesBancairesCommand supprimerCoordonneesBancairesCommande = new SupprimerAgenceCoordonneesBancairesCommand() { CoordoonneesBancairesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceCoordonneesBancairesCommand supprimerCoordonneesBancairesCommande = new SupprimerAgenceCoordonneesBancairesCommand() { CoordoonneesBancairesId = coordonnee.Id, SuppressionToken = suppressionToken };
                     _ = await _mediator.Send(supprimerCoordonneesBancairesCommande, cancellationToken);
                 }
 
@@ -64,7 +63,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceCoordonneesPostales coordonnee in coordonneesPostalesListe)
                 {
-                    SupprimerAgenceCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerAgenceCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerAgenceCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = suppressionToken };
                     _ = await _mediator.Send(supprimerCoordonneesPostalesCommande, cancellationToken);
                 }
 
@@ -83,7 +82,7 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceEmail telephone in emailsListe)
                 {
-                    SupprimerAgenceEmailCommand supprimerEmailsCommande = new SupprimerAgenceEmailCommand() { EmailId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceEmailCommand supprimerEmailsCommande = new SupprimerAgenceEmailCommand() { EmailId = telephone.Id, SuppressionToken = suppressionToken };
                     _ = await _mediator.Send(supprimerEmailsCommande, cancellationToken);
                 }
 
@@ -102,12 +101,12 @@ public class SupprimerAgenceCascadeCommand : IRequest<Agence>
 
                 foreach (AgenceTelephone telephone in telephonesListe)
                 {
-                    SupprimerAgenceTelephoneCommand supprimerTelephonesCommande = new SupprimerAgenceTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = request.SuppressionToken };
+                    SupprimerAgenceTelephoneCommand supprimerTelephonesCommande = new SupprimerAgenceTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = suppressionToken };
                     _ = await _mediator.Send(supprimerTelephonesCommande, cancellationToken);
                 }
 
                 // Restauration de l'agence
-                SupprimerAgenceCommand supprimerAgenceCommande = new SupprimerAgenceCommand() { Id = request.Id, SuppressionToken = request.SuppressionToken };
+                SupprimerAgenceCommand supprimerAgenceCommande = new SupprimerAgenceCommand() { Id = request.Id, SuppressionToken = suppressionToken };
                 Agence agence = await _mediator.Send(supprimerAgenceCommande, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
 using Hkn.Application.CoucheCourtiers.Agences.Models;
 using MediatR;
@@ -8,8 +9,7 @@ namespace Hkn.Application.CoucheCourtiers.Agences.Features;
 public class AjouterAgenceCompagnieCommand : IRequest<AgenceCompagnie>
 {
     public required Guid AgenceId { get; set; }
-    // TODO : changer en CompagnieId
-    public required string Libelle { get; set; }
+    public required Guid CompagnieId { get; set; }
 
     private class Handler : IRequestHandler<AjouterAgenceCompagnieCommand, AgenceCompagnie>
     {
@@ -27,20 +27,25 @@ public class AjouterAgenceCompagnieCommand : IRequest<AgenceCompagnie>
         public async Task<AgenceCompagnie> Handle(AjouterAgenceCompagnieCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
-                 .GetAgenceIdAsync(
+                 .GetAgenceByIdAsync(
                      request.AgenceId,
                      cancellationToken
                  );
 
-            // TODO : changer en GetCompagnieById
             AgenceCompagnie? compagnie = await _courtiersServices
-                 .GetCompagnieLibelleAsync(
-                     request.Libelle,
+                 .GetCompagnieByIdAsync(
+                     request.CompagnieId,
                      cancellationToken
                  );
 
-            // TODO : CompagnieId si type = agent
-            agence.CompagnieId = compagnie.Id;
+            if (agence.Type == AgenceType.Agent)
+            {
+                agence.CompagnieId = compagnie.Id;
+            }
+            else
+            {
+                throw new Exception("Cette agence ne peut appartenir à une compagnie");
+            }
 
             _ = await _courtiersServices
                 .UpdateAgenceAsync(

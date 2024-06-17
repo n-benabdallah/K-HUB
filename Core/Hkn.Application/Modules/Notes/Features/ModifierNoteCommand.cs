@@ -28,7 +28,7 @@ public class ModifierNoteCommand : IRequest<Note>
                 throw new ArgumentException("La note doit avoir un Id et un Id externe.");
             }
 
-            _ = await _liensNotesServices.GetLienNoteIdAsync(request.Note.Id, cancellationToken);
+            _ = await _liensNotesServices.GetLienNoteByIdAsync(request.Note.Id, cancellationToken);
 
             Note dto = request.Note;
 

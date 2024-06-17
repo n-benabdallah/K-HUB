@@ -16,20 +16,7 @@ public class AgenceEmailEntityConfiguration : IEntityTypeConfiguration<AgenceEma
         _ = builder.Property(x => x.AgenceId)
             .IsRequired();
 
-        // TODO : créer une configuration partagée
-        _ = builder.Property(x => x.Libelle)
-            .HasMaxLength(Constantes.StringLong);
-
-        _ = builder.Property(x => x.AdresseMail)
-            .HasMaxLength(Constantes.AdresseEmail)
-            .IsRequired();
-
-        _ = builder.Property(x => x.Fonction)
-            .HasConversion<string>()
-            .HasMaxLength(Constantes.Enum)
-            .IsRequired();
-
-        //_ = builder.ConfigureEmailEntity();
+        _ = builder.ConfigureEmailEntity();
 
         _ = builder.HasOne(x => x.Agence)
             .WithMany(x => x.Emails)
