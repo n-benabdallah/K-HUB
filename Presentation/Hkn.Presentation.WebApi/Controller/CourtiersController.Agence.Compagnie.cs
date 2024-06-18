@@ -1,8 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Features;
-using Hkn.Application.CoucheCourtiers.Agences.Models;
-using MediatR;
+﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controller;
 

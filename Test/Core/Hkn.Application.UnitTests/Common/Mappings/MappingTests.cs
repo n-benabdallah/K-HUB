@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.CoucheCourtiers.Agences.Enums;
-using Hkn.Application.CoucheCourtiers.Agences.Features;
-using Hkn.Application.CoucheCourtiers.Agences.Models;
+using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;

@@ -1,0 +1,53 @@
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
+using MediatR;
+
+namespace Hkn.Application.CoucheCourtiers.Features.Agences;
+public class RadierAgenceCommand : IRequest<Agence>
+{
+    public required Guid AgenceId { get; set; }
+
+    private class Handler : IRequestHandler<RadierAgenceCommand, Agence>
+    {
+        private readonly IHokenDbContext _context;
+        private readonly ICourtierService _courtiersServices;
+
+        public Handler(IHokenDbContext context, ICourtierService courtierService)
+        {
+            _context = context;
+            _courtiersServices = courtierService;
+        }
+
+        public async Task<Agence> Handle(RadierAgenceCommand request, CancellationToken cancellationToken)
+        {
+            Agence agenceDto = await _courtiersServices
+                 .GetAgenceByIdAsync(
+                     request.AgenceId,
+                     cancellationToken
+                 );
+
+            if (agenceDto.Statut is AgenceStatut.Radie)
+                throw new Exception("L'agence est déjà radiée");
+
+            agenceDto.Statut = AgenceStatut.Radie;
+
+            Agence agence = await _courtiersServices
+                .UpdateAgenceAsync(
+                    agenceDto,
+                    cancellationToken);
+
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Radiation, Agence = agence };
+
+            _ = await _courtiersServices
+                .AddAgenceMomentCleAsync(
+                    dtoMoment,
+                    cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return agence;
+        }
+    }
+}
