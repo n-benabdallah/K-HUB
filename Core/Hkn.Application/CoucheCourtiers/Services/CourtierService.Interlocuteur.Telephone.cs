@@ -57,4 +57,35 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la mise à jour du telephone.", ex);
         }
     }
+
+    public async Task<InterlocuteurTelephone> SoftDeleteInterlocuteurTelephoneAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurTelephoneEntity? entity = await _context.InterlocuteurTelephones.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce telephone n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce telephone a déjà été supprimé.");
+            }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.InterlocuteurTelephones.Remove(entity);
+
+            return _mapper.Map<InterlocuteurTelephone>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression de l'email.", ex);
+        }
+    }
+
 }
