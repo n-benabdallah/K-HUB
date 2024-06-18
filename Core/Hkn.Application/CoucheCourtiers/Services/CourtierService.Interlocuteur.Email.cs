@@ -116,4 +116,26 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la restitution de l'email.", ex);
         }
     }
+
+    public async Task<InterlocuteurEmail> GetInterlocuteurEmailByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEmailEntity? entity = await _context.InterlocuteurEmails.FindAsync([id], cancellationToken: cancellationToken);
+            //.Include(a => a.Interlocuteur)
+            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet email n'existe pas.");
+            }
+
+            return _mapper.Map<InterlocuteurEmail>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de l'email par son Id.", ex);
+        }
+    }
 }
