@@ -1,6 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
-using MediatR;
+using MediatR; 
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
 public class RecupererAgenceCoordonneesBancairesParIdQuery : IRequest<AgenceCoordonneesBancaires>

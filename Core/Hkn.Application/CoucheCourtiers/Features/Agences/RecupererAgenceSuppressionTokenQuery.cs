@@ -1,4 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Interfaces;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;

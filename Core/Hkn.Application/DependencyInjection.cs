@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Behaviors;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Services;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Services;
