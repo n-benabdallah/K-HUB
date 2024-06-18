@@ -117,4 +117,24 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la restitution du telephone.", ex);
         }
     }
+
+    public async Task<InterlocuteurTelephone> GetInterlocuteurTelephoneByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurTelephoneEntity? entity = await _context.InterlocuteurTelephones.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce téléphone n'existe pas.");
+            }
+
+            return _mapper.Map<InterlocuteurTelephone>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du téléphone par son Id.", ex);
+        }
+    }
 }
