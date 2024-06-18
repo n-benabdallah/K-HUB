@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
@@ -55,6 +57,35 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de l'Email.", ex);
+        }
+    }
+
+    public async Task<InterlocuteurEmail> SoftDeleteInterlocuteurEmailAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEmailEntity? entity = await _context.InterlocuteurEmails.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException("Cet email n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cet email a déjà été supprimé.");
+            }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.InterlocuteurEmails.Remove(entity);
+
+            return _mapper.Map<InterlocuteurEmail>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression de l'email.", ex);
         }
     }
 }
