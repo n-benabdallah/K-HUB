@@ -42,6 +42,7 @@ public class AjouterAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonnee
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.AgenceId,
+                     true,
                      cancellationToken
                  );
 

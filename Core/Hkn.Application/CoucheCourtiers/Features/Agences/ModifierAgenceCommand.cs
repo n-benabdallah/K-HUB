@@ -26,6 +26,7 @@ public class ModifierAgenceCommand : IRequest<Agence>
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.Agence.Id,
+                     true,
                      cancellationToken
                  );
 

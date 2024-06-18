@@ -30,6 +30,7 @@ public class RestaurerAgenceTelephoneCommand : IRequest<AgenceTelephone>
             Agence agence = await _courtiersServices
                 .GetAgenceByIdAsync(
                     telephone.AgenceId,
+                    true,
                     cancellationToken
                 );
 

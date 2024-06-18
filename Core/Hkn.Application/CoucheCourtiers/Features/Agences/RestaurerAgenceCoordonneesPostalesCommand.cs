@@ -30,6 +30,7 @@ public class RestaurerAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonn
             Agence agence = await _courtiersServices
                 .GetAgenceByIdAsync(
                     coordonneesPostales.AgenceId,
+                    true,
                     cancellationToken
                 );
 

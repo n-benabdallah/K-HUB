@@ -112,18 +112,26 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Agence> GetAgenceByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Agence> GetAgenceByIdAsync(Guid id, bool complet, CancellationToken cancellationToken = default)
     {
         try
         {
-            //AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
-            AgenceEntity? entity = await _context.Agences//.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken)
-            .Include(a => a.Emails)
-            .Include(a => a.Telephones)
-            .Include(a => a.CoordonneesBancaires)
-            .Include(a => a.CoordonneesPostales)
-            .Include(a => a.MomentsCles)
-            .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            AgenceEntity? entity;
+
+            if (complet)
+            {
+                entity = await _context.Agences//.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken)
+                .Include(a => a.Emails)
+                .Include(a => a.Telephones)
+                .Include(a => a.CoordonneesBancaires)
+                .Include(a => a.CoordonneesPostales)
+                .Include(a => a.MomentsCles)
+                .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            }
+            else
+            {
+                entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            }
 
             if (entity == null)
             {

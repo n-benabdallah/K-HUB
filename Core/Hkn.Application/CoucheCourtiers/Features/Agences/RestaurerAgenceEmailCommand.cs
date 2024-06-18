@@ -30,6 +30,7 @@ public class RestaurerAgenceEmailCommand : IRequest<AgenceEmail>
             Agence agence = await _courtiersServices
                 .GetAgenceByIdAsync(
                     email.AgenceId,
+                    true,
                     cancellationToken
                 );
 

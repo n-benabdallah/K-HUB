@@ -25,6 +25,7 @@ public class ActiverAgenceCommand : IRequest<Agence>
             Agence agenceDto = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.AgenceId,
+                     false,
                      cancellationToken
                  );
 
