@@ -27,4 +27,34 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout de l'email à l'interlocuteur.", ex);
         }
     }
+
+    public async Task<InterlocuteurEmail> UpdateInterlocuteurEmailAsync(InterlocuteurEmail email, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEmailEntity? entity = await _context.InterlocuteurEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
+            //.IgnoreAutoIncludes()
+            //.FirstOrDefaultAsync(a => a.Id == email.Id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet email n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cet email a été supprimé.");
+            }
+
+            _ = _mapper.Map(email, entity);
+
+            return _mapper.Map<InterlocuteurEmail>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de l'Email.", ex);
+        }
+    }
 }
