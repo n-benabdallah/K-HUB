@@ -88,4 +88,33 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<InterlocuteurTelephone> SoftRestoreInterlocuteurTelephoneAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurTelephoneEntity? telephoneEntity = await _context.InterlocuteurTelephones.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (telephoneEntity == null)
+            {
+                throw new ArgumentException(
+                    "Ce telephone n'existe pas.");
+            }
+
+            if (!telephoneEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce telephone n'a pas été supprimé.");
+            }
+
+            telephoneEntity.EstSupprime = false;
+            telephoneEntity.SuppressionDate = null;
+            telephoneEntity.SuppressionToken = null;
+
+            return _mapper.Map<InterlocuteurTelephone>(telephoneEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution du telephone.", ex);
+        }
+    }
 }
