@@ -17,4 +17,5 @@ public partial interface ICourtierService
     Task<InterlocuteurTelephone> SoftDeleteInterlocuteurTelephoneAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
     Task<InterlocuteurTelephone> SoftRestoreInterlocuteurTelephoneAsync(Guid id, CancellationToken cancellationToken = default);
     Task<InterlocuteurTelephone> GetInterlocuteurTelephoneByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<List<InterlocuteurTelephone>> FilterInterlocuteurTelephonesAsync(InterlocuteurTelephoneFiltre filtre, CancellationToken cancellationToken = default);
 }

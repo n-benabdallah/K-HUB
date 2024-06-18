@@ -3,6 +3,8 @@ using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
+using Hkn.Domain.Common.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
 public partial class CourtierService : ICourtierService
@@ -135,6 +137,47 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération du téléphone par son Id.", ex);
+        }
+    }
+
+    public async Task<List<InterlocuteurTelephone>> FilterInterlocuteurTelephonesAsync(InterlocuteurTelephoneFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<InterlocuteurTelephoneEntity> query = _context.InterlocuteurTelephones.Where(x => true);
+
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationUserId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+            if (filtre.ModificationUserId != null)
+                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+            if (filtre.SuppressionUserId != null)
+                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.InterlocuteurId != null)
+                query = query.Where(x => x.InterlocuteurId == filtre.InterlocuteurId);
+            if (filtre.Libelle != null)
+                query = query.Where(x => x.Libelle == filtre.Libelle);
+            if (filtre.NumeroTelephone != null)
+                query = query.Where(x => x.NumeroTelephone == filtre.NumeroTelephone);
+            if (filtre.Fonction != null)
+                query = query.Where(x => x.Fonction == _mapper.Map<TelephoneFonctionEnum>(filtre.Fonction));
+
+            List<InterlocuteurTelephoneEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<InterlocuteurTelephone>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des telephones.", ex);
         }
     }
 }
