@@ -1,6 +1,6 @@
 ﻿using Hkn.Application.CoucheCourtiers.Models.Agences;
 
-namespace Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+namespace Hkn.Application.CoucheCourtiers.Interfaces;
 public partial interface ICourtierService
 {
     // Agence

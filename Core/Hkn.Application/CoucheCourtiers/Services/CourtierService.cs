@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
-using Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+using Hkn.Application.CoucheCourtiers.Interfaces;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.CoucheCourtiers.Services;

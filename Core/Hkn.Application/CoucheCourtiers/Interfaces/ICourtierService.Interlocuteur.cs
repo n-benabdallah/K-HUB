@@ -1,6 +1,9 @@
-﻿namespace Hkn.Application.CoucheCourtiers.Agences.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+
+namespace Hkn.Application.CoucheCourtiers.Interfaces;
 
 public partial interface ICourtierService
 {
-
+    // Email
+    Task<InterlocuteurEmail> AddInterlocuteurEmailAsync(InterlocuteurEmail email, CancellationToken cancellationToken = default);
 }
