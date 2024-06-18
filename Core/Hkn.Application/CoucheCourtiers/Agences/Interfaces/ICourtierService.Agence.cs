@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Agences.Models;
 
 namespace Hkn.Application.CoucheCourtiers.Agences.Interfaces;
-public interface ICourtierService
+public partial interface ICourtierService
 {
     // Agence
     Task<Agence> CreateAgenceAsync(Agence agence, CancellationToken cancellationToken = default);
