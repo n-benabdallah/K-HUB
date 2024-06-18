@@ -13,4 +13,5 @@ public partial interface ICourtierService
 
     // Telephone
     Task<InterlocuteurTelephone> AddInterlocuteurTelephoneAsync(InterlocuteurTelephone telephone, CancellationToken cancellationToken = default);
+    Task<InterlocuteurTelephone> UpdateInterlocuteurTelephoneAsync(InterlocuteurTelephone telephone, CancellationToken cancellationToken = default);
 }

@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
@@ -25,6 +27,34 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de l'ajout du téléphone à l'interlocuteur.", ex);
+        }
+    }
+
+    public async Task<InterlocuteurTelephone> UpdateInterlocuteurTelephoneAsync(InterlocuteurTelephone telephone, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurTelephoneEntity? entity = await _context.InterlocuteurTelephones.FindAsync([telephone.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce telephone n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce telephone a été supprimé.");
+            }
+
+            _ = _mapper.Map(telephone, entity);
+
+            return _mapper.Map<InterlocuteurTelephone>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour du telephone.", ex);
         }
     }
 }
