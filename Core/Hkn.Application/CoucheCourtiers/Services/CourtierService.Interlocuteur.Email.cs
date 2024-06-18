@@ -88,4 +88,32 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la suppression de l'email.", ex);
         }
     }
+
+    public async Task<InterlocuteurEmail> SoftRestoreInterlocuteurEmailAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEmailEntity? emailEntity = await _context.InterlocuteurEmails.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (emailEntity == null)
+            {
+                throw new ArgumentException("Cet email n'existe pas.");
+            }
+
+            if (!emailEntity.EstSupprime)
+            {
+                throw new ArgumentException("Cet email n'a pas été supprimé.");
+            }
+
+            emailEntity.EstSupprime = false;
+            emailEntity.SuppressionDate = null;
+            emailEntity.SuppressionToken = null;
+
+            return _mapper.Map<InterlocuteurEmail>(emailEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de l'email.", ex);
+        }
+    }
 }
