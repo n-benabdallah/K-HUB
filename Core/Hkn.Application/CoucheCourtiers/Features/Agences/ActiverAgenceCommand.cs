@@ -34,15 +34,11 @@ public class ActiverAgenceCommand : IRequest<Agence>
             if (agenceDto.Statut is AgenceStatut.Radie)
                 throw new Exception("L'agence est radiée");
 
-            // TODO : moment clé modifié lors de la réactivation
             List<AgenceMomentCle> activationPrecedente = await _courtiersServices
                 .FilterAgenceMomentsClesAsync(
                     new AgenceMomentCleFiltre() { AgenceId = request.AgenceId, Moment = AgenceEvenement.Activation },
                     cancellationToken
                 );
-
-            if (activationPrecedente.Any())
-                throw new Exception("L'agence a déjà été activée");
 
             agenceDto.Statut = AgenceStatut.Actif;
 
@@ -51,12 +47,24 @@ public class ActiverAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Activation, Agence = agence };
+            if (activationPrecedente.Any())
+            {
+                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Reactivation, Agence = agence };
 
-            _ = await _courtiersServices
-                .AddAgenceMomentCleAsync(
-                    dtoMoment,
-                    cancellationToken);
+                _ = await _courtiersServices
+                    .AddAgenceMomentCleAsync(
+                        dtoMoment,
+                        cancellationToken);
+            }
+            else
+            {
+                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Activation, Agence = agence };
+
+                _ = await _courtiersServices
+                    .AddAgenceMomentCleAsync(
+                        dtoMoment,
+                        cancellationToken);
+            }
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 
