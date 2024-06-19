@@ -27,4 +27,5 @@ public partial interface ICourtierService
     Task<InterlocuteurCoordonneesPostales> DeactivateInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
     Task<InterlocuteurCoordonneesPostales> ReactivateInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
     Task<InterlocuteurCoordonneesPostales> GetInterlocuteurCoordonneesPostalesByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<List<InterlocuteurCoordonneesPostales>> FilterInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default);
 }

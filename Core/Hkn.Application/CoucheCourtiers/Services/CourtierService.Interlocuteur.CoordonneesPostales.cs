@@ -3,6 +3,8 @@ using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
+using Hkn.Domain.Common.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
 public partial class CourtierService : ICourtierService
@@ -208,6 +210,75 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération des coordonnées postales par leur Id.", ex);
+        }
+    }
+
+    public async Task<List<InterlocuteurCoordonneesPostales>> FilterInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<InterlocuteurCoordonneesPostalesEntity> query = _context.InterlocuteurCoordonneesPostales.Where(x => true);
+
+            if (filtre.InterlocuteurId != null)
+                query = query.Where(x => x.InterlocuteurId == filtre.InterlocuteurId);
+            if (filtre.Type != null)
+                query = query.Where(x => x.Type == _mapper.Map<CoordonneesPostalesTypeEnum>(filtre.Type));
+            if (filtre.NumeroVoie != null)
+                query = query.Where(x => x.NumeroVoie == filtre.NumeroVoie);
+            if (filtre.Bis != null)
+                query = query.Where(x => x.Bis == filtre.Bis);
+            if (filtre.TypeVoie != null)
+                query = query.Where(x => x.TypeVoie == filtre.TypeVoie);
+            if (filtre.LibelleVoie != null)
+                query = query.Where(x => EF.Functions.Like(x.LibelleVoie, $"%{filtre.LibelleVoie}%"));
+            if (filtre.ComplementAdresse != null)
+                query = query.Where(x => EF.Functions.Like(x.ComplementAdresse, $"%{filtre.ComplementAdresse}%"));
+            if (filtre.CodeCommune != null)
+                query = query.Where(x => x.CodeCommune == filtre.CodeCommune);
+            if (filtre.CodePostal != null)
+                query = query.Where(x => x.CodePostal == filtre.CodePostal);
+            if (filtre.LibelleCommune != null)
+                query = query.Where(x => EF.Functions.Like(x.LibelleCommune, $"%{filtre.LibelleCommune}%"));
+            if (filtre.Cedex != null)
+                query = query.Where(x => x.Cedex == filtre.Cedex);
+            if (filtre.CodePaysEtranger != null)
+                query = query.Where(x => x.CodePaysEtranger == filtre.CodePaysEtranger);
+            if (filtre.Adresse != null)
+                query = query.Where(x => EF.Functions.Like(x.Adresse, $"%{filtre.Adresse}%"));
+            if (filtre.Latitude != null)
+                query = query.Where(x => x.Latitude == filtre.Latitude);
+            if (filtre.Longitude != null)
+                query = query.Where(x => x.Longitude == filtre.Longitude);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationUserId != null)
+                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+            if (filtre.ModificationUserId != null)
+                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+            if (filtre.SuppressionUserId != null)
+                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+            if (filtre.InclureNonActif is null or false)
+                query = query.Where(x => x.EstActif == true);
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.DebutDate >= filtre.DebutDate.Value.Date);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.FinDate <= filtre.FinDate.Value.Date);
+
+            List<InterlocuteurCoordonneesPostalesEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<InterlocuteurCoordonneesPostales>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des coordonnees postales.", ex);
         }
     }
 }
