@@ -32,5 +32,9 @@ public class ModifierAgenceCommandValidator : AbstractValidator<ModifierAgenceCo
             .Null()
             .When(command => command.Agence.Type == AgenceType.Courtier)
             .WithMessage("Un courtier ne peut pas appartenir à une compagnie.");
+
+        RuleFor(command => command.Agence.CreationDate)
+            .NotNull()
+            .WithMessage("Une agence doit avoir une date de création.");
     }
 }
