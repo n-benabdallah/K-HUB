@@ -190,4 +190,24 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la réactivation des coordonnees postales.", ex);
         }
     }
+
+    public async Task<InterlocuteurCoordonneesPostales> GetInterlocuteurCoordonneesPostalesByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées postales n'existent pas.");
+            }
+
+            return _mapper.Map<InterlocuteurCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération des coordonnées postales par leur Id.", ex);
+        }
+    }
 }
