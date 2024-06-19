@@ -23,4 +23,5 @@ public partial interface ICourtierService
     Task<InterlocuteurCoordonneesPostales> AddInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
     Task<InterlocuteurCoordonneesPostales> UpdateInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
     Task<InterlocuteurCoordonneesPostales> SoftDeleteInterlocuteurCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
+    Task<InterlocuteurCoordonneesPostales> SoftRestoreInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
 }
