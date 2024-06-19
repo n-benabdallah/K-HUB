@@ -3,6 +3,7 @@ using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
 public partial class CourtierService : ICourtierService
@@ -48,6 +49,36 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de l'interlocuteur.", ex);
+        }
+    }
+
+    public async Task<Interlocuteur> SoftDeleteInterlocuteurAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEntity? entity = await _context.Interlocuteurs.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur a déjà été supprimée.");
+            }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.Interlocuteurs.Remove(entity);
+
+            return _mapper.Map<Interlocuteur>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression de l'interlocuteur.", ex);
         }
     }
 }
