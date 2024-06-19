@@ -112,26 +112,11 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Agence> GetAgenceByIdAsync(Guid id, bool complet, CancellationToken cancellationToken = default)
+    public async Task<Agence> GetAgenceByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         try
         {
-            AgenceEntity? entity;
-
-            if (complet)
-            {
-                entity = await _context.Agences//.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken)
-                .Include(a => a.Emails)
-                .Include(a => a.Telephones)
-                .Include(a => a.CoordonneesBancaires)
-                .Include(a => a.CoordonneesPostales)
-                .Include(a => a.MomentsCles)
-                .FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
-            }
-            else
-            {
-                entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
-            }
+            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -252,7 +237,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterCompagnies(IQueryable<AgenceEntity> queryAgences, AgenceCompagnieFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Compagnie);
+        queryAgences = queryAgences.Include(x => x.Compagnie); // TODO : a tester de l'enlever et verifier si fonctionne
         queryAgences = queryAgences.Where(e => 
                 ((filtre.InclureSupprime == true || (e.Compagnie != null && e.Compagnie.EstSupprime == false))
                 && (filtre.SuppressionToken == null || (e.Compagnie != null && e.Compagnie.SuppressionToken == filtre.SuppressionToken))
@@ -271,7 +256,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterEmails(IQueryable<AgenceEntity> queryAgences, AgenceEmailFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Emails);
+        queryAgences = queryAgences.Include(x => x.Emails); // TODO : a tester de l'enlever et verifier si fonctionne
         queryAgences = queryAgences.Where(x => x.Emails!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)

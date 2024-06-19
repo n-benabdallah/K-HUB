@@ -23,10 +23,12 @@ public class ModifierAgenceCommand : IRequest<Agence>
         {
             Agence agenceDto = request.Agence;
 
+            if (agenceDto.NomCommercial == null || agenceDto.NomCommercial.Replace(" ", "") == string.Empty)
+                agenceDto.NomCommercial = agenceDto.RaisonSociale;
+
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.Agence.Id,
-                     true,
                      cancellationToken
                  );
 

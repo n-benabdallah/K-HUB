@@ -15,12 +15,12 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
 
-    public AgenceCompagnieEntity? Compagnie { get; set; }
-    public List<AgenceEmailEntity>? Emails { get; set; }
-    public List<AgenceCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
-    public List<AgenceCoordonneesBancairesEntity>? CoordonneesBancaires { get; set; }
-    public List<AgenceTelephoneEntity>? Telephones { get; set; }
-    public List<AgenceMomentCleEntity>? MomentsCles { get; set; }
+    public virtual AgenceCompagnieEntity? Compagnie { get; set; }
+    public virtual List<AgenceEmailEntity>? Emails { get; set; }
+    public virtual List<AgenceCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
+    public virtual List<AgenceCoordonneesBancairesEntity>? CoordonneesBancaires { get; set; }
+    public virtual List<AgenceTelephoneEntity>? Telephones { get; set; }
+    public virtual List<AgenceMomentCleEntity>? MomentsCles { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

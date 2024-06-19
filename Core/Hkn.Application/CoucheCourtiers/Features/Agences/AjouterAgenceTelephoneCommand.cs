@@ -31,7 +31,6 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.AgenceId,
-                     true,
                      cancellationToken
                  );
 

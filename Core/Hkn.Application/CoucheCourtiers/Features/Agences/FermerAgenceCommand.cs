@@ -25,7 +25,6 @@ public class FermerAgenceCommand : IRequest<Agence>
             Agence agenceDto = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.AgenceId,
-                     false,
                      cancellationToken
                  );
 

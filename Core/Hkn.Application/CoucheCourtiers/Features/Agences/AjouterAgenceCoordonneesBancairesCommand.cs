@@ -33,7 +33,6 @@ public class AjouterAgenceCoordonneesBancairesCommand : IRequest<AgenceCoordonne
             Agence agence = await _courtiersServices
                 .GetAgenceByIdAsync(
                     request.AgenceId,
-                    true,
                     cancellationToken
                 );
 

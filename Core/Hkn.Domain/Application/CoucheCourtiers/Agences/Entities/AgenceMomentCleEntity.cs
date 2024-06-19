@@ -8,5 +8,5 @@ public class AgenceMomentCleEntity
     public AgenceEvenementEnum Evenement { get; set; }
     public DateTimeOffset MomentDate { get; set; }
 
-    public required AgenceEntity Agence { get; set; }
+    public virtual required AgenceEntity Agence { get; set; }
 }

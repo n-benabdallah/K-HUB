@@ -12,7 +12,7 @@ public class InterlocuteurEmailEntity : IEmailEntity, IAuditableEntity, IAuditab
     public required string AdresseMail { get; set; }
     public required EmailFonctionEnum Fonction { get; set; } = EmailFonctionEnum.Defaut;
 
-    public required InterlocuteurEntity Interlocuteur { get; set; }
+    public virtual required InterlocuteurEntity Interlocuteur { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

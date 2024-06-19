@@ -12,7 +12,7 @@ public class AgenceTelephoneEntity : ITelephoneEntity, IAuditableEntity, IAudita
     public required string NumeroTelephone { get; set; }
     public required TelephoneFonctionEnum Fonction { get; set; } = TelephoneFonctionEnum.Defaut;
 
-    public required AgenceEntity Agence { get; set; }
+    public virtual required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

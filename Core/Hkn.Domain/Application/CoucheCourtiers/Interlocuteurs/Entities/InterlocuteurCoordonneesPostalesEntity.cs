@@ -23,7 +23,7 @@ public class InterlocuteurCoordonneesPostalesEntity : ICoordonneesPostalesEntity
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    public required InterlocuteurEntity Interlocuteur { get; set; }
+    public virtual required InterlocuteurEntity Interlocuteur { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

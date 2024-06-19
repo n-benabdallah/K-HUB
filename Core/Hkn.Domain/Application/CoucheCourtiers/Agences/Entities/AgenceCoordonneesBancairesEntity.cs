@@ -14,7 +14,7 @@ public class AgenceCoordonneesBancairesEntity : ICoordonneesBancairesEntity, IAu
     public required string Iban { get; set; }
     public required string Bic { get; set; }
 
-    public required AgenceEntity Agence { get; set; }
+    public virtual required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

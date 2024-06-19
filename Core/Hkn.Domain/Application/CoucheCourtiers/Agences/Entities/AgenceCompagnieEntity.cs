@@ -6,7 +6,7 @@ public class AgenceCompagnieEntity : IAuditableEntity, IAuditableUserEntity
     public Guid Id { get; set; }
     public required string Libelle { get; set; }
 
-    public List<AgenceEntity>? Agences { get; set; }
+    public virtual List<AgenceEntity>? Agences { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

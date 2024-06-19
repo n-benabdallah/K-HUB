@@ -21,7 +21,6 @@ public class RecupererAgenceParIdQuery : IRequest<Agence>
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(
                      request.Id,
-                     true,
                      cancellationToken
                  );
 

@@ -23,7 +23,7 @@ public class AgenceCoordonneesPostalesEntity : ICoordonneesPostalesEntity, IAudi
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    public required AgenceEntity Agence { get; set; }
+    public virtual required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
