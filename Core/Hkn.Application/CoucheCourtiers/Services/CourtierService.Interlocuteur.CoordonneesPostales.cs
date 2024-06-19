@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
@@ -27,4 +29,39 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de l'ajout des coordonnées postales à l'interlocuteur.", ex);
         }
     }
+
+    public async Task<InterlocuteurCoordonneesPostales> UpdateInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostales coordonnees, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FindAsync([coordonnees.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées postales ont été supprimées.");
+            }
+
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnées postales ont été désactivées.");
+            }
+
+            _ = _mapper.Map(coordonnees, entity);
+
+            return _mapper.Map<InterlocuteurCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour des coordonnées postales.", ex);
+        }
+    }
+
 }
