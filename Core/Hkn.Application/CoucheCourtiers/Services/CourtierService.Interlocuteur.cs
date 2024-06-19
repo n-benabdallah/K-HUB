@@ -81,4 +81,34 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la suppression de l'interlocuteur.", ex);
         }
     }
+
+    public async Task<Interlocuteur> SoftRestoreInterlocuteurAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEntity? interlocuteurEntity = await _context.Interlocuteurs.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (interlocuteurEntity == null)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur n'existe pas.");
+            }
+
+            if (!interlocuteurEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur n'a pas été supprimée.");
+            }
+
+            interlocuteurEntity.EstSupprime = false;
+            interlocuteurEntity.SuppressionDate = null;
+            interlocuteurEntity.SuppressionToken = null;
+
+            return _mapper.Map<Interlocuteur>(interlocuteurEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution de l'interlocuteur.", ex);
+        }
+    }
 }

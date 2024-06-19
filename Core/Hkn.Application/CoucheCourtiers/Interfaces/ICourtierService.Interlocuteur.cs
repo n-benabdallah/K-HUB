@@ -8,6 +8,7 @@ public partial interface ICourtierService
     Task<Interlocuteur> CreateInterlocuteurAsync(Interlocuteur interlocuteur, CancellationToken cancellationToken = default);
     Task<Interlocuteur> UpdateInterlocuteurAsync(Interlocuteur interlocuteur, CancellationToken cancellationToken = default);
     Task<Interlocuteur> SoftDeleteInterlocuteurAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
+    Task<Interlocuteur> SoftRestoreInterlocuteurAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Email
     Task<InterlocuteurEmail> AddInterlocuteurEmailAsync(InterlocuteurEmail email, CancellationToken cancellationToken = default);
