@@ -64,4 +64,34 @@ public partial class CourtierService : ICourtierService
         }
     }
 
+    public async Task<InterlocuteurCoordonneesPostales> SoftDeleteInterlocuteurCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
+            }
+
+            entity.SuppressionToken = suppressionToken;
+
+            _ = _context.InterlocuteurCoordonneesPostales.Remove(entity);
+
+            return _mapper.Map<InterlocuteurCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression des coordonnees postales.", ex);
+        }
+    }
+
 }
