@@ -1,7 +1,5 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 using Hkn.Domain.Common.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +16,7 @@ public partial class CourtierService : ICourtierService
             if (interlocuteurEntity == null)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'existe pas.");
+                    "Cet interlocuteur n'existe pas.");
             }
 
             InterlocuteurTelephoneEntity telephoneEntity = _mapper.Map<InterlocuteurTelephoneEntity>(telephone);
