@@ -111,4 +111,24 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la restitution de l'interlocuteur.", ex);
         }
     }
+
+    public async Task<Interlocuteur> GetInterlocuteurByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEntity? entity = await _context.Interlocuteurs.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur n'existe pas.");
+            }
+
+            return _mapper.Map<Interlocuteur>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de l'interlocuteur par son Id.", ex);
+        }
+    }
 }
