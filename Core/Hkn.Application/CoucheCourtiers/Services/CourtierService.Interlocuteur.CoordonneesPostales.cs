@@ -152,4 +152,42 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la désactivation des coordonnees postales.", ex);
         }
     }
+
+    public async Task<InterlocuteurCoordonneesPostales> ReactivateInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'existent pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales ont déjà été supprimées.");
+            }
+
+            if (entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ces coordonnees postales n'ont pas été désactivées.");
+            }
+
+            entity.EstActif = true;
+            entity.FinDate = null;
+            // TODO : faut-il remettre une nouvelle debutDate à chaque réactivation ou conserver l'ancienne? 
+            // Quid de l'ajout de coordonnées qui passe par cette fonciton (initialisation de DebutDate si on le fait pas ici)
+            entity.DebutDate = DateTime.Now;
+
+            return _mapper.Map<InterlocuteurCoordonneesPostales>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la réactivation des coordonnees postales.", ex);
+        }
+    }
 }
