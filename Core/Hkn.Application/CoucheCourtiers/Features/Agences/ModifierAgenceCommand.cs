@@ -40,12 +40,12 @@ public class ModifierAgenceCommand : IRequest<Agence>
             //    throw new ArgumentException("On ne peut pas changer le type d'une agence");
             //}
 
-            // TODO : trouver une solution pour ne pas avoir la suppression
-            agenceDto.CoordonneesBancaires = agence.CoordonneesBancaires;
-            agenceDto.CoordonneesPostales = agence.CoordonneesPostales;
-            agenceDto.Emails = agence.Emails;
-            agenceDto.Telephones = agence.Telephones;
-            agenceDto.MomentsCles = agence.MomentsCles;
+            //// TODO : trouver une solution pour ne pas avoir la suppression
+            //agenceDto.CoordonneesBancaires = agence.CoordonneesBancaires;
+            //agenceDto.CoordonneesPostales = agence.CoordonneesPostales;
+            //agenceDto.Emails = agence.Emails;
+            //agenceDto.Telephones = agence.Telephones;
+            //agenceDto.MomentsCles = agence.MomentsCles;
 
             Agence agenceRes = await _courtiersServices
                 .UpdateAgenceAsync(

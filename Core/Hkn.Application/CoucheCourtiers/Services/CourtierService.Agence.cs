@@ -28,7 +28,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([agence.Id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FirstOrDefaultAsync(a => a.Id == agence.Id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -116,7 +116,8 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            // NOTE : vérifier l'utilitée du AsNoTracking dans les services GET
+            AgenceEntity? entity = await _context.Agences.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
