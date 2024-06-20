@@ -137,7 +137,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -157,7 +157,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceEntity> query = _context.Agences.Where(x => true);
+            IQueryable<AgenceEntity> query = _context.Agences.AsNoTracking().Where(x => true);
 
             if (filtre.Orias != null)
                 query = query.Where(x => !string.IsNullOrWhiteSpace(x.Orias) && x.Orias == filtre.Orias);
@@ -383,7 +383,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEntity? entity = await _context.Agences.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

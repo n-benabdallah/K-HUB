@@ -195,7 +195,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceCoordonneesBancairesEntity? entity = await _context.AgenceCoordonneesBancaires.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -215,7 +215,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceCoordonneesBancairesEntity> query = _context.AgenceCoordonneesBancaires.Where(x => true);
+            IQueryable<AgenceCoordonneesBancairesEntity> query = _context.AgenceCoordonneesBancaires.AsNoTracking().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);

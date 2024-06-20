@@ -56,7 +56,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceMomentCleEntity? entity = await _context.AgenceMomentsCles.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -76,7 +76,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            List<AgenceMomentCleEntity>? entity = await _context.AgenceMomentsCles.Where(e => e.AgenceId == agenceId).ToListAsync();
+            List<AgenceMomentCleEntity>? entity = await _context.AgenceMomentsCles.AsNoTracking().Where(e => e.AgenceId == agenceId).ToListAsync();
 
             if (entity == null)
             {
@@ -95,7 +95,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceMomentCleEntity> query = _context.AgenceMomentsCles.Where(x => true);
+            IQueryable<AgenceMomentCleEntity> query = _context.AgenceMomentsCles.AsNoTracking().Where(x => true);
 
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);

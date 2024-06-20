@@ -139,7 +139,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -159,7 +159,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.FirstOrDefaultAsync(s => s.Libelle != null && s.Libelle.ToLower() == libelle.ToLower());
+            AgenceCompagnieEntity? entity = await _context.AgenceCompagnies.AsNoTracking().FirstOrDefaultAsync(s => s.Libelle != null && s.Libelle.ToLower() == libelle.ToLower());
 
             if (entity == null)
             {
@@ -178,7 +178,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceCompagnieEntity> query = _context.AgenceCompagnies.Where(x => true);
+            IQueryable<AgenceCompagnieEntity> query = _context.AgenceCompagnies.AsNoTracking().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);

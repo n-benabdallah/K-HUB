@@ -122,7 +122,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceTelephoneEntity? entity = await _context.AgenceTelephones.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -142,7 +142,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceTelephoneEntity> query = _context.AgenceTelephones.Where(x => true);
+            IQueryable<AgenceTelephoneEntity> query = _context.AgenceTelephones.AsNoTracking().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);

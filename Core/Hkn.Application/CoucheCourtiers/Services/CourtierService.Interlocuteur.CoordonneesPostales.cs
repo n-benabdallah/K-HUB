@@ -197,7 +197,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FindAsync([id], cancellationToken: cancellationToken);
+            InterlocuteurCoordonneesPostalesEntity? entity = await _context.InterlocuteurCoordonneesPostales.FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -217,7 +217,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<InterlocuteurCoordonneesPostalesEntity> query = _context.InterlocuteurCoordonneesPostales.Where(x => true);
+            IQueryable<InterlocuteurCoordonneesPostalesEntity> query = _context.InterlocuteurCoordonneesPostales.AsNoTracking().Where(x => true);
 
             if (filtre.InterlocuteurId != null)
                 query = query.Where(x => x.InterlocuteurId == filtre.InterlocuteurId);

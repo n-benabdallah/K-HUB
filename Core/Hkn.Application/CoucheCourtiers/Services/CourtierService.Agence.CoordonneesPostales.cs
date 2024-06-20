@@ -179,7 +179,7 @@ public partial class CourtierService : ICourtierService
 
             entity.EstActif = true;
             entity.FinDate = null;
-            // TODO : faut-il remettre une nouvelle debutDate à chaque réactivation ou conserver l'ancienne? 
+            // TODO : faut-il remettre une nouvelle debutDate à chaque réactivation ou conserver l'ancienne?  = > conserver l'ancienne + verifier qu'on a pas 2 de meme type
             // Quid de l'ajout de coordonnées qui passe par cette fonciton (initialisation de DebutDate si on le fait pas ici)
             entity.DebutDate = DateTime.Now;
 
@@ -195,7 +195,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.FindAsync([id], cancellationToken: cancellationToken);
+            AgenceCoordonneesPostalesEntity? entity = await _context.AgenceCoordonneesPostales.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -215,7 +215,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceCoordonneesPostalesEntity> query = _context.AgenceCoordonneesPostales.Where(x => true);
+            IQueryable<AgenceCoordonneesPostalesEntity> query = _context.AgenceCoordonneesPostales.AsNoTracking().Where(x => true);
 
             if (filtre.AgenceId != null)
                 query = query.Where(x => x.AgenceId == filtre.AgenceId);

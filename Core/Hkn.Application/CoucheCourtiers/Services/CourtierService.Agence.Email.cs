@@ -35,8 +35,6 @@ public partial class CourtierService : ICourtierService
         try
         {
             AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([email.Id], cancellationToken: cancellationToken);
-                //.IgnoreAutoIncludes()
-                //.FirstOrDefaultAsync(a => a.Id == email.Id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -121,9 +119,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            AgenceEmailEntity? entity = await _context.AgenceEmails.FindAsync([id], cancellationToken: cancellationToken);
-            //.Include(a => a.Agence)
-            //.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);
+            AgenceEmailEntity? entity = await _context.AgenceEmails.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -143,7 +139,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            IQueryable<AgenceEmailEntity> query = _context.AgenceEmails.Where(x => true);
+            IQueryable<AgenceEmailEntity> query = _context.AgenceEmails.AsNoTracking().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);
