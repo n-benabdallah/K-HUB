@@ -121,6 +121,11 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
             .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
             .ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.EstActif, opt => opt.Ignore())
             .ForMember(e => e.DebutDate, opt => opt.Ignore())
@@ -132,7 +137,12 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.AdresseMail, o => o.MapFrom(n => n.AdresseMail))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, opt => opt.Ignore());
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceTelephoneCommand, AgenceTelephone>()
             .ForMember(e => e.Id, opt => opt.Ignore())
@@ -140,7 +150,12 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.NumeroTelephone, o => o.MapFrom(n => n.NumeroTelephone))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, opt => opt.Ignore());
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceCompagnieCommand, AgenceCompagnie>()
             .ForMember(e => e.Libelle, opt => opt.Ignore())

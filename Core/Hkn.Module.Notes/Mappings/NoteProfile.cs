@@ -23,6 +23,11 @@ public class NoteProfile : Profile
             .ForMember(e => e.Criticite, o => o.MapFrom(n => n.Criticite))
             .ForMember(e => e.Visibilite, o => o.MapFrom(n => n.Visibilite))
             .ForMember(e => e.Commentaire, o => o.MapFrom(n => n.Commentaire))
-            .ForMember(e => e.PublicationDate, o => o.MapFrom(n => n.PublicationDate));
+            .ForMember(e => e.PublicationDate, o => o.MapFrom(n => n.PublicationDate))
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
     }
 }
