@@ -8,7 +8,7 @@ public class Interlocuteur : IAuditable, IAuditableUser
     public required Guid AgenceId { get; set; }
     public required string Nom { get; set; }
     public required string Prenom { get; set; }
-    public required InterlocuteurCivilite Civilite { get; set; }
+    public InterlocuteurCivilite Civilite { get; set; }
     public required InterlocuteurRole Role { get; set; }
     public required InterlocuteurStatut Statut { get; set; }
 

@@ -1,0 +1,27 @@
+﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Créer un interlocuteur
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Interlocuteur), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerInterlocuteur([Required][FromBody] CreerInterlocuteurCommand command)
+    {
+        Interlocuteur result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}
