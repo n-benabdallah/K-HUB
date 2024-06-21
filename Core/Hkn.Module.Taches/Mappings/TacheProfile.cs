@@ -22,7 +22,6 @@ public class TacheProfile : Profile
             .ForMember(e => e.DebutTraitementDate, o => o.MapFrom(n => n.DebutTraitementDate))
             .ForMember(e => e.FinTraitementDate, o => o.MapFrom(n => n.FinTraitementDate));
 
-
         _ = CreateMap<Tache, TacheEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.Id, o => o.MapFrom(n => n.ModuleId))
