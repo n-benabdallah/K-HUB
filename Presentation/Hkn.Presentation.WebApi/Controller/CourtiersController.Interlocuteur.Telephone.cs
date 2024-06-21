@@ -1,0 +1,27 @@
+﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Ajouter un numéro de téléphone à une interlocuteur
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/telephone")]
+    [HttpPost]
+    [ProducesResponseType(typeof(InterlocuteurTelephone), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterTelephone([Required][FromBody] AjouterInterlocuteurTelephoneCommand command)
+    {
+        InterlocuteurTelephone result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}
