@@ -29,6 +29,7 @@ public class AffecterTacheCommand : IRequest<Tache>
             Tache dto = await _tachesServices.GetTacheByIdAsync(lien.ModuleId, cancellationToken);
 
             dto.PersonneAffecteeId = request.PersonneAffecteeId;
+            dto.AffectationDate = DateTime.Now;
 
             Tache tache = await _tachesServices
                 .UpdateTacheAsync(

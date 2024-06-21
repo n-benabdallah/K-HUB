@@ -59,6 +59,11 @@ public class CreerTacheCommand : IRequest<Tache>
                 dtoTache.PublicationDate = DateTime.Now;
             }
 
+            if (dtoTache.PersonneAffecteeId != null)
+            {
+                dtoTache.AffectationDate = DateTime.Now;
+            }
+
             Tache tache = await _tachesServices
                 .CreateTacheAsync(
                     dtoTache,
