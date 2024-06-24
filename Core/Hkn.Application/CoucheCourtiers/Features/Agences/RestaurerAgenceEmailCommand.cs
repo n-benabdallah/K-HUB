@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using MediatR;
@@ -39,7 +40,7 @@ public class RestaurerAgenceEmailCommand : IRequest<AgenceEmail>
             if (agence.Emails == null)
                 throw new Exception("Les emails de l'agence n'ont pas été retrouvés");
 
-            AgenceEmail? compteEquivalent = agence.Emails.FirstOrDefault(e => e.Fonction == email.Fonction && e.EstSupprime == false);
+            AgenceEmail? compteEquivalent = agence.Emails.FirstOrDefault(e => e.Fonction == email.Fonction && e.EstSupprime == false && e.Fonction != EmailFonction.Supplementaire);
 
             if (compteEquivalent == null)
             {

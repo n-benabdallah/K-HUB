@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using Hkn.Application.Common.Enums;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using MediatR;
@@ -39,7 +40,7 @@ public class RestaurerAgenceTelephoneCommand : IRequest<AgenceTelephone>
             if (agence.Telephones == null)
                 throw new Exception("Les telephones de l'agence n'ont pas été retrouvés");
 
-            AgenceTelephone? compteEquivalent = agence.Telephones.FirstOrDefault(e => e.Fonction == telephone.Fonction && e.EstSupprime == false);
+            AgenceTelephone? compteEquivalent = agence.Telephones.FirstOrDefault(e => e.Fonction == telephone.Fonction && e.EstSupprime == false && e.Fonction != TelephoneFonction.Supplementaire);
 
             if (compteEquivalent == null)
             {

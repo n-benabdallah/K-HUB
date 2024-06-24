@@ -56,7 +56,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTelephone([Required][FromBody] ModifierAgenceTelephoneCommand command)
+    public async Task<IActionResult> ModifierAgenceTelephone([Required][FromBody] ModifierAgenceTelephoneCommand command)
     {
         AgenceTelephone result = await _mediator.Send(command);
 
@@ -75,7 +75,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererTelephone([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererAgenceTelephone([FromRoute] Guid id)
     {
         AgenceTelephone result = await _mediator.Send(new RecupererAgenceTelephoneParIdQuery() { TelephoneId = id });
 
@@ -92,7 +92,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerTelephones([FromQuery] AgenceTelephoneFiltre filtre)
+    public async Task<IActionResult> FiltrerAgenceTelephones([FromQuery] AgenceTelephoneFiltre filtre)
     {
         FiltrerAgenceTelephonesQuery query = new() { Filtre = filtre };
 
@@ -113,7 +113,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestaurerTelephone([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerAgenceTelephone([Required][FromRoute] Guid id)
     {
         RestaurerAgenceTelephoneCommand command = new() { TelephoneId = id };
 
