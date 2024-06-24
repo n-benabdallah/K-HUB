@@ -166,7 +166,7 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.DebutDate, opt => opt.Ignore())
             .ForMember(e => e.FinDate, opt => opt.Ignore());
 
-        _ = CreateMap<CreerInterlocuteurCommand, Interlocuteur>()
+        _ = CreateMap<AjouterInterlocuteurCommand, Interlocuteur>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.Nom, o => o.MapFrom(n => n.Nom))

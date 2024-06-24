@@ -7,7 +7,7 @@ using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-public class CreerInterlocuteurCommand : IRequest<Interlocuteur>
+public class AjouterInterlocuteurCommand : IRequest<Interlocuteur>
 {
     public required Guid AgenceId { get; set; }
     public required string Nom { get; set; }
@@ -16,7 +16,7 @@ public class CreerInterlocuteurCommand : IRequest<Interlocuteur>
     public required InterlocuteurRole Role { get; set; }
     public InterlocuteurStatut Statut { get; set; } = InterlocuteurStatut.Actif;
 
-    private class Handler : IRequestHandler<CreerInterlocuteurCommand, Interlocuteur>
+    private class Handler : IRequestHandler<AjouterInterlocuteurCommand, Interlocuteur>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -29,7 +29,7 @@ public class CreerInterlocuteurCommand : IRequest<Interlocuteur>
             _courtiersServices = courtierService;
         }
 
-        public async Task<Interlocuteur> Handle(CreerInterlocuteurCommand request, CancellationToken cancellationToken)
+        public async Task<Interlocuteur> Handle(AjouterInterlocuteurCommand request, CancellationToken cancellationToken)
         {
             Agence agence = await _courtiersServices
                  .GetAgenceByIdAsync(

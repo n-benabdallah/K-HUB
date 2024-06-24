@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-public class CreerInterlocuteurCommandValidator : AbstractValidator<CreerInterlocuteurCommand>
+public class CreerInterlocuteurCommandValidator : AbstractValidator<AjouterInterlocuteurCommand>
 {
     public CreerInterlocuteurCommandValidator()
     {

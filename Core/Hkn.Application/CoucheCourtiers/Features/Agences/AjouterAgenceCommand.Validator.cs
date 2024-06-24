@@ -3,7 +3,7 @@ using Hkn.Application.Common.Validators;
 using Hkn.Application.CoucheCourtiers.Enums;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
-public class CreerAgenceCommandValidator : AbstractValidator<CreerAgenceCommand>
+public class CreerAgenceCommandValidator : AbstractValidator<AjouterAgenceCommand>
 {
     public CreerAgenceCommandValidator()
     {

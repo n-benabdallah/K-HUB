@@ -98,7 +98,7 @@ public class MappingTests
     }
 
     [Test]
-    [TestCase(typeof(CreerAgenceCommand), typeof(Agence))]
+    [TestCase(typeof(AjouterAgenceCommand), typeof(Agence))]
     [TestCase(typeof(AjouterAgenceCoordonneesBancairesCommand), typeof(AgenceCoordonneesBancaires))]
     [TestCase(typeof(AjouterAgenceCoordonneesPostalesCommand), typeof(AgenceCoordonneesPostales))]
     [TestCase(typeof(AjouterAgenceEmailCommand), typeof(AgenceEmail))]

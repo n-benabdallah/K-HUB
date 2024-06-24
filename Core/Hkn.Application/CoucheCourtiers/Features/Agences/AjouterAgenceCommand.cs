@@ -6,7 +6,7 @@ using Hkn.Application.CoucheCourtiers.Models.Agences;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
-public class CreerAgenceCommand : IRequest<Agence>
+public class AjouterAgenceCommand : IRequest<Agence>
 {
     public required AgenceType Type { get; set; }
     public required string RaisonSociale { get; set; }
@@ -18,7 +18,7 @@ public class CreerAgenceCommand : IRequest<Agence>
     public int? CapitalSocial { get; set; }
     public string? RCS { get; set; }
 
-    private class Handler : IRequestHandler<CreerAgenceCommand, Agence>
+    private class Handler : IRequestHandler<AjouterAgenceCommand, Agence>
     {
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
@@ -31,7 +31,7 @@ public class CreerAgenceCommand : IRequest<Agence>
             _courtiersServices = courtierService;
         }
 
-        public async Task<Agence> Handle(CreerAgenceCommand request, CancellationToken cancellationToken)
+        public async Task<Agence> Handle(AjouterAgenceCommand request, CancellationToken cancellationToken)
         {
             Agence dtoAgence = _mapper.Map<Agence>(request);
 

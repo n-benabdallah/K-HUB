@@ -8,7 +8,7 @@ namespace Hkn.Presentation.WebApi.Controller;
 public partial class CourtiersController : ControllerBase
 {
     /// <summary>
-    /// Créer une agence
+    /// Ajouter une agence
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
@@ -18,7 +18,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerAgence([Required][FromBody] CreerAgenceCommand command)
+    public async Task<IActionResult> AjouterAgence([Required][FromBody] AjouterAgenceCommand command)
     {
         Agence result = await _mediator.Send(command);
 

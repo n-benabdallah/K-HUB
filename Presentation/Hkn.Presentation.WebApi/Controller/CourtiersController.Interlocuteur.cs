@@ -8,7 +8,7 @@ namespace Hkn.Presentation.WebApi.Controller;
 public partial class CourtiersController : ControllerBase
 {
     /// <summary>
-    /// Créer un interlocuteur
+    /// Ajouter un interlocuteur
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
@@ -18,7 +18,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerInterlocuteur([Required][FromBody] CreerInterlocuteurCommand command)
+    public async Task<IActionResult> AjouterInterlocuteur([Required][FromBody] AjouterInterlocuteurCommand command)
     {
         Interlocuteur result = await _mediator.Send(command);
 

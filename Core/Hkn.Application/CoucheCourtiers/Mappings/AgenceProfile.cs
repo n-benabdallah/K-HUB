@@ -60,7 +60,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.ModificationUserId, o => o.Ignore())
             .ForMember(e => e.SuppressionUserId, o => o.Ignore());
 
-        _ = CreateMap<CreerAgenceCommand, Agence>()
+        _ = CreateMap<AjouterAgenceCommand, Agence>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
             .ForMember(e => e.RaisonSociale, o => o.MapFrom(n => n.RaisonSociale))
