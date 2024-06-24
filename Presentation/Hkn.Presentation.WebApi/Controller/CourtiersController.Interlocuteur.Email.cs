@@ -1,6 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
-using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
+﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -20,7 +18,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterEmail([Required][FromBody] AjouterInterlocuteurEmailCommand command)
+    public async Task<IActionResult> AjouterInterlocuteurEmail([Required][FromBody] AjouterInterlocuteurEmailCommand command)
     {
         InterlocuteurEmail result = await _mediator.Send(command);
 
@@ -59,8 +57,28 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierEmail([Required][FromBody] ModifierInterlocuteurEmailCommand command)
+    public async Task<IActionResult> ModifierInterlocuteurEmail([Required][FromBody] ModifierInterlocuteurEmailCommand command)
     {
+        InterlocuteurEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Restaurer un email
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/email/{id}/restaurer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(InterlocuteurEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestaurerInterlocuteurEmail([Required][FromRoute] Guid id)
+    {
+        RestaurerInterlocuteurEmailCommand command = new() { EmailId = id };
+
         InterlocuteurEmail result = await _mediator.Send(command);
 
         return Ok(result);

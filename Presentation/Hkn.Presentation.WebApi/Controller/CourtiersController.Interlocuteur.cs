@@ -1,6 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
-using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
+﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -28,7 +26,7 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Modifier une interlocuteur
+    /// Modifier un interlocuteur
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>

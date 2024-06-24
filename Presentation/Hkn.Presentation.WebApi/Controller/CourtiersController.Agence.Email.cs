@@ -18,7 +18,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterEmail([Required][FromBody] AjouterAgenceEmailCommand command)
+    public async Task<IActionResult> AjouterAgenceEmail([Required][FromBody] AjouterAgenceEmailCommand command)
     {
         AgenceEmail result = await _mediator.Send(command);
 
@@ -57,7 +57,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierEmail([Required][FromBody] ModifierAgenceEmailCommand command)
+    public async Task<IActionResult> ModifierAgenceEmail([Required][FromBody] ModifierAgenceEmailCommand command)
     {
         AgenceEmail result = await _mediator.Send(command);
 
@@ -76,7 +76,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererEmail([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererAgenceEmail([FromRoute] Guid id)
     {
         AgenceEmail result = await _mediator.Send(new RecupererAgenceEmailParIdQuery() { EmailId = id });
 
@@ -93,7 +93,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerEmails([FromQuery] AgenceEmailFiltre filtre)
+    public async Task<IActionResult> FiltrerAgenceEmails([FromQuery] AgenceEmailFiltre filtre)
     {
         FiltrerAgenceEmailsQuery query = new() { Filtre = filtre };
 
@@ -114,7 +114,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestaurerEmail([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerAgenceEmail([Required][FromRoute] Guid id)
     {
         RestaurerAgenceEmailCommand command = new() { EmailId = id };
 
