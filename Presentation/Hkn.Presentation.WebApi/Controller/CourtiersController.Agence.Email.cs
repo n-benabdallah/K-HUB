@@ -62,7 +62,6 @@ public partial class CourtiersController : ControllerBase
         AgenceEmail result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
