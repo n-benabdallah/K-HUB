@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Validators;
 
-
 namespace Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 public class ModifierInterlocuteurTelephoneCommandValidator : AbstractValidator<AjouterInterlocuteurTelephoneCommand>
 {

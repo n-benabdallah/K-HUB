@@ -36,14 +36,13 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerTelephone([Required][FromRoute] Guid id)
+    public async Task<IActionResult> SupprimerAgenceTelephone([Required][FromRoute] Guid id)
     {
         SupprimerAgenceTelephoneCommand command = new() { TelephoneId = id };
 
         AgenceTelephone result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
