@@ -27,7 +27,7 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer des coordonnées postales 
+    /// Supprimer les coordonnées postales d'une agence
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
@@ -37,7 +37,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerCoordonneesPostales([Required][FromRoute] Guid id)
+    public async Task<IActionResult> SupprimerAgenceCoordonneesPostales([Required][FromRoute] Guid id)
     {
         SupprimerAgenceCoordonneesPostalesCommand command = new() { CoordoonneesPostalesId = id };
 
