@@ -12,7 +12,7 @@ public class InterlocuteurTelephone : ITelephone, IAuditable, IAuditableUser
     public required string NumeroTelephone { get; set; }
     public required TelephoneFonction Fonction { get; set; } = TelephoneFonction.Defaut;
 
-    public required Interlocuteur Interlocuteur { get; set; }
+    public Interlocuteur? Interlocuteur { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

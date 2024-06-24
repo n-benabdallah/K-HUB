@@ -23,7 +23,7 @@ public class InterlocuteurCoordonneesPostales : ICoordonneesPostales, IAuditable
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    public required Interlocuteur Interlocuteur { get; set; }
+    public Interlocuteur? Interlocuteur { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }
