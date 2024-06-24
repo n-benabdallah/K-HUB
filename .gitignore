@@ -347,3 +347,4 @@ ASALocalRun/
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/ModifierAgenceCommand.cs
 /Presentation/Hkn.Presentation.WebApi/Controller/CourtiersController.Agence.cs
 /Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerAgenceCompagnieCommand.cs
+/Core/Hkn.Application/CoucheCourtiers/Features/Interlocuteurs/SupprimerInterlocuteurCascadeCommand.cs
