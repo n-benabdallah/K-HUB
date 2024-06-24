@@ -28,6 +28,26 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Restaurer des coordonnees postales
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/coordonnees-postales/{id}/restaurer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(InterlocuteurCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestaurerInterlocuteurCoordonneesPostales([Required][FromRoute] Guid id)
+    {
+        RestaurerInterlocuteurCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
+
+        InterlocuteurCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Supprimer les coordonnées postales d'un interlocuteur
     /// </summary>
     /// <param name="id"></param>

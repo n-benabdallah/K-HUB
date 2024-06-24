@@ -19,7 +19,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterAgenceCoordonneesPostalesCommand command)
+    public async Task<IActionResult> AjouterAgenceCoordonneesPostales([Required][FromBody] AjouterAgenceCoordonneesPostalesCommand command)
     {
         AgenceCoordonneesPostales result = await _mediator.Send(command);
 
@@ -57,7 +57,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierCoordonneesPostales([Required][FromBody] ModifierAgenceCoordonneesPostalesCommand command)
+    public async Task<IActionResult> ModifierAgenceCoordonneesPostales([Required][FromBody] ModifierAgenceCoordonneesPostalesCommand command)
     {
         AgenceCoordonneesPostales result = await _mediator.Send(command);
 
@@ -76,7 +76,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererCoordonneesPostales([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererAgenceCoordonneesPostales([FromRoute] Guid id)
     {
         AgenceCoordonneesPostales result = await _mediator.Send(new RecupererAgenceCoordonneesPostalesParIdQuery() { CoordonneesPostalesId = id });
 
@@ -93,7 +93,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerCoordonneesPostaless([FromQuery] AgenceCoordonneesPostalesFiltre filtre)
+    public async Task<IActionResult> FiltrerAgenceCoordonneesPostaless([FromQuery] AgenceCoordonneesPostalesFiltre filtre)
     {
         FiltrerAgenceCoordonneesPostalesQuery query = new() { Filtre = filtre };
 
@@ -114,7 +114,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RestaurerCoordonneesPostales([Required][FromRoute] Guid id)
+    public async Task<IActionResult> RestaurerAgenceCoordonneesPostales([Required][FromRoute] Guid id)
     {
         RestaurerAgenceCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
 
@@ -134,7 +134,7 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> DesactiverCoordonneesPostales([Required][FromRoute] Guid id)
+    public async Task<IActionResult> DesactiverAgenceCoordonneesPostales([Required][FromRoute] Guid id)
     {
         DesactiverAgenceCoordonneesPostalesCommand command = new() { CoordonneesPostalesId = id };
 
