@@ -1,0 +1,29 @@
+﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Ajouter des coordonnées postales à un interlocuteur
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/coordonnees-postales")]
+    [HttpPost]
+    [ProducesResponseType(typeof(InterlocuteurCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCoordonneesPostales([Required][FromBody] AjouterInterlocuteurCoordonneesPostalesCommand command)
+    {
+        InterlocuteurCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}
