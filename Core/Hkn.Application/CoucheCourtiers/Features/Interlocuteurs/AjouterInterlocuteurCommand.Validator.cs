@@ -7,10 +7,10 @@ public class CreerInterlocuteurCommandValidator : AbstractValidator<AjouterInter
     {
         RuleFor(command => command.Nom)
             .NotEmpty()
-            .WithMessage("Un agent doit avoir un nom.");
+            .WithMessage("Un interlocuteur doit avoir un nom.");
 
         RuleFor(command => command.Prenom)
             .NotEmpty()
-            .WithMessage("Un agent doit avoir un prénom.");
+            .WithMessage("Un interlocuteur doit avoir un prénom.");
     }
 }
