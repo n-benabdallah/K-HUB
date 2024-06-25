@@ -1,5 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Enums;
-using Hkn.Application.CoucheCourtiers.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Enums;

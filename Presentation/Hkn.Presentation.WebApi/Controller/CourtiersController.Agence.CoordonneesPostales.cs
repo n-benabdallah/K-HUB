@@ -99,7 +99,6 @@ public partial class CourtiersController : ControllerBase
         List<AgenceCoordonneesPostales> result = await _mediator.Send(query);
 
         return Ok(result);
-
     }
 
     /// <summary>

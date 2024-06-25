@@ -84,6 +84,25 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Filtrer les coordonnees postales
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/coordonnees-postales/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<InterlocuteurCoordonneesPostales>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerInterlocuteurCoordonneesPostaless([FromQuery] InterlocuteurCoordonneesPostalesFiltre filtre)
+    {
+        FiltrerInterlocuteurCoordonneesPostalesQuery query = new() { Filtre = filtre };
+
+        List<InterlocuteurCoordonneesPostales> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Restaurer des coordonnees postales
     /// </summary>
     /// <param name="id"></param>
