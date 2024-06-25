@@ -1,4 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -60,6 +62,24 @@ public partial class CourtiersController : ControllerBase
     public async Task<IActionResult> ModifierInterlocuteurEmail([Required][FromBody] ModifierInterlocuteurEmailCommand command)
     {
         InterlocuteurEmail result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer un email via son id
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/email/{id}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(InterlocuteurEmail), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererInterlocuteurEmail([FromRoute] Guid id)
+    {
+        InterlocuteurEmail result = await _mediator.Send(new RecupererInterlocuteurEmailParIdQuery() { EmailId = id });
 
         return Ok(result);
     }
