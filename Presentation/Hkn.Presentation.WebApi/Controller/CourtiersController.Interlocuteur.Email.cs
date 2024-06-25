@@ -85,6 +85,25 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Filtrer les emails
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/email/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<InterlocuteurEmail>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerInterlocuteurEmails([FromQuery] InterlocuteurEmailFiltre filtre)
+    {
+        FiltrerInterlocuteurEmailsQuery query = new() { Filtre = filtre };
+
+        List<InterlocuteurEmail> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Restaurer un email
     /// </summary>
     /// <param name="id"></param>
