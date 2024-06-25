@@ -48,6 +48,24 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier des coordonnees postales
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/coordonnees-postales/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(InterlocuteurCoordonneesPostales), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierInterlocuteurCoordonneesPostales([Required][FromBody] ModifierInterlocuteurCoordonneesPostalesCommand command)
+    {
+        InterlocuteurCoordonneesPostales result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Récupérer des coordonnées postales via leur id
     /// </summary>
     /// <param name="id"></param>
