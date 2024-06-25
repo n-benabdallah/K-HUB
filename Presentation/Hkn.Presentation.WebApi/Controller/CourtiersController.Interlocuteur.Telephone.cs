@@ -1,6 +1,4 @@
-﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
-using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
+﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -79,6 +77,25 @@ public partial class CourtiersController : ControllerBase
     public async Task<IActionResult> RecupererInterlocuteurTelephone([FromRoute] Guid id)
     {
         InterlocuteurTelephone result = await _mediator.Send(new RecupererInterlocuteurTelephoneParIdQuery() { TelephoneId = id });
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les telephones
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/telephone/filter")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<InterlocuteurTelephone>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerInterlocuteurTelephones([FromQuery] InterlocuteurTelephoneFiltre filtre)
+    {
+        FiltrerInterlocuteurTelephonesQuery query = new() { Filtre = filtre };
+
+        List<InterlocuteurTelephone> result = await _mediator.Send(query);
 
         return Ok(result);
     }

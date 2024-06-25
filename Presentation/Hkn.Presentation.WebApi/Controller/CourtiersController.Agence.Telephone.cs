@@ -85,7 +85,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les telephones
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone/filter")]
+    [Route("api/[controller]/agences/telephone/filter")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceTelephone>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
