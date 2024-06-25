@@ -61,13 +61,13 @@ public partial class CourtierService : ICourtierService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'existe pas.");
+                    "Cet interlocuteur n'existe pas.");
             }
 
             if (entity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur a déjà été supprimée.");
+                    "Cet interlocuteur a déjà été supprimée.");
             }
 
             entity.SuppressionToken = suppressionToken;
@@ -91,13 +91,13 @@ public partial class CourtierService : ICourtierService
             if (interlocuteurEntity == null)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'existe pas.");
+                    "Cet interlocuteur n'existe pas.");
             }
 
             if (!interlocuteurEntity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'a pas été supprimée.");
+                    "Cet interlocuteur n'a pas été supprimée.");
             }
 
             interlocuteurEntity.EstSupprime = false;
@@ -121,7 +121,7 @@ public partial class CourtierService : ICourtierService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'existe pas.");
+                    "Cet interlocuteur n'existe pas.");
             }
 
             return _mapper.Map<Interlocuteur>(entity);
