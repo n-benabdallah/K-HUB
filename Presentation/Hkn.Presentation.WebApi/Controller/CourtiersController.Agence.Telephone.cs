@@ -61,7 +61,6 @@ public partial class CourtiersController : ControllerBase
         AgenceTelephone result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
@@ -99,7 +98,6 @@ public partial class CourtiersController : ControllerBase
         List<AgenceTelephone> result = await _mediator.Send(query);
 
         return Ok(result);
-
     }
 
     /// <summary>
