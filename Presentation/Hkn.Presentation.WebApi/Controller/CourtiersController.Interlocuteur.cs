@@ -127,7 +127,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="interlocuteurId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/radier")]
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/desactiver")]
     [HttpPost]
     [ProducesResponseType(typeof(Interlocuteur), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -136,6 +136,25 @@ public partial class CourtiersController : ControllerBase
     public async Task<IActionResult> DesactiverInterlocuteur([Required][FromRoute] Guid interlocuteurId)
     {
         DesactiverInterlocuteurCommand command = new() { InterlocuteurId = interlocuteurId };
+        Interlocuteur result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Reactiver un interlocuteur
+    /// </summary>
+    /// <param name="interlocuteurId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/reactiver")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Interlocuteur), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ReactiverInterlocuteur([Required][FromRoute] Guid interlocuteurId)
+    {
+        ReactiverInterlocuteurCommand command = new() { InterlocuteurId = interlocuteurId };
         Interlocuteur result = await _mediator.Send(command);
 
         return Ok(result);
