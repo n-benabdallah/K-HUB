@@ -10,6 +10,10 @@ public class InterlocuteurTelephone : ITelephone, IAuditable, IAuditableUser
     // ITelephone
     public string? Libelle { get; set; }
     public required string NumeroTelephone { get; set; }
+
+    // TODO : Ajouter la fonction Agence aux enums de téléphone ? 
+    // NOTE : Comment faire si le numéro d'agence est transposé à l'interlocuteur ? (cas de suppression / mise à jour du numero etc)
+    // => changement automatique ? laisser le choix à l'utilisateur ?
     public required TelephoneFonction Fonction { get; set; } = TelephoneFonction.Defaut;
 
     public Interlocuteur? Interlocuteur { get; set; }
