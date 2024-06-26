@@ -61,7 +61,6 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
@@ -138,7 +137,6 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
@@ -158,7 +156,6 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
@@ -178,7 +175,6 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
@@ -198,7 +194,6 @@ public partial class CourtiersController : ControllerBase
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
-
     }
 
     /// <summary>
