@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 public class Interlocuteur : IAuditable, IAuditableUser
@@ -15,6 +16,7 @@ public class Interlocuteur : IAuditable, IAuditableUser
     // TODO : avoir plutot un seul tel/email par interlocuteur ?
     public List<InterlocuteurEmail>? Emails { get; set; }
     public List<InterlocuteurTelephone>? Telephones { get; set; }
+    public Agence? Agence { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

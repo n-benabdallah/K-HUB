@@ -1,5 +1,4 @@
 ﻿using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Enums;
 using Hkn.Domain.Common.Interfaces;
 
@@ -16,9 +15,9 @@ public class InterlocuteurEntity : IAuditableEntity, IAuditableUserEntity
 
     // TODO : avoir plutot un seul tel/email par interlocuteur ?
     public virtual List<InterlocuteurEmailEntity>? Emails { get; set; }
-    public virtual List<InterlocuteurCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
     public virtual List<InterlocuteurTelephoneEntity>? Telephones { get; set; }
-    
+    public virtual required AgenceEntity Agence { get; set; }
+
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
     public required DateTimeOffset ModificationDate { get; set; }

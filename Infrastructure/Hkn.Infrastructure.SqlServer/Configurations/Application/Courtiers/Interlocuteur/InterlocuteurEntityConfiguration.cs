@@ -40,6 +40,10 @@ public class InterlocuteurEntityConfiguration : IEntityTypeConfiguration<Interlo
             .IsRequired()
             .HasMaxLength(Constantes.Enum);
 
+        _ = builder.HasOne(x => x.Agence)
+            .WithMany(x => x.Interlocuteurs)
+            .HasForeignKey(x => x.AgenceId);
+
         _ = builder.ConfigureAuditableEntity();
 
         _ = builder.ConfigureAuditableUserEntity();

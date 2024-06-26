@@ -72,10 +72,6 @@ public interface IHokenDbContext
     DbSet<InterlocuteurEntity> Interlocuteurs { get; }
     #endregion
 
-    #region Courtiers.InterlocuteurCoordonneesPostales
-    DbSet<InterlocuteurCoordonneesPostalesEntity> InterlocuteurCoordonneesPostales { get; }
-    #endregion
-
     #region Courtiers.InterlocuteurEmails
     DbSet<InterlocuteurEmailEntity> InterlocuteurEmails { get; }
     #endregion

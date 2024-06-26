@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Agences;
@@ -28,6 +29,9 @@ public class Agence : IAuditable, IAuditableUser
     public List<AgenceTelephone>? Telephones { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public List<AgenceMomentCle>? MomentsCles { get; set; }
+
+    [SwaggerSchema(ReadOnly = true)]
+    public List<Interlocuteur>? Interlocuteurs { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

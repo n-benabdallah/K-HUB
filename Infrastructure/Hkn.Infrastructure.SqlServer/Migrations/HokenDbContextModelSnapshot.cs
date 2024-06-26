@@ -18,6 +18,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.3")
+                .HasAnnotation("Proxies:ChangeTracking", false)
+                .HasAnnotation("Proxies:CheckEquality", false)
+                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -487,115 +490,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("AgenceTelephones", "Courtiers");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurCoordonneesPostalesEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Adresse")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Bis")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Cedex")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodeCommune")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodePaysEtranger")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("CodePostal")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("ComplementAdresse")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("CreationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("DebutDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("EstActif")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("EstSupprime")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("FinDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("InterlocuteurId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Latitude")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("LibelleCommune")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("LibelleVoie")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Longitude")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTimeOffset>("ModificationDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("ModificationUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("NumeroVoie")
-                        .HasColumnType("int");
-
-                    b.Property<DateTimeOffset?>("SuppressionDate")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid?>("SuppressionToken")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("SuppressionUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("TypeVoie")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("InterlocuteurId");
-
-                    b.ToTable("InterlocuteurCoordonneesPostales", "Courtiers");
-                });
-
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -709,6 +603,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AgenceId");
 
                     b.ToTable("Interlocuteurs", "Courtiers");
                 });
@@ -1179,17 +1075,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Agence");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurCoordonneesPostalesEntity", b =>
-                {
-                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
-                        .WithMany("CoordonneesPostales")
-                        .HasForeignKey("InterlocuteurId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Interlocuteur");
-                });
-
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
@@ -1199,6 +1084,17 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired();
 
                     b.Navigation("Interlocuteur");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("Interlocuteurs")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurTelephoneEntity", b =>
@@ -1225,6 +1121,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Navigation("Emails");
 
+                    b.Navigation("Interlocuteurs");
+
                     b.Navigation("MomentsCles");
 
                     b.Navigation("Telephones");
@@ -1232,8 +1130,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", b =>
                 {
-                    b.Navigation("CoordonneesPostales");
-
                     b.Navigation("Emails");
 
                     b.Navigation("Telephones");

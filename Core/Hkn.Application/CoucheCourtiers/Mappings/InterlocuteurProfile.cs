@@ -36,7 +36,6 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.Role, o => o.MapFrom(n => n.Role))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Emails, o => o.Ignore())
-            .ForMember(e => e.CoordonneesPostales, o => o.Ignore())
             .ForMember(e => e.Telephones, o => o.Ignore())
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.ModificationDate, o => o.Ignore())
