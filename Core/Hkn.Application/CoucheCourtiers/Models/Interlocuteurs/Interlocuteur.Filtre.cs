@@ -28,5 +28,4 @@ public class InterlocuteurFiltre : IAuditableFiltre, IAuditableUserFiltre
     public Guid? SuppressionUserId { get; set; }
     public InterlocuteurEmailFiltre? EmailFiltre { get; set; }
     public InterlocuteurTelephoneFiltre? TelephoneFiltre { get; set; }
-    public InterlocuteurCoordonneesPostalesFiltre? CoordonneesPostalesFiltre { get; set; }
 }

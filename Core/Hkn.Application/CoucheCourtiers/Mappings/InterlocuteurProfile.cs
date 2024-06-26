@@ -1,9 +1,6 @@
 ﻿using AutoMapper;
-using Hkn.Application.CoucheCourtiers.Features.Agences;
 using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Mappings;
@@ -20,7 +17,6 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.Role, o => o.MapFrom(n => n.Role))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Emails, o => o.MapFrom(n => n.Emails))
-            .ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n.CoordonneesPostales))
             .ForMember(e => e.Telephones, o => o.MapFrom(n => n.Telephones))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
             .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
@@ -109,63 +105,6 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
             .ForMember(e => e.SuppressionUserId, opt => opt.Ignore());
 
-        _ = CreateMap<InterlocuteurCoordonneesPostalesEntity, InterlocuteurCoordonneesPostales>()
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.InterlocuteurId, o => o.MapFrom(n => n.InterlocuteurId))
-            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
-            .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
-            .ForMember(e => e.Bis, o => o.MapFrom(n => n.Bis))
-            .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
-            .ForMember(e => e.LibelleVoie, o => o.MapFrom(n => n.LibelleVoie))
-            .ForMember(e => e.ComplementAdresse, o => o.MapFrom(n => n.ComplementAdresse))
-            .ForMember(e => e.CodeCommune, o => o.MapFrom(n => n.CodeCommune))
-            .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
-            .ForMember(e => e.LibelleCommune, o => o.MapFrom(n => n.LibelleCommune))
-            .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
-            .ForMember(e => e.CodePaysEtranger, o => o.MapFrom(n => n.CodePaysEtranger))
-            .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
-            .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
-            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
-            .ForMember(e => e.Interlocuteur, o => o.MapFrom(n => n.Interlocuteur))
-            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
-            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
-            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
-            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
-            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken))
-            .ForMember(e => e.EstActif, o => o.MapFrom(n => n.EstActif))
-            .ForMember(e => e.DebutDate, o => o.MapFrom(n => n.DebutDate))
-            .ForMember(e => e.FinDate, o => o.MapFrom(n => n.FinDate));
-
-        _ = CreateMap<InterlocuteurCoordonneesPostales, InterlocuteurCoordonneesPostalesEntity>()
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.InterlocuteurId, o => o.MapFrom(n => n.InterlocuteurId))
-            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
-            .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
-            .ForMember(e => e.Bis, o => o.MapFrom(n => n.Bis))
-            .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
-            .ForMember(e => e.LibelleVoie, o => o.MapFrom(n => n.LibelleVoie))
-            .ForMember(e => e.ComplementAdresse, o => o.MapFrom(n => n.ComplementAdresse))
-            .ForMember(e => e.CodeCommune, o => o.MapFrom(n => n.CodeCommune))
-            .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
-            .ForMember(e => e.LibelleCommune, o => o.MapFrom(n => n.LibelleCommune))
-            .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
-            .ForMember(e => e.CodePaysEtranger, o => o.MapFrom(n => n.CodePaysEtranger))
-            .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
-            .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
-            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
-            .ForMember(e => e.Interlocuteur, opt => opt.Ignore())
-            .ForMember(e => e.CreationDate, opt => opt.Ignore())
-            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
-            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
-            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
-            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore())
-            .ForMember(e => e.EstActif, opt => opt.Ignore())
-            .ForMember(e => e.DebutDate, opt => opt.Ignore())
-            .ForMember(e => e.FinDate, opt => opt.Ignore());
-
         _ = CreateMap<AjouterInterlocuteurCommand, Interlocuteur>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
@@ -175,7 +114,6 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.Role, o => o.MapFrom(n => n.Role))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Emails, opt => opt.Ignore())
-            .ForMember(e => e.CoordonneesPostales, opt => opt.Ignore())
             .ForMember(e => e.Telephones, opt => opt.Ignore())
             .ForMember(e => e.CreationDate, opt => opt.Ignore())
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
@@ -211,32 +149,5 @@ public class InterlocuteurProfile : Profile
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
             .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
             .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
-
-        _ = CreateMap<AjouterInterlocuteurCoordonneesPostalesCommand, InterlocuteurCoordonneesPostales>()
-            .ForMember(e => e.Id, opt => opt.Ignore())
-            .ForMember(e => e.InterlocuteurId, o => o.MapFrom(n => n.InterlocuteurId))
-            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
-            .ForMember(e => e.NumeroVoie, o => o.MapFrom(n => n.NumeroVoie))
-            .ForMember(e => e.Bis, o => o.MapFrom(n => n.Bis))
-            .ForMember(e => e.TypeVoie, o => o.MapFrom(n => n.TypeVoie))
-            .ForMember(e => e.LibelleVoie, o => o.MapFrom(n => n.LibelleVoie))
-            .ForMember(e => e.ComplementAdresse, o => o.MapFrom(n => n.ComplementAdresse))
-            .ForMember(e => e.CodeCommune, o => o.MapFrom(n => n.CodeCommune))
-            .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
-            .ForMember(e => e.LibelleCommune, o => o.MapFrom(n => n.LibelleCommune))
-            .ForMember(e => e.Cedex, o => o.MapFrom(n => n.Cedex))
-            .ForMember(e => e.CodePaysEtranger, o => o.MapFrom(n => n.CodePaysEtranger))
-            .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
-            .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
-            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
-            .ForMember(e => e.CreationDate, opt => opt.Ignore())
-            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
-            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
-            .ForMember(e => e.Interlocuteur, opt => opt.Ignore())
-            .ForMember(e => e.EstActif, opt => opt.Ignore())
-            .ForMember(e => e.DebutDate, opt => opt.Ignore())
-            .ForMember(e => e.FinDate, opt => opt.Ignore());
     }
 }

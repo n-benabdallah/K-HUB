@@ -28,14 +28,4 @@ public partial interface ICourtierService
     Task<InterlocuteurTelephone> SoftRestoreInterlocuteurTelephoneAsync(Guid id, CancellationToken cancellationToken = default);
     Task<InterlocuteurTelephone> GetInterlocuteurTelephoneByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<InterlocuteurTelephone>> FilterInterlocuteurTelephonesAsync(InterlocuteurTelephoneFiltre filtre, CancellationToken cancellationToken = default);
-
-    // Coordonnees postales
-    Task<InterlocuteurCoordonneesPostales> AddInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> UpdateInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostales coordonnees, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> SoftDeleteInterlocuteurCoordonneesPostalesAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> SoftRestoreInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> DeactivateInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> ReactivateInterlocuteurCoordonneesPostalesAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<InterlocuteurCoordonneesPostales> GetInterlocuteurCoordonneesPostalesByIdAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<List<InterlocuteurCoordonneesPostales>> FilterInterlocuteurCoordonneesPostalesAsync(InterlocuteurCoordonneesPostalesFiltre filtre, CancellationToken cancellationToken = default);
 }

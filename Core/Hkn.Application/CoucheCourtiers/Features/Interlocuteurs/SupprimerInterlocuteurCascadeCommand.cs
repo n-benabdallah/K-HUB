@@ -27,26 +27,6 @@ public class SupprimerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
             try
             {
-                // Suppression des coordonnées postales associées
-                FiltrerInterlocuteurCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerInterlocuteurCoordonneesPostalesQuery()
-                {
-                    Filtre =
-                    new InterlocuteurCoordonneesPostalesFiltre()
-                    {
-                        InterlocuteurId = request.Id,
-                        InclureNonActif = true,
-                        InclureSupprime = false
-                    }
-                };
-
-                List<InterlocuteurCoordonneesPostales> coordonneesPostalesListe = await _mediator.Send(filtrerCoordonneesPostalesQuery, cancellationToken);
-
-                foreach (InterlocuteurCoordonneesPostales coordonnee in coordonneesPostalesListe)
-                {
-                    SupprimerInterlocuteurCoordonneesPostalesCommand supprimerCoordonneesPostalesCommande = new SupprimerInterlocuteurCoordonneesPostalesCommand() { CoordoonneesPostalesId = coordonnee.Id, SuppressionToken = suppressionToken };
-                    _ = await _mediator.Send(supprimerCoordonneesPostalesCommande, cancellationToken);
-                }
-
                 // Suppression des emails associés
                 FiltrerInterlocuteurEmailsQuery filtrerEmailsQuery = new FiltrerInterlocuteurEmailsQuery()
                 {

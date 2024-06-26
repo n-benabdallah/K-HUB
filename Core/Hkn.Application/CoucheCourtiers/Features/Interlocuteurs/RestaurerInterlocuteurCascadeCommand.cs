@@ -66,26 +66,6 @@ public class RestaurerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
                     _ = await _mediator.Send(restaurerTelephoneCommande, cancellationToken);
                 }
 
-                // Restauration des coordonnées postales associées
-                FiltrerInterlocuteurCoordonneesPostalesQuery filtrerCoordonneesPostalesQuery = new FiltrerInterlocuteurCoordonneesPostalesQuery()
-                {
-                    Filtre =
-                    new InterlocuteurCoordonneesPostalesFiltre()
-                    {
-                        InterlocuteurId = request.Id,
-                        InclureSupprime = true,
-                        InclureNonActif = true,
-                        SuppressionToken = suppressionToken
-                    }
-                };
-                List<InterlocuteurCoordonneesPostales> coordonneesPostalesListe = await _mediator.Send(filtrerCoordonneesPostalesQuery, cancellationToken);
-
-                foreach (InterlocuteurCoordonneesPostales coordonnees in coordonneesPostalesListe)
-                {
-                    RestaurerInterlocuteurCoordonneesPostalesCommand restaurerCoordonneesPostalesCommande = new RestaurerInterlocuteurCoordonneesPostalesCommand() { CoordonneesPostalesId = coordonnees.Id };
-                    _ = await _mediator.Send(restaurerCoordonneesPostalesCommande, cancellationToken);
-                }
-
                 // Restauration de l'interlocuteur
                 RestaurerInterlocuteurCommand restaurerInterlocuteurCommande = new RestaurerInterlocuteurCommand() { Id = request.Id };
                 Interlocuteur interlocuteur = await _mediator.Send(restaurerInterlocuteurCommande, cancellationToken);

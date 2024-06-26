@@ -14,7 +14,6 @@ public class Interlocuteur : IAuditable, IAuditableUser
 
     // TODO : avoir plutot un seul tel/email par interlocuteur ?
     public List<InterlocuteurEmail>? Emails { get; set; }
-    public List<InterlocuteurCoordonneesPostales>? CoordonneesPostales { get; set; }
     public List<InterlocuteurTelephone>? Telephones { get; set; }
 
     // IAuditable

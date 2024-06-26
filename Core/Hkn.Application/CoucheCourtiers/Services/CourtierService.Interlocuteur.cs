@@ -182,11 +182,6 @@ public partial class CourtierService : ICourtierService
                 query = FilterTelephones(query, filtre.TelephoneFiltre);
             }
 
-            if (filtre.CoordonneesPostalesFiltre != null)
-            {
-                query = FilterCoordonneesPostales(query, filtre.CoordonneesPostalesFiltre);
-            }
-
             List<InterlocuteurEntity> listeEntity = await query.ToListAsync();
 
             return _mapper.Map<List<Interlocuteur>>(listeEntity);
@@ -236,43 +231,6 @@ public partial class CourtierService : ICourtierService
                 && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
                 && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
                 && (filtre.Libelle == null || EF.Functions.Like(e.Libelle, $"%{filtre.Libelle}%")))
-                ? true
-                : false
-        ));
-
-        return queryInterlocuteurs;
-    }
-
-    private IQueryable<InterlocuteurEntity> FilterCoordonneesPostales(IQueryable<InterlocuteurEntity> queryInterlocuteurs, InterlocuteurCoordonneesPostalesFiltre filtre)
-    {
-        queryInterlocuteurs = queryInterlocuteurs.Include(x => x.CoordonneesPostales);
-        queryInterlocuteurs = queryInterlocuteurs.Where(x => x.CoordonneesPostales!.Any(e =>
-                ((filtre.InclureSupprime == true || e.EstSupprime == false)
-                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
-                && (filtre.InclureNonActif == true || e.EstActif == true)
-                && (filtre.InterlocuteurId == null || e.InterlocuteurId == filtre.InterlocuteurId)
-                && (filtre.Type == null || e.Type == _mapper.Map<CoordonneesPostalesTypeEnum>(filtre.Type))
-                && (filtre.NumeroVoie == null || e.NumeroVoie == filtre.NumeroVoie)
-                && (filtre.Bis == null || e.Bis == filtre.Bis)
-                && (filtre.TypeVoie == null || e.TypeVoie == filtre.TypeVoie)
-                && (filtre.CodeCommune == null || e.CodeCommune == filtre.CodeCommune)
-                && (filtre.CodePostal == null || e.CodePostal == filtre.CodePostal)
-                && (filtre.Cedex == null || e.Cedex == filtre.Cedex)
-                && (filtre.CodePaysEtranger == null || e.CodePaysEtranger == filtre.CodePaysEtranger)
-                && (filtre.Latitude == null || e.Latitude == filtre.Latitude)
-                && (filtre.Longitude == null || e.Longitude == filtre.Longitude)
-                && (filtre.CreationUserId == null || e.CreationUserId == filtre.CreationUserId)
-                && (filtre.ModificationUserId == null || e.ModificationUserId == filtre.ModificationUserId)
-                && (filtre.SuppressionUserId == null || e.SuppressionUserId == filtre.SuppressionUserId)
-                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
-                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
-                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
-                && (filtre.DebutDate == null || e.DebutDate >= filtre.DebutDate.Value.Date)
-                && (filtre.FinDate == null || e.FinDate <= filtre.FinDate.Value.Date)
-                && (filtre.Adresse == null || EF.Functions.Like(e.Adresse, $"%{filtre.Adresse}%"))
-                && (filtre.LibelleVoie == null || EF.Functions.Like(e.LibelleVoie, $"%{filtre.LibelleVoie}%"))
-                && (filtre.LibelleCommune == null || EF.Functions.Like(e.LibelleCommune, $"%{filtre.LibelleCommune}%"))
-                && (filtre.ComplementAdresse == null || EF.Functions.Like(e.ComplementAdresse, $"%{filtre.ComplementAdresse}%")))
                 ? true
                 : false
         ));
