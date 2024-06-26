@@ -1,8 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
-using Hkn.Application.CoucheCourtiers.Features.Agences;
 using Hkn.Application.CoucheCourtiers.Interfaces;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
 
@@ -24,25 +22,32 @@ public class DesactiverInterlocuteurCommand : IRequest<Interlocuteur>
 
         public async Task<Interlocuteur> Handle(DesactiverInterlocuteurCommand request, CancellationToken cancellationToken)
         {
-            Interlocuteur agenceDto = await _courtiersServices
+            Interlocuteur interlocuteurDto = await _courtiersServices
                  .GetInterlocuteurByIdAsync(
                      request.InterlocuteurId,
                      cancellationToken
                  );
 
-            if (agenceDto.Statut is InterlocuteurStatut.Inactif)
+            if (interlocuteurDto.EstSupprime)
+            {
+                throw new Exception("L'interlocuteur a été supprimé");
+            }
+
+            if (interlocuteurDto.Statut is InterlocuteurStatut.Inactif)
+            {
                 throw new Exception("L'interlocuteur a déjà été désactivé");
+            }
 
-            agenceDto.Statut = InterlocuteurStatut.Inactif;
+            interlocuteurDto.Statut = InterlocuteurStatut.Inactif;
 
-            Interlocuteur agence = await _courtiersServices
+            Interlocuteur interlocuteur = await _courtiersServices
                 .UpdateInterlocuteurAsync(
-                    agenceDto,
+                    interlocuteurDto,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 
-            return agence;
+            return interlocuteur;
         }
     }
 }

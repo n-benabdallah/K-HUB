@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
@@ -26,6 +27,16 @@ public class ModifierInterlocuteurTelephoneCommand : IRequest<InterlocuteurTelep
                      request.Telephone.Id,
                      cancellationToken
                  );
+
+            if (telephone.Interlocuteur != null && telephone.Interlocuteur.EstSupprime)
+            {
+                throw new ArgumentException("L'interlocuteur a été supprimé");
+            }
+
+            if (telephone.Interlocuteur != null && telephone.Interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            {
+                throw new ArgumentException("L'interlocuteur a été désactivé");
+            }
 
             if (telephone.Fonction != request.Telephone.Fonction)
                 throw new Exception("On ne peut pas modifier la fonction du telephone");

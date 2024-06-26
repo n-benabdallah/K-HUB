@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
@@ -26,6 +27,16 @@ public class ModifierInterlocuteurEmailCommand : IRequest<InterlocuteurEmail>
                      request.Email.Id,
                      cancellationToken
                  );
+
+            if (email.Interlocuteur != null && email.Interlocuteur.EstSupprime)
+            {
+                throw new ArgumentException("L'interlocuteur a été supprimé");
+            }
+
+            if (email.Interlocuteur != null && email.Interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            {
+                throw new ArgumentException("L'interlocuteur a été désactivé");
+            }
 
             if (email.Fonction != request.Email.Fonction)
                 throw new Exception("On ne peut pas modifier la fonction de l'email");

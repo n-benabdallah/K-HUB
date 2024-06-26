@@ -46,7 +46,9 @@ public class AjouterInterlocuteurCoordonneesPostalesCommand : IRequest<Interlocu
                  );
 
             if (interlocuteur.EstSupprime)
+            {
                 throw new Exception("L'interlocuteur a été supprimée");
+            }
 
             if (interlocuteur.CoordonneesPostales != null)
             {

@@ -35,15 +35,21 @@ public class AjouterInterlocuteurEmailCommand : IRequest<InterlocuteurEmail>
                  );
 
             if (interlocuteur.EstSupprime)
+            {
                 throw new Exception("L'interlocuteur a été supprimé");
+            }
 
             if (interlocuteur.Statut == Enums.InterlocuteurStatut.Inactif)
+            {
                 throw new Exception("L'interlocuteur est inactif");
+            }                
 
             if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
             {
                 if (interlocuteur.Emails != null && interlocuteur.Emails.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                {
                     throw new Exception("Un autre email ayant la même fonction existe déjà.");
+                }
             }
 
             InterlocuteurEmail dtoEmail = _mapper.Map<InterlocuteurEmail>(request);

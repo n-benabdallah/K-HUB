@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
@@ -27,8 +28,20 @@ public class ModifierInterlocuteurCoordonneesPostalesCommand : IRequest<Interloc
                      cancellationToken
                  );
 
+            if (coordonneesPostales.Interlocuteur != null && coordonneesPostales.Interlocuteur.EstSupprime)
+            {
+                throw new ArgumentException("L'interlocuteur a été supprimé");
+            }
+
+            if (coordonneesPostales.Interlocuteur != null && coordonneesPostales.Interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            {
+                throw new ArgumentException("L'interlocuteur a été désactivé");
+            }
+
             if (coordonneesPostales.Type != request.CoordonneesPostales.Type)
+            {
                 throw new ArgumentException("On ne peut pas modifier le type des coordonnées postales");
+            }
 
             InterlocuteurCoordonneesPostales coordonnees = await _courtiersServices
                 .UpdateInterlocuteurCoordonneesPostalesAsync(

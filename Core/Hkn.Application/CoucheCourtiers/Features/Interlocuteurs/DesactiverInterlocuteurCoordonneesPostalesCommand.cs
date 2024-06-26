@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
@@ -21,6 +22,22 @@ public class DesactiverInterlocuteurCoordonneesPostalesCommand : IRequest<Interl
 
         public async Task<InterlocuteurCoordonneesPostales> Handle(DesactiverInterlocuteurCoordonneesPostalesCommand request, CancellationToken cancellationToken)
         {
+            InterlocuteurCoordonneesPostales coordonneesPostales = await _courtiersServices
+                 .GetInterlocuteurCoordonneesPostalesByIdAsync(
+                     request.CoordonneesPostalesId,
+                     cancellationToken
+                 );
+
+            if (coordonneesPostales.Interlocuteur != null && coordonneesPostales.Interlocuteur.EstSupprime)
+            {
+                throw new ArgumentException("L'interlocuteur a été supprimé");
+            }
+
+            if (coordonneesPostales.Interlocuteur != null && coordonneesPostales.Interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            {
+                throw new ArgumentException("L'interlocuteur a été désactivé");
+            }
+
             InterlocuteurCoordonneesPostales coordonnees = await _courtiersServices
                 .DeactivateInterlocuteurCoordonneesPostalesAsync(
                     request.CoordonneesPostalesId,

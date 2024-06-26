@@ -35,15 +35,21 @@ public class AjouterInterlocuteurTelephoneCommand : IRequest<InterlocuteurTeleph
                  );
 
             if (interlocuteur.EstSupprime)
+            {
                 throw new Exception("L'interlocuteur a été supprimé");
+            }
 
             if (interlocuteur.Statut == Enums.InterlocuteurStatut.Inactif)
+            {
                 throw new Exception("L'interlocuteur est inactif");
+            }                
 
             if (request.Fonction is TelephoneFonction.Defaut or  TelephoneFonction.Affichage)
             {
                 if (interlocuteur.Telephones != null && interlocuteur.Telephones.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                {
                     throw new Exception("Un autre telephone ayant la même fonction existe déjà.");
+                }
             }
 
             InterlocuteurTelephone dtoTelephone = _mapper.Map<InterlocuteurTelephone>(request);

@@ -29,7 +29,9 @@ public class ReactiverInterlocuteurCommand : IRequest<Interlocuteur>
                  );
 
             if (agenceDto.Statut is InterlocuteurStatut.Actif)
+            {
                 throw new Exception("L'interlocuteur est déjà actif");
+            }                
 
             agenceDto.Statut = InterlocuteurStatut.Actif;
 

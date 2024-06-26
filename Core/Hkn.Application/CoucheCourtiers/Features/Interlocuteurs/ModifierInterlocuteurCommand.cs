@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
@@ -28,6 +29,11 @@ public class ModifierInterlocuteurCommand : IRequest<Interlocuteur>
                      request.Interlocuteur.Id,
                      cancellationToken
                  );
+
+            if (interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            {
+                throw new Exception("L'interlocuteur n'est pas actif");
+            }
 
             Interlocuteur interlocuteurRes = await _courtiersServices
                 .UpdateInterlocuteurAsync(
