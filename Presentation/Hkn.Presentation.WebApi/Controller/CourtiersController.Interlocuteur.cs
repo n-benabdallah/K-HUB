@@ -1,4 +1,6 @@
-﻿using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
@@ -96,6 +98,26 @@ public partial class CourtiersController : ControllerBase
         FiltrerInterlocuteursQuery query = new() { Filtre = filtre };
 
         List<Interlocuteur> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Restaurer un interlocuteur
+    /// </summary>
+    /// <param name="interlocuteurId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/interlocuteurs/{interlocuteurId}/restaurer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Interlocuteur), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestaurerInterlocuteur([Required][FromRoute] Guid interlocuteurId)
+    {
+        RestaurerInterlocuteurCascadeCommand command = new() { Id = interlocuteurId };
+
+        Interlocuteur result = await _mediator.Send(command);
 
         return Ok(result);
     }

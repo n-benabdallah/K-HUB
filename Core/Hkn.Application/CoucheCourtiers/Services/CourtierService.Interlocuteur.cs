@@ -279,4 +279,24 @@ public partial class CourtierService : ICourtierService
 
         return queryInterlocuteurs;
     }
+
+    public async Task<Guid?> GetInterlocuteurSuppressionTokenAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            InterlocuteurEntity? entity = await _context.Interlocuteurs.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette interlocuteur n'existe pas.");
+            }
+
+            return entity.SuppressionToken;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du token de suppression de l'interlocuteur.", ex);
+        }
+    }
 }
