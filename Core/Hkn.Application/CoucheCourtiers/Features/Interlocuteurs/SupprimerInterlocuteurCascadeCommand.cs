@@ -1,11 +1,14 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
+using Microsoft.EntityFrameworkCore.Storage;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 public class SupprimerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 {
     public required Guid Id { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
+    public IDbContextTransaction? TransactionEnCours { get; set; }
 
     private class Handler : IRequestHandler<SupprimerInterlocuteurCascadeCommand, Interlocuteur>
     {
@@ -20,10 +23,10 @@ public class SupprimerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
         public async Task<Interlocuteur> Handle(SupprimerInterlocuteurCascadeCommand request, CancellationToken cancellationToken)
         {
-            Guid suppressionToken = Guid.NewGuid();
+            IDbContextTransaction? transaction = request.TransactionEnCours;
 
-            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
-                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+            if (transaction == null)
+                transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
             try
             {
@@ -42,7 +45,7 @@ public class SupprimerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
                 foreach (InterlocuteurEmail telephone in emailsListe)
                 {
-                    SupprimerInterlocuteurEmailCommand supprimerEmailsCommande = new SupprimerInterlocuteurEmailCommand() { EmailId = telephone.Id, SuppressionToken = suppressionToken };
+                    SupprimerInterlocuteurEmailCommand supprimerEmailsCommande = new SupprimerInterlocuteurEmailCommand() { EmailId = telephone.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerEmailsCommande, cancellationToken);
                 }
 
@@ -61,23 +64,27 @@ public class SupprimerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
                 foreach (InterlocuteurTelephone telephone in telephonesListe)
                 {
-                    SupprimerInterlocuteurTelephoneCommand supprimerTelephonesCommande = new SupprimerInterlocuteurTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = suppressionToken };
+                    SupprimerInterlocuteurTelephoneCommand supprimerTelephonesCommande = new SupprimerInterlocuteurTelephoneCommand() { TelephoneId = telephone.Id, SuppressionToken = request.SuppressionToken };
                     _ = await _mediator.Send(supprimerTelephonesCommande, cancellationToken);
                 }
                 
                 // Restauration de l'interlocuteur
-                SupprimerInterlocuteurCommand supprimerInterlocuteurCommande = new SupprimerInterlocuteurCommand() { Id = request.Id, SuppressionToken = suppressionToken };
+                SupprimerInterlocuteurCommand supprimerInterlocuteurCommande = new SupprimerInterlocuteurCommand() { Id = request.Id, SuppressionToken = request.SuppressionToken };
                 Interlocuteur interlocuteur = await _mediator.Send(supprimerInterlocuteurCommande, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 
-                await transaction.CommitAsync(cancellationToken);
+                if (request.TransactionEnCours == null)
+                    await transaction.CommitAsync(cancellationToken);
              
                 return interlocuteur;
             }
             catch (Exception ex)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                if (request.TransactionEnCours == null)
+                    await transaction.RollbackAsync(cancellationToken); 
+                else
+                    await request.TransactionEnCours.RollbackAsync(cancellationToken);
 
                 throw new Exception(ex.Message);
             }

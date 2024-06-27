@@ -247,7 +247,7 @@ public partial class CourtierService : ICourtierService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette interlocuteur n'existe pas.");
+                    "Cet interlocuteur n'existe pas.");
             }
 
             return entity.SuppressionToken;
