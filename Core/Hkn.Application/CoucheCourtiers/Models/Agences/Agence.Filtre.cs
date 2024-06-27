@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Agences;
@@ -36,4 +37,5 @@ public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
     public AgenceCoordonneesBancairesFiltre? CoordonneesBancairesFiltre { get; set; }
     public AgenceCoordonneesPostalesFiltre? CoordonneesPostalesFiltre { get; set; }
     public AgenceMomentCleFiltre? MomentCleFiltre { get; set; }
+    public InterlocuteurFiltre? InterlocuteurFiltre { get; set; }
 }

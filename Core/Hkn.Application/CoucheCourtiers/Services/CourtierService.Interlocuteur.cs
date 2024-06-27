@@ -143,10 +143,10 @@ public partial class CourtierService : ICourtierService
             if (filtre.Prenom != null)
                 query = query.Where(x => !string.IsNullOrWhiteSpace(x.Prenom) && x.Prenom == filtre.Prenom);
 
-            if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
-            if (filtre.SuppressionToken != null)
-                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.InclureSupprime is null or false)//
+                query = query.Where(x => x.EstSupprime == false);//
+            if (filtre.SuppressionToken != null)//
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);//
 
             if (filtre.Statut != null)
                 query = query.Where(x => x.Statut == _mapper.Map<InterlocuteurStatutEnum>(filtre.Statut));

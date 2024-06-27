@@ -1,7 +1,9 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
+using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Enums;
 using Hkn.Domain.Common.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -226,6 +228,11 @@ public partial class CourtierService : ICourtierService
                 query = FilterMomentsCles(query, filtre.MomentCleFiltre);
             }
 
+            if (filtre.InterlocuteurFiltre != null)
+            {
+                query = FilterInterlocuteurs(query, filtre.InterlocuteurFiltre);
+            }
+
             List<AgenceEntity> listeEntity = await query.ToListAsync();
 
             return _mapper.Map<List<Agence>>(listeEntity);
@@ -372,6 +379,31 @@ public partial class CourtierService : ICourtierService
                 && (filtre.Moment == null || e.Evenement == _mapper.Map<AgenceEvenementEnum>(filtre.Moment))
                 && (filtre.DebutDate == null || e.MomentDate.Date >= filtre.DebutDate.Value.Date)
                 && (filtre.FinDate == null || e.MomentDate.Date <= filtre.FinDate.Value.Date))
+                ? true
+                : false
+        ));
+
+        return queryAgences;
+    }
+
+    private IQueryable<AgenceEntity> FilterInterlocuteurs(IQueryable<AgenceEntity> queryAgences, InterlocuteurFiltre filtre)
+    {
+        queryAgences = queryAgences.Include(x => x.Interlocuteurs); 
+        queryAgences = queryAgences.Where(x => x.Interlocuteurs!.Any(e =>
+                ((filtre.InclureSupprime == true || e.EstSupprime == false)
+                && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
+                && (filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
+                && (filtre.Prenom == null || e.Prenom == filtre.Prenom)
+                && (filtre.Statut == null || e.Statut == _mapper.Map<InterlocuteurStatutEnum>(filtre.Statut))
+                && (filtre.Role == null || e.Role == _mapper.Map<InterlocuteurRoleEnum>(filtre.Role))
+                && (filtre.Civilite == null || e.Civilite == _mapper.Map<InterlocuteurCiviliteEnum>(filtre.Civilite))
+                && (filtre.CreationUserId == null || (filtre.CreationUserId != null && e.CreationUserId == filtre.CreationUserId))
+                && (filtre.ModificationUserId == null || (filtre.ModificationUserId != null && e.ModificationUserId == filtre.ModificationUserId))
+                && (filtre.SuppressionUserId == null || (filtre.SuppressionUserId != null && e.SuppressionUserId == filtre.SuppressionUserId))
+                && (filtre.CreationDate == null || e.CreationDate.Date == filtre.CreationDate.Value.Date)
+                && (filtre.ModificationDate == null || e.ModificationDate.Date == filtre.ModificationDate.Value.Date)
+                && (filtre.SuppressionDate == null || (e.SuppressionDate.HasValue && e.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date))
+                && (filtre.Nom == null || EF.Functions.Like(e.Nom, $"%{filtre.Nom}%")))
                 ? true
                 : false
         ));
