@@ -1,11 +1,14 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 public class RestaurerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 {
     public required Guid Id { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
+    public IDbContextTransaction? TransactionEnCours { get; set; }
 
     private class Handler : IRequestHandler<RestaurerInterlocuteurCascadeCommand, Interlocuteur>
     {
@@ -20,8 +23,10 @@ public class RestaurerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
         public async Task<Interlocuteur> Handle(RestaurerInterlocuteurCascadeCommand request, CancellationToken cancellationToken)
         {
-            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
-                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+            IDbContextTransaction? transaction = request.TransactionEnCours;
+
+            if (transaction == null)
+                transaction = await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
 
             try
             {
@@ -72,13 +77,17 @@ public class RestaurerInterlocuteurCascadeCommand : IRequest<Interlocuteur>
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 
-                await transaction.CommitAsync(cancellationToken);
+                if (request.TransactionEnCours == null)
+                    await transaction.CommitAsync(cancellationToken);
 
                 return interlocuteur;
             }
             catch (Exception ex)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                if (request.TransactionEnCours == null)
+                    await transaction.RollbackAsync(cancellationToken);
+                else
+                    await request.TransactionEnCours.RollbackAsync(cancellationToken);
 
                 throw new Exception(ex.Message);
             }

@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
@@ -104,6 +106,26 @@ public class RestaurerAgenceCascadeCommand : IRequest<Agence>
                 {
                     RestaurerAgenceCoordonneesPostalesCommand restaurerCoordonneesPostalesCommande = new RestaurerAgenceCoordonneesPostalesCommand() { CoordonneesPostalesId = coordonnees.Id };
                     _ = await _mediator.Send(restaurerCoordonneesPostalesCommande, cancellationToken);
+                }
+
+                // Restauration des interlocuteurs associés
+                FiltrerInterlocuteursQuery filtrerInterlocuteursQuery = new FiltrerInterlocuteursQuery()
+                {
+                    Filtre =
+                    new InterlocuteurFiltre()
+                    {
+                        AgenceId = request.Id,
+                        InclureSupprime = true,
+                        SuppressionToken = suppressionToken
+                    }
+                };
+
+                List<Interlocuteur> interlocuteursListe = await _mediator.Send(filtrerInterlocuteursQuery, cancellationToken);
+
+                foreach (Interlocuteur interlocuteur in interlocuteursListe)
+                {
+                    RestaurerInterlocuteurCascadeCommand restaurerInterlocuteurCommande = new RestaurerInterlocuteurCascadeCommand() { Id = interlocuteur.Id, TransactionEnCours = transaction };
+                    _ = await _mediator.Send(restaurerInterlocuteurCommande, cancellationToken);
                 }
 
                 // Restauration de l'agence
