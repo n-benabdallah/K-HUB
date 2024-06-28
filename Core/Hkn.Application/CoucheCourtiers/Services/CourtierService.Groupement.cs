@@ -1,7 +1,5 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 using Microsoft.EntityFrameworkCore;
 
@@ -61,7 +59,7 @@ public partial class CourtierService : ICourtierService
             if (entity.EstSupprime)
             {
                 throw new ArgumentException(
-                    "Ce groupement a déjà été supprimée.");
+                    "Ce groupement a déjà été supprimé.");
             }
 
             entity.SuppressionToken = suppressionToken;
@@ -73,6 +71,36 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la suppression du groupement.", ex);
+        }
+    }
+
+    public async Task<Groupement> SoftRestoreGroupementAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            GroupementEntity? groupementEntity = await _context.Groupements.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (groupementEntity == null)
+            {
+                throw new ArgumentException(
+                    "Ce groupement n'existe pas.");
+            }
+
+            if (!groupementEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce groupement n'a pas été supprimé.");
+            }
+
+            groupementEntity.EstSupprime = false;
+            groupementEntity.SuppressionDate = null;
+            groupementEntity.SuppressionToken = null;
+
+            return _mapper.Map<Groupement>(groupementEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la restitution du groupement.", ex);
         }
     }
 }
