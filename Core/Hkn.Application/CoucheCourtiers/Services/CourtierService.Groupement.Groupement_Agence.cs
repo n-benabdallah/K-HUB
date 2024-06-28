@@ -1,6 +1,9 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
 public partial class CourtierService : ICourtierService
@@ -18,6 +21,28 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la création du groupement_agence.", ex);
+        }
+    }
+
+    public async Task<Groupement_Agence> UpdateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            GroupementEntity_AgenceEntity? entity = await _context.Groupements_Agences.FirstOrDefaultAsync(a => a.GroupementId == groupement_agence.GroupementId && a.AgenceId == groupement_agence.AgenceId, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce groupement_agence n'existe pas.");
+            }
+
+            _ = _mapper.Map(groupement_agence, entity);
+
+            return _mapper.Map<Groupement_Agence>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour du groupement_agence.", ex);
         }
     }
 }

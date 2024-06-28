@@ -1,5 +1,13 @@
-﻿namespace Hkn.Application.CoucheCourtiers.Interfaces;
+﻿using Hkn.Application.CoucheCourtiers.Models.Groupements;
+
+namespace Hkn.Application.CoucheCourtiers.Interfaces;
 public partial interface ICourtierService
 {
+    // Groupement
+    Task<Groupement> CreateGroupementAsync(Groupement groupement, CancellationToken cancellationToken = default);
+    Task<Groupement> UpdateGroupementAsync(Groupement groupement, CancellationToken cancellationToken = default);
 
+    // Groupement_Agence
+    Task<Groupement_Agence> CreateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default);
+    Task<Groupement_Agence> UpdateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default);
 }
