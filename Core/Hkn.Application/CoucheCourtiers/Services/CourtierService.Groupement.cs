@@ -26,7 +26,7 @@ public partial class CourtierService : ICourtierService
     {
         try
         {
-            GroupementEntity_AgenceEntity? entity = await _context.Groupements_Agences.FirstOrDefaultAsync(a => a.GroupementId == groupement.Id, cancellationToken: cancellationToken);
+            GroupementEntity? entity = await _context.Groupements.FirstOrDefaultAsync(a => a.Id == groupement.Id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

@@ -24,4 +24,22 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Modifier un groupement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/groupements/{groupementId}/modifier")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Groupement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierGroupement([Required][FromBody] ModifierGroupementCommand command)
+    {
+        Groupement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }
