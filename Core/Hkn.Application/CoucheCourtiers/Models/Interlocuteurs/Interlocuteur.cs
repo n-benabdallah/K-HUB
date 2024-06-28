@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 public class Interlocuteur : IAuditable, IAuditableUser

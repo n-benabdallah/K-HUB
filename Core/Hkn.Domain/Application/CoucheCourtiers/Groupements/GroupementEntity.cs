@@ -1,5 +1,4 @@
-﻿using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Common.Interfaces;
+﻿using Hkn.Domain.Common.Interfaces;
 
 namespace Hkn.Domain.Application.CoucheCourtiers.Groupements;
 public class GroupementEntity : IAuditableEntity, IAuditableUserEntity

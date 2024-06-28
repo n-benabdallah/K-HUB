@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
+using Hkn.Application.CoucheCourtiers.Models.Groupements;
 using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -32,6 +33,8 @@ public class Agence : IAuditable, IAuditableUser
 
     [SwaggerSchema(ReadOnly = true)]
     public List<Interlocuteur>? Interlocuteurs { get; set; }
+    [SwaggerSchema(ReadOnly = true)]
+    public List<Groupement_Agence>? Groupements { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]
