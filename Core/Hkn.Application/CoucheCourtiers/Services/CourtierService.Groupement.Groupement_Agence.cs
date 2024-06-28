@@ -45,4 +45,26 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la mise à jour du groupement_agence.", ex);
         }
     }
+
+    public async Task<Groupement_Agence> DeleteGroupement_AgenceAsync(Guid groupementId, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            GroupementEntity_AgenceEntity? entity = await _context.Groupements_Agences.FirstOrDefaultAsync(a => a.GroupementId == groupementId && a.AgenceId == agenceId, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce groupement_agence n'existe pas.");
+            }
+
+            _ = _context.Groupements_Agences.Remove(entity);
+
+            return _mapper.Map<Groupement_Agence>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression du groupement_agence.", ex);
+        }
+    }
 }
