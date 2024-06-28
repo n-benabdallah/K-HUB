@@ -1,9 +1,6 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
-using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
-using Hkn.Domain.Common.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCourtiers.Services;

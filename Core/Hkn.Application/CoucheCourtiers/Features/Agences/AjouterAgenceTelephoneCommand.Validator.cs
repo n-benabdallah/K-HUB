@@ -12,11 +12,11 @@ public class AjouterAgenceTelephoneCommandValidator : AbstractValidator<AjouterA
 
         RuleFor(command => command.Fonction)
             .IsInEnum()
-            .WithMessage("Cette fonction de telephone n'existe pas.");
+            .WithMessage("Cette fonction de téléphone n'existe pas.");
 
         RuleFor(command => command.Libelle)
             .MinimumLength(3)
             .When(e => e != null)
-            .WithMessage("Cette fonction d'email n'existe pas.");
+            .WithMessage("Un téléphone doit avoir un libellé d'au moins 3 caractères.");
     }
 }

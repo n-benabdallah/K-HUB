@@ -1,0 +1,27 @@
+﻿using Hkn.Application.CoucheCourtiers.Features.Groupements;
+using Hkn.Application.CoucheCourtiers.Models.Groupements;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class CourtiersController : ControllerBase
+{
+    /// <summary>
+    /// Creer un groupement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/groupements/")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Groupement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerGroupement([Required][FromBody] CreerGroupementCommand command)
+    {
+        Groupement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

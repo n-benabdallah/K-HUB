@@ -17,6 +17,6 @@ public class AjouterInterlocuteurTelephoneCommandValidator : AbstractValidator<A
         RuleFor(command => command.Libelle)
             .MinimumLength(3)
             .When(e => e != null)
-            .WithMessage("Cette fonction d'email n'existe pas.");
+            .WithMessage("Un téléphone doit avoir un libellé d'au moins 3 caractères.");
     }
 }
