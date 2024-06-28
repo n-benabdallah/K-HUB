@@ -1,5 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 using Microsoft.EntityFrameworkCore;
 
@@ -101,6 +103,27 @@ public partial class CourtierService : ICourtierService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la restitution du groupement.", ex);
+        }
+    }
+
+    public async Task<Groupement> GetGroupementByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            // NOTE : vérifier l'utilitée du AsNoTracking dans les services GET
+            GroupementEntity? entity = await _context.Groupements.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce groupement n'existe pas.");
+            }
+
+            return _mapper.Map<Groupement>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du groupement par son Id.", ex);
         }
     }
 }

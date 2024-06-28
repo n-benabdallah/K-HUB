@@ -67,4 +67,26 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la suppression du groupement_agence.", ex);
         }
     }
+
+    public async Task<Groupement_Agence> GetGroupement_AgenceByIdAsync(Guid groupementId, Guid agenceId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            // NOTE : vérifier l'utilitée du AsNoTracking dans les services GET
+            GroupementEntity_AgenceEntity? entity = await _context.Groupements_Agences.AsNoTracking().FirstOrDefaultAsync(x => x.GroupementId == groupementId && x.AgenceId == agenceId, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce groupement_agence n'existe pas.");
+            }
+
+            return _mapper.Map<Groupement_Agence>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du groupement_agence par son Id.", ex);
+        }
+    }
 }
+
