@@ -1,4 +1,5 @@
 ﻿using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,4 +19,7 @@ public partial class HokenDbContext
     public DbSet<InterlocuteurEntity> Interlocuteurs => Set<InterlocuteurEntity>();
     public DbSet<InterlocuteurEmailEntity> InterlocuteurEmails => Set<InterlocuteurEmailEntity>();
     public DbSet<InterlocuteurTelephoneEntity> InterlocuteurTelephones => Set<InterlocuteurTelephoneEntity>();
+
+    public DbSet<GroupementEntity> Groupements => Set<GroupementEntity>();
+    public DbSet<GroupementEntity_AgenceEntity> Groupements_Agences => Set<GroupementEntity_AgenceEntity>();
 }

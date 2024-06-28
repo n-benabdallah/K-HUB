@@ -490,6 +490,61 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("AgenceTelephones", "Courtiers");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Groupements.GroupementEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("CreationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("ModificationUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SuppressionUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Groupements", "Courtiers");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Groupements.GroupementEntity_AgenceEntity", b =>
+                {
+                    b.Property<Guid>("GroupementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AgenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("GroupementId", "AgenceId");
+
+                    b.HasIndex("AgenceId");
+
+                    b.ToTable("Groupements_Agences", "Courtiers");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1075,6 +1130,25 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Agence");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Groupements.GroupementEntity_AgenceEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
+                        .WithMany("Groupements")
+                        .HasForeignKey("AgenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Groupements.GroupementEntity", "Groupement")
+                        .WithMany("Agences")
+                        .HasForeignKey("GroupementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Agence");
+
+                    b.Navigation("Groupement");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEmailEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", "Interlocuteur")
@@ -1121,11 +1195,18 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Navigation("Emails");
 
+                    b.Navigation("Groupements");
+
                     b.Navigation("Interlocuteurs");
 
                     b.Navigation("MomentsCles");
 
                     b.Navigation("Telephones");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Groupements.GroupementEntity", b =>
+                {
+                    b.Navigation("Agences");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities.InterlocuteurEntity", b =>

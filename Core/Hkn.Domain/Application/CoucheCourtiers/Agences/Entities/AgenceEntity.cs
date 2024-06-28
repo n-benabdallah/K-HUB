@@ -1,4 +1,5 @@
 ﻿using Hkn.Domain.Application.CoucheCourtiers.Agences.Enums;
+using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 using Hkn.Domain.Common.Interfaces;
 
@@ -23,6 +24,7 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public virtual List<AgenceTelephoneEntity>? Telephones { get; set; }
     public virtual List<AgenceMomentCleEntity>? MomentsCles { get; set; }
     public virtual List<InterlocuteurEntity>? Interlocuteurs { get; set; }
+    public virtual List<GroupementEntity_AgenceEntity>? Groupements { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

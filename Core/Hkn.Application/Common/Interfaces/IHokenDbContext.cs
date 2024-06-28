@@ -8,6 +8,7 @@ using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext
@@ -78,6 +79,14 @@ public interface IHokenDbContext
 
     #region Courtiers.InterlocuteurTelephones 
     DbSet<InterlocuteurTelephoneEntity> InterlocuteurTelephones { get; }
+    #endregion
+
+    #region Courtiers.Groupements 
+    DbSet<GroupementEntity> Groupements { get; }
+    #endregion
+
+    #region Courtiers.Groupements_Agences 
+    DbSet<GroupementEntity_AgenceEntity> Groupements_Agences { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
