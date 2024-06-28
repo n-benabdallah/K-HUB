@@ -28,7 +28,7 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer (logiquement) une groupement ainsi que ses données en cascade
+    /// Supprimer (logiquement) un groupement ainsi que ses données en cascade
     /// </summary>
     /// <param name="groupementId"></param>
     /// <returns></returns>
@@ -60,6 +60,26 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ModifierGroupement([Required][FromBody] ModifierGroupementCommand command)
     {
+        Groupement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Restaurer un groupement
+    /// </summary>
+    /// <param name="groupementId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/groupements/{groupementId}/restaurer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Groupement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RestaurerGroupement([Required][FromRoute] Guid groupementId)
+    {
+        RestaurerGroupementCommand command = new() { Id = groupementId };
+
         Groupement result = await _mediator.Send(command);
 
         return Ok(result);
