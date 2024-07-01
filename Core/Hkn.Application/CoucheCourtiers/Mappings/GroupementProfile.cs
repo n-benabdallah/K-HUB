@@ -40,5 +40,23 @@ public class GroupementProfile : Profile
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
             .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
             .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
+
+        _ = CreateMap<GroupementEntity_AgenceEntity, Groupement_Agence>()
+            .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
+            .ForMember(e => e.GroupementId, o => o.MapFrom(n => n.GroupementId))
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.Groupement, opt => opt.Ignore());
+
+        _ = CreateMap<Groupement_Agence, GroupementEntity_AgenceEntity>()
+            .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
+            .ForMember(e => e.GroupementId, o => o.MapFrom(n => n.GroupementId))
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.Groupement, opt => opt.Ignore());
+
+        _ = CreateMap<CreerGroupement_AgenceCommand, Groupement_Agence>()
+            .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
+            .ForMember(e => e.GroupementId, o => o.MapFrom(n => n.GroupementId))
+            .ForMember(e => e.Agence, opt => opt.Ignore())
+            .ForMember(e => e.Groupement, opt => opt.Ignore());
     }
 }

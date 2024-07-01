@@ -22,28 +22,6 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<Groupement_Agence> UpdateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            GroupementEntity_AgenceEntity? entity = await _context.Groupements_Agences.FirstOrDefaultAsync(a => a.GroupementId == groupement_agence.GroupementId && a.AgenceId == groupement_agence.AgenceId, cancellationToken: cancellationToken);
-
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Ce groupement_agence n'existe pas.");
-            }
-
-            _ = _mapper.Map(groupement_agence, entity);
-
-            return _mapper.Map<Groupement_Agence>(entity);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors de la mise à jour du groupement_agence.", ex);
-        }
-    }
-
     public async Task<Groupement_Agence> DeleteGroupement_AgenceAsync(Guid groupementId, Guid agenceId, CancellationToken cancellationToken = default)
     {
         try
@@ -86,5 +64,25 @@ public partial class CourtierService : ICourtierService
             throw new Exception("Erreur lors de la récupération du groupement_agence par son Id.", ex);
         }
     }
-}
 
+    public async Task<List<Groupement_Agence>> FilterGroupements_AgencesAsync(Groupement_AgenceFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<GroupementEntity_AgenceEntity> query = _context.Groupements_Agences.AsNoTracking().Where(x => true);
+
+            if (filtre.GroupementId != null)
+                query = query.Where(x => x.GroupementId == filtre.GroupementId);
+            if (filtre.AgenceId != null)
+                query = query.Where(x => x.AgenceId == filtre.AgenceId);
+
+            List<GroupementEntity_AgenceEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<Groupement_Agence>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des liens groupement_agence.", ex);
+        }
+    }
+}

@@ -13,7 +13,7 @@ public partial interface ICourtierService
 
     // Groupement_Agence
     Task<Groupement_Agence> CreateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default);
-    Task<Groupement_Agence> UpdateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default);
     Task<Groupement_Agence> DeleteGroupement_AgenceAsync(Guid groupementId, Guid agenceId, CancellationToken cancellationToken = default);
     Task<Groupement_Agence> GetGroupement_AgenceByIdAsync(Guid groupementId, Guid agenceId, CancellationToken cancellationToken = default);
+    Task<List<Groupement_Agence>> FilterGroupements_AgencesAsync(Groupement_AgenceFiltre filtre, CancellationToken cancellationToken = default);
 }
