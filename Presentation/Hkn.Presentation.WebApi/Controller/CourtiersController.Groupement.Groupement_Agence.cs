@@ -7,23 +7,7 @@ namespace Hkn.Presentation.WebApi.Controller;
 
 public partial class CourtiersController : ControllerBase
 {
-    /// <summary>
-    /// Ajouter une agence à un groupement (création d'un lien groupement_agence)
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/groupement/groupement_agence/")]
-    [HttpPost]
-    [ProducesResponseType(typeof(Groupement_Agence), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerGroupement_Agence([Required][FromBody] CreerGroupement_AgenceCommand command)
-    {
-        Groupement_Agence result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
+   
 
     /// <summary>
     /// Supprimer définitivement un lien groupement_agence
