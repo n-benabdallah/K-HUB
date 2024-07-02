@@ -7,28 +7,6 @@ namespace Hkn.Presentation.WebApi.Controller;
 
 public partial class CourtiersController : ControllerBase
 {
-   
-
-    /// <summary>
-    /// Supprimer définitivement un lien groupement_agence
-    /// </summary>
-    /// <param name="groupementId"></param>
-    /// <param name="agenceId"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/groupements/groupement_agence/{groupementId}/{agenceId}/")]
-    [HttpDelete]
-    [ProducesResponseType(typeof(Groupement_Agence), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerGroupement_Agence([Required][FromRoute] Guid groupementId, [Required][FromRoute] Guid agenceId)
-    {
-        SupprimerGroupement_AgenceCommand command = new SupprimerGroupement_AgenceCommand() { GroupementId = groupementId, AgenceId = agenceId };
-        Groupement_Agence result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
     /// <summary>
     /// Récupérer un lien groupement_agence via son id
     /// </summary>

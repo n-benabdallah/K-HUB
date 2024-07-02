@@ -120,4 +120,22 @@ public partial class CourtiersController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Retirer une liste d'agences d'un groupement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/groupements/agences/")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Groupement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RetirerGroupementsAgence([Required][FromBody] RetirerAgencesGroupementCommand command)
+    {
+        Groupement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }
