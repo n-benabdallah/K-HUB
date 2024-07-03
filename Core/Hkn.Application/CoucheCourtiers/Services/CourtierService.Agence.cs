@@ -119,7 +119,7 @@ public partial class CourtierService : ICourtierService
         try
         {
             // NOTE : vérifier l'utilitée du AsNoTracking dans les services GET
-            AgenceEntity? entity = await _context.Agences.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
+            AgenceEntity? entity = await _context.Agences.FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
             if (entity == null)
             {

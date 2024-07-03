@@ -6,7 +6,7 @@ public class GroupementEntity : IAuditableEntity, IAuditableUserEntity
     public required Guid Id { get; set; }
     public required string Libelle { get; set; }
 
-    public virtual List<GroupementEntity_AgenceEntity>? Agences { get; set; }
+    public virtual ICollection<GroupementEntity_AgenceEntity>? Agences { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

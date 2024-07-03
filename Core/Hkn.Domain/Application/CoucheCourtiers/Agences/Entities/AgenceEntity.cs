@@ -18,13 +18,13 @@ public class AgenceEntity : IAuditableEntity, IAuditableUserEntity
     public string? RCS { get; set; }
 
     public virtual AgenceCompagnieEntity? Compagnie { get; set; }
-    public virtual List<AgenceEmailEntity>? Emails { get; set; }
-    public virtual List<AgenceCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
-    public virtual List<AgenceCoordonneesBancairesEntity>? CoordonneesBancaires { get; set; }
-    public virtual List<AgenceTelephoneEntity>? Telephones { get; set; }
-    public virtual List<AgenceMomentCleEntity>? MomentsCles { get; set; }
-    public virtual List<InterlocuteurEntity>? Interlocuteurs { get; set; }
-    public virtual List<GroupementEntity_AgenceEntity>? Groupements { get; set; }
+    public virtual ICollection<AgenceEmailEntity>? Emails { get; set; }
+    public virtual ICollection<AgenceCoordonneesPostalesEntity>? CoordonneesPostales { get; set; }
+    public virtual ICollection<AgenceCoordonneesBancairesEntity>? CoordonneesBancaires { get; set; }
+    public virtual ICollection<AgenceTelephoneEntity>? Telephones { get; set; }
+    public virtual ICollection<AgenceMomentCleEntity>? MomentsCles { get; set; }
+    public virtual ICollection<InterlocuteurEntity>? Interlocuteurs { get; set; }
+    public virtual ICollection<GroupementEntity_AgenceEntity>? Groupements { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

@@ -21,20 +21,20 @@ public class Agence : IAuditable, IAuditableUser
     [SwaggerSchema(ReadOnly = true)]
     public AgenceCompagnie? Compagnie { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<AgenceEmail>? Emails { get; set; }
+    public IList<AgenceEmail>? Emails { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
+    public IList<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }
+    public IList<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<AgenceTelephone>? Telephones { get; set; }
+    public IList<AgenceTelephone>? Telephones { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<AgenceMomentCle>? MomentsCles { get; set; }
+    public IList<AgenceMomentCle>? MomentsCles { get; set; }
 
     [SwaggerSchema(ReadOnly = true)]
-    public List<Interlocuteur>? Interlocuteurs { get; set; }
+    public IList<Interlocuteur>? Interlocuteurs { get; set; }
     [SwaggerSchema(ReadOnly = true)]
-    public List<Groupement_Agence>? Groupements { get; set; }
+    public IList<Groupement_Agence>? Groupements { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

@@ -44,13 +44,13 @@ public class GroupementProfile : Profile
         _ = CreateMap<GroupementEntity_AgenceEntity, Groupement_Agence>()
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.GroupementId, o => o.MapFrom(n => n.GroupementId))
-            .ForMember(e => e.Agence, opt => opt.Ignore())
-            .ForMember(e => e.Groupement, opt => opt.Ignore());
+            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            .ForMember(e => e.Groupement, o => o.MapFrom(n => n.Groupement));
 
         _ = CreateMap<Groupement_Agence, GroupementEntity_AgenceEntity>()
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.GroupementId, o => o.MapFrom(n => n.GroupementId))
-            .ForMember(e => e.Agence, opt => opt.Ignore())
-            .ForMember(e => e.Groupement, opt => opt.Ignore());
+            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            .ForMember(e => e.Groupement, o => o.MapFrom(n => n.Groupement));
     }
 }

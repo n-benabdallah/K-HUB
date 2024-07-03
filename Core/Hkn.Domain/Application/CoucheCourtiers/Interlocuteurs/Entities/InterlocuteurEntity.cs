@@ -14,8 +14,8 @@ public class InterlocuteurEntity : IAuditableEntity, IAuditableUserEntity
     public required InterlocuteurStatutEnum Statut { get; set; }
 
     // TODO : avoir plutot un seul tel/email par interlocuteur ?
-    public virtual List<InterlocuteurEmailEntity>? Emails { get; set; }
-    public virtual List<InterlocuteurTelephoneEntity>? Telephones { get; set; }
+    public virtual ICollection<InterlocuteurEmailEntity>? Emails { get; set; }
+    public virtual ICollection<InterlocuteurTelephoneEntity>? Telephones { get; set; }
     public virtual required AgenceEntity Agence { get; set; }
 
     // IAuditableEntity

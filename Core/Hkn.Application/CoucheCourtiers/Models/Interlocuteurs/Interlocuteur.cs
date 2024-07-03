@@ -15,8 +15,8 @@ public class Interlocuteur : IAuditable, IAuditableUser
     public required InterlocuteurStatut Statut { get; set; }
 
     // TODO : avoir plutot un seul tel/email par interlocuteur ?
-    public List<InterlocuteurEmail>? Emails { get; set; }
-    public List<InterlocuteurTelephone>? Telephones { get; set; }
+    public IList<InterlocuteurEmail>? Emails { get; set; }
+    public IList<InterlocuteurTelephone>? Telephones { get; set; }
     public Agence? Agence { get; set; }
 
     // IAuditable

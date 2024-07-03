@@ -7,5 +7,5 @@ public class AgenceCompagnie
     public string? Libelle { get; set; }
 
     [JsonIgnore]
-    public List<Agence>? Agences { get; set; }
+    public IList<Agence>? Agences { get; set; }
 }
