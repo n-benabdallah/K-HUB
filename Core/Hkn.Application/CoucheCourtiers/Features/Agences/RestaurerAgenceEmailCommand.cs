@@ -37,12 +37,21 @@ public class RestaurerAgenceEmailCommand : IRequest<AgenceEmail>
             if (agence.EstSupprime && agence.SuppressionToken != email.SuppressionToken)
                 throw new Exception("L'agence a été supprimée");
 
-            if (agence.Emails == null)
-                throw new Exception("Les emails de l'agence n'ont pas été retrouvés");
+            
+            AgenceEmailFiltre filtreCompteEquivalent = new AgenceEmailFiltre()
+            {
+                AgenceId = email.AgenceId,
+                Fonction = email.Fonction,
+                InclureSupprime = false
+            };
 
-            AgenceEmail? compteEquivalent = agence.Emails.FirstOrDefault(e => e.Fonction == email.Fonction && e.EstSupprime == false && e.Fonction != EmailFonction.Supplementaire);
+            List<AgenceEmail>? comptesEquivalents = await _courtiersServices
+                .FilterAgenceEmailsAsync(
+                    filtreCompteEquivalent,
+                    cancellationToken
+                );
 
-            if (compteEquivalent == null)
+            if (comptesEquivalents.Count() == 0 || email.Fonction is EmailFonction.Supplementaire)
             {
                 // Si un compte équivalent existe on ne va pas restorer mais on ne met pas d'erreur pour ne pas bloquer les processus en cascade etc
                 email = await _courtiersServices

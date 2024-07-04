@@ -30,7 +30,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/moment-cle/{id}")]
+    [Route("api/[controller]/agences/{agenceId}/moment-cle/{id}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceMomentCle), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

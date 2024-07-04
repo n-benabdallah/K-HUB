@@ -12,8 +12,8 @@ public class AgenceEmail : IEmail, IAuditable
     public required string AdresseMail { get; set; }
     public required EmailFonction Fonction { get; set; } = EmailFonction.Defaut;
 
-    [JsonIgnore]
-    public Agence? Agence { get; set; }
+    //[JsonIgnore]
+    //public Agence? Agence { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

@@ -28,12 +28,18 @@ public class ModifierInterlocuteurTelephoneCommand : IRequest<InterlocuteurTelep
                      cancellationToken
                  );
 
-            if (telephone.Interlocuteur != null && telephone.Interlocuteur.EstSupprime)
+            Interlocuteur interlocuteur = await _courtiersServices
+                .GetInterlocuteurByIdAsync(
+                    telephone.InterlocuteurId,
+                    cancellationToken
+                );
+
+            if (interlocuteur.EstSupprime)
             {
                 throw new ArgumentException("L'interlocuteur a été supprimé");
             }
 
-            if (telephone.Interlocuteur != null && telephone.Interlocuteur.Statut == InterlocuteurStatut.Inactif)
+            if (interlocuteur.Statut == InterlocuteurStatut.Inactif)
             {
                 throw new ArgumentException("L'interlocuteur a été désactivé");
             }

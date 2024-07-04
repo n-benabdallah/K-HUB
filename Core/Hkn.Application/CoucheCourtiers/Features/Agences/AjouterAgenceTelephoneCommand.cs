@@ -37,19 +37,25 @@ public class AjouterAgenceTelephoneCommand : IRequest<AgenceTelephone>
             if (agence.EstSupprime)
                 throw new Exception("L'agence a été supprimée");
 
-            //if (agence.Telephones != null)
-            //{
-            //    AgenceTelephone? compteEquivalent = agence.Telephones.FirstOrDefault(e => request.Fonction != TelephoneFonction.Supplementaire && e.Fonction == request.Fonction && e.EstSupprime == false);
-
-            //    if (compteEquivalent != null)
-            //    {
-            //        throw new Exception("Un autre téléphone ayant la même fonction existe déjà.");
-            //    }
-            //}
             if (request.Fonction is TelephoneFonction.Defaut or TelephoneFonction.Affichage)
             {
-                if (agence.Telephones != null && agence.Telephones.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                AgenceTelephoneFiltre filtreCompteEquivalent = new AgenceTelephoneFiltre()
+                {
+                    AgenceId = request.AgenceId,
+                    Fonction = request.Fonction,
+                    InclureSupprime = false
+                };
+
+                List<AgenceTelephone>? comptesEquivalents = await _courtiersServices
+                    .FilterAgenceTelephonesAsync(
+                        filtreCompteEquivalent,
+                        cancellationToken
+                    );
+
+                if (comptesEquivalents.Any())
+                {
                     throw new Exception("Un autre telephone ayant la même fonction existe déjà.");
+                }
             }
 
             AgenceTelephone dtoTelephone = _mapper.Map<AgenceTelephone>(request);

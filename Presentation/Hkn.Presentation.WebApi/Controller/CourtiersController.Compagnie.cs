@@ -31,7 +31,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/compagnies/{id}")]
+    [Route("api/[controller]/agences/{agenceId}/compagnies/{id}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

@@ -39,8 +39,23 @@ public class AjouterAgenceEmailCommand : IRequest<AgenceEmail>
 
             if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
             {
-                if (agence.Emails != null && agence.Emails.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                AgenceEmailFiltre filtreCompteEquivalent = new AgenceEmailFiltre()
+                {
+                    AgenceId = request.AgenceId,
+                    Fonction = request.Fonction,
+                    InclureSupprime = false
+                };
+
+                List<AgenceEmail>? comptesEquivalents = await _courtiersServices
+                    .FilterAgenceEmailsAsync(
+                        filtreCompteEquivalent,
+                        cancellationToken
+                    );
+
+                if (comptesEquivalents.Any())
+                {
                     throw new Exception("Un autre email ayant la même fonction existe déjà.");
+                }
             }
 
             AgenceEmail dtoEmail = _mapper.Map<AgenceEmail>(request);

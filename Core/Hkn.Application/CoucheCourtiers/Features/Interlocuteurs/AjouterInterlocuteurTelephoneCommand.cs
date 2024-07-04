@@ -42,11 +42,24 @@ public class AjouterInterlocuteurTelephoneCommand : IRequest<InterlocuteurTeleph
             if (interlocuteur.Statut == Enums.InterlocuteurStatut.Inactif)
             {
                 throw new Exception("L'interlocuteur est inactif");
-            }                
+            }
 
-            if (request.Fonction is TelephoneFonction.Defaut or  TelephoneFonction.Affichage)
+            if (request.Fonction is TelephoneFonction.Defaut or TelephoneFonction.Affichage)
             {
-                if (interlocuteur.Telephones != null && interlocuteur.Telephones.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                InterlocuteurTelephoneFiltre filtreCompteEquivalent = new InterlocuteurTelephoneFiltre()
+                {
+                    InterlocuteurId = request.InterlocuteurId,
+                    Fonction = request.Fonction,
+                    InclureSupprime = false
+                };
+
+                List<InterlocuteurTelephone>? comptesEquivalents = await _courtiersServices
+                    .FilterInterlocuteurTelephonesAsync(
+                        filtreCompteEquivalent,
+                        cancellationToken
+                    );
+
+                if (comptesEquivalents.Any())
                 {
                     throw new Exception("Un autre telephone ayant la même fonction existe déjà.");
                 }

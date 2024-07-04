@@ -49,7 +49,7 @@ public class ActiverAgenceCommand : IRequest<Agence>
 
             if (activationPrecedente.Any())
             {
-                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Reactivation, Agence = agence };
+                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Reactivation };//, Agence = agence };
 
                 _ = await _courtiersServices
                     .AddAgenceMomentCleAsync(
@@ -58,7 +58,7 @@ public class ActiverAgenceCommand : IRequest<Agence>
             }
             else
             {
-                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Activation, Agence = agence };
+                AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Activation };//, Agence = agence };
 
                 _ = await _courtiersServices
                     .AddAgenceMomentCleAsync(

@@ -23,8 +23,8 @@ public class AgenceCoordonneesPostales : ICoordonneesPostales, IAuditable, IBorn
     public string? Latitude { get; set; }
     public string? Longitude { get; set; }
 
-    [JsonIgnore]
-    public Agence? Agence { get; set; }
+    //[JsonIgnore]
+    //public Agence? Agence { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

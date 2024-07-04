@@ -16,7 +16,7 @@ public class InterlocuteurTelephone : ITelephone, IAuditable, IAuditableUser
     // => changement automatique ? laisser le choix à l'utilisateur ?
     public required TelephoneFonction Fonction { get; set; } = TelephoneFonction.Defaut;
 
-    public Interlocuteur? Interlocuteur { get; set; }
+    //public Interlocuteur? Interlocuteur { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

@@ -1,7 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 public class Interlocuteur : IAuditable, IAuditableUser
@@ -14,9 +13,8 @@ public class Interlocuteur : IAuditable, IAuditableUser
     public required InterlocuteurRole Role { get; set; }
     public required InterlocuteurStatut Statut { get; set; }
 
-    // TODO : avoir plutot un seul tel/email par interlocuteur ?
-    public IList<InterlocuteurEmail>? Emails { get; set; }
-    public IList<InterlocuteurTelephone>? Telephones { get; set; }
+    //public IList<InterlocuteurEmail>? Emails { get; set; }
+    //public IList<InterlocuteurTelephone>? Telephones { get; set; }
     public Agence? Agence { get; set; }
 
     // IAuditable

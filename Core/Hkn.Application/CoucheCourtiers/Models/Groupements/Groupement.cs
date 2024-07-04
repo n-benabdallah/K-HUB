@@ -7,8 +7,8 @@ public class Groupement : IAuditable, IAuditableUser
     public required Guid Id { get; set; }
     public required string Libelle { get; set; }
 
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<Groupement_Agence>? Agences { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<Groupement_Agence>? Agences { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

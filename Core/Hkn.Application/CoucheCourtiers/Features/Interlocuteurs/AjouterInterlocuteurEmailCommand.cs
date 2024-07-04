@@ -46,7 +46,20 @@ public class AjouterInterlocuteurEmailCommand : IRequest<InterlocuteurEmail>
 
             if (request.Fonction is EmailFonction.Defaut or EmailFonction.BordereauCommissions or EmailFonction.Affichage)
             {
-                if (interlocuteur.Emails != null && interlocuteur.Emails.Any(x => x.Fonction == request.Fonction && x.EstSupprime == false))
+                InterlocuteurEmailFiltre filtreCompteEquivalent = new InterlocuteurEmailFiltre()
+                {
+                    InterlocuteurId = request.InterlocuteurId,
+                    Fonction = request.Fonction,
+                    InclureSupprime = false
+                };
+
+                List<InterlocuteurEmail>? comptesEquivalents = await _courtiersServices
+                    .FilterInterlocuteurEmailsAsync(
+                        filtreCompteEquivalent,
+                        cancellationToken
+                    );
+
+                if (comptesEquivalents.Any())
                 {
                     throw new Exception("Un autre email ayant la même fonction existe déjà.");
                 }

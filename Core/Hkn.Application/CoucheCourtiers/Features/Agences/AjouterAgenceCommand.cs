@@ -47,7 +47,7 @@ public class AjouterAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Inscription, Agence = agence };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Inscription }; //, Agence = agence };
 
             _ = await _courtiersServices
                 .AddAgenceMomentCleAsync(

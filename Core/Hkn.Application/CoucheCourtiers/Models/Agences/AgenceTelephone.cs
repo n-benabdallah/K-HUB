@@ -12,8 +12,8 @@ public class AgenceTelephone : ITelephone, IAuditable
     public required string NumeroTelephone { get; set; }
     public required TelephoneFonction Fonction { get; set; } = TelephoneFonction.Defaut;
 
-    [JsonIgnore]
-    public Agence? Agence { get; set; }
+    //[JsonIgnore]
+    //public Agence? Agence { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

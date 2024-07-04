@@ -20,11 +20,11 @@ public class AgenceProfile : Profile
             .ForMember(e => e.RCS, o => o.MapFrom(n => n.RCS))
             .ForMember(e => e.CompagnieId, o => o.MapFrom(n => n.CompagnieId))
             .ForMember(e => e.Compagnie, o => o.MapFrom(n => n.Compagnie))
-            .ForMember(e => e.Emails, o => o.MapFrom(n => n.Emails))
-            .ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n.CoordonneesPostales))
-            .ForMember(e => e.CoordonneesBancaires, o => o.MapFrom(n => n.CoordonneesBancaires))
-            .ForMember(e => e.Telephones, o => o.MapFrom(n => n.Telephones))
-            .ForMember(e => e.MomentsCles, o => o.MapFrom(n => n.MomentsCles))
+            //.ForMember(e => e.Emails, o => o.MapFrom(n => n.Emails))
+            //.ForMember(e => e.CoordonneesPostales, o => o.MapFrom(n => n.CoordonneesPostales))
+            //.ForMember(e => e.CoordonneesBancaires, o => o.MapFrom(n => n.CoordonneesBancaires))
+            //.ForMember(e => e.Telephones, o => o.MapFrom(n => n.Telephones))
+            //.ForMember(e => e.MomentsCles, o => o.MapFrom(n => n.MomentsCles))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
             .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
@@ -72,11 +72,11 @@ public class AgenceProfile : Profile
             .ForMember(e => e.RCS, o => o.MapFrom(n => n.RCS))
             .ForMember(e => e.CompagnieId, opt => opt.MapFrom(n => n.CompagnieId))
             .ForMember(e => e.Compagnie, opt => opt.Ignore())
-            .ForMember(e => e.Emails, opt => opt.Ignore())
-            .ForMember(e => e.CoordonneesPostales, opt => opt.Ignore())
-            .ForMember(e => e.CoordonneesBancaires, opt => opt.Ignore())
-            .ForMember(e => e.Telephones, opt => opt.Ignore())
-            .ForMember(e => e.MomentsCles, opt => opt.Ignore())
+            //.ForMember(e => e.Emails, opt => opt.Ignore())
+            //.ForMember(e => e.CoordonneesPostales, opt => opt.Ignore())
+            //.ForMember(e => e.CoordonneesBancaires, opt => opt.Ignore())
+            //.ForMember(e => e.Telephones, opt => opt.Ignore())
+            //.ForMember(e => e.MomentsCles, opt => opt.Ignore())
             .ForMember(e => e.CreationDate, opt => opt.Ignore())
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
@@ -94,7 +94,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
             .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban.Replace(" ", "")))
             .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic.Replace(" ", "")))
-            .ForMember(e => e.Agence, opt => opt.Ignore())
+            //.ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.CreationDate, opt => opt.Ignore())
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
@@ -126,7 +126,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
             .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
             .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
-            .ForMember(e => e.Agence, opt => opt.Ignore())
+            //.ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.EstActif, opt => opt.Ignore())
             .ForMember(e => e.DebutDate, opt => opt.Ignore())
             .ForMember(e => e.FinDate, opt => opt.Ignore());
@@ -137,7 +137,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.AdresseMail, o => o.MapFrom(n => n.AdresseMail))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, opt => opt.Ignore())
+            //.ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.CreationDate, opt => opt.Ignore())
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
@@ -150,7 +150,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.NumeroTelephone, o => o.MapFrom(n => n.NumeroTelephone))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, opt => opt.Ignore())
+            //.ForMember(e => e.Agence, opt => opt.Ignore())
             .ForMember(e => e.CreationDate, opt => opt.Ignore())
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
@@ -159,15 +159,15 @@ public class AgenceProfile : Profile
 
         _ = CreateMap<AjouterAgenceCompagnieCommand, AgenceCompagnie>()
             .ForMember(e => e.Libelle, opt => opt.Ignore())
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.CompagnieId))
-            .ForMember(e => e.Agences, opt => opt.Ignore());
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.CompagnieId));
+        //.ForMember(e => e.Agences, opt => opt.Ignore());
 
         _ = CreateMap<AjouterAgenceMomentCleCommand, AgenceMomentCle>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.Evenement, o => o.MapFrom(n => n.Moment))
-            .ForMember(e => e.EvenementDate, o => o.MapFrom(n => n.Date))
-            .ForMember(e => e.Agence, opt => opt.Ignore());
+            .ForMember(e => e.EvenementDate, o => o.MapFrom(n => n.Date));
+            //.ForMember(e => e.Agence, opt => opt.Ignore());
 
         _ = CreateMap<AgenceCoordonneesBancairesEntity, AgenceCoordonneesBancaires>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
@@ -182,7 +182,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
             .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
             .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken))
-            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            //.ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
             .ForMember(e => e.EstActif, o => o.MapFrom(n => n.EstActif))
             .ForMember(e => e.DebutDate, o => o.MapFrom(n => n.DebutDate))
             .ForMember(e => e.FinDate, o => o.MapFrom(n => n.FinDate));
@@ -225,7 +225,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
             .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
-            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            //.ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
             .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
@@ -271,7 +271,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.AdresseMail, o => o.MapFrom(n => n.AdresseMail))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            //.ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
             .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
@@ -300,7 +300,7 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.NumeroTelephone, o => o.MapFrom(n => n.NumeroTelephone))
             .ForMember(e => e.Fonction, o => o.MapFrom(n => n.Fonction))
-            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
+            //.ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence))
             .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
             .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
@@ -325,8 +325,8 @@ public class AgenceProfile : Profile
 
         _ = CreateMap<AgenceCompagnieEntity, AgenceCompagnie>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
-            .ForMember(e => e.Agences, opt => opt.Ignore());
+            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle));
+            //.ForMember(e => e.Agences, opt => opt.Ignore());
 
         _ = CreateMap<AgenceCompagnie, AgenceCompagnieEntity>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
@@ -345,8 +345,8 @@ public class AgenceProfile : Profile
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.AgenceId, o => o.MapFrom(n => n.AgenceId))
             .ForMember(e => e.Evenement, o => o.MapFrom(n => n.Evenement))
-            .ForMember(e => e.EvenementDate, o => o.MapFrom(n => n.MomentDate))
-            .ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence));
+            .ForMember(e => e.EvenementDate, o => o.MapFrom(n => n.MomentDate));
+            //.ForMember(e => e.Agence, o => o.MapFrom(n => n.Agence));
 
         _ = CreateMap<AgenceMomentCle, AgenceMomentCleEntity>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))

@@ -37,12 +37,20 @@ public class RestaurerInterlocuteurEmailCommand : IRequest<InterlocuteurEmail>
             if (interlocuteur.EstSupprime && interlocuteur.SuppressionToken != email.SuppressionToken)
                 throw new Exception("L'interlocuteur a été supprimée");
 
-            if (interlocuteur.Emails == null)
-                throw new Exception("Les emails de l'interlocuteur n'ont pas été retrouvés");
+            InterlocuteurEmailFiltre filtreCompteEquivalent = new InterlocuteurEmailFiltre()
+            {
+                InterlocuteurId = email.InterlocuteurId,
+                Fonction = email.Fonction,
+                InclureSupprime = false
+            };
 
-            InterlocuteurEmail? compteEquivalent = interlocuteur.Emails.FirstOrDefault(e => e.Fonction == email.Fonction && e.EstSupprime == false && e.Fonction != EmailFonction.Supplementaire);
+            List<InterlocuteurEmail>? comptesEquivalents = await _courtiersServices
+                .FilterInterlocuteurEmailsAsync(
+                    filtreCompteEquivalent,
+                    cancellationToken
+                );
 
-            if (compteEquivalent == null)
+            if (comptesEquivalents.Count() == 0 || email.Fonction is EmailFonction.Supplementaire)
             {
                 // Si un compte équivalent existe on ne va pas restorer mais on ne met pas d'erreur pour ne pas bloquer les processus en cascade etc
                 email = await _courtiersServices

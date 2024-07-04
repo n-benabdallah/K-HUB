@@ -44,7 +44,7 @@ public class SuspendreAgenceCommand : IRequest<Agence>
                     agenceDto,
                     cancellationToken);
 
-            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Suspension, Agence = agence };
+            AgenceMomentCle dtoMoment = new AgenceMomentCle() { AgenceId = agence.Id, EvenementDate = DateTimeOffset.Now, Evenement = AgenceEvenement.Suspension }; //, Agence = agence };
 
             _ = await _courtiersServices
                 .AddAgenceMomentCleAsync(

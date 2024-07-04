@@ -33,25 +33,38 @@ public class RestaurerAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonn
                     cancellationToken
                 );
 
+            // TODO : que faire si c'est bien supprimé en cascade mais restauration individuelle (agence ne va pas être restauré)
+            // revoir le if
             if (agence.EstSupprime && agence.SuppressionToken != coordonneesPostales.SuppressionToken)
                 throw new Exception("L'agence a été supprimée");
 
-            if (agence.CoordonneesPostales == null)
-                throw new Exception("Les coordonnées bancaires de l'agence n'ont pas été retrouvées");
+            AgenceCoordonneesPostalesFiltre filtreCompteEquivalent = new AgenceCoordonneesPostalesFiltre() {
+                AgenceId = coordonneesPostales.AgenceId,
+                InclureNonActif = false,
+                Type = coordonneesPostales.Type,
+                InclureSupprime = false
+            };
 
-            AgenceCoordonneesPostales? compteEquivalent = agence.CoordonneesPostales.FirstOrDefault(e => e.EstActif && e.Type == coordonneesPostales.Type && e.EstSupprime == false);
+            List<AgenceCoordonneesPostales>? comptesEquivalents = await _courtiersServices
+                .FilterAgenceCoordonneesPostalesAsync(
+                    filtreCompteEquivalent,
+                    cancellationToken
+                );
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .SoftRestoreAgenceCoordonneesPostalesAsync(
                     request.CoordonneesPostalesId,
                     cancellationToken);
 
-            if (compteEquivalent != null)
+            if (comptesEquivalents.Any())
             {
-                _ = await _courtiersServices
-                .DeactivateAgenceCoordonneesPostalesAsync(
-                    request.CoordonneesPostalesId,
-                    cancellationToken);
+                foreach (AgenceCoordonneesPostales compte in comptesEquivalents)
+                {
+                    _ = await _courtiersServices
+                    .DeactivateAgenceCoordonneesPostalesAsync(
+                        request.CoordonneesPostalesId,
+                        cancellationToken);
+                }
             }
 
             _ = await _context.SaveChangesAsync(cancellationToken);

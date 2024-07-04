@@ -9,6 +9,6 @@ public class AgenceMomentCle
     public required AgenceEvenement Evenement { get; set; }
     public required DateTimeOffset EvenementDate { get; set; }
 
-    [JsonIgnore]
-    public Agence? Agence { get; set; }
+    //[JsonIgnore]
+    //public Agence? Agence { get; set; }
 }

@@ -12,7 +12,7 @@ public class InterlocuteurEmail : IEmail, IAuditable, IAuditableUser
     public required string AdresseMail { get; set; }
     public required EmailFonction Fonction { get; set; } = EmailFonction.Defaut;
 
-    public Interlocuteur? Interlocuteur { get; set; }
+    //public Interlocuteur? Interlocuteur { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

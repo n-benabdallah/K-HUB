@@ -1,7 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Enums;
-using Hkn.Application.CoucheCourtiers.Models.Groupements;
-using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Agences;
@@ -20,21 +18,21 @@ public class Agence : IAuditable, IAuditableUser
 
     [SwaggerSchema(ReadOnly = true)]
     public AgenceCompagnie? Compagnie { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<AgenceEmail>? Emails { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<AgenceTelephone>? Telephones { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<AgenceMomentCle>? MomentsCles { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<AgenceEmail>? Emails { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<AgenceCoordonneesPostales>? CoordonneesPostales { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<AgenceCoordonneesBancaires>? CoordonneesBancaires { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<AgenceTelephone>? Telephones { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<AgenceMomentCle>? MomentsCles { get; set; }
 
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<Interlocuteur>? Interlocuteurs { get; set; }
-    [SwaggerSchema(ReadOnly = true)]
-    public IList<Groupement_Agence>? Groupements { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<Interlocuteur>? Interlocuteurs { get; set; }
+    //[SwaggerSchema(ReadOnly = true)]
+    //public IList<Groupement_Agence>? Groupements { get; set; }
 
     // IAuditable
     [SwaggerSchema(ReadOnly = true)]

@@ -37,12 +37,20 @@ public class RestaurerInterlocuteurTelephoneCommand : IRequest<InterlocuteurTele
             if (interlocuteur.EstSupprime && interlocuteur.SuppressionToken != telephone.SuppressionToken)
                 throw new Exception("L'interlocuteur a été supprimée");
 
-            if (interlocuteur.Telephones == null)
-                throw new Exception("Les telephones de l'interlocuteur n'ont pas été retrouvés");
+            InterlocuteurTelephoneFiltre filtreCompteEquivalent = new InterlocuteurTelephoneFiltre()
+            {
+                InterlocuteurId = telephone.InterlocuteurId,
+                Fonction = telephone.Fonction,
+                InclureSupprime = false
+            };
 
-            InterlocuteurTelephone? compteEquivalent = interlocuteur.Telephones.FirstOrDefault(e => e.Fonction == telephone.Fonction && e.EstSupprime == false && e.Fonction != TelephoneFonction.Supplementaire);
+            List<InterlocuteurTelephone>? comptesEquivalents = await _courtiersServices
+                .FilterInterlocuteurTelephonesAsync(
+                    filtreCompteEquivalent,
+                    cancellationToken
+                );
 
-            if (compteEquivalent == null)
+            if (comptesEquivalents.Count() == 0 || telephone.Fonction is TelephoneFonction.Supplementaire)
             {
                 // Si un compte équivalent existe on ne va pas restorer mais on ne met pas d'erreur pour ne pas bloquer les processus en cascade etc
                 telephone = await _courtiersServices
