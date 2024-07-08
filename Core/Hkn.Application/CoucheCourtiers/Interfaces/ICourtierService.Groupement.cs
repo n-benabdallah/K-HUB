@@ -9,7 +9,7 @@ public partial interface ICourtierService
     Task<Groupement> SoftDeleteGroupementAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
     Task<Groupement> SoftRestoreGroupementAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Groupement> GetGroupementByIdAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<List<Groupement>> FilterGroupementsAsync(GroupementFiltre filtre, CancellationToken cancellationToken = default);
+    Task<List<Groupement>> FilterGroupementsAsync(GroupementFiltre filtre, Guid? agenceId, CancellationToken cancellationToken = default);
 
     // Groupement_Agence
     Task<Groupement_Agence> CreateGroupement_AgenceAsync(Groupement_Agence groupement_agence, CancellationToken cancellationToken = default);

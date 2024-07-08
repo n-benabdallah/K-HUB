@@ -9,7 +9,7 @@ public partial interface ICourtierService
     Task<Agence> SoftDeleteAgenceAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default);
     Task<Agence> SoftRestoreAgenceAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Agence> GetAgenceByIdAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, CancellationToken cancellationToken = default);
+    Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, Guid? groupementId, CancellationToken cancellationToken = default);
     Task<Guid?> GetAgenceSuppressionTokenAsync(Guid id, CancellationToken cancellationToken = default);
 
     // Coordonnées bancaires

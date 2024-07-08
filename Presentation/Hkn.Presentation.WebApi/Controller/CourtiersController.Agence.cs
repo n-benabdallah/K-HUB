@@ -1,6 +1,9 @@
 ﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
+using Hkn.Application.CoucheCourtiers.Features.Groupements;
+using Hkn.Application.CoucheCourtiers.Features.Interlocuteurs;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
+using Hkn.Application.CoucheCourtiers.Models.Interlocuteurs;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
@@ -13,7 +16,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/")]
+    [Route("api/[controller]/agences")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -21,6 +24,44 @@ public partial class CourtiersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> AjouterAgence([Required][FromBody] AjouterAgenceCommand command)
     {
+        Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les agences
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/Filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerAgences([FromQuery] Guid? groupementId, [FromQuery] AgenceFiltre filtre)
+    {
+        FiltrerAgencesQuery query = new() { GroupementId = groupementId, Filtre = filtre };
+
+        List<Agence> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer une agence via son id
+    /// </summary>
+    /// <param name="agenceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/{agenceId}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererAgence([FromRoute] Guid agenceId)
+    {
+        RecupererAgenceParIdQuery command = new RecupererAgenceParIdQuery() { Id = agenceId };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -40,7 +81,6 @@ public partial class CourtiersController : ControllerBase
     public async Task<IActionResult> SupprimerAgence([Required][FromRoute] Guid agenceId)
     {
         SupprimerAgenceCascadeCommand command = new() { Id = agenceId };
-
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
@@ -49,54 +89,21 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Modifier une agence
     /// </summary>
+    /// <param name="agenceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/modifier")]
+    [Route("api/[controller]/agences/{agenceId}")]
     [HttpPut]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierAgence([Required][FromBody] ModifierAgenceCommand command)
+    public async Task<IActionResult> ModifierAgence([FromRoute] Guid agenceId, [Required][FromBody] ModifierAgenceCommand command)
     {
+        if (command.Agence.Id != agenceId)
+            throw new Exception("Vous devez renseigner un seul identifiant d'agence");
+
         Agence result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// Récupérer une agence via son id
-    /// </summary>
-    /// <param name="agenceId"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}")]
-    [HttpGet]
-    [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererAgence([FromRoute] Guid agenceId)
-    {
-        Agence result = await _mediator.Send(new RecupererAgenceParIdQuery() { Id = agenceId });
-
-        return Ok(result);
-    }
-
-    /// <summary>
-    /// Filtrer les agences
-    /// </summary>
-    /// <returns></returns>
-    [Route("api/[controller]/agences/")]
-    [HttpGet]
-    [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> FiltrerAgences([FromQuery] AgenceFiltre filtre)
-    {
-        FiltrerAgencesQuery query = new() { Filtre = filtre };
-
-        List<Agence> result = await _mediator.Send(query);
 
         return Ok(result);
     }
@@ -198,55 +205,104 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
-    /// Ajouter une compagnie à une agence
-    /// </summary>
-    /// <param name="command"></param>
-    /// <returns></returns>
-    [Route("api/[controller]/agences/compagnies/ajouter")]
-    [HttpPost]
-    [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterCompagnie([Required][FromBody] AjouterAgenceCompagnieCommand command)
-    {
-        AgenceCompagnie result = await _mediator.Send(command);
-
-        return Ok(result);
-    }
-
-    /// <summary>
     /// Ajouter une liste de groupements à une agence
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="agenceId"></param>
+    /// <param name="groupementsIds"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/groupements/")]
+    [Route("api/[controller]/agences/{agenceId}/groupements")]
     [HttpPost]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterGroupementsAgence([Required][FromBody] AjouterGroupementsAgenceCommand command)
+    public async Task<IActionResult> AjouterGroupementsAgence([Required][FromRoute] Guid agenceId, [Required][FromBody] List<Guid> groupementsIds)
     {
+        AjouterGroupementsAgenceCommand command = new AjouterGroupementsAgenceCommand() { AgenceId = agenceId, GroupementsIds = groupementsIds };
         Agence result = await _mediator.Send(command);
 
         return Ok(result);
     }
 
     /// <summary>
-    /// Retirer une liste de groupements à une agence
+    /// Retirer une liste de groupements d'une agence
     /// </summary>
-    /// <param name="command"></param>
+    /// <param name="agenceId"></param>
+    /// <param name="groupementsIds"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/groupements/")]
+    [Route("api/[controller]/agences/{agenceId}/groupements")]
     [HttpDelete]
     [ProducesResponseType(typeof(Agence), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RetirerGroupementsAgence([Required][FromBody] RetirerGroupementsAgenceCommand command)
+    public async Task<IActionResult> RetirerGroupementsAgence([Required][FromRoute] Guid agenceId, [Required][FromBody] List<Guid> groupementsIds)
     {
+        RetirerGroupementsAgenceCommand command = new RetirerGroupementsAgenceCommand() { AgenceId = agenceId, GroupementsIds = groupementsIds };
         Agence result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les groupements d'une agence
+    /// </summary>
+    /// <param name="agenceId"></param>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/{agenceId}/groupements")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Groupement>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerGroupementsAgence([Required][FromRoute] Guid agenceId, [FromQuery] GroupementFiltre filtre)
+    {
+        FiltrerGroupementsQuery query = new FiltrerGroupementsQuery() { AgenceId = agenceId, Filtre = filtre };
+        List<Groupement> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les interlocuteurs d'une agence
+    /// </summary>
+    /// <param name="agenceId"></param>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/{agenceId}/interlocuteurs")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Interlocuteur>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerAgenceInterlocuteurs([Required][FromRoute] Guid agenceId, [FromQuery] InterlocuteurFiltre filtre)
+    {
+        if (filtre.AgenceId != agenceId)
+            throw new Exception("Vous devez renseigner un seul identifiant d'agence");
+
+        FiltrerInterlocuteursQuery query = new() { Filtre = filtre };
+        List<Interlocuteur> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Ajouter une compagnie à une agence
+    /// </summary>
+    /// <param name="agenceId"></param>
+    /// <param name="compagnieId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/{agenceId}/compagnies/{compagnieId}/ajouter")]
+    [HttpPost]
+    [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AjouterCompagnie([Required][FromRoute] Guid agenceId, [Required][FromRoute] Guid compagnieId)
+    {
+        AjouterAgenceCompagnieCommand command = new AjouterAgenceCompagnieCommand() { AgenceId = agenceId, CompagnieId = compagnieId };
+        AgenceCompagnie result = await _mediator.Send(command);
 
         return Ok(result);
     }

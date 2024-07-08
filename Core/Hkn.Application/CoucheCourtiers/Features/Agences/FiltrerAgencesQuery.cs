@@ -5,6 +5,7 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
 public class FiltrerAgencesQuery : IRequest<List<Agence>>
 {
+    public Guid? GroupementId { get; set; }
     public required AgenceFiltre Filtre { get; set; }
 
     public class Handler : IRequestHandler<FiltrerAgencesQuery, List<Agence>>
@@ -23,6 +24,7 @@ public class FiltrerAgencesQuery : IRequest<List<Agence>>
             List<Agence> liste = await _courtiersServices
                 .FilterAgencesAsync(
                     dto,
+                    request.GroupementId,
                     cancellationToken);
 
             return liste;

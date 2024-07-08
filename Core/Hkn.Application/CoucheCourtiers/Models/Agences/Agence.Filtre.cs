@@ -11,6 +11,7 @@ public class AgenceFiltre : IAuditableFiltre, IAuditableUserFiltre
     public string? Orias { get; set; }
     public string? Siren { get; set; }
     public AgenceStatut? Statut { get; set; }
+    public Guid? CompagnieId { get; set; }
     [BindNever]
     public int? CapitalSocial { get; set; }
     [BindNever]

@@ -8,7 +8,7 @@ using MediatR;
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
 public class AjouterGroupementsAgenceCommand : IRequest<Agence>
 {
-    public required List<Guid> GroupemenstIds { get; set; }
+    public required List<Guid> GroupementsIds { get; set; }
     public required Guid AgenceId { get; set; }
 
     private class Handler : IRequestHandler<AjouterGroupementsAgenceCommand, Agence>
@@ -32,7 +32,7 @@ public class AjouterGroupementsAgenceCommand : IRequest<Agence>
                      cancellationToken
                  );
 
-            foreach (Guid groupementId in request.GroupemenstIds)
+            foreach (Guid groupementId in request.GroupementsIds)
             {
                 _ = await _courtiersServices
                  .GetGroupementByIdAsync(

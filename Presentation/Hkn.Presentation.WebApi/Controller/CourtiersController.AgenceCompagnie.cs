@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.CoucheCourtiers.Features.Agences;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
@@ -29,26 +30,27 @@ public partial class CourtiersController : ControllerBase
     /// <summary>
     /// Récupérer une compagnie via son id
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="compagnieId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/compagnies/{id}")]
+    [Route("api/[controller]/agences/{agenceId}/compagnies/{compagnieId}")] // TODO : faire une verif sur agenceId (la passer dans la commande et la vérifier ? )
     [HttpGet]
     [ProducesResponseType(typeof(AgenceCompagnie), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererCompagnie([FromRoute] Guid id)
+    public async Task<IActionResult> RecupererCompagnie([Required][FromRoute] Guid compagnieId)
     {
-        AgenceCompagnie result = await _mediator.Send(new RecupererAgenceCompagnieParIdQuery() { CompagnieId = id });
+        RecupererAgenceCompagnieParIdQuery query = new RecupererAgenceCompagnieParIdQuery() { CompagnieId = compagnieId };
+        AgenceCompagnie result = await _mediator.Send(query);
 
         return Ok(result);
     }
 
     /// <summary>
-    /// Filtrer les compagnies
+    /// Filtrer toutes les compagnies
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/compagnies/filter")]
+    [Route("api/[controller]/compagnies/Filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCompagnie>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -59,6 +61,28 @@ public partial class CourtiersController : ControllerBase
         FiltrerAgenceCompagniesQuery query = new() { Filtre = filtre };
 
         List<AgenceCompagnie> result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les agences d'une compagnie
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/compagnies/{compagnieId}/Filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerAgencesCompagnie([Required][FromRoute] Guid compagnieId, [FromQuery] AgenceFiltre filtre)
+    {
+        if (filtre.CompagnieId != compagnieId)
+            throw new Exception("Vous devez choisir un identifiant de compagnie unique");
+
+        FiltrerAgencesQuery query = new() { Filtre = filtre };
+
+        List<Agence> result = await _mediator.Send(query);
 
         return Ok(result);
     }

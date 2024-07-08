@@ -1,7 +1,9 @@
-﻿using Hkn.Application.CoucheCourtiers.Interfaces;
+﻿using AutoMapper.QueryableExtensions;
+using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Groupements;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Hkn.Application.CoucheCourtiers.Services;
 public partial class CourtierService : ICourtierService
@@ -125,32 +127,66 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<Groupement>> FilterGroupementsAsync(GroupementFiltre filtre, CancellationToken cancellationToken = default)
+    //public async Task<List<Groupement>> FilterGroupementsAsync(GroupementFiltre filtre, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+    //        IQueryable<GroupementEntity> query = _context.Groupements.AsNoTracking().Where(x => true);
+
+    //        if (filtre.InclureSupprime is null or false)
+    //            query = query.Where(x => x.EstSupprime == false);
+    //        if (filtre.Libelle != null)
+    //            query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
+    //        if (filtre.CreationDate != null)
+    //            query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+    //        if (filtre.SuppressionToken != null)
+    //            query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+    //        if (filtre.CreationUserId != null)
+    //            query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+    //        if (filtre.SuppressionUserId != null)
+    //            query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+
+    //        List<GroupementEntity> listeEntity = await query.ToListAsync();
+
+    //        return _mapper.Map<List<Groupement>>(listeEntity);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors du filtrage des groupements.", ex);
+    //    } 
+    //}
+
+    public async Task<List<Groupement>> FilterGroupementsAsync(GroupementFiltre filtre, Guid? agenceId, CancellationToken cancellationToken = default)
     {
         try
         {
-            IQueryable<GroupementEntity> query = _context.Groupements.AsNoTracking().Where(x => true);
+            IQueryable<GroupementEntity?> query;
+
+            if (agenceId != null)
+                query = _context.Groupements_Agences.AsNoTracking().Where(x => x.AgenceId == agenceId).Select(x => x.Groupement);
+            else
+                query = _context.Groupements.AsNoTracking().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
+                query = query.Where(x => x!.EstSupprime == false);
             if (filtre.Libelle != null)
-                query = query.Where(x => EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
+                query = query.Where(x => EF.Functions.Like(x!.Libelle, $"%{filtre.Libelle}%"));
             if (filtre.CreationDate != null)
-                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+                query = query.Where(x => x!.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.SuppressionToken != null)
-                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+                query = query.Where(x => x!.SuppressionToken == filtre.SuppressionToken);
             if (filtre.CreationUserId != null)
-                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+                query = query.Where(x => x!.CreationUserId == filtre.CreationUserId);
             if (filtre.SuppressionUserId != null)
-                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+                query = query.Where(x => x!.SuppressionUserId == filtre.SuppressionUserId);
 
-            List<GroupementEntity> listeEntity = await query.ToListAsync();
+            List<GroupementEntity?> listeEntity = await query.ToListAsync();
 
             return _mapper.Map<List<Groupement>>(listeEntity);
         }
         catch (Exception ex)
         {
             throw new Exception("Erreur lors du filtrage des groupements.", ex);
-        } 
+        }
     }
 }

@@ -155,85 +155,92 @@ public partial class CourtierService : ICourtierService
         }
     }
 
-    public async Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<Agence>> FilterAgencesAsync(AgenceFiltre filtre, Guid? groupementId, CancellationToken cancellationToken = default)
     {
         try
         {
-            IQueryable<AgenceEntity> query = _context.Agences.AsNoTracking().Where(x => true);
+            IQueryable<AgenceEntity?> query;
+            
+            if (groupementId != null)
+                query = _context.Groupements_Agences.AsNoTracking().Where(x => x.GroupementId == groupementId).Select(x => x.Agence);
+            else
+                query = _context.Agences.AsNoTracking().Where(x => true);
 
             if (filtre.Orias != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.Orias) && x.Orias == filtre.Orias);
+                query = query.Where(x => !string.IsNullOrWhiteSpace(x!.Orias) && x.Orias == filtre.Orias);
+            if (filtre.CompagnieId != null)
+                query = query.Where(x => x!.CompagnieId == filtre.CompagnieId);
 
             if (filtre.InclureSupprime is null or false)
-                query = query.Where(x => x.EstSupprime == false);
+                query = query.Where(x => x!.EstSupprime == false);
             if (filtre.SuppressionToken != null)
-                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+                query = query.Where(x => x!.SuppressionToken == filtre.SuppressionToken);
 
             if (filtre.Statut != null)
-                query = query.Where(x => x.Statut == _mapper.Map<AgenceStatutEnum>(filtre.Statut));
+                query = query.Where(x => x!.Statut == _mapper.Map<AgenceStatutEnum>(filtre.Statut));
             if (filtre.Type != null)
-                query = query.Where(x => x.Type == _mapper.Map<AgenceTypeEnum>(filtre.Type));
+                query = query.Where(x => x!.Type == _mapper.Map<AgenceTypeEnum>(filtre.Type));
             if (filtre.Siren != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.Siren) && x.Siren == filtre.Siren);
+                query = query.Where(x => !string.IsNullOrWhiteSpace(x!.Siren) && x.Siren == filtre.Siren);
 
             if (filtre.CreationUserId != null)
-                query = query.Where(x => x.CreationUserId == filtre.CreationUserId);
+                query = query.Where(x => x!.CreationUserId == filtre.CreationUserId);
             if (filtre.ModificationUserId != null)
-                query = query.Where(x => x.ModificationUserId == filtre.ModificationUserId);
+                query = query.Where(x => x!.ModificationUserId == filtre.ModificationUserId);
             if (filtre.SuppressionUserId != null)
-                query = query.Where(x => x.SuppressionUserId == filtre.SuppressionUserId);
+                query = query.Where(x => x!.SuppressionUserId == filtre.SuppressionUserId);
 
             if (filtre.RCS != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.RCS) && x.RCS == filtre.RCS);
+                query = query.Where(x => !string.IsNullOrWhiteSpace(x!.RCS) && x.RCS == filtre.RCS);
             if (filtre.CapitalSocial != null)
-                query = query.Where(x => x.CapitalSocial == filtre.CapitalSocial);
+                query = query.Where(x => x!.CapitalSocial == filtre.CapitalSocial);
 
             if (filtre.CreationDate != null)
-                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+                query = query.Where(x => x!.CreationDate.Date == filtre.CreationDate.Value.Date);
             if (filtre.ModificationDate != null)
-                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+                query = query.Where(x => x!.ModificationDate.Date == filtre.ModificationDate.Value.Date);
             if (filtre.SuppressionDate != null)
-                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+                query = query.Where(x => x!.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
 
             if (filtre.NomCommercial != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x.NomCommercial) && (EF.Functions.Like(x.NomCommercial, $"%{filtre.NomCommercial}%") || EF.Functions.Like(x.RaisonSociale, $"%{filtre.NomCommercial}%")));
+                query = query.Where(x => !string.IsNullOrWhiteSpace(x!.NomCommercial) && (EF.Functions.Like(x.NomCommercial, $"%{filtre.NomCommercial}%") || EF.Functions.Like(x.RaisonSociale, $"%{filtre.NomCommercial}%")));
             
             if (filtre.CompagnieFiltre != null)
             {
-                query = FilterCompagnies(query, filtre.CompagnieFiltre);
+                query = FilterCompagnies(query!, filtre.CompagnieFiltre);
             }
 
             if (filtre.EmailFiltre != null)
             {
-                query = FilterEmails(query, filtre.EmailFiltre);
+                query = FilterEmails(query!, filtre.EmailFiltre);
             }
 
             if (filtre.TelephoneFiltre != null)
             {
-                query = FilterTelephones(query, filtre.TelephoneFiltre);
+                query = FilterTelephones(query!, filtre.TelephoneFiltre);
             }
 
             if (filtre.CoordonneesBancairesFiltre != null)
             {
-                query = FilterCoordonneesBancaires(query, filtre.CoordonneesBancairesFiltre);
+                query = FilterCoordonneesBancaires(query!, filtre.CoordonneesBancairesFiltre);
             }
 
             if (filtre.CoordonneesPostalesFiltre != null)
             {
-                query = FilterCoordonneesPostales(query, filtre.CoordonneesPostalesFiltre);
+                query = FilterCoordonneesPostales(query!, filtre.CoordonneesPostalesFiltre);
             }
 
             if (filtre.MomentCleFiltre != null)
             {
-                query = FilterMomentsCles(query, filtre.MomentCleFiltre);
+                query = FilterMomentsCles(query!, filtre.MomentCleFiltre);
             }
 
             if (filtre.InterlocuteurFiltre != null)
             {
-                query = FilterInterlocuteurs(query, filtre.InterlocuteurFiltre);
+                query = FilterInterlocuteurs(query!, filtre.InterlocuteurFiltre);
             }
 
-            List<AgenceEntity> listeEntity = await query.ToListAsync();
+            List<AgenceEntity?> listeEntity = await query.ToListAsync();
 
             return _mapper.Map<List<Agence>>(listeEntity);
         }
@@ -245,7 +252,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterCompagnies(IQueryable<AgenceEntity> queryAgences, AgenceCompagnieFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Compagnie); // TODO : a tester de l'enlever et verifier si fonctionne
+        //queryAgences = queryAgences.Include(x => x.Compagnie); // TODO : a tester de l'enlever et verifier si fonctionne
         queryAgences = queryAgences.Where(e => 
                 ((filtre.InclureSupprime == true || (e.Compagnie != null && e.Compagnie.EstSupprime == false))
                 && (filtre.SuppressionToken == null || (e.Compagnie != null && e.Compagnie.SuppressionToken == filtre.SuppressionToken))
@@ -264,7 +271,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterEmails(IQueryable<AgenceEntity> queryAgences, AgenceEmailFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Emails); // TODO : a tester de l'enlever et verifier si fonctionne
+        //queryAgences = queryAgences.Include(x => x.Emails); // TODO : a tester de l'enlever et verifier si fonctionne
         queryAgences = queryAgences.Where(x => x.Emails!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
@@ -287,7 +294,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterTelephones(IQueryable<AgenceEntity> queryAgences, AgenceTelephoneFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Telephones);
+        //queryAgences = queryAgences.Include(x => x.Telephones);
         queryAgences = queryAgences.Where(x => x.Telephones!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
@@ -310,7 +317,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterCoordonneesBancaires(IQueryable<AgenceEntity> queryAgences, AgenceCoordonneesBancairesFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.CoordonneesBancaires);
+        //queryAgences = queryAgences.Include(x => x.CoordonneesBancaires);
         queryAgences = queryAgences.Where(x => x.CoordonneesBancaires!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
@@ -336,7 +343,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterCoordonneesPostales(IQueryable<AgenceEntity> queryAgences, AgenceCoordonneesPostalesFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.CoordonneesPostales);
+        //queryAgences = queryAgences.Include(x => x.CoordonneesPostales);
         queryAgences = queryAgences.Where(x => x.CoordonneesPostales!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
@@ -373,7 +380,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterMomentsCles(IQueryable<AgenceEntity> queryAgences, AgenceMomentCleFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.MomentsCles);
+        //queryAgences = queryAgences.Include(x => x.MomentsCles);
         queryAgences = queryAgences.Where(x => x.MomentsCles!.Any(e =>
                 ((filtre.AgenceId == null || e.AgenceId == filtre.AgenceId)
                 && (filtre.Moment == null || e.Evenement == _mapper.Map<AgenceEvenementEnum>(filtre.Moment))
@@ -388,7 +395,7 @@ public partial class CourtierService : ICourtierService
 
     private IQueryable<AgenceEntity> FilterInterlocuteurs(IQueryable<AgenceEntity> queryAgences, InterlocuteurFiltre filtre)
     {
-        queryAgences = queryAgences.Include(x => x.Interlocuteurs); 
+        //queryAgences = queryAgences.Include(x => x.Interlocuteurs); 
         queryAgences = queryAgences.Where(x => x.Interlocuteurs!.Any(e =>
                 ((filtre.InclureSupprime == true || e.EstSupprime == false)
                 && (filtre.SuppressionToken == null || e.SuppressionToken == filtre.SuppressionToken)
