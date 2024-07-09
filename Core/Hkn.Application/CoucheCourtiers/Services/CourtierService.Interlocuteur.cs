@@ -53,7 +53,7 @@ public partial class CourtierService : ICourtierService
     }
 
     public async Task<Interlocuteur> SoftDeleteInterlocuteurAsync(Guid id, Guid suppressionToken, CancellationToken cancellationToken = default)
-    {
+    { // TODO : revenir plus tard sur l'interdiction de supprimer le représentant légal sans avoir un remplaçant et comment gérer la transition
         try
         {
             InterlocuteurEntity? entity = await _context.Interlocuteurs.FirstOrDefaultAsync(a => a.Id == id, cancellationToken: cancellationToken);

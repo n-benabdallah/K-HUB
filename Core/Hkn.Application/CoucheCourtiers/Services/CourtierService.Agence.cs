@@ -203,7 +203,7 @@ public partial class CourtierService : ICourtierService
                 query = query.Where(x => x!.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
 
             if (filtre.NomCommercial != null)
-                query = query.Where(x => !string.IsNullOrWhiteSpace(x!.NomCommercial) && (EF.Functions.Like(x.NomCommercial, $"%{filtre.NomCommercial}%") || EF.Functions.Like(x.RaisonSociale, $"%{filtre.NomCommercial}%")));
+                query = query.Where(x => EF.Functions.Like(x!.NomCommercial, $"%{filtre.NomCommercial}%") || EF.Functions.Like(x.RaisonSociale, $"%{filtre.NomCommercial}%"));
             
             if (filtre.CompagnieFiltre != null)
             {
