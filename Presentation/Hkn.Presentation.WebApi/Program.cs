@@ -28,6 +28,8 @@ WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+_ = app.UseCors();
+
 if (app.Environment.IsDevelopment())
 {
     _ = app.UseSwagger();
@@ -52,13 +54,13 @@ using (IServiceScope serviceScope = app.Services.GetRequiredService<IServiceScop
 }
 
 _ = app.UseHttpsRedirection();
-app.UseRouting();
+_ = app.UseRouting();
 
 _ = app.UseAuthorization();
 
 _ = app.MapControllers();
 
-app.UseEndpoints(routes =>
+_ = app.UseEndpoints(routes =>
 {
     _ = routes.MapRouteInfrastructureHangfire("/hangfire");
 });

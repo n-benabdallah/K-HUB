@@ -10,7 +10,7 @@ const sleep = (delay: number) => {
     })
 }
 
-axios.defaults.baseURL = import.meta.env.API_URL;
+axios.defaults.baseURL = 'https://localhost:58260/api';
 
 axios.interceptors.request.use(config => {
     const token = store.CommonStore.token;

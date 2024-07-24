@@ -31,6 +31,20 @@ public static class DependencyInjection
             c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, wml));
         });
 
+        // Si DEV
+        _ = services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(
+                builder =>
+                {
+                    _ = builder
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .WithOrigins("http://localhost:5173");
+                });
+        });
+
         return services;
     }
 }

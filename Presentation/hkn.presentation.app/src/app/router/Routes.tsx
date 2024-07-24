@@ -1,6 +1,6 @@
 import { RouteObject, createBrowserRouter } from "react-router-dom";
 import NoteDetails from "../../features/notes/NoteDetails";
-import App from "../../App";
+import App from "../layout/App";
 
 export const routes: RouteObject[] = [
     {
