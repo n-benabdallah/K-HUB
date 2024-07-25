@@ -4,6 +4,7 @@ import agent from "../api/agent";
 
 export default class NoteStore {
     note: Note | undefined;
+    notes: Note[] | undefined;
 
     constructor() {
         makeAutoObservable(this)
@@ -13,6 +14,15 @@ export default class NoteStore {
         try {
             const note = await agent.Notes.get(id);
             this.note = note;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    listAllNotes = async () => {
+        try {
+            const notes = await agent.Notes.list();
+            this.notes = notes;
         } catch (error) {
             console.log(error);
         }

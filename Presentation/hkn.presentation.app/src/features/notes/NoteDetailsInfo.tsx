@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { observer } from 'mobx-react-lite';
 import { Segment, Grid, Icon } from 'semantic-ui-react'
 import { Note } from '../../app/models/notes/Note';

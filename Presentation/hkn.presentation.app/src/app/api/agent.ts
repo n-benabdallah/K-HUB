@@ -10,7 +10,7 @@ const sleep = (delay: number) => {
     })
 }
 
-axios.defaults.baseURL = 'https://localhost:58260/api';
+axios.defaults.baseURL = 'https://localhost:53191/api';
 
 axios.interceptors.request.use(config => {
     const token = store.CommonStore.token;
@@ -81,10 +81,11 @@ const request = {
 }
 
 const Notes = {
+    list: () => request.get<Note[]>(`/Notes/filtrer`),
     get: (id: string) => request.get<Note>(`/Notes/${id}`),
     create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
-    delete: (id: string) => request.del<Note>(`/Notes/${id}`)
+    delete: (id: string) => request.del<Note>(`/Notes/${id}`),
 }
 
 const agent = {

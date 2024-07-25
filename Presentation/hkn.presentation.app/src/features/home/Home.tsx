@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Link } from "react-router-dom";
 import { Container, Header, Segment, Image, Button, Divider } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
@@ -13,12 +14,17 @@ export default observer(function HomePage() {
                 </Header>
                 <>
                     <Header as='h2' inverted content='Welcome to Reactivities' />
-                    <Button as={Link} to='/notes/d869ecac-3cf7-44d9-f505-08dcabede811' size="huge" inverted>
-                        Go to Activities!
+                    <Button as={Link} to='/notes/01F8F329-F356-400F-815F-08DC91EFC280' size="huge" inverted>
+                        Go to notes/01F8F329-F356-400F-815F-08DC91EFC280/
                     </Button>
                 </>
                 <>
                     <Divider horizontal inverted>Or</Divider>
+                </>
+                <>
+                    <Button as={Link} to='/notes/' size="huge" inverted>
+                        Go to notes/
+                    </Button>
                 </>
             </Container>
         </Segment>

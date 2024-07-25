@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Grid, Icon, Segment } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
