@@ -7,12 +7,13 @@ import { useStore } from "../../app/stores/Store";
 
 export default observer(function NoteDetails() {
 
-    const { NoteStore } = useStore();
-    const { loadNote, note } = NoteStore;
+    const { noteStore } = useStore();
+    const { loadNote, note } = noteStore;
     const { id } = useParams();
 
     useEffect(() => {
         if (id) loadNote(id);
+        console.log(note);
 
     }, [id, loadNote])
 
@@ -26,7 +27,7 @@ export default observer(function NoteDetails() {
                                 <Icon size='large' color='teal' name='info' />
                             </Grid.Column>
                             <Grid.Column width={15}>
-                                <p>{note.Commentaire}</p>
+                                <p>{note?.commentaire}</p>
                             </Grid.Column>
                         </Grid>
                     </Segment>
@@ -48,7 +49,7 @@ export default observer(function NoteDetails() {
                                 <Icon name='marker' size='large' color='teal' />
                             </Grid.Column>
                             <Grid.Column width={11}>
-                                <span>{note.Visibilite}, {note.Criticite}</span>
+                                <span>{note?.visibilite}, {note?.criticite}</span>
                             </Grid.Column>
                         </Grid>
                     </Segment>

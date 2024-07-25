@@ -83,7 +83,7 @@ const request = {
 const Notes = {
     get: (id: string) => request.get<Note>(`/Notes/${id}`),
     create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
-    update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.Note?.Id}`, command),
+    update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
     delete: (id: string) => request.del<Note>(`/Notes/${id}`)
 }
 

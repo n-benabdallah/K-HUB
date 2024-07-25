@@ -3,55 +3,55 @@ import { NoteStatut } from "./NoteStatut";
 import { NoteVisibilite } from "./NoteVisibilite";
 
 export class Note {
-    Id: string;
-    ModuleId: string;
-    Statut: NoteStatut | NoteStatut.Brouillon;
-    Visibilite: NoteVisibilite;
-    Criticite: NoteCriticite | NoteCriticite.Normal;
-    Commentaire: string;
-    PublicationDate: Date;
+    id: string;
+    moduleId: string;
+    statut: NoteStatut | NoteStatut.Brouillon;
+    visibilite: NoteVisibilite;
+    criticite: NoteCriticite | NoteCriticite.Normal;
+    commentaire: string;
+    publicationDate: Date;
 
     constructor(init?: Note) {
-        this.Id = init?.Id!;
-        this.ModuleId = init?.ModuleId!;
-        this.Statut = init?.Statut!;
-        this.Visibilite = init?.Visibilite!;
-        this.Criticite = init?.Criticite!;
-        this.Commentaire = init?.Commentaire!;
-        this.PublicationDate = init?.PublicationDate!;
+        this.id = init?.id!;
+        this.moduleId = init?.moduleId!;
+        this.statut = init?.statut!;
+        this.visibilite = init?.visibilite!;
+        this.criticite = init?.criticite!;
+        this.commentaire = init?.commentaire!;
+        this.publicationDate = init?.publicationDate!;
     }
 }
 
 export class CreerNoteCommand {
-    Statut: string = ''
-    Visibilite: string = '';
-    Criticite: string = '';
-    Commentaire: string = '';
-    PublicationDate: Date | null = null;
-    CoucheMetier: string = '';
-    CoucheMetierId: string = '';
-    Module: string = '';
+    statut: string = ''
+    visibilite: string = '';
+    criticite: string = '';
+    commentaire: string = '';
+    publicationDate: Date | null = null;
+    coucheMetier: string = '';
+    coucheMetierId: string = '';
+    module: string = '';
 
     constructor(command?: CreerNoteCommand) {
         if (command) {
-            this.Statut = command.Statut;
-            this.Visibilite = command.Visibilite;
-            this.Criticite = command.Criticite;
-            this.Commentaire = command.Commentaire;
-            this.PublicationDate = command.PublicationDate;
-            this.CoucheMetier = command.CoucheMetier;
-            this.CoucheMetierId = command.CoucheMetierId;
-            this.Module = command.Module;
+            this.statut = command.statut;
+            this.visibilite = command.visibilite;
+            this.criticite = command.criticite;
+            this.commentaire = command.commentaire;
+            this.publicationDate = command.publicationDate;
+            this.coucheMetier = command.coucheMetier;
+            this.coucheMetierId = command.coucheMetierId;
+            this.module = command.module;
         }
     }
 }
 
 export class ModifierNoteCommand {
-    Note?: Note = undefined;
+    note?: Note = undefined;
 
     constructor(note?: ModifierNoteCommand) {
         if (note) {
-            this.Note = note.Note;
+            this.note = note.note;
         }
     }
 }

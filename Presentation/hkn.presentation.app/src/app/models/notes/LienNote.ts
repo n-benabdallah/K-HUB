@@ -3,20 +3,20 @@ import { LienNoteModule } from "./LienNoteModule";
 import { Note } from "./Note";
 
 export interface LienNote {
-    Id: string;
-    ModuleId: string;
-    Module: LienNoteModule;
-    CoucheMetier: LienNoteCoucheMetier;
-    CoucheMetierId: string;
-    Note: Note;
+    id: string;
+    moduleId: string;
+    module: LienNoteModule;
+    coucheMetier: LienNoteCoucheMetier;
+    coucheMetierId: string;
+    note: Note;
 
-    CreationDate: Date;
-    ModificationDate: Date;
-    SuppressionDate: Date | null;
-    EstSupprime: boolean | null;
-    SuppressionToken: string | null;
+    creationDate: Date;
+    modificationDate: Date;
+    suppressionDate: Date | null;
+    estSupprime: boolean | null;
+    suppressionToken: string | null;
 
-    CreationUserId: string;
-    ModificationUserId: string;
-    SuppresionUserId: string | null;
+    creationUserId: string;
+    modificationUserId: string;
+    suppressionUserId: string | null;
 }

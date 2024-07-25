@@ -15,7 +15,7 @@ export default observer(function NoteDetailedInfo({ note }: Props) {
                         <Icon size='large' color='teal' name='info' />
                     </Grid.Column>
                     <Grid.Column width={15}>
-                        <p>{note.Commentaire}</p>
+                        <p>{note.commentaire}</p>
                     </Grid.Column>
                 </Grid>
             </Segment>
@@ -37,7 +37,7 @@ export default observer(function NoteDetailedInfo({ note }: Props) {
                         <Icon name='marker' size='large' color='teal' />
                     </Grid.Column>
                     <Grid.Column width={11}>
-                        <span>{note.Visibilite}, {note.Criticite}</span>
+                        <span>{note.visibilite}, {note.criticite}</span>
                     </Grid.Column>
                 </Grid>
             </Segment>

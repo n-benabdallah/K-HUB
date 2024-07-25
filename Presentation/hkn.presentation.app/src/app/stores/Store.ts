@@ -4,12 +4,12 @@ import NoteStore from "./NoteStore";
 
 interface Store {
     CommonStore: CommonStore;
-    NoteStore: NoteStore;
+    noteStore: NoteStore;
 }
 
 export const store: Store = {
     CommonStore: new CommonStore(),
-    NoteStore: new NoteStore()
+    noteStore: new NoteStore()
 }
 
 export const StoreContext = createContext(store);

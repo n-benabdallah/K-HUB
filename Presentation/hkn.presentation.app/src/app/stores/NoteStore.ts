@@ -3,7 +3,7 @@ import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Not
 import agent from "../api/agent";
 
 export default class NoteStore {
-    note: Note;
+    note: Note | undefined;
 
     constructor() {
         makeAutoObservable(this)
@@ -12,9 +12,7 @@ export default class NoteStore {
     loadNote = async (id: string) => {
         try {
             const note = await agent.Notes.get(id);
-            runInAction(() => {
-                this.note = note;
-            });
+            this.note = note;
         } catch (error) {
             console.log(error);
         }
@@ -24,8 +22,8 @@ export default class NoteStore {
         try {
             const note = await agent.Notes.create(command);
             runInAction(() => {
-                this.note = note;
-            });
+                
+            }); this.note = note;
         } catch (error) {
             console.log(error);
         }
@@ -35,10 +33,7 @@ export default class NoteStore {
 
         try {
             const note = await agent.Notes.update(command);
-            runInAction(() => {
-                if (note.Id) {
-                }
-            })
+            this.note = note;
 
         } catch (error) {
             console.log(error);
@@ -48,8 +43,6 @@ export default class NoteStore {
     deleteNote = async (id: string) => {
         try {
             await agent.Notes.delete(id);
-            runInAction(() => {
-            })
 
         } catch (error) {
             console.log(error);
