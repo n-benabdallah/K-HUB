@@ -76,6 +76,7 @@ export default observer(function NoteCreate() {
                                     Couche Metier Id : <input value={coucheMetierId} onChange={handleCoucheMetierIdChange} />
                                     <br />
                                     Module : <input value={module} onChange={handleModuleChange} />
+                                    <br />
                                 </span>
                                 <span>
                                     <Button size="big" onClick={() => {
@@ -93,6 +94,8 @@ export default observer(function NoteCreate() {
                                     }}>
                                         Creer
                                     </Button>
+                                    <br />
+                                    <br />
                                 </span>
                             </Grid.Column>
                         </Grid>

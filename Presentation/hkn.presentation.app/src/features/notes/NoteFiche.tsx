@@ -46,6 +46,8 @@ export default observer(function NoteFiche() {
                                     <br />
                                     Statut : {note?.statut}
                                     <br />
+                                    Date de publication : {note?.publicationDate}
+                                    <br />
                                     Commentaire : {note?.commentaire}
                                     <br />
                                 </span>
