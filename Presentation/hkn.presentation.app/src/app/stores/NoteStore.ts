@@ -67,4 +67,12 @@ export default class NoteStore {
         }
     }
 
+    publishNote = async (id: string) => {
+        try {
+            await agent.Notes.publish(id);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
 }
