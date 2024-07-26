@@ -54,7 +54,14 @@ export default class NoteStore {
     deleteNote = async (id: string) => {
         try {
             await agent.Notes.delete(id);
+        } catch (error) {
+            console.log(error);
+        }
+    }
 
+    restoreNote = async (id: string) => {
+        try {
+            await agent.Notes.restore(id);
         } catch (error) {
             console.log(error);
         }

@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 export default observer(function NotesList() {
 
     const { noteStore } = useStore();
-    const { listAllNotes, liensNotes, deleteNote } = noteStore;
+    const { listAllNotes, liensNotes, deleteNote, restoreNote } = noteStore;
 
     useEffect(() => {
         listAllNotes(true);
@@ -48,6 +48,7 @@ export default observer(function NotesList() {
                                                             : lienNote.note.id
                                                         }</Button>
                                                     <Button size="small" onClick={() => { deleteNote(lienNote.note.id) }}>Supprimer</Button>
+                                                    <Button size="small" onClick={() => { restoreNote(lienNote.note.id) }}>Restaurer</Button>
                                                 </li>
                                                 
                                             </>

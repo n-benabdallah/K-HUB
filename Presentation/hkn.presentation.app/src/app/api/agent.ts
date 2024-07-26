@@ -87,6 +87,8 @@ const Notes = {
     create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
     delete: (id: string) => request.del<Note>(`/Notes/${id}`),
+    restore: (id: string) => request.post<Note>(`/Notes/${id}/restaurer`, id),
+    publish: (id: string) => request.post<Note>(`/Notes/${id}/publier`, id),
 }
 
 const agent = {
