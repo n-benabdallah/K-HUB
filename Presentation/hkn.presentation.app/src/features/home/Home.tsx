@@ -14,8 +14,8 @@ export default observer(function HomePage() {
                 </Header>
                 <>
                     <Header as='h2' inverted content='Welcome to Reactivities' />
-                    <Button as={Link} to='/notes/01F8F329-F356-400F-815F-08DC91EFC280' size="huge" inverted>
-                        Go to notes/01F8F329-F356-400F-815F-08DC91EFC280/
+                    <Button as={Link} to='/notes/create' size="huge" inverted>
+                        Create note
                     </Button>
                 </>
                 <>
@@ -23,7 +23,7 @@ export default observer(function HomePage() {
                 </>
                 <>
                     <Button as={Link} to='/notes/' size="huge" inverted>
-                        Go to notes/
+                        List notes
                     </Button>
                 </>
             </Container>

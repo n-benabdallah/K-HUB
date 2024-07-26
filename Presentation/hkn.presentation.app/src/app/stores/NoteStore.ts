@@ -1,6 +1,7 @@
-import { makeAutoObservable, runInAction } from "mobx"
+import { makeAutoObservable } from "mobx"
 import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note"
 import agent from "../api/agent";
+import { router } from "../router/Routes";
 
 export default class NoteStore {
     note: Note | undefined;
@@ -31,9 +32,8 @@ export default class NoteStore {
     createNote = async (command: CreerNoteCommand) => {
         try {
             const note = await agent.Notes.create(command);
-            runInAction(() => {
-                
-            }); this.note = note;
+            router.navigate(`/notes/${note.id}`);
+            this.note = note;
         } catch (error) {
             console.log(error);
         }
