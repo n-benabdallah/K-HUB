@@ -9,11 +9,11 @@ import { Link } from "react-router-dom";
 export default observer(function NotesList() {
 
     const { noteStore } = useStore();
-    const { listAllNotes, notes } = noteStore;
+    const { listAllNotes, liensNotes, deleteNote } = noteStore;
 
     useEffect(() => {
-        listAllNotes();
-        console.log(notes);
+        listAllNotes(true);
+        console.log(liensNotes);
 
     }, [listAllNotes])
 
@@ -27,7 +27,7 @@ export default observer(function NotesList() {
                                 <Icon size='large' color='teal' name='info' />
                             </Grid.Column>
                             <Grid.Column width={15}>
-                                <p>liste de {notes?.length} notes</p>
+                                <p>liste de {liensNotes?.length} notes</p>
                             </Grid.Column>
                         </Grid>
                     </Segment>
@@ -39,8 +39,18 @@ export default observer(function NotesList() {
                             <Grid.Column width={11}>    
                                 <ul>
                                     { 
-                                        notes?.map((note) => 
-                                            <li> <Button as={Link} to={'/notes/' +note.id} size="small">{note.id}</Button> </li>
+                                        liensNotes?.map((lienNote) => 
+                                            <>
+                                                <li>
+                                                    <Button as={Link} to={'/notes/' + lienNote.note.id} size="small">{
+                                                        lienNote.estSupprime ?
+                                                            <s>{lienNote.note.id}</s>
+                                                            : lienNote.note.id
+                                                        }</Button>
+                                                    <Button size="small" onClick={() => { deleteNote(lienNote.note.id) }}>Supprimer</Button>
+                                                </li>
+                                                
+                                            </>
                                         )
                                     }
                                 </ul>

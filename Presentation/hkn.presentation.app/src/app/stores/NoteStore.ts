@@ -2,10 +2,11 @@ import { makeAutoObservable } from "mobx"
 import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note"
 import agent from "../api/agent";
 import { router } from "../router/Routes";
+import { LienNote } from "../models/notes/LienNote";
 
 export default class NoteStore {
     note: Note | undefined;
-    notes: Note[] | undefined;
+    liensNotes: LienNote[] | undefined;
 
     constructor() {
         makeAutoObservable(this)
@@ -20,10 +21,10 @@ export default class NoteStore {
         }
     }
 
-    listAllNotes = async () => {
+    listAllNotes = async (inclureSupprime: boolean) => {
         try {
-            const notes = await agent.Notes.list();
-            this.notes = notes;
+            const liensNotes = await agent.Notes.list(inclureSupprime);
+            this.liensNotes = liensNotes;
         } catch (error) {
             console.log(error);
         }

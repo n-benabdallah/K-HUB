@@ -15,7 +15,7 @@ export const routes: RouteObject[] = [
             { path: ':id', element: <NoteDetails /> },
             { path: 'notes/', element: <NotesList /> },
             { path: 'notes/:id', element: <NoteFiche /> },
-            { path: 'notes/create', element: <NoteCreate key='create' /> },
+            { path: 'notes/create', element: <NoteCreate /> },
             { path: 'notes/update/', element: <NotesUpdateList /> },
             { path: 'notes/update/:id', element: <NoteUpdate /> },
         ]

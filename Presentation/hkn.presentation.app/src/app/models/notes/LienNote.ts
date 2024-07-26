@@ -13,7 +13,7 @@ export interface LienNote {
     creationDate: Date;
     modificationDate: Date;
     suppressionDate: Date | null;
-    estSupprime: boolean | null;
+    estSupprime: boolean ;
     suppressionToken: string | null;
 
     creationUserId: string;

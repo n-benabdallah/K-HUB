@@ -3,6 +3,7 @@ import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Not
 import { toast } from "react-toastify";
 import { store } from "../stores/Store";
 import { PaginatedResult } from "../models/Pagination";
+import { LienNote } from "../models/notes/LienNote";
 
 const sleep = (delay: number) => {
     return new Promise((resolve) => {
@@ -81,7 +82,7 @@ const request = {
 }
 
 const Notes = {
-    list: () => request.get<Note[]>(`/Notes/filtrer`),
+    list: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
     get: (id: string) => request.get<Note>(`/Notes/${id}`),
     create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),

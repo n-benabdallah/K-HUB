@@ -9,11 +9,11 @@ import { Link } from "react-router-dom";
 export default observer(function NotesUpdateList() {
 
     const { noteStore } = useStore();
-    const { listAllNotes, notes } = noteStore;
+    const { listAllNotes, liensNotes } = noteStore;
 
     useEffect(() => {
-        listAllNotes();
-        console.log(notes);
+        listAllNotes(false);
+        console.log(liensNotes);
 
     }, [listAllNotes])
 
@@ -39,8 +39,8 @@ export default observer(function NotesUpdateList() {
                             <Grid.Column width={11}>    
                                 <ul>
                                     { 
-                                        notes?.map((note) => 
-                                            <li> <Button as={Link} to={'/notes/update/' +note.id} size="small">{note.id}</Button> </li>
+                                        liensNotes?.map((lienNote) => 
+                                            <li> <Button as={Link} to={'/notes/update/' +lienNote.note.id} size="small">{lienNote.note.id}</Button> </li>
                                         )
                                     }
                                 </ul>
