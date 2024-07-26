@@ -36,7 +36,7 @@ export default class NoteStore {
             this.note = note;
         } catch (error) {
             console.log(error);
-        }
+        } 
     }
 
     updateNote = async (command: ModifierNoteCommand) => {
