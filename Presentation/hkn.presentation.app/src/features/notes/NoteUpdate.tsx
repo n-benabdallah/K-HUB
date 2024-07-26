@@ -63,8 +63,8 @@ export default observer(function NoteUpdate() {
                             </Grid.Column>
                             <Grid.Column width={15}>
                                 <span>
-                                    Statut :
-                                    <select className="form-control" id="statut" onChange={handleStatutChange} value={statut}>
+                                    Statut : { statut } (non modifiable)
+                                    <select className="form-control" id="statut" onChange={handleStatutChange} value={statut} hidden>
                                         <option value={"Brouillon"}>Brouillon</option>
                                         <option value={"Publie"}>Publie </option>
                                     </select>
@@ -97,8 +97,7 @@ export default observer(function NoteUpdate() {
                                         updatedNote.visibilite = NoteVisibilite[visibilite! as keyof typeof NoteVisibilite]!;
                                         updatedNote.criticite = NoteCriticite[criticite! as keyof typeof NoteCriticite]!; 
                                         updatedNote.commentaire = commentaire!;
-
-                                        //setNote(updatedNote);
+                                        
                                         const command = new ModifierNoteCommand();
                                         command.note = updatedNote;
                                         updateNote(command);
@@ -118,7 +117,7 @@ export default observer(function NoteUpdate() {
                             </Grid.Column>
                             <Grid.Column width={11}>
                                 <span>
-                                    <Button as={Link} to='/notes/' size="small">Retour a la liste </Button>
+                                    <Button as={Link} to='/notes/update/' size="small">Retour a la liste </Button>
                                 </span>
                                 <br />
                                 <span>
