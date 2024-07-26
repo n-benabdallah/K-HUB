@@ -26,6 +26,14 @@ export default observer(function HomePage() {
                         List notes
                     </Button>
                 </>
+                <>
+                    <Divider horizontal inverted>Or</Divider>
+                </>
+                <>
+                    <Button as={Link} to='/notes/update/c7443382-0a08-457c-0cec-08dcad73ebdd' size="huge" inverted>
+                        Update note
+                    </Button>
+                </>
             </Container>
         </Segment>
     )

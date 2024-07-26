@@ -43,8 +43,8 @@ export default class NoteStore {
 
         try {
             const note = await agent.Notes.update(command);
+            router.navigate(`/notes/${note.id}`);
             this.note = note;
-
         } catch (error) {
             console.log(error);
         }
