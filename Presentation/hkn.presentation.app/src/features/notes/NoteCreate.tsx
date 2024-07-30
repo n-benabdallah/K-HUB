@@ -116,7 +116,7 @@ export default observer(function NoteCreate() {
                                             command.coucheMetierId = coucheMetierId;
                                             command.module = module;
 
-                                            createNote(command);
+                                        createNote(command);
                                     }}>
                                         Creer
                                     </Button>
@@ -133,11 +133,11 @@ export default observer(function NoteCreate() {
                             </Grid.Column>
                             <Grid.Column width={11}>
                                 <span>
-                                    <Button as={Link} to='/notes/' size="small">Retour a la liste </Button>
+                                    <Button as={Link} to='/notes/' size="small" onClick={ () => console.log(noteStore)} >Retour a la liste </Button>
                                 </span>
                                 <br />
                                 <span>
-                                    <Button as={Link} to='/' size="small">Retour a la page d'accueil </Button>
+                                    <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>
                                 </span>
                             </Grid.Column>
                         </Grid>

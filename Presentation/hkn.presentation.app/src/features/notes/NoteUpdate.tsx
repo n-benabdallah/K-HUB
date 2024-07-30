@@ -12,19 +12,28 @@ import { NoteCriticite } from "../../app/models/notes/NoteCriticite";
 export default observer(function NoteUpdate() {
 
     const { noteStore } = useStore();
-    const { loadNote, updateNote, note } = noteStore;
+    const { loadNote, updateNote } = noteStore;
     const { id } = useParams();
 
     useEffect(() => {
-        if (id) loadNote(id);
-        console.log(note)
+        if (id)
+            loadNote(id)
+                .then(() => {
+                    console.log(noteStore.note);
+                    setVisibilite(noteStore.note?.visibilite.toString());
+                    setCriticite(noteStore.note?.criticite.toString());
+                    setStatut(noteStore.note?.statut.toString());
+                    setCommentaire(noteStore.note?.commentaire);
+
+                })
+        
     }, [id, loadNote])
 
 
-    const [visibilite, setVisibilite] = useState(note?.visibilite.toString());
-    const [criticite, setCriticite] = useState(note?.criticite.toString());
-    const [statut, setStatut] = useState(note?.statut.toString());
-    const [commentaire, setCommentaire] = useState(note?.commentaire);
+    const [visibilite, setVisibilite] = useState(noteStore.note?.visibilite.toString());
+    const [criticite, setCriticite] = useState(noteStore.note?.criticite.toString());
+    const [statut, setStatut] = useState(noteStore.note?.statut.toString());
+    const [commentaire, setCommentaire] = useState(noteStore.note?.commentaire);
 
     
 
@@ -92,7 +101,9 @@ export default observer(function NoteUpdate() {
                                 </span>
                                 <span>
                                     <Button size="big" onClick={() => {
-                                        const updatedNote = new Note(note);
+                                        console.log("avant");
+                                        console.log(noteStore.note);
+                                        const updatedNote = new Note(noteStore.note);
                                         updatedNote.statut = NoteStatut[statut! as keyof typeof NoteStatut];
                                         updatedNote.visibilite = NoteVisibilite[visibilite! as keyof typeof NoteVisibilite]!;
                                         updatedNote.criticite = NoteCriticite[criticite! as keyof typeof NoteCriticite]!; 
@@ -100,7 +111,9 @@ export default observer(function NoteUpdate() {
                                         
                                         const command = new ModifierNoteCommand();
                                         command.note = updatedNote;
-                                        updateNote(command);
+                                        updateNote(command)
+                                            .then(() => { console.log("apres"); console.log(noteStore.note) });
+
                                     }}>
                                         Modifier
                                     </Button>
@@ -117,11 +130,11 @@ export default observer(function NoteUpdate() {
                             </Grid.Column>
                             <Grid.Column width={11}>
                                 <span>
-                                    <Button as={Link} to='/notes/update/' size="small">Retour a la liste </Button>
+                                    <Button as={Link} to='/notes/update/' size="small" onClick={() => console.log(noteStore)} >Retour a la liste </Button>
                                 </span>
                                 <br />
                                 <span>
-                                    <Button as={Link} to='/' size="small">Retour a la page d'accueil </Button>
+                                    <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>
                                 </span>
                             </Grid.Column>
                         </Grid>

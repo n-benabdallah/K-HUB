@@ -34,6 +34,14 @@ export default observer(function HomePage() {
                         Update note
                     </Button>
                 </>
+                <>
+                    <Divider horizontal inverted>Or</Divider>
+                </>
+                <>
+                    <Button as={Link} to='/notes/filter/' size="huge" inverted>
+                        Filter notes
+                    </Button>
+                </>
             </Container>
         </Segment>
     )

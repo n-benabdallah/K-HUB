@@ -30,6 +30,15 @@ export default class NoteStore {
         }
     }
 
+    filterNotes = async (filtre: string) => {
+        try {
+            const liensNotes = await agent.Notes.filter(filtre);
+            this.liensNotes = liensNotes;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     createNote = async (command: CreerNoteCommand) => {
         try {
             const note = await agent.Notes.create(command);

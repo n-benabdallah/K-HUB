@@ -2,18 +2,23 @@
 import { Button, Grid, Icon, Segment } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
 import { Link, useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "../../app/stores/Store";
 
 export default observer(function NoteFiche() {
 
     const { noteStore } = useStore();
-    const { loadNote, note } = noteStore;
+    const { loadNote } = noteStore;
     const { id } = useParams();
+    const [localNote, setLocalNote] = useState(noteStore.note);
 
     useEffect(() => {
-        if (id) loadNote(id);
-        console.log(note);
+        if (id)
+            loadNote(id)
+                .then(() => {
+                    console.log(noteStore.note);
+                    setLocalNote(noteStore.note);
+                })
 
     }, [id, loadNote])
 
@@ -27,9 +32,9 @@ export default observer(function NoteFiche() {
                                 <Icon size='large' color='teal' name='info' />
                             </Grid.Column>
                             <Grid.Column width={15}>
-                                <b>Note {note?.id}</b>  
+                                <b>Note {localNote?.id}</b>  
                                 <br />
-                                Module id : {note?.moduleId}
+                                Module id : {localNote?.moduleId}
                             </Grid.Column>
                         </Grid>
                     </Segment>
@@ -40,15 +45,15 @@ export default observer(function NoteFiche() {
                             </Grid.Column>
                             <Grid.Column width={15}>
                                 <span>
-                                    Visibilite : {note?.visibilite}
+                                    Visibilite : {localNote?.visibilite}
                                     <br />
-                                    Criticite : {note?.criticite}
+                                    Criticite : {localNote?.criticite}
                                     <br />
-                                    Statut : {note?.statut}
+                                    Statut : {localNote?.statut}
                                     <br />
-                                    Date de publication : {note?.publicationDate}
+                                    Date de publication : {localNote?.publicationDate}
                                     <br />
-                                    Commentaire : {note?.commentaire}
+                                    Commentaire : {localNote?.commentaire}
                                     <br />
                                 </span>
                             </Grid.Column>
@@ -61,11 +66,11 @@ export default observer(function NoteFiche() {
                             </Grid.Column>
                             <Grid.Column width={11}>
                                 <span>
-                                    <Button as={Link} to='/notes/' size="small">Retour a la liste </Button>
+                                    <Button as={Link} to='/notes/' size="small" onClick={() => console.log(noteStore)} >Retour a la liste </Button>
                                 </span>
                                 <br />
                                 <span>
-                                    <Button as={Link} to='/' size="small">Retour a la page d'accueil </Button>
+                                    <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>
                                 </span>
                             </Grid.Column>
                         </Grid>

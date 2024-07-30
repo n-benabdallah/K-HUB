@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Button, Grid, Icon, Segment } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "../../app/stores/Store";
 import { Link } from "react-router-dom";
 //import { format } from "date-fns";
@@ -9,12 +9,16 @@ import { Link } from "react-router-dom";
 export default observer(function NotesUpdateList() {
 
     const { noteStore } = useStore();
-    const { listAllNotes, liensNotes } = noteStore;
+    const { listAllNotes } = noteStore;
+    const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
+
 
     useEffect(() => {
-        listAllNotes(false);
-        console.log(liensNotes);
-
+        listAllNotes(false)
+            .then(() => {
+                console.log(noteStore.liensNotes);
+                setLocalLiensNotes(noteStore.liensNotes);
+            })
     }, [listAllNotes])
 
     return (
@@ -39,8 +43,8 @@ export default observer(function NotesUpdateList() {
                             <Grid.Column width={11}>    
                                 <ul>
                                     { 
-                                        liensNotes?.map((lienNote) => 
-                                            <li> <Button as={Link} to={'/notes/update/' +lienNote.note.id} size="small">{lienNote.note.id}</Button> </li>
+                                        localLiensNotes?.map((lienNote) =>
+                                            <li> <Button as={Link} to={'/notes/update/' + lienNote.note.id} size="small" onClick={() => console.log(noteStore.liensNotes) }>{lienNote.note.id}</Button> </li>
                                         )
                                     }
                                 </ul>

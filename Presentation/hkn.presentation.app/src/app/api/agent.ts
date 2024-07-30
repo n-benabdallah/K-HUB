@@ -83,6 +83,7 @@ const request = {
 
 const Notes = {
     list: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filter: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
     get: (id: string) => request.get<Note>(`/Notes/${id}`),
     create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),

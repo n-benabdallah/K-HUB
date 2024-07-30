@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Button, Grid, Icon, Segment } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "../../app/stores/Store";
 import { Link } from "react-router-dom";
 //import { format } from "date-fns";
@@ -9,12 +9,16 @@ import { Link } from "react-router-dom";
 export default observer(function NotesList() {
 
     const { noteStore } = useStore();
-    const { listAllNotes, liensNotes, deleteNote, restoreNote, publishNote } = noteStore;
+    const { listAllNotes, deleteNote, restoreNote, publishNote } = noteStore;
+    const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
 
     useEffect(() => {
-        listAllNotes(true);
-        console.log(liensNotes);
-
+        listAllNotes(true)
+            .then(() => {
+                console.log(noteStore.liensNotes);
+                setLocalLiensNotes(noteStore.liensNotes);
+            })
+        
     }, [listAllNotes])
 
     return (
@@ -27,7 +31,7 @@ export default observer(function NotesList() {
                                 <Icon size='large' color='teal' name='info' />
                             </Grid.Column>
                             <Grid.Column width={15}>
-                                <p>liste de {liensNotes?.length} notes</p>
+                                <p>liste de {localLiensNotes?.length} notes</p>
                             </Grid.Column>
                         </Grid>
                     </Segment>
@@ -39,7 +43,7 @@ export default observer(function NotesList() {
                             <Grid.Column width={11}>    
                                 <ul>
                                     { 
-                                        liensNotes?.map((lienNote) => 
+                                        localLiensNotes?.map((lienNote) => 
                                             <>
                                                 <li>
                                                     <Button as={Link} to={'/notes/' + lienNote.note.id} size="small">{
@@ -47,9 +51,51 @@ export default observer(function NotesList() {
                                                             <s>{lienNote.note.id}</s>
                                                             : lienNote.note.id
                                                         }</Button>
-                                                    <Button size="small" onClick={() => { deleteNote(lienNote.note.id) }}>Supprimer</Button>
-                                                    <Button size="small" onClick={() => { restoreNote(lienNote.note.id) }}>Restaurer</Button>
-                                                    <Button size="small" onClick={() => { publishNote(lienNote.note.id) }}>Publier</Button>
+                                                    <Button size="small" onClick={() => {
+                                                        deleteNote(lienNote.note.id)
+                                                        .then(() => {
+                                                            listAllNotes(true)
+                                                            .then(() => {
+                                                                console.log(noteStore.liensNotes);
+                                                                setLocalLiensNotes(noteStore.liensNotes);
+                                                            })
+                                                            .then(() => {
+                                                                setLocalLiensNotes(noteStore.liensNotes)
+                                                            })
+                                                        })
+                                                    }}>
+                                                        Supprimer
+                                                    </Button>
+                                                    <Button size="small" onClick={() => {
+                                                        restoreNote(lienNote.note.id)
+                                                        .then(() => {
+                                                            listAllNotes(true)
+                                                            .then(() => {
+                                                                console.log(noteStore.liensNotes);
+                                                                setLocalLiensNotes(noteStore.liensNotes);
+                                                            })
+                                                            .then(() => {
+                                                                setLocalLiensNotes(noteStore.liensNotes)
+                                                            })
+                                                        })
+                                                    }}>
+                                                        Restaurer
+                                                    </Button>
+                                                    <Button size="small" onClick={() => {
+                                                        publishNote(lienNote.note.id)
+                                                        .then(() => {
+                                                            listAllNotes(true)
+                                                            .then(() => {
+                                                                console.log(noteStore.liensNotes);
+                                                                setLocalLiensNotes(noteStore.liensNotes);
+                                                            })
+                                                            .then(() => {
+                                                                setLocalLiensNotes(noteStore.liensNotes)
+                                                            })
+                                                        })
+                                                    }}>
+                                                        Publier
+                                                    </Button>
                                                 </li>
                                                 
                                             </>
