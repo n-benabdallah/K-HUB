@@ -219,7 +219,9 @@ public class NotesService : INotesService
         try
         {
             List<NoteEntity> listeEntity = await _context.Notes.Where(i => ids.Contains(i.ApplicationId)).ToListAsync();
+            //IQueryable<NoteEntity> listeEntity = _context.Notes.Where(i => ids.Contains(i.ApplicationId));
             return _mapper.Map<List<Note>>(listeEntity);
+            //return listeEntity;
         }
         catch (Exception ex)
         {

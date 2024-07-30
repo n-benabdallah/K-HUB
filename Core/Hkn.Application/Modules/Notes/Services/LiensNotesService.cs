@@ -162,15 +162,18 @@ public class LiensNotesService : ILiensNotesService
                 query = query.Where(x => x.CreationUserId == filtre.CreateurId);
 
             List<LienNote> liens = _mapper.Map<List<LienNote>>(await query.ToListAsync());
+            //List<LienNote> liens = _mapper.Map<List<LienNote>>(await query);
 
             // lister notes
             IEnumerable<Guid> ids = liens.Select(l => l.Id);
 
             List<Note> notes = await _notesService.ListNotesByIdsAsync(ids, cancellationToken);
+            //IQueryable<Note> notes = await _notesService.ListNotesByIdsAsync(ids, cancellationToken);
 
             // TODO : vérifier si meilleure option que le foreach (pour les très grands nombres de données)
             // https://medium.com/@musheikh47/optimized-looping-in-c-d7a96f74d55a
             // Parallel.ForEach(liens,l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
+            //query.Join(notes, outer => outer.Id, inner => inner.Id, (outer, inner) => _mapper.Map<LienNote>(outer).Note = inner);
             liens.ForEach(l => l.Note = notes.FirstOrDefault(t => t.Id == l.Id));
 
             liens = FiltrerLiensAvecNotes(liens, filtre.NoteFiltre, cancellationToken);
@@ -210,7 +213,7 @@ public class LiensNotesService : ILiensNotesService
                 if (filtre.IntervalleDateFin != null)
                     liens = liens.Where(x => x.Note?.PublicationDate?.Date <= filtre.IntervalleDateFin.Value.Date).ToList();
                 if (filtre.Commentaire != null)
-                    liens = liens.Where(x => x.Note?.Commentaire != null && EF.Functions.Like(x.Note.Commentaire, $"%{filtre.Commentaire}%")).ToList();
+                    liens = liens.Where(x => x.Note?.Commentaire != null && x.Note.Commentaire.Contains(filtre.Commentaire)).ToList();
             }
 
             return liens;
