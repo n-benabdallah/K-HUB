@@ -42,7 +42,7 @@ export default class NoteStore {
     createNote = async (command: CreerNoteCommand) => {
         try {
             const note = await agent.Notes.create(command);
-            router.navigate(`/notes/${note.id}`);
+            //router.navigate(`/notes/${note.id}`);
             this.note = note;
         } catch (error) {
             console.log(error);
@@ -53,7 +53,7 @@ export default class NoteStore {
 
         try {
             const note = await agent.Notes.update(command);
-            router.navigate(`/notes/${note.id}`);
+            //router.navigate(`/notes/${note.id}`);
             this.note = note;
         } catch (error) {
             console.log(error);
@@ -62,7 +62,8 @@ export default class NoteStore {
 
     deleteNote = async (id: string) => {
         try {
-            await agent.Notes.delete(id);
+            const note = await agent.Notes.delete(id);
+            this.note = note;
         } catch (error) {
             console.log(error);
         }
@@ -70,7 +71,8 @@ export default class NoteStore {
 
     restoreNote = async (id: string) => {
         try {
-            await agent.Notes.restore(id);
+            const note = await agent.Notes.restore(id);
+            this.note = note;
         } catch (error) {
             console.log(error);
         }
@@ -78,7 +80,8 @@ export default class NoteStore {
 
     publishNote = async (id: string) => {
         try {
-            await agent.Notes.publish(id);
+            const note = await agent.Notes.publish(id);
+            this.note = note;
         } catch (error) {
             console.log(error);
         }

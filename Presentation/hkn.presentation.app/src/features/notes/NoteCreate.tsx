@@ -1,21 +1,25 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Button, Grid, Icon, Segment } from "semantic-ui-react";
 import { observer } from "mobx-react-lite";
-import { Link } from "react-router-dom";
 import { useState } from "react";
-import { useStore } from "../../app/stores/Store";
+import { Button, Grid, Icon, Segment } from "semantic-ui-react";
+import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from "../../app/models/notes/Note";
+import { useStore } from "../../app/stores/Store";
 
-export default observer(function NoteCreate() {
+
+
+interface IMyProps { functionMaj: (liens : LienNote[]) => void, }
+
+export default observer(function NoteCreate(props: IMyProps) {
 
     const { noteStore } = useStore();
-    const { createNote } = noteStore;
+    const { createNote, listAllNotes } = noteStore;
 
-    const [visibilite, setVisibilite] = useState("");
-    const [criticite, setCriticite] = useState("");
-    const [statut, setStatut] = useState("");
+    const [visibilite, setVisibilite] = useState("Manager");
+    const [criticite, setCriticite] = useState("Normal");
+    const [statut, setStatut] = useState("Brouillon");
     const [commentaire, setCommentaire] = useState("");
-    const [coucheMetier, setCoucheMetier] = useState("");
+    const [coucheMetier, setCoucheMetier] = useState("Dossier");
     const [coucheMetierId, setCoucheMetierId] = useState("");
     const [module, setModule] = useState("ModuleNotes");
 
@@ -63,14 +67,14 @@ export default observer(function NoteCreate() {
                             </Grid.Column>
                             <Grid.Column width={15}>
                                 <span>
-                                    Statut :
+                                    Statut : {" "}
                                     <select className="form-control" id="statut" onChange={handleStatutChange} value={statut}>
                                         <option value="Brouillon">Brouillon</option>
                                         <option value="Publie ">Publie </option>
                                     </select>
                                     {/*<input value={statut} onChange={handleStatutChange} />*/}
                                     <br />
-                                    Visibilite :
+                                    Visibilite : {" "}
                                     <select className="form-control" id="visibilite" onChange={handleVisibiliteChange} value={visibilite}>
                                         <option value="Manager">Manager</option>
                                         <option value="Interne ">Interne </option>
@@ -81,7 +85,7 @@ export default observer(function NoteCreate() {
                                     </select>
                                     {/*<input value={visibilite} onChange={handleVisibiliteChange} />*/}
                                     <br />
-                                    Criticite :
+                                    Criticite : {" "}
                                     <select className="form-control" id="criticite" onChange={handleCriticiteChange} value={criticite}>
                                         <option value="Normal">Normal</option>
                                         <option value="Alerte ">Alerte </option>
@@ -92,7 +96,7 @@ export default observer(function NoteCreate() {
                                     <br />
                                     Commentaire : <input value={commentaire} onChange={handleCommentaireChange} />
                                     <br />
-                                    Couche Metier :
+                                    Couche Metier : {" "}
                                     <select className="form-control" id="coucheMetier" onChange={handleCoucheMetierChange} value={coucheMetier}>
                                         <option value="Dossier">Dossier</option>
                                         <option value="Tache ">Tache </option>
@@ -116,7 +120,21 @@ export default observer(function NoteCreate() {
                                             command.coucheMetierId = coucheMetierId;
                                             command.module = module;
 
-                                        createNote(command);
+                                        createNote(command)
+                                            .then(() => {
+                                            listAllNotes(true)
+                                            .then(() => {
+                                                props.functionMaj(noteStore.liensNotes!);
+                                            });
+
+                                            setVisibilite("Manager");
+                                            setCriticite("Normal");
+                                            setStatut("Brouillon");
+                                            setCommentaire("");
+                                            setCoucheMetier("Dossier");
+                                            setCoucheMetierId("");
+                                            setModule("ModuleNotes");
+                                        });
                                     }}>
                                         Creer
                                     </Button>
@@ -131,15 +149,15 @@ export default observer(function NoteCreate() {
                             <Grid.Column width={1}>
                                 <Icon name='marker' size='large' color='teal' />
                             </Grid.Column>
-                            <Grid.Column width={11}>
-                                <span>
-                                    <Button as={Link} to='/notes/' size="small" onClick={ () => console.log(noteStore)} >Retour a la liste </Button>
-                                </span>
-                                <br />
-                                <span>
-                                    <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>
-                                </span>
-                            </Grid.Column>
+                            {/*<Grid.Column width={11}>*/}
+                            {/*    <span>*/}
+                            {/*        <Button as={Link} to='/notes/' size="small" onClick={ () => console.log(noteStore)} >Retour a la liste </Button>*/}
+                            {/*    </span>*/}
+                            {/*    <br />*/}
+                            {/*    <span>*/}
+                            {/*        <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>*/}
+                            {/*    </span>*/}
+                            {/*</Grid.Column>*/}
                         </Grid>
                     </Segment>
                 </Segment.Group>

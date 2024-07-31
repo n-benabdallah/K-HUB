@@ -7,6 +7,7 @@ import NoteCreate from "../../features/notes/NoteCreate";
 import NoteUpdate from "../../features/notes/NoteUpdate";
 import NotesUpdateList from "../../features/notes/NotesUpdateList";
 import NotesFilter from "../../features/notes/NotesFilter";
+import Notes from "../../features/notes/Notes";
 
 export const routes: RouteObject[] = [
     {
@@ -14,6 +15,7 @@ export const routes: RouteObject[] = [
         element: <App />,
         children: [
             { path: ':id', element: <NoteDetails /> },
+            { path: 'notes/notes', element: <Notes /> },
             { path: 'notes/', element: <NotesList /> },
             { path: 'notes/:id', element: <NoteFiche /> },
             { path: 'notes/filter', element: <NotesFilter /> },
