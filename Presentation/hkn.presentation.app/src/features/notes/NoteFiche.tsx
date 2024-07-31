@@ -14,7 +14,7 @@ export default observer(function NoteFiche(props: IMyProps) {
 
     const { noteStore } = useStore();
     const { loadNote, updateNote, deleteNote, restoreNote, publishNote } = noteStore;
-    const id = props.idNote;//useParams();
+    const id = props.idNote;
     const [isDeleted, setIsDeleted] = useState(props.isDeleted)
     const [localNote, setLocalNote] = useState(noteStore.note);
 
@@ -34,6 +34,7 @@ export default observer(function NoteFiche(props: IMyProps) {
                     setCriticite(noteStore.note?.criticite.toString());
                     setStatut(noteStore.note?.statut.toString());
                     setCommentaire(noteStore.note?.commentaire);
+                    setIsDeleted(props.isDeleted);
                 })
 
     }, [id, loadNote])
@@ -139,13 +140,6 @@ export default observer(function NoteFiche(props: IMyProps) {
                                 <Icon name='marker' size='large' color='teal' />
                             </Grid.Column>
                             <Grid.Column width={11}>
-                                {/*<span>*/}
-                                {/*    <Button as={Link} to='/notes/' size="small" onClick={() => console.log(noteStore)} >Retour a la liste </Button>*/}
-                                {/*</span>*/}
-                                {/*<br />*/}
-                                {/*<span>*/}
-                                {/*    <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>*/}
-                                {/*</span>*/}
                                 <Button disabled={isDeleted} size="small" onClick={() => {
                                     deleteNote(localNote.id)
                                     .then(() => {
@@ -174,10 +168,6 @@ export default observer(function NoteFiche(props: IMyProps) {
                                 </Button>
                                 <Button hidden={changeNote} disabled={isDeleted} className="modifier" size="small" onClick={() => {
                                     setChangeNote(true);
-                                    //const collection = document.getElementsByClassName("modifier");
-                                    //for (let i = 0; i < collection.length; i++) {
-                                    //    collection[i].setAttribute("disabled", true);
-                                    //}
                                 }}>
                                     Modifier
                                 </Button>

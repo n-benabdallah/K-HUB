@@ -6,6 +6,7 @@ import { useStore } from '../../app/stores/Store';
 import NoteFiche from './NoteFiche';
 import NoteCreate from './NoteCreate';
 import { LienNote } from '../../app/models/notes/LienNote';
+import NotesFilter from './NotesFilter';
 
 const gutters: Record<PropertyKey, number> = {};
 const vgutters: Record<PropertyKey, number> = {};
@@ -21,7 +22,6 @@ const colCounts: Record<PropertyKey, number> = {};
     colCounts[i] = value;
 });
 
-//const Notes: React.FC = () => {
 export default observer(function NotesList() {
     const [gutterKey, setGutterKey] = useState(1);
     const [vgutterKey, setVgutterKey] = useState(1);
@@ -40,7 +40,7 @@ export default observer(function NotesList() {
 
 
     const { noteStore } = useStore();
-    const { listAllNotes, deleteNote, restoreNote, publishNote } = noteStore;
+    const { listAllNotes } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
     const [columns, setColumns] = useState(cols);
 
@@ -62,16 +62,6 @@ export default observer(function NotesList() {
                 console.log(noteStore.liensNotes);
                 setLocalLiensNotes(noteStore.liensNotes);
                 majRender(noteStore.liensNotes!);
-                //const cols = [];
-                //for (let i = 0; i < noteStore.liensNotes.length; i++) {
-                //    cols.push(
-                //        <Col key={i.toString()} span={6}>
-                //            <NoteFiche idNote={noteStore.liensNotes[i].id} />
-                //        </Col>,
-                //    );
-                //}
-                //setColumns(cols);
-                
             })
 
     }, [listAllNotes])
@@ -80,7 +70,12 @@ export default observer(function NotesList() {
     return (
         <>
             <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
-                <NoteCreate functionMaj={majRender} />
+                <Col key={0} span={6}>
+                    <NoteCreate functionMaj={majRender} />
+                </Col>
+                <Col key={1} span={6}>
+                    <NotesFilter functionMaj={majRender} />
+                </Col>
             </Row>
        
             <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
@@ -89,5 +84,3 @@ export default observer(function NotesList() {
         </>
     );
 });
-
-//export default Notes;

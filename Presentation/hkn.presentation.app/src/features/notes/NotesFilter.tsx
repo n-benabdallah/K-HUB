@@ -1,11 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Button, Checkbox, Grid, Icon, Segment } from "semantic-ui-react";
 import { useStore } from "../../app/stores/Store";
+import { LienNote } from "../../app/models/notes/LienNote";
 
-export default observer(function NotesFilter() {
+interface IMyProps { functionMaj: (liens: LienNote[]) => void, }
+
+export default observer(function NotesFilter(props: IMyProps) {
 
     const { noteStore } = useStore();
     const { filterNotes } = noteStore;
@@ -17,7 +19,7 @@ export default observer(function NotesFilter() {
     const [coucheMetier, setCoucheMetier] = useState("");
     const [coucheMetierId, setCoucheMetierId] = useState("");
     const [module, setModule] = useState("");
-    const [inclureSupprime, setInclureSupprime] = useState(false);
+    const [inclureSupprime, setInclureSupprime] = useState(true);
 
     
 
@@ -68,14 +70,14 @@ export default observer(function NotesFilter() {
                             </Grid.Column>
                             <Grid.Column width={15}>
                                 <span>
-                                    Statut :
+                                    Statut :{' '}
                                     <select className="form-control" id="statut" onChange={handleStatutChange} value={statut}>
                                         <option value={""}></option>
                                         <option value={"Brouillon"}>Brouillon</option>
                                         <option value={"Publie"}>Publie</option>
                                     </select>
                                     <br />
-                                    Visibilite :
+                                    Visibilite :{' '}
                                     <select className="form-control" id="visibilite" onChange={handleVisibiliteChange} value={visibilite}>
                                         <option value={""}></option>
                                         <option value="Manager">Manager</option>
@@ -86,7 +88,7 @@ export default observer(function NotesFilter() {
                                         <option value="General">General</option>
                                     </select>
                                     <br />
-                                    Criticite :
+                                    Criticite :{' '}
                                     <select className="form-control" id="criticite" onChange={handleCriticiteChange} value={criticite}>
                                         <option value={""}></option>
                                         <option value="Normal">Normal</option>
@@ -97,19 +99,18 @@ export default observer(function NotesFilter() {
                                     <br />
                                     Commentaire : <input value={commentaire} onChange={handleCommentaireChange} />
                                     <br />
-                                    Couche Metier :
+                                    Couche Metier :{' '}
                                     <select className="form-control" id="coucheMetier" onChange={handleCoucheMetierChange} value={coucheMetier}>
                                         <option value={""}></option>
                                         <option value="Dossier">Dossier</option>
                                         <option value="Tache ">Tache </option>
                                     </select>
-                                    {/*<input value={coucheMetier} onChange={handleCoucheMetierChange} />*/}
                                     <br />
                                     Couche Metier Id : <input value={coucheMetierId} onChange={handleCoucheMetierIdChange} />
                                     <br />
                                     Module : <input value={module} onChange={handleModuleChange} />
                                     <br />
-                                    InclureSupprime : <Checkbox id="inclureSupprime" onChange={handleInclureSupprimeChange}> </Checkbox>
+                                    <Checkbox id="inclureSupprime" onChange={handleInclureSupprimeChange} label="Inclure supprimes" defaultChecked={inclureSupprime}> </Checkbox>
                                     <br />
                                 </span>
                                 <span>
@@ -146,29 +147,12 @@ export default observer(function NotesFilter() {
                                         }
                                             
                                         filtre = filtre + `InclureSupprime=${inclureSupprime}`;
-
-                                        //if (filtre != "")
-                                        //{
-                                        //    filtre.substr(0, filtre.length - 1);
-                                        //}
-                                            
                                         
                                         filterNotes(filtre)
                                         .then(() => {
-                                            const ul = document.getElementById("resultat");
-                                            while (ul?.hasChildNodes()) {
-                                                ul?.children[0].remove();
-                                            }
-
-                                            noteStore.liensNotes?.map(lienNote => {
-                                                const li = document.createElement("li");
-                                                li.innerHTML = lienNote.id;
-                                                //li.appendChild(document.createTextNode());
-                                                ul?.appendChild(li);
-                                            });
                                             console.log(filtre);
                                             console.log(noteStore.liensNotes);
-                                            console.log(ul);
+                                            props.functionMaj(noteStore.liensNotes!);
                                         });                                        
                                     }}>
                                         Filtrer
@@ -176,8 +160,6 @@ export default observer(function NotesFilter() {
                                     <br />
                                     <br />
                                 </span>
-                                <ul id="resultat">
-                                </ul>
                             </Grid.Column>
                         </Grid>
                     </Segment>
@@ -185,15 +167,6 @@ export default observer(function NotesFilter() {
                         <Grid verticalAlign='middle'>
                             <Grid.Column width={1}>
                                 <Icon name='marker' size='large' color='teal' />
-                            </Grid.Column>
-                            <Grid.Column width={11}>
-                                <span>
-                                    <Button as={Link} to='/notes/update/' size="small">Retour a la liste </Button>
-                                </span>
-                                <br />
-                                <span>
-                                    <Button as={Link} to='/' size="small">Retour a la page d'accueil </Button>
-                                </span>
                             </Grid.Column>
                         </Grid>
                     </Segment>

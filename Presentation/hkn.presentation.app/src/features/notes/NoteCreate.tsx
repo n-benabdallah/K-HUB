@@ -6,8 +6,6 @@ import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from "../../app/models/notes/Note";
 import { useStore } from "../../app/stores/Store";
 
-
-
 interface IMyProps { functionMaj: (liens : LienNote[]) => void, }
 
 export default observer(function NoteCreate(props: IMyProps) {
@@ -72,7 +70,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                                         <option value="Brouillon">Brouillon</option>
                                         <option value="Publie ">Publie </option>
                                     </select>
-                                    {/*<input value={statut} onChange={handleStatutChange} />*/}
                                     <br />
                                     Visibilite : {" "}
                                     <select className="form-control" id="visibilite" onChange={handleVisibiliteChange} value={visibilite}>
@@ -83,7 +80,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                                         <option value="Client ">Client </option>
                                         <option value="General  ">General  </option>
                                     </select>
-                                    {/*<input value={visibilite} onChange={handleVisibiliteChange} />*/}
                                     <br />
                                     Criticite : {" "}
                                     <select className="form-control" id="criticite" onChange={handleCriticiteChange} value={criticite}>
@@ -92,7 +88,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                                         <option value="Important ">Important </option>
                                         <option value="Critique  ">Critique  </option>
                                     </select>
-                                    {/*<input value={criticite} onChange={handleCriticiteChange} />*/}
                                     <br />
                                     Commentaire : <input value={commentaire} onChange={handleCommentaireChange} />
                                     <br />
@@ -101,7 +96,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                                         <option value="Dossier">Dossier</option>
                                         <option value="Tache ">Tache </option>
                                     </select>
-                                    {/*<input value={coucheMetier} onChange={handleCoucheMetierChange} />*/}
                                     <br />
                                     Couche Metier Id : <input value={coucheMetierId} onChange={handleCoucheMetierIdChange} />
                                     <br />
@@ -149,15 +143,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                             <Grid.Column width={1}>
                                 <Icon name='marker' size='large' color='teal' />
                             </Grid.Column>
-                            {/*<Grid.Column width={11}>*/}
-                            {/*    <span>*/}
-                            {/*        <Button as={Link} to='/notes/' size="small" onClick={ () => console.log(noteStore)} >Retour a la liste </Button>*/}
-                            {/*    </span>*/}
-                            {/*    <br />*/}
-                            {/*    <span>*/}
-                            {/*        <Button as={Link} to='/' size="small" onClick={() => console.log(noteStore)} >Retour a la page d'accueil </Button>*/}
-                            {/*    </span>*/}
-                            {/*</Grid.Column>*/}
                         </Grid>
                     </Segment>
                 </Segment.Group>
