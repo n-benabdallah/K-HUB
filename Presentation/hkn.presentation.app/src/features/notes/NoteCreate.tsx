@@ -6,7 +6,7 @@ import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from "../../app/models/notes/Note";
 import { useStore } from "../../app/stores/Store";
 
-interface IMyProps { functionMaj: (liens : LienNote[]) => void, }
+interface IMyProps { functionMaj: (liens : LienNote[]) => void }
 
 export default observer(function NoteCreate(props: IMyProps) {
 
@@ -116,7 +116,7 @@ export default observer(function NoteCreate(props: IMyProps) {
 
                                         createNote(command)
                                             .then(() => {
-                                            listAllNotes(true)
+                                            listAllNotes(false)
                                             .then(() => {
                                                 props.functionMaj(noteStore.liensNotes!);
                                             });

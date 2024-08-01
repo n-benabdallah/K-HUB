@@ -28,22 +28,21 @@ export default observer(function NotesList(props: IMyProps) {
     const [gutterKey, setGutterKey] = useState(1);
     const [vgutterKey, setVgutterKey] = useState(1);
     const [colCountKey, setColCountKey] = useState(2);
-
-    //const cols = [];
-    //const colCount = colCounts[colCountKey];
-    const cols = [];
-    for (let i = 0; i < 0; i++) {
-        cols.push(
-            <Col key={i.toString()} span={6}>
-                <div>test</div>
-            </Col>,
-        );
-    }
-
+    
     const { noteStore } = useStore();
     const { listAllNotes } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
-    const [columns, setColumns] = useState(cols);
+    const [localSelectedOption, setLocalSelectedOption] = useState(props.selectedOption);
+    const [columns, setColumns] = useState([]);
+
+    if (props.selectedOption != localSelectedOption) {
+        listAllNotes(false)
+            .then(() => {
+                setLocalLiensNotes(noteStore.liensNotes);
+                majRender(noteStore.liensNotes!);
+            })
+        setLocalSelectedOption(props.selectedOption);
+    }
 
     function majRender(liens: LienNote[]) {
         const cols = [];
@@ -64,7 +63,7 @@ export default observer(function NotesList(props: IMyProps) {
                 setLocalLiensNotes(noteStore.liensNotes);
                 majRender(noteStore.liensNotes!);
             })
-
+        setLocalSelectedOption(props.selectedOption);
     }, [listAllNotes])
 
    
