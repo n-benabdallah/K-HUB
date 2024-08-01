@@ -19,7 +19,7 @@ export default observer(function NotesFilter(props: IMyProps) {
     const [coucheMetier, setCoucheMetier] = useState("");
     const [coucheMetierId, setCoucheMetierId] = useState("");
     const [module, setModule] = useState("");
-    const [inclureSupprime, setInclureSupprime] = useState(true);
+    const [inclureSupprime, setInclureSupprime] = useState(false);
 
     
 

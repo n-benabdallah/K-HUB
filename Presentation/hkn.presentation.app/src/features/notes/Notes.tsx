@@ -22,7 +22,9 @@ const colCounts: Record<PropertyKey, number> = {};
     colCounts[i] = value;
 });
 
-export default observer(function NotesList() {
+interface IMyProps { selectedOption: string, }
+
+export default observer(function NotesList(props: IMyProps) {
     const [gutterKey, setGutterKey] = useState(1);
     const [vgutterKey, setVgutterKey] = useState(1);
     const [colCountKey, setColCountKey] = useState(2);
@@ -37,7 +39,6 @@ export default observer(function NotesList() {
             </Col>,
         );
     }
-
 
     const { noteStore } = useStore();
     const { listAllNotes } = noteStore;
@@ -57,7 +58,7 @@ export default observer(function NotesList() {
     }
 
     useEffect(() => {
-        listAllNotes(true)
+        listAllNotes(false)
             .then(() => {
                 console.log(noteStore.liensNotes);
                 setLocalLiensNotes(noteStore.liensNotes);
@@ -70,12 +71,18 @@ export default observer(function NotesList() {
     return (
         <>
             <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
-                <Col key={0} span={6}>
-                    <NoteCreate functionMaj={majRender} />
-                </Col>
-                <Col key={1} span={6}>
-                    <NotesFilter functionMaj={majRender} />
-                </Col>
+                {props.selectedOption == "Ajouter" ?
+                    <Col key={0} span={6}>
+                        <NoteCreate functionMaj={majRender} />
+                    </Col>
+                : props.selectedOption == "Filtrer" ?
+                    <Col key={1} span={6}>
+                        <NotesFilter functionMaj={majRender} />
+                    </Col>
+                :
+                    <></>
+                }
+                
             </Row>
        
             <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
