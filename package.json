@@ -1,7 +1,9 @@
 {
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
-    "antd": "^5.19.4",
     "formik": "^2.4.6"
+  },
+  "devDependencies": {
+    "antd": "^5.19.4"
   }
 }

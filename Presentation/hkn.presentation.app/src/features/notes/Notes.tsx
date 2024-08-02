@@ -2,10 +2,10 @@
 import { Col, Row } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
-import { useStore } from '../../app/stores/Store';
-import NoteFiche from './NoteFiche';
-import NoteCreate from './NoteCreate';
 import { LienNote } from '../../app/models/notes/LienNote';
+import { useStore } from '../../app/stores/Store';
+import CreerNote from './CreerNote';
+import NoteFiche from './NoteFiche';
 import NotesFilter from './NotesFilter';
 
 const gutters: Record<PropertyKey, number> = {};
@@ -72,7 +72,7 @@ export default observer(function NotesList(props: IMyProps) {
             <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
                 {props.selectedOption == "Ajouter" ?
                     <Col key={0} span={6}>
-                        <NoteCreate functionMaj={majRender} />
+                        <CreerNote functionMaj={majRender} />
                     </Col>
                 : props.selectedOption == "Filtrer" ?
                     <Col key={1} span={6}>
