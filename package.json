@@ -1,7 +1,8 @@
 {
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
-    "formik": "^2.4.6"
+    "formik": "^2.4.6",
+    "react-timer-hook": "^3.0.7"
   },
   "devDependencies": {
     "antd": "^5.19.4"

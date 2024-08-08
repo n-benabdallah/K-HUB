@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Col, Row } from 'antd';
+import { Col, Row, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
@@ -7,28 +7,11 @@ import { useStore } from '../../app/stores/Store';
 import CreerNote from './CreerNote';
 import NoteFiche from './NoteFiche';
 import NotesFilter from './NotesFilter';
-
-const gutters: Record<PropertyKey, number> = {};
-const vgutters: Record<PropertyKey, number> = {};
-const colCounts: Record<PropertyKey, number> = {};
-
-[8, 16, 24, 32, 40, 48].forEach((value, i) => {
-    gutters[i] = value;
-});
-[8, 16, 24, 32, 40, 48].forEach((value, i) => {
-    vgutters[i] = value;
-});
-[2, 3, 4, 6, 8, 12].forEach((value, i) => {
-    colCounts[i] = value;
-});
+import AfficherNote from './AfficherNote';
 
 interface IMyProps { selectedOption: string, }
 
-export default observer(function NotesList(props: IMyProps) {
-    const [gutterKey, setGutterKey] = useState(1);
-    const [vgutterKey, setVgutterKey] = useState(1);
-    const [colCountKey, setColCountKey] = useState(2);
-    
+export default observer(function NotesList(props: IMyProps) {    
     const { noteStore } = useStore();
     const { listAllNotes } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
@@ -49,7 +32,8 @@ export default observer(function NotesList(props: IMyProps) {
         for (let i = 0; i < liens.length; i++) {
             cols.push(
                 <Col key={i.toString()} span={6}>
-                    <NoteFiche idNote={liens[i].id} isDeleted={liens[i].estSupprime} />
+                    {/*<NoteFiche idNote={liens[i].id} isDeleted={liens[i].estSupprime} />*/}
+                    <AfficherNote idNote={liens[i].id} isDeleted={liens[i].estSupprime} functionMaj={majRender} />
                 </Col>,
             );
         }
@@ -69,24 +53,17 @@ export default observer(function NotesList(props: IMyProps) {
    
     return (
         <>
-            <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
-                {props.selectedOption == "Ajouter" ?
-                    <Col key={0} span={6}>
-                        <CreerNote functionMaj={majRender} />
-                    </Col>
-                : props.selectedOption == "Filtrer" ?
-                    <Col key={1} span={6}>
-                        <NotesFilter functionMaj={majRender} />
-                    </Col>
-                :
-                    <></>
-                }
-                
-            </Row>
-       
-            <Row gutter={[gutters[gutterKey], vgutters[vgutterKey]]}>
+            <Space
+                direction="vertical"
+                size="middle"
+                style={{
+                    display: 'flex',
+                }}
+            >
+                <CreerNote functionMaj={majRender} />
+                <NotesFilter functionMaj={majRender} />
                 {columns}
-            </Row>
+            </Space>
         </>
     );
 });
