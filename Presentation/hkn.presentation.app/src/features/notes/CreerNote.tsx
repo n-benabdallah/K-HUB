@@ -1,11 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import { DeleteOutlined, DownOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Form, Input, message, Space } from 'antd';
+import { CheckOutlined, CommentOutlined, CustomerServiceOutlined, DeleteOutlined, DownOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
+import { Button, Dropdown, FloatButton, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { useStore } from '../../app/stores/Store';
 import { SetStateAction, useState } from 'react';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
+import { ButtonGroup } from 'semantic-ui-react';
 
 const { TextArea } = Input;
 
@@ -72,6 +73,7 @@ export default observer(function NoteCreate(props: IMyProps) {
     const { noteStore } = useStore();
     const { createNote, listAllNotes } = noteStore;
 
+    const [statut, setStatut] = useState("brouillon");
     const [visibilite, setVisibilite] = useState("Interne");
     const [criticite, setCriticite] = useState("Normal");
     const [commentaire, setCommentaire] = useState("");
@@ -102,9 +104,9 @@ export default observer(function NoteCreate(props: IMyProps) {
         setCommentaire(event.currentTarget.value);
     }
 
-    const creerNote = (e) => {
+    const creerNote = () => {
         const command = new CreerNoteCommand();
-        command.statut = e.currentTarget.value;
+        command.statut = statut;
         command.visibilite = visibilite;
         command.criticite = criticite;
         command.commentaire = commentaire;
@@ -125,6 +127,7 @@ export default observer(function NoteCreate(props: IMyProps) {
     }
 
     const resetFormulaire = () => {
+        setStatut("brouillon");
         setVisibilite("Interne");
         setCriticite("Normal");
         setCommentaire("");
@@ -144,6 +147,15 @@ export default observer(function NoteCreate(props: IMyProps) {
                 }}
             >
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
+                    <Form.Item>
+                        <Radio.Group
+                            value={statut}
+                            onChange={(e) => setStatut(e.target.value)}
+                        >
+                            <Radio.Button value="brouillon">Brouillon</Radio.Button>
+                            <Radio.Button value="publie">Publier</Radio.Button>
+                        </Radio.Group>
+                    </Form.Item>
                     <Form.Item>
                         <Dropdown menu={criticiteMenuProps}>
                             <Button value={criticite}>
@@ -165,6 +177,11 @@ export default observer(function NoteCreate(props: IMyProps) {
                         </Dropdown>
                     </Form.Item>
                     <Form.Item>
+                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: "green" }} onClick={creerNote}>
+                            <CheckOutlined style={{ color: 'green' }} />
+                        </Button>
+                    </Form.Item>
+                    <Form.Item>
                         <Button danger shape="circle" onClick={resetFormulaire}>
                             <Space>
                                 <DeleteOutlined />
@@ -175,14 +192,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                 <Form.Item label="Admin">
                     <TextArea showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
                 </Form.Item>
-                <Space wrap >
-                    <Form.Item>
-                        <Button value="Brouillon" onClick={(e) => creerNote(e)}>Enregitrer brouillon</Button>
-                    </Form.Item>
-                    <Form.Item>
-                        <Button value="Publie" onClick={(e) => creerNote(e)}>Publier</Button>
-                    </Form.Item>
-                </Space>
             </Form>
         </>
     );
