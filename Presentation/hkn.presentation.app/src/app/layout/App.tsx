@@ -1,13 +1,13 @@
 import { Outlet } from 'react-router-dom';
 import { Container } from 'semantic-ui-react';
-import Home from '../../features/home/Home';
 
 import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
+import Notes from '../../features/notes/Notes';
 
-const { Header, Content, Footer, Sider } = Layout;
+const { Content, Footer, Sider } = Layout;
 
 type MenuItem = Required<MenuProps>['items'][number];
 
@@ -49,7 +49,7 @@ const App: React.FC = () => {
         <Layout style={{ minHeight: '100vh' }}>
             <Sider collapsible collapsed={collapsed} onCollapse={(value) => setCollapsed(value)}>
                 <div className="demo-logo-vertical" />
-                <Menu theme="dark" defaultSelectedKeys={[selectedItem]} mode="inline" items={items} onSelect={(e) => { /*location.pathname = '/' + e.key*/ setSelectedItem(e.key) }} />
+                <Menu theme="dark" defaultSelectedKeys={[selectedItem]} mode="inline" items={items} onSelect={(e) => { setSelectedItem(e.key) }} />
             </Sider>
             <Layout>
                 {/*<Header >Welcome to Reactivities</Header>*/}
@@ -67,7 +67,7 @@ const App: React.FC = () => {
                         }}
                     >
                         {location.pathname === '/' ?
-                            <Home selectedOption={selectedItem} />
+                            <Notes selectedOption={selectedItem} />
                             :
                             <>
                                 <Container style={{ marginTop: '7em' }}>
@@ -85,22 +85,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-//function App() {
-//  const location = useLocation();
-
-//  return (
-//      <>
-//          <ScrollRestoration />
-//          <ToastContainer position='bottom-right' hideProgressBar theme='colored' />
-//          {location.pathname === '/' ? <Home /> : (
-//        <>
-//          <Container style={{marginTop: '7em'}}>
-//            <Outlet/>
-//          </Container>
-//        </>  
-//      )}
-//    </>
-//  )
-//}
-
-//export default observer(App);
