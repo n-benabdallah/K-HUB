@@ -21,7 +21,7 @@ export default function MyTimer({ timer, whileWaiting, onClick }) {
     const initial = timer;
 
     return (
-        <Button id="btn" danger shape="circle" onClick={() => {
+        <Button danger shape="circle" onClick={() => {
             if (toDelete) {
                 setToDelete(false);
                 whileWaiting(false);

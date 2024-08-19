@@ -1,12 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, CommentOutlined, CustomerServiceOutlined, DeleteOutlined, DownOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
-import { Button, Dropdown, FloatButton, Form, Input, message, Radio, Space } from 'antd';
+import { CheckOutlined, DeleteOutlined, DownOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { LienNote } from '../../app/models/notes/LienNote';
-import { useStore } from '../../app/stores/Store';
 import { SetStateAction, useState } from 'react';
+import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
-import { ButtonGroup } from 'semantic-ui-react';
+import { useStore } from '../../app/stores/Store';
 
 const { TextArea } = Input;
 
@@ -177,8 +176,8 @@ export default observer(function NoteCreate(props: IMyProps) {
                         </Dropdown>
                     </Form.Item>
                     <Form.Item>
-                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: "green" }} onClick={creerNote}>
-                            <CheckOutlined style={{ color: 'green' }} />
+                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerNote}>
+                            <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
                         </Button>
                     </Form.Item>
                     <Form.Item>

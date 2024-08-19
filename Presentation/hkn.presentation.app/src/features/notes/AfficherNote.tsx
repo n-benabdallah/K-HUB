@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DownOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
+import { CheckOutlined, DownOutlined, EyeOutlined, WarningOutlined, UndoOutlined } from "@ant-design/icons";
 import { Button, Card, Dropdown, Form, Input, message, Space } from 'antd';
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useEffect, useState } from "react";
@@ -71,16 +71,15 @@ const visibiliteItems = [
 ];
 
 
-    
-
 interface IMyProps { idNote: string, isDeleted: boolean, functionMaj: (liens: LienNote[]) => void  }
 
 export default observer(function AfficherNote(props: IMyProps) {
     
     const { noteStore } = useStore();
-    const { loadNote, updateNote, deleteNote, listAllNotes, publishNote } = noteStore;
+    const { loadNote, updateNote, deleteNote, listAllNotes, publishNote, restoreNote } = noteStore;
     const id = props.idNote;
     const [isDeleted, setIsDeleted] = useState(props.isDeleted);
+    const [toDelete, setToDelete] = useState(false);
     const [localNote, setLocalNote] = useState(noteStore.note);
 
     const [changeNote, setChangeNote] = useState(false)
@@ -88,8 +87,6 @@ export default observer(function AfficherNote(props: IMyProps) {
     const [criticite, setCriticite] = useState(noteStore.note?.criticite.toString());
     const [statut, setStatut] = useState(noteStore.note?.statut.toString());
     const [commentaire, setCommentaire] = useState(noteStore.note?.commentaire);
-
-    
 
 
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
@@ -133,6 +130,7 @@ export default observer(function AfficherNote(props: IMyProps) {
     }
 
     const validerCommentaireChange = () => {
+        console.log(commentaire);
         const updatedNote = new Note(localNote);
         updatedNote.commentaire = commentaire!;
 
@@ -176,17 +174,17 @@ export default observer(function AfficherNote(props: IMyProps) {
             >
 
                 <Card
-                    hoverable={!isDeleted}
+                    hoverable={!isDeleted && !toDelete}
                     size="small"
                     style={{
                         width: 800,
-                        cursor: isDeleted ? "not-allowed" : "default"
+                        cursor: isDeleted || toDelete ? "not-allowed" : "default"
                     }}
                     title={
                         //<Flex gap="middle" justify="flex-end">
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: 'flex-end', paddingTop: "10px" }}>
                             <Form.Item>
-                                <Dropdown menu={criticiteMenuProps} disabled={isDeleted}>
+                                <Dropdown menu={criticiteMenuProps} disabled={isDeleted || toDelete}>
                                     <Button value={criticite}>
                                         <Space>
                                             <WarningOutlined style={{ color: criticiteItems.find(e => e.key == criticite)?.icon.props.style.color }} />
@@ -196,7 +194,7 @@ export default observer(function AfficherNote(props: IMyProps) {
                                 </Dropdown>
                             </Form.Item>
                             <Form.Item>
-                                <Dropdown menu={visibiliteMenuProps} disabled={isDeleted}>
+                                <Dropdown menu={visibiliteMenuProps} disabled={isDeleted || toDelete}>
                                     <Button value={visibilite}>
                                         <Space>
                                             <EyeOutlined style={{ color: visibiliteItems.find(e => e.key == visibilite)?.icon.props.style.color }} />
@@ -207,7 +205,7 @@ export default observer(function AfficherNote(props: IMyProps) {
                             </Form.Item>
                             {localNote?.statut == 'Brouillon' ?
                                 <Form.Item>
-                                    <Button size="middle" disabled={isDeleted}  shape="circle" style={{ borderColor: "green" }} onClick={() =>
+                                    <Button size="middle" disabled={isDeleted || toDelete}  shape="circle" style={{ borderColor: "green" }} onClick={() =>
                                         publishNote(localNote.id)
                                         .then(() => {
                                             setLocalNote(noteStore.note);
@@ -219,15 +217,27 @@ export default observer(function AfficherNote(props: IMyProps) {
                                 : <></>
                             }
                             <Form.Item>
-                                <TimerButton timer={10} whileWaiting={setIsDeleted} onClick={() =>
-                                    deleteNote(id)
-                                    .then(() => {
-                                        listAllNotes(false)
-                                        .then(() => {
-                                            props.functionMaj(noteStore.liensNotes!);
-                                        })
-                                    })}
-                                />
+                                {isDeleted ?
+                                    <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() =>
+                                        restoreNote(id)
+                                            .then(() => {
+                                                setLocalNote(noteStore.note);
+                                                setIsDeleted(false);
+                                            })}
+                                    >
+                                        <UndoOutlined style={{ color: 'darkorange' }} />
+                                    </Button>
+                                    :
+                                    <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
+                                        deleteNote(id)
+                                            .then(() => {
+                                                listAllNotes(false)
+                                                    .then(() => {
+                                                        props.functionMaj(noteStore.liensNotes!);
+                                                    })
+                                            })}
+                                    />
+                                }
                             </Form.Item>
                         </Space>
                     }
@@ -235,19 +245,19 @@ export default observer(function AfficherNote(props: IMyProps) {
                     {changeNote ?
                         <>
                             <Form.Item>
-                                <TextArea showCount disabled={isDeleted} maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
+                                <TextArea showCount disabled={isDeleted || toDelete} maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
                             </Form.Item>
                             <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                                 <Form.Item>
-                                    <Button value="Annuler" disabled={isDeleted}  onClick={() => { setCommentaire(localNote?.commentaire); setChangeNote(false) }}>Annuler</Button>
+                                    <Button value="Annuler" disabled={isDeleted || toDelete}  onClick={() => { setCommentaire(localNote?.commentaire); setChangeNote(false) }}>Annuler</Button>
                                 </Form.Item>
                                 <Form.Item>
-                                    <Button value="Enregistrer" disabled={isDeleted}  onClick={validerCommentaireChange}>Valider</Button>
+                                    <Button value="Enregistrer" disabled={isDeleted || toDelete}  onClick={validerCommentaireChange}>Valider</Button>
                                 </Form.Item>
                             </Space>
                         </>
                         :
-                        <p onDoubleClick={() => isDeleted ? null : setChangeNote(true)} style={{ color: localNote?.statut == 'Brouillon' ? 'gray' : 'black', fontStyle: localNote?.statut == 'Brouillon' ? 'italic' : 'normal' }}>{commentaire}</p>
+                        <p onDoubleClick={() => isDeleted || toDelete ? null : setChangeNote(true)} style={{ color: localNote?.statut == 'Brouillon' ? 'gray' : 'black', fontStyle: localNote?.statut == 'Brouillon' ? 'italic' : 'normal' }}>{commentaire}</p>
                     } 
                 </Card>
             </Form>

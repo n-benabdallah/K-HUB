@@ -1,13 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Col, Row, Space } from 'antd';
+import { Col, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { useStore } from '../../app/stores/Store';
-import CreerNote from './CreerNote';
-import NoteFiche from './NoteFiche';
-import NotesFilter from './NotesFilter';
 import AfficherNote from './AfficherNote';
+import CreerNote from './CreerNote';
+import FiltrerNotes from './FiltrerNotes';
 
 interface IMyProps { selectedOption: string, }
 
@@ -61,7 +60,7 @@ export default observer(function NotesList(props: IMyProps) {
                 }}
             >
                 <CreerNote functionMaj={majRender} />
-                <NotesFilter functionMaj={majRender} />
+                <FiltrerNotes functionMaj={majRender} />
                 {columns}
             </Space>
         </>
