@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
 import Notes from '../../features/notes/Notes';
+import AfficherTache from '../../features/taches/AfficherTache';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -29,11 +30,14 @@ const items: MenuItem[] = [
     //getItem('Option 1', '1',),
     //getItem('Option 2', '2',),
     getItem('Notes', 'Notes', '', [
-        getItem('Lister', 'Lister'),
-        getItem('Filtrer', 'Filtrer'),
-        getItem('Ajouter', 'Ajouter'),
+        getItem('Lister', 'ListerNotes'),
+        getItem('Filtrer', 'FiltrerNotes'),
+        getItem('Ajouter', 'AjouterNotes'),
     ]),
-    getItem('Taches', 'sub2', '', [getItem('Team 1', '6'), getItem('Team 2', '8')]),
+    getItem('Taches', 'Taches', '', [
+        getItem('Lister', 'ListerTaches'),
+        getItem('Ajouter', 'AjouterTaches')
+    ]),
     //getItem('Files', '9',),
 ];
 
@@ -49,7 +53,7 @@ const App: React.FC = () => {
         <Layout style={{ minHeight: '100vh' }}>
             <Sider collapsible collapsed={collapsed} onCollapse={(value) => setCollapsed(value)}>
                 <div className="demo-logo-vertical" />
-                <Menu theme="dark" defaultSelectedKeys={[selectedItem]} mode="inline" items={items} onSelect={(e) => { setSelectedItem(e.key) }} />
+                <Menu theme="dark" defaultSelectedKeys={[selectedItem]} mode="inline" items={items} onSelect={(e) => { setSelectedItem(e.key); console.log(selectedItem) }} />
             </Sider>
             <Layout>
                 {/*<Header >Welcome to Reactivities</Header>*/}
@@ -66,8 +70,10 @@ const App: React.FC = () => {
                             borderRadius: borderRadiusLG,
                         }}
                     >
-                        {location.pathname === '/' ?
+                        {/*location.pathname === '/' ||*/ selectedItem == "AjouterNotes" ?
                             <Notes selectedOption={selectedItem} />
+                            : selectedItem == "AjouterTaches" ?
+                                <AfficherTache/>
                             :
                             <>
                                 <Container style={{ marginTop: '7em' }}>

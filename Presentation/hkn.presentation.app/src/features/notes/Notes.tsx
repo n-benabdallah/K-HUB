@@ -31,7 +31,6 @@ export default observer(function NotesList(props: IMyProps) {
         for (let i = 0; i < liens.length; i++) {
             cols.push(
                 <Col key={i.toString()} span={6}>
-                    {/*<NoteFiche idNote={liens[i].id} isDeleted={liens[i].estSupprime} />*/}
                     <AfficherNote idNote={liens[i].id} isDeleted={liens[i].estSupprime} functionMaj={majRender} />
                 </Col>,
             );
