@@ -8,7 +8,7 @@ export interface LienTache {
     module: LienTacheModule;
     coucheMetier: LienTacheCoucheMetier;
     coucheMetierId: string;
-    note: Tache;
+    tache: Tache;
 
     creationDate: Date;
     modificationDate: Date;

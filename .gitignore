@@ -350,3 +350,4 @@ ASALocalRun/
 /Core/Hkn.Application/CoucheCourtiers/Features/Interlocuteurs/SupprimerInterlocuteurCascadeCommand.cs
 /Presentation/Hkn.Presentation.App/src/features/taches/AfficherTache.tsx
 /Presentation/Hkn.Presentation.App/src/features/taches/Taches.tsx
+/Presentation/Hkn.Presentation.App/src/features/taches/Draggable.tsx

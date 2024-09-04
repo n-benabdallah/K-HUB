@@ -4,6 +4,8 @@ import { toast } from "react-toastify";
 import { store } from "../stores/Store";
 import { PaginatedResult } from "../models/Pagination";
 import { LienNote } from "../models/notes/LienNote";
+import { CreerTacheCommand, ModifierTacheCommand, Tache } from "../models/taches/Tache";
+import { LienTache } from "../models/taches/LienTache";
 
 const sleep = (delay: number) => {
     return new Promise((resolve) => {
@@ -92,8 +94,20 @@ const Notes = {
     publish: (id: string) => request.post<Note>(`/Notes/${id}/publier`, id),
 }
 
+const Taches = {
+    list: (inclureSupprime: boolean) => request.get<LienTache[]>(`/Taches/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filter: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
+    get: (id: string) => request.get<Tache>(`/Taches/${id}`),
+    create: (command: CreerTacheCommand) => request.post<Tache>('/Taches', command),
+    update: (command: ModifierTacheCommand) => request.put<Tache>(`/Taches/${command.tache?.id}`, command),
+    delete: (id: string) => request.del<Tache>(`/Taches/${id}`),
+    restore: (id: string) => request.post<Tache>(`/Taches/${id}/restaurer`, id),
+    publish: (id: string) => request.post<Tache>(`/Taches/${id}/publier`, id),
+}
+
 const agent = {
-    Notes
+    Notes,
+    Taches
 }
 
 export default agent;

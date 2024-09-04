@@ -6,7 +6,7 @@ import { TacheType } from "./TacheType";
 export class Tache {
     id: string;
     moduleId: string;
-    personneAffecteeId: string;
+    personneAffecteeId: string | undefined;
     titre: string;
     description: string;
     statut: TacheStatut | TacheStatut.Brouillon;
@@ -36,7 +36,7 @@ export class Tache {
 }
 
 export class CreerTacheCommand {
-    personneAffecteeId: string = '';
+    personneAffecteeId: string | undefined = '';
     titre: string = '';
     description: string = '';
     statut: string = '';

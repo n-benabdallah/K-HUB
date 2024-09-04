@@ -6,7 +6,10 @@ import React, { useState } from 'react';
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
 import Notes from '../../features/notes/Notes';
-import AfficherTache from '../../features/taches/AfficherTache';
+import AfficherTache from '../../features/taches/ListItemTache';
+import AffecterTaches from '../../features/taches/AffecterTaches';
+import CreerTache from '../../features/taches/CreerTache';
+import Taches from '../../features/taches/Taches';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -35,8 +38,8 @@ const items: MenuItem[] = [
         getItem('Ajouter', 'AjouterNotes'),
     ]),
     getItem('Taches', 'Taches', '', [
-        getItem('Lister', 'ListerTaches'),
-        getItem('Ajouter', 'AjouterTaches')
+        getItem('Affecter', 'AffecterTaches'),
+        getItem('Ajouter', 'CreerTache')
     ]),
     //getItem('Files', '9',),
 ];
@@ -57,7 +60,7 @@ const App: React.FC = () => {
             </Sider>
             <Layout>
                 {/*<Header >Welcome to Reactivities</Header>*/}
-                <Content style={{ margin: '0 16px' }}>
+                <Content style={{ margin: '0 16px'}}>
                     <Breadcrumb style={{ margin: '16px 0' }}>
                         <Breadcrumb.Item>User</Breadcrumb.Item>
                         <Breadcrumb.Item>Admin</Breadcrumb.Item>
@@ -68,12 +71,16 @@ const App: React.FC = () => {
                             minHeight: 360,
                             background: colorBgContainer,
                             borderRadius: borderRadiusLG,
+                            zIndex: "0",
+                            position: "relative"
                         }}
                     >
                         {/*location.pathname === '/' ||*/ selectedItem == "AjouterNotes" ?
                             <Notes selectedOption={selectedItem} />
-                            : selectedItem == "AjouterTaches" ?
-                                <AfficherTache/>
+                            : selectedItem == "AffecterTaches" ?
+                                <AffecterTaches />
+                            : selectedItem == "CreerTache" ?
+                                <Taches />
                             :
                             <>
                                 <Container style={{ marginTop: '7em' }}>

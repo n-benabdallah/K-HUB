@@ -159,7 +159,7 @@ export default observer(function AfficherNote(props: IMyProps) {
 
     }, [id, loadNote])
 
-    return (
+    return ( // TODO : ajouter auteur et date de la note à gauche
         <>
             <Form
                 name="layout-multiple-horizontal"
@@ -171,8 +171,7 @@ export default observer(function AfficherNote(props: IMyProps) {
                 wrapperCol={{
                     span: 24,
                 }}
-            >
-
+            > 
                 <Card
                     hoverable={!isDeleted && !toDelete}
                     size="small"
@@ -231,7 +230,7 @@ export default observer(function AfficherNote(props: IMyProps) {
                                     <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
                                         deleteNote(id)
                                             .then(() => {
-                                                listAllNotes(false)
+                                                listAllNotes(false) // TODO: recuperer le bool d'affichage des supprimes et le passer ici
                                                     .then(() => {
                                                         props.functionMaj(noteStore.liensNotes!);
                                                     })

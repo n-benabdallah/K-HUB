@@ -1,8 +1,7 @@
-import { makeAutoObservable } from "mobx"
-import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note"
+import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { router } from "../router/Routes";
 import { LienNote } from "../models/notes/LienNote";
+import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note";
 
 export default class NoteStore {
     note: Note | undefined;
@@ -86,5 +85,4 @@ export default class NoteStore {
             console.log(error);
         }
     }
-
 }
