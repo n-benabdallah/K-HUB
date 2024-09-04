@@ -124,6 +124,51 @@ export default observer(function App(props: IMyProps) {
                 justify="space-between"
                 style={{ maxWidth: 800 }}>
                 <Space direction="vertical">
+                    <Label>Criticite : </Label>
+                    <Select
+                        title="Criticite"
+                        onChange={handleCriticiteChange}
+                        style={{
+                            width: 120,
+                        }}
+                        allowClear
+                        options={[
+                            {
+                                value: 'normal',
+                                label: (
+                                    <>
+                                        <WarningOutlined style={{ color: "lightblue" }} />{" "}Normal
+                                    </>
+                                )
+                            },
+                            {
+                                value: 'alerte',
+                                label: (
+                                    <>
+                                        <WarningOutlined style={{ color: "gold" }} />{" "}Alerte
+                                    </>
+                                )
+                            },
+                            {
+                                value: 'important',
+                                label: (
+                                    <>
+                                        <WarningOutlined style={{ color: "orange" }} />{" "}Important
+                                    </>
+                                )
+                            },
+                            {
+                                value: 'critique',
+                                label: (
+                                    <>
+                                        <WarningOutlined style={{ color: "red" }} />{" "}Critique
+                                    </>
+                                )
+                            },
+                        ]}
+                    />
+                </Space>
+                <Space direction="vertical">
                     <Label>Visibilite : </Label>
                     <Select
                         title="Visibilite"
@@ -178,51 +223,6 @@ export default observer(function App(props: IMyProps) {
                                 label: (
                                     <>
                                         <EyeOutlined style={{ color: "#6CB4EE" }} />{" "}General
-                                    </>
-                                )
-                            },
-                        ]}
-                    />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Criticite : </Label>
-                    <Select
-                        title="Criticite"
-                        onChange={handleCriticiteChange}
-                        style={{
-                            width: 120,
-                        }}
-                        allowClear
-                        options={[
-                            {
-                                value: 'normal',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "lightblue" }} />{" "}Normal
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'alerte',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "gold" }} />{" "}Alerte
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'important',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "orange" }} />{" "}Important
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'critique',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "red" }} />{" "}Critique
                                     </>
                                 )
                             },

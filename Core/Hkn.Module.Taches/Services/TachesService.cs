@@ -68,10 +68,10 @@ public class TachesService : ITachesService
                 throw new ArgumentException("On ne peut pas repasser une tâche en brouillon.");
             }
 
-            if (tache.Statut == TacheStatut.Publie && entity.Statut != TacheStatutEnum.Brouillon)
-            {
-                throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
-            }
+            //if (tache.Statut == TacheStatut.Publie && entity.Statut != TacheStatutEnum.Brouillon)
+            //{
+            //    throw new ArgumentException("On ne peut pas republier une tâche déjà publiée.");
+            //}
 
             if (entity.PublicationDate == null && tache.Statut != TacheStatut.Brouillon)
             {
