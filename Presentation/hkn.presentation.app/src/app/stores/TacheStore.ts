@@ -5,6 +5,7 @@ import { CreerTacheCommand, ModifierTacheCommand, Tache } from "../models/taches
 
 export default class TacheStore {
     tache: Tache | undefined;
+    lienTache: LienTache | undefined;
     liensTaches: LienTache[] | undefined;
 
     constructor() {
@@ -14,6 +15,7 @@ export default class TacheStore {
     loadTache = async (id: string) => {
         try {
             const tache = await agent.Taches.get(id);
+            this.lienTache = tache;
             this.tache = tache.tache;
         } catch (error) {
             console.log(error);

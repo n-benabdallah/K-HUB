@@ -14,7 +14,7 @@ import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";
 
-interface IMyProps { categorieItems, categorieColors, criticiteItems, typeItems }
+interface IMyProps { categorieItems, categorieColors, criticiteItems, typeItems, itemsPersonne }
 
 
 function AffecterTaches(props: IMyProps) {
@@ -31,7 +31,7 @@ function AffecterTaches(props: IMyProps) {
         group7: [],
     });
 
-    const [itemsPersonne] = useState({
+    const itemsPersonne = useState({
         group1: undefined,
         group2: ["3FA85F64-5717-4562-B3FC-2C963F66AFA6".toLowerCase(), "Jaques"],
         group3: ["01eea2bd-89f8-4d7b-92cd-1fce8ddd7208", "Daniel"],
@@ -186,7 +186,7 @@ function AffecterTaches(props: IMyProps) {
             onDragOver={handleDragOver}
         >
             <Space>
-                {<Droppable id={"group1"} taches={items["group1"]} majRender={majRender}  key={"group1"} />}
+                {<Droppable id={"group1"} taches={items["group1"]} majRender={majRender} key={"group1"} categorieItems={props.categorieItems} categorieColors={props.categorieColors} criticiteItems={props.criticiteItems} typeItems={props.typeItems} />}
                 <Flex style={{ display: "flex",  }}>
                     <Space wrap>
                         {Object.keys(items).map((group) => (
