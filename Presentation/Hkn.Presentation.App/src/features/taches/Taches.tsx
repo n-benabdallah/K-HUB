@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, ClockCircleOutlined, EllipsisOutlined, LockOutlined, WarningOutlined } from '@ant-design/icons';
-import { Divider, Dropdown, List, Space } from 'antd';
+import { CheckOutlined, ClockCircleOutlined, LockOutlined, WarningOutlined } from '@ant-design/icons';
+import { Divider, List, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
+import MenuTroisPoints from '../Composants/MenuTroisPoints';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
 import ModalTache from './ModalTache';
@@ -268,20 +269,20 @@ export default observer(function TachesList(props: IMyProps) {
 
     function handleDetailler(id) {
         loadTache(id)
-            .then(() => {
-                console.log(tacheStore.liensTaches);
-                setLocalLienTache(tacheStore.lienTache);
-                setOpen(true);
-            })
+        .then(() => {
+            console.log(tacheStore.liensTaches);
+            setLocalLienTache(tacheStore.lienTache);
+            setOpen(true);
+        })
     }
 
     useEffect(() => {
         listAllTaches(false)
-            .then(() => {
-                console.log(tacheStore.liensTaches);
-                setLocalLiensTaches(tacheStore.liensTaches);
-                majRender(tacheStore.liensTaches!);
-            })
+        .then(() => {
+            console.log(tacheStore.liensTaches);
+            setLocalLiensTaches(tacheStore.liensTaches);
+            majRender(tacheStore.liensTaches!);
+        })
         setLocalSelectedOption(props.selectedOption);
     }, [listAllTaches])
     
@@ -302,56 +303,36 @@ export default observer(function TachesList(props: IMyProps) {
                     itemLayout="horizontal"
                     dataSource={localLiensTaches}
                     renderItem={(item, index) => (
-                        <div
-                            style={{
-                                border: "1px " + (item.estSupprime ? "dashed " : "solid ") + categorieColors[item.tache.categorie], padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}
-                            //onClick={() => handleDetailler(item.id)}
-                        >
+                        <div style={{ border: "1px " + (item.estSupprime ? "dashed " : "solid ") + categorieColors[item.tache.categorie], padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}>
                             <List.Item
-                            actions={[
-                                <Dropdown
-                                    placement="top"
-                                    dropdownRender={
-                                        (menus: ReactNode) => (
-                                            <Space direction='vertical' style={{ background: "white", border: "solid lightgray 1px", padding: "10px", borderRadius: "10px" }}>
-                                                {item.estSupprime ?
-                                                    <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() =>
-                                                        restoreTache(item.id)
-                                                        .then(() => {
-                                                            listAllTaches(afficherSupprimes)
-                                                            .then(() => {
-                                                                majRender(tacheStore.liensTaches!);
-                                                            })
-                                                        })}
-                                                    >
-                                                        Restaurer
-                                                    </a>
-                                                    : <>
-                                                        <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => handleDetailler(item.id)}>
-                                                            Modifier
-                                                        </a>
-                                                        <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => {
-                                                            deleteTache(item.tache.id)
-                                                            .then(() => {
-                                                                listAllTaches(afficherSupprimes)
-                                                                .then(() => {
-                                                                    majRender(tacheStore.liensTaches!);
-                                                                    //setToDelete(false);
-                                                                })
-                                                            })
-                                                        }}>
-                                                            Supprimer
-                                                        </a>
-                                                    </>
-                                                }                                                
-                                            </Space>
-                                    ) }>
-                                    <a>
-                                        <EllipsisOutlined />
-                                    </a>
-                                </Dropdown>
-                            ]}
-                        >
+                                actions={[
+                                    item.estSupprime ?
+                                        <MenuTroisPoints
+                                            actions={[
+                                                () => restoreTache(item.id)
+                                                .then(() => {
+                                                    listAllTaches(afficherSupprimes)
+                                                    .then(() => {
+                                                        majRender(tacheStore.liensTaches!);
+                                                    })
+                                                })]}
+                                            items={['Restaurer']}
+                                        />
+                                        : <MenuTroisPoints
+                                            actions={[
+                                                () => handleDetailler(item.id),
+                                                () => deleteTache(item.tache.id)
+                                                .then(() => {
+                                                    listAllTaches(afficherSupprimes)
+                                                    .then(() => {
+                                                        majRender(tacheStore.liensTaches!);
+                                                    })
+                                                })
+                                            ]}
+                                            items={['Modifier','Supprimer']}
+                                        />
+                                ]}
+                            >
                             <List.Item.Meta
                                     avatar={
                                         <Space direction="vertical">
@@ -365,8 +346,7 @@ export default observer(function TachesList(props: IMyProps) {
                                                         : <></>}
                                         </Space>}
                                     title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <><em style={{color:"gray"}}>{item.tache.titre}</em></> : item.tache.titre}</a>}
-                                    description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
-                                    
+                                    description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}     
                             />
                                 <Divider type="vertical" />
                                 <div style={{ width: "200px" }}>{item.tache.type}</div>

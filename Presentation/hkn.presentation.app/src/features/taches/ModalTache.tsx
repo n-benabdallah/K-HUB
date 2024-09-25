@@ -5,7 +5,7 @@ import { SetStateAction, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../notes/TimerButton";
+import TimerButton from "../Composants/TimerButton";
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, setLocalLienTache, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal, categorieItems: any, categorieColors, typeItems, criticiteItems, criticiteColors, userIds }
 

@@ -8,6 +8,7 @@ import { useStore } from '../../app/stores/Store';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ModalNote from './ModalNote';
+import MenuTroisPoints from '../Composants/MenuTroisPoints';
 
 interface IMyProps { selectedOption: string, }
 
@@ -167,62 +168,40 @@ export default observer(function NotesList(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <CreerNote majRender={majRender} criticiteItems={criticiteItems} />
+                <CreerNote majRender={majRender} criticiteItems={criticiteItems} visibiliteItems={visibiliteItems} />
                 <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} criticiteItems={criticiteItems} statutItems={statutItems} visibiliteItems={visibiliteItems} />
 
                 <List
                     itemLayout="horizontal"
                     dataSource={localLiensNotes}
                     renderItem={(item, index) => (
-                        <div
-                            style={{
-                                border: "1px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default "
-                            }}
-                        //onClick={() => handleDetailler(item.id)}
-                        >
+                        <div style={{ border: "1px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default "}}>
                             <List.Item
                                 actions={[
-                                    <Dropdown
-                                        placement="top"
-                                        dropdownRender={
-                                            (menus: ReactNode) => (
-                                                <Space direction='vertical' style={{ background: "white", border: "solid lightgray 1px", padding: "10px", borderRadius: "10px" }}>
-                                                    {item.estSupprime ?
-                                                        <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() =>
-                                                            restoreNote(item.id)
-                                                            .then(() => {
-                                                                listAllNotes(afficherSupprimes)
-                                                                .then(() => {
-                                                                    majRender(noteStore.liensNotes!);
-                                                                })
-                                                            })}
-                                                        >
-                                                            Restaurer
-                                                        </a>
-                                                        : <>
-                                                            <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => handleDetailler(item.id)}>
-                                                                Modifier
-                                                            </a>
-                                                            <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => {
-                                                                deleteNote(item.note.id)
-                                                                .then(() => {
-                                                                    listAllNotes(afficherSupprimes)
-                                                                    .then(() => {
-                                                                        majRender(noteStore.liensNotes!);
-                                                                        //setToDelete(false);
-                                                                    })
-                                                                })
-                                                            }}>
-                                                                Supprimer
-                                                            </a>
-                                                        </>
-                                                    }
-                                                </Space>
-                                            )}>
-                                        <a>
-                                            <EllipsisOutlined />
-                                        </a>
-                                    </Dropdown>
+                                    item.estSupprime ?
+                                        <MenuTroisPoints
+                                            actions={[
+                                                () => restoreNote(item.id)
+                                                .then(() => {
+                                                    listAllNotes(afficherSupprimes)
+                                                    .then(() => {
+                                                        majRender(noteStore.liensNotes!);
+                                                    })
+                                                })]}
+                                            items={['Restaurer']} />
+                                        : <MenuTroisPoints
+                                            actions={[
+                                                () => handleDetailler(item.id),
+                                                () => deleteNote(item.note.id)
+                                                .then(() => {
+                                                    listAllNotes(afficherSupprimes)
+                                                    .then(() => {
+                                                        majRender(noteStore.liensNotes!);
+                                                    })
+                                                })
+                                            ]}
+                                            items={['Modifier','Supprimer']}
+                                        />
                                 ]}
                             >
                                 <List.Item.Meta

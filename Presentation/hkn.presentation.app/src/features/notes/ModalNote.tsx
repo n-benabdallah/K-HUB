@@ -5,7 +5,7 @@ import { SetStateAction, useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../notes/TimerButton";
+import TimerButton from "../Composants/TimerButton";
 
 interface IMyProps { majRender: (liens: LienNote[]) => void, setLocalLienNote, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal, categorieItems: any, categorieColors, typeItems, criticiteItems, criticiteColors, userIds }
 

@@ -8,70 +8,12 @@ import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { NoteCriticite } from "../../app/models/notes/NoteCriticite";
 import { NoteVisibilite } from "../../app/models/notes/NoteVisibilite";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "./TimerButton";
+import TimerButton from "../Composants/TimerButton";
 
 
 
 const { TextArea } = Input;
-
-const criticiteItems = [
-    {
-        label: 'Normal',
-        key: 'Normal',
-        icon: <WarningOutlined style={{ color: "lightblue" }} />,
-    },
-    {
-        label: 'Alerte',
-        key: 'Alerte',
-        icon: <WarningOutlined style={{ color: "gold" }} />,
-    },
-    {
-        label: 'Important',
-        key: 'Important',
-        icon: <WarningOutlined style={{ color: "orange" }} />,
-    },
-    {
-        label: 'Critique',
-        key: 'Critique',
-        icon: <WarningOutlined style={{ color: "red" }} />,
-    },
-];
-
-const visibiliteItems = [
-    {
-        label: 'Manager',
-        key: 'Manager',
-        icon: <EyeOutlined style={{ color: "#800020" }} />,
-    },
-    {
-        label: 'Interne',
-        key: 'Interne',
-        icon: <EyeOutlined style={{ color: "#DB7093" }} />,
-    },
-    {
-        label: 'Assureur',
-        key: 'Assureur',
-        icon: <EyeOutlined style={{ color: "#002D62" }} />,
-    },
-    {
-        label: 'Courtier',
-        key: 'Courtier',
-        icon: <EyeOutlined style={{ color: "#0066b2" }} />,
-    },
-    {
-        label: 'Client',
-        key: 'Client',
-        icon: <EyeOutlined style={{ color: "#5072A7" }} />,
-    },
-    {
-        label: 'General',
-        key: 'General',
-        icon: <EyeOutlined style={{ color: "#6CB4EE" }} />,
-    },
-];
-
-
-interface IMyProps { idNote: string, isDeleted: boolean, functionMaj: (liens: LienNote[]) => void  }
+interface IMyProps { idNote: string, isDeleted: boolean, functionMaj: (liens: LienNote[]) => void, criticiteItems, visibiliteItems  }
 
 export default observer(function AfficherNote(props: IMyProps) {
     
