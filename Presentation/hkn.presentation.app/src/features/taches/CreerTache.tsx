@@ -9,7 +9,7 @@ import { LienTache } from '../../app/models/taches/LienTache';
 
 const { TextArea } = Input;
 
-interface IMyProps { functionMaj: (liens: LienTache[]) => void, categorieColors, categorieItems, criticiteItems, typeItems }
+interface IMyProps { majRender: (liens: LienTache[]) => void, categorieColors, categorieItems, criticiteItems, typeItems }
 export default observer(function TacheCreate(props: IMyProps) {
 
     const { tacheStore } = useStore();
@@ -76,14 +76,14 @@ export default observer(function TacheCreate(props: IMyProps) {
         command.module = "ModuleTaches";
 
         createTache(command)
+        .then(() => {
+            listAllTaches(false)
             .then(() => {
-                listAllTaches(false)
-                    .then(() => {
-                        props.functionMaj(tacheStore.liensTaches!);
-                    });
-
-                resetFormulaire();
+                props.majRender(tacheStore.liensTaches!);
             });
+
+            resetFormulaire();
+        });
     }
 
     const resetFormulaire = () => {
@@ -101,11 +101,11 @@ export default observer(function TacheCreate(props: IMyProps) {
                 name="layout-multiple-horizontal"
                 layout="horizontal"
                 style={{
-                    maxWidth: 600,
+                    maxWidth: 800,
                     border: "1px solid lightGray",
                     borderRadius: "10px",
                     padding: "10px",
-                    margin: "10px"
+                    marginBottom: "10px"
                 }}
                 labelCol={{
                     span: 4,
@@ -120,8 +120,8 @@ export default observer(function TacheCreate(props: IMyProps) {
                             value={statut}
                             onChange={(e) => setStatut(e.target.value)}
                         >
-                            <Radio.Button value="brouillon">B</Radio.Button>
-                            <Radio.Button value="publie">P</Radio.Button>
+                            <Radio.Button value="brouillon">Brouillon</Radio.Button>
+                            <Radio.Button value="publie">Publier</Radio.Button>
                         </Radio.Group>
                     </Form.Item>
                     <Form.Item>
@@ -142,7 +142,7 @@ export default observer(function TacheCreate(props: IMyProps) {
                         <Dropdown menu={criticiteMenuProps}>
                             <Button value={criticite}>
                                 <Space>
-                                    {criticite.substr(0,3)}
+                                    {criticite}
                                     <DownOutlined />
                                 </Space>
                             </Button>
@@ -152,7 +152,7 @@ export default observer(function TacheCreate(props: IMyProps) {
                         <Dropdown menu={categorieMenuProps}>
                             <Button value={categorie}>
                                 <Space>
-                                    {categorie.substr(0, 3)}
+                                    {categorie}
                                     <DownOutlined />
                                 </Space>
                             </Button>
@@ -162,7 +162,7 @@ export default observer(function TacheCreate(props: IMyProps) {
                         <Dropdown menu={typeMenuProps}>
                             <Button value={type}>
                                 <Space>
-                                    {type.substr(0, 3)}
+                                    {type}
                                     <DownOutlined />
                                 </Space>
                             </Button>

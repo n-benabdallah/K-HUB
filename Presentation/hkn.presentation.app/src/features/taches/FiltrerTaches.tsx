@@ -1,14 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
-import { observer } from "mobx-react-lite";
-import { CheckOutlined, CloseOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Flex, Select, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
-import { LienTache } from '../../app/models/taches/LienTache';
+import { observer } from "mobx-react-lite";
+import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { useStore } from '../../app/stores/Store';
-import { useState } from 'react';
+import { LienTache } from '../../app/models/taches/LienTache';
 
-interface IMyProps { functionMaj: (liens: LienTache[]) => void, setAfficherSupprimes, categorieColors, categorieItems, criticiteItems, typeItems }
+interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes, categorieColors, categorieItems, criticiteItems, typeItems, statutItems }
 
 export default observer(function App(props: IMyProps) {
 
@@ -32,7 +32,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
     function handleTypeChange(event: string) {
@@ -42,7 +42,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
     function handleCategorieChange(event: string) {
@@ -52,7 +52,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
     function handleCriticiteChange(event: string) {
@@ -62,7 +62,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
     function handleTitreChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -74,7 +74,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
     async function handleInclureSupprimeChange(event: boolean) {
@@ -85,7 +85,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.functionMaj(tacheStore.liensTaches!);
+                props.majRender(tacheStore.liensTaches!);
             });
     }
 
@@ -185,24 +185,7 @@ export default observer(function App(props: IMyProps) {
                             width: 100,
                         }}
                         allowClear
-                        options={[
-                            {
-                                value: 'brouillon',
-                                label: (
-                                    <>
-                                        <CheckOutlined style={{ color: "lightgreen" }} />{" "}Brouillon
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'publie',
-                                label: (
-                                    <>
-                                        <CheckOutlined style={{ color: "green" }} />{" "}Publie
-                                    </>
-                                )
-                            },
-                        ]}
+                        options={props.statutItems}
                     />
                 </Space>
                 <Space direction="vertical">

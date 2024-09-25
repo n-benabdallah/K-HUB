@@ -6,9 +6,7 @@ import React, { useState } from 'react';
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
 import Notes from '../../features/notes/Notes';
-import AfficherTache from '../../features/taches/ListItemTache';
 import AffecterTaches from '../../features/taches/AffecterTaches';
-import CreerTache from '../../features/taches/CreerTache';
 import Taches from '../../features/taches/Taches';
 
 const { Content, Footer, Sider } = Layout;

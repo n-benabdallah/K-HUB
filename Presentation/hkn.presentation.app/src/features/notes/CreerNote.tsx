@@ -137,7 +137,13 @@ export default observer(function NoteCreate(props: IMyProps) {
             <Form
                 name="layout-multiple-horizontal"
                 layout="horizontal"
-                style={{ maxWidth: 600 }}
+                style={{
+                    maxWidth: 800,
+                    border: "1px solid lightGray",
+                    borderRadius: "10px",
+                    padding: "10px",
+                    marginBottom: "10px"
+                }}
                 labelCol={{
                     span: 4,
                 }}
@@ -156,26 +162,6 @@ export default observer(function NoteCreate(props: IMyProps) {
                         </Radio.Group>
                     </Form.Item>
                     <Form.Item>
-                        <Dropdown menu={criticiteMenuProps}>
-                            <Button value={criticite}>
-                                <Space>
-                                    <WarningOutlined style={{ color: criticiteItems.find(e => e.key == criticite)?.icon.props.style.color }} />
-                                    <DownOutlined />
-                                </Space>
-                            </Button>
-                        </Dropdown>
-                    </Form.Item>
-                    <Form.Item>
-                        <Dropdown menu={visibiliteMenuProps}>
-                            <Button value={visibilite}>
-                                <Space>
-                                    <EyeOutlined style={{ color: visibiliteItems.find(e => e.key == visibilite)?.icon.props.style.color }} />
-                                    <DownOutlined />
-                                </Space>
-                            </Button>
-                        </Dropdown>
-                    </Form.Item>
-                    <Form.Item>
                         <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerNote}>
                             <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
                         </Button>
@@ -188,8 +174,30 @@ export default observer(function NoteCreate(props: IMyProps) {
                         </Button>
                     </Form.Item>
                 </Space>
-                <Form.Item label="Admin">
-                    <TextArea showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
+                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
+                        <Form.Item>
+                            <Dropdown menu={criticiteMenuProps}>
+                                <Button value={criticite}>
+                                    <Space>
+                                        {criticite}
+                                        <DownOutlined />
+                                    </Space>
+                                </Button>
+                            </Dropdown>
+                        </Form.Item>
+                        <Form.Item>
+                            <Dropdown menu={visibiliteMenuProps}>
+                                <Button value={visibilite}>
+                                    <Space>
+                                        {visibilite}
+                                        <DownOutlined />
+                                    </Space>
+                                </Button>
+                            </Dropdown>
+                        </Form.Item>
+                    </Space>
+                <Form.Item>
+                    <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
                 </Form.Item>
             </Form>
         </>

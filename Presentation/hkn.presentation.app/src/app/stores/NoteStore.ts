@@ -5,6 +5,7 @@ import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Not
 
 export default class NoteStore {
     note: Note | undefined;
+    lienNote: LienNote | undefined;
     liensNotes: LienNote[] | undefined;
 
     constructor() {
@@ -14,7 +15,8 @@ export default class NoteStore {
     loadNote = async (id: string) => {
         try {
             const note = await agent.Notes.get(id);
-            this.note = note;
+            this.lienNote = note;
+            this.note = note.note;
         } catch (error) {
             console.log(error);
         }

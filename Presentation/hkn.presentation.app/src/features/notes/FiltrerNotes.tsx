@@ -8,7 +8,7 @@ import { Label } from 'semantic-ui-react';
 import { useStore } from '../../app/stores/Store';
 import { useState } from 'react';
 
-interface IMyProps { functionMaj: (liens: LienNote[]) => void, }
+interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, criticiteItems, statutItems, visibiliteItems }
 
 export default observer(function App(props: IMyProps) {
 
@@ -31,7 +31,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.functionMaj(noteStore.liensNotes!);
+                props.majRender(noteStore.liensNotes!);
             });
     }
     function handleVisibiliteChange(event: string) {
@@ -41,7 +41,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.functionMaj(noteStore.liensNotes!);
+                props.majRender(noteStore.liensNotes!);
             });
     }
     function handleCriticiteChange(event: string) {
@@ -51,7 +51,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.functionMaj(noteStore.liensNotes!);
+                props.majRender(noteStore.liensNotes!);
             });
     }
     function handleCommentaireChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -63,7 +63,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.functionMaj(noteStore.liensNotes!);
+                props.majRender(noteStore.liensNotes!);
             });
     }
     async function handleInclureSupprimeChange(event: boolean) {
@@ -73,19 +73,19 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.functionMaj(noteStore.liensNotes!);
+                props.majRender(noteStore.liensNotes!);
             });
     }
 
     const resetFiltre = function (localCoucheMetierId: string, localCoucheMetier: string, localStatut: string, localCriticite: string, localVisibilite: string, localCommentaire: string, localInclureSupprime: string): string {
         let filtre = "";
-        if (localCoucheMetierId != '' && localCoucheMetierId != undefined) {
-            filtre = filtre + `coucheMetierId=${localCoucheMetierId}&`;
-        }
+        //if (localCoucheMetierId != '' && localCoucheMetierId != undefined) {
+        //    filtre = filtre + `coucheMetierId=${localCoucheMetierId}&`;
+        //}
 
-        if (localCoucheMetier != '' && localCoucheMetier != undefined) {
-            filtre = filtre + `coucheMetier=${localCoucheMetier}&`;
-        }
+        //if (localCoucheMetier != '' && localCoucheMetier != undefined) {
+        //    filtre = filtre + `coucheMetier=${localCoucheMetier}&`;
+        //}
 
         if (localStatut != '' && localStatut != undefined) {
             filtre = filtre + `Statut=${localStatut}&`;
@@ -132,40 +132,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={[
-                            {
-                                value: 'normal',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "lightblue" }} />{" "}Normal
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'alerte',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "gold" }} />{" "}Alerte
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'important',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "orange" }} />{" "}Important
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'critique',
-                                label: (
-                                    <>
-                                        <WarningOutlined style={{ color: "red" }} />{" "}Critique
-                                    </>
-                                )
-                            },
-                        ]}
+                        options={props.criticiteItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -177,56 +144,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={[
-                            {
-                                value: 'manager',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#800020" }} />{" "}Manager
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'interne',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#DB7093" }} />{" "}Interne
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'assureur',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#002D62" }} />{" "}Assureur
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'courtier',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#0066b2" }} />{" "}Courtier
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'client',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#5072A7" }} />{" "}Client
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'general',
-                                label: (
-                                    <>
-                                        <EyeOutlined style={{ color: "#6CB4EE" }} />{" "}General
-                                    </>
-                                )
-                            },
-                        ]}
+                        options={props.visibiliteItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -239,24 +157,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={[
-                            {
-                                value: 'brouillon',
-                                label: (
-                                    <>
-                                        <CheckOutlined style={{ color: "lightgreen" }} />{" "}Brouillon
-                                    </>
-                                )
-                            },
-                            {
-                                value: 'publie',
-                                label: (
-                                    <>
-                                        <CheckOutlined style={{ color: "green" }} />{" "}Publie
-                                    </>
-                                )
-                            },
-                        ]}
+                        options={props.statutItems}
                     />
                 </Space>
                 <Space direction="vertical">

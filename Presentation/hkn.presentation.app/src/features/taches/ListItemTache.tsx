@@ -85,7 +85,7 @@ export default observer(function ListItemTache(props: IMyProps) {
     const items = [
         {
             key: props.idTache,
-            label: <><WarningOutlined style={{ color: criticiteColor[criticite] }} /> {localTache?.publicationDate} < br /> { titre }</>,
+            label: <><WarningOutlined style={{ color: criticiteColor[criticite] }} /> {localTache?.publicationDate.substr(0,10)} < br /> { titre }</>,
             children: <p>{description}</p>,
             showArrow: false,
         },

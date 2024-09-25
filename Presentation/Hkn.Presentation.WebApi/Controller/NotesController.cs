@@ -46,14 +46,14 @@ public class NotesController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/{id}")]
     [HttpGet]
-    [ProducesResponseType(typeof(Note), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(LienNote), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererNoteId([FromRoute] Guid id)
     {
-        LienNote lienNote = await _mediator.Send(new RecupererNoteParIdQuery() { Id = id });
-        Note? result = lienNote.Note;
+        LienNote result = await _mediator.Send(new RecupererNoteParIdQuery() { Id = id });
+        //Note? result = lienNote.Note;
         return Ok(result);
     }
 

@@ -1,13 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Avatar, Button, Col, Divider, Dropdown, List, Modal, Skeleton, Space } from 'antd';
+import { CheckOutlined, ClockCircleOutlined, EllipsisOutlined, LockOutlined, WarningOutlined } from '@ant-design/icons';
+import { Divider, Dropdown, List, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { ReactElement, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
-import AfficherTache from './AfficherTache';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
-import { EllipsisOutlined, WarningOutlined } from '@ant-design/icons';
 import ModalTache from './ModalTache';
 
 interface IMyProps { selectedOption: string, }
@@ -207,39 +206,63 @@ const typeItems = [
     },
 ];
 
-const itemsPersonne = ({
-    group1: undefined,
-    group2: ["3FA85F64-5717-4562-B3FC-2C963F66AFA6".toLowerCase(), "Jaques"],
-    group3: ["01eea2bd-89f8-4d7b-92cd-1fce8ddd7208", "Daniel"],
-    group4: ["5169E99E-28A5-4D37-C5F0-08DC91D72B61".toLowerCase(), "Harry"],
-    group5: ["562c1772-06aa-4121-b8cb-692fb72f7229", "Cover"],
-    group6: ["076193ee-adc0-4c1d-8f85-2e9ac8c5a047", "Jean"],
-    group7: ["0beafe91-5fa7-4883-b9b2-3db519260eba", "Peuplu"]
-});
+const statutItems = [
+    {
+        label: 'Brouillon',
+        value: 'Brouillon',
+        key: 'Brouillon',
+    },
+    {
+        label: 'Publie',
+        value: 'Publie',
+        key: 'Publie',
+    },
+    {
+        label: 'En Cours',
+        value: 'EnCours',
+        key: 'EnCours',
+    },
+    {
+        label: 'En Attente',
+        value: 'EnAttente',
+        key: 'EnAttente',
+    },
+    {
+        label: 'Termine',
+        value: 'Termine',
+        key: 'Termine',
+    },
+];
+
+const userIds = {
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6": "Jaques",
+    "01eea2bd-89f8-4d7b-92cd-1fce8ddd7208": "Daniel",
+    "5169e99e-28a5-4d37-c5f0-08dc91d72b61": "Harry",
+    "562c1772-06aa-4121-b8cb-692fb72f7229": "Cover",
+    "076193ee-adc0-4c1d-8f85-2e9ac8c5a047": "Jean",
+    "0beafe91-5fa7-4883-b9b2-3db519260eba": "Peuplu"
+};
 
 export default observer(function TachesList(props: IMyProps) {
     const { tacheStore } = useStore();
-    const { loadTache, updateTache, deleteTache, listAllTaches } = tacheStore;
+    const { loadTache, updateTache, deleteTache, listAllTaches, restoreTache } = tacheStore;
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
     const [localLienTache, setLocalLienTache] = useState(tacheStore.liensTaches);
     const [localSelectedOption, setLocalSelectedOption] = useState(props.selectedOption);
-    const [columns, setColumns] = useState([]);
     const [afficherSupprimes, setAfficherSupprimes] = useState(false);
-    const [loading, setLoading] = useState(false);
     const [open, setOpen] = useState(false);
-    const [modalTache, setModalTache] = useState<ReactElement>();
-
     
     if (props.selectedOption != localSelectedOption) {
         listAllTaches(false)
-            .then(() => {
-                setLocalLiensTaches(tacheStore.liensTaches);
-                majRender(tacheStore.liensTaches!);
-            })
+        .then(() => {
+            setLocalLiensTaches(tacheStore.liensTaches);
+            majRender(tacheStore.liensTaches!);
+        })
         setLocalSelectedOption(props.selectedOption);
     }
 
     function majRender(liens: LienTache[]) {
+        /*
         const cols = [];
         for (let i = 0; i < liens.length; i++) {
             cols.push(
@@ -248,7 +271,8 @@ export default observer(function TachesList(props: IMyProps) {
                 </Col>,
             );
         }
-        setColumns(cols);
+        setColumns(cols);*/
+        setLocalLiensTaches(liens);
     }
 
     function handleDetailler(id) {
@@ -257,14 +281,10 @@ export default observer(function TachesList(props: IMyProps) {
                 console.log(tacheStore.liensTaches);
                 setLocalLienTache(tacheStore.lienTache);
                 setOpen(true);
-                setModalTache(<ModalTache functionMaj={majRender} afficherSupprimes={afficherSupprimes} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} criticiteColors={criticiteColors} />);
-                
+                //setModalTache(<ModalTache functionMaj={majRender} setLocalLienTache={setLocalLienTache} afficherSupprimes={afficherSupprimes} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} criticiteColors={criticiteColors} userIds={userIds} />);
             })
     }
 
-    //function close() {
-    //    setOpen(false);
-    //}
     useEffect(() => {
         listAllTaches(false)
             .then(() => {
@@ -285,37 +305,55 @@ export default observer(function TachesList(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <CreerTache functionMaj={majRender} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} />
-                <FiltrerTaches functionMaj={majRender} setAfficherSupprimes={setAfficherSupprimes} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} />
+                <CreerTache majRender={majRender} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems}/>
+                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} statutItems={statutItems} />
                 
                 <List
                     itemLayout="horizontal"
                     dataSource={localLiensTaches}
                     renderItem={(item, index) => (
-                        <List.Item
+                        <div
+                            style={{
+                                border: "1px " + (item.estSupprime ? "dashed " : "solid ") + categorieColors[item.tache.categorie], padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                            //onClick={() => handleDetailler(item.id)}
+                        >
+                            <List.Item
                             actions={[
                                 <Dropdown
+                                    placement="top"
                                     dropdownRender={
                                         (menus: ReactNode) => (
                                             <Space direction='vertical' style={{ background: "white", border: "solid lightgray 1px", padding: "10px", borderRadius: "10px" }}>
-                                                <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => handleDetailler(item.id)}>
-                                                    Detailler
-                                                </a>
-                                                <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={(e) => console.log("oui")}>
-                                                    Modifier
-                                                </a>
-                                                <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => {
-                                                    deleteTache(item.tache.id)
-                                                    .then(() => {
-                                                        listAllTaches(afficherSupprimes) // faire passer le bool afficheSupprime
+                                                {item.estSupprime ?
+                                                    <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() =>
+                                                        restoreTache(item.id)
+                                                        .then(() => {
+                                                            listAllTaches(afficherSupprimes)
                                                             .then(() => {
                                                                 majRender(tacheStore.liensTaches!);
-                                                                //setToDelete(false);
                                                             })
-                                                    })
-                                                }}>
-                                                    Supprimer
-                                                </a>
+                                                        })}
+                                                    >
+                                                        Restaurer
+                                                    </a>
+                                                    : <>
+                                                        <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => handleDetailler(item.id)}>
+                                                            Modifier
+                                                        </a>
+                                                        <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={() => {
+                                                            deleteTache(item.tache.id)
+                                                            .then(() => {
+                                                                listAllTaches(afficherSupprimes)
+                                                                .then(() => {
+                                                                    majRender(tacheStore.liensTaches!);
+                                                                    //setToDelete(false);
+                                                                })
+                                                            })
+                                                        }}>
+                                                            Supprimer
+                                                        </a>
+                                                    </>
+                                                }                                                
                                             </Space>
                                     ) }>
                                     <a>
@@ -325,25 +363,31 @@ export default observer(function TachesList(props: IMyProps) {
                             ]}
                         >
                             <List.Item.Meta
-                                //avatar={<Avatar />}
-                                title={<a onClick={() => handleDetailler(item.id)}>{item.tache.titre}</a>}
-                                description={item.tache.description}
+                                    avatar={
+                                        <Space direction="vertical">
+                                            <WarningOutlined style={{ color: criticiteColors[item.tache.criticite] }} />
+                                            {item.tache.statut == "EnCours" ?
+                                                <LockOutlined style={{ color: "red" }} />
+                                                : item.tache.statut == "EnAttente" ?
+                                                    < ClockCircleOutlined style={{ color: "darkOrange" }} />
+                                                    : item.tache.statut == "Termine" ?
+                                                        <CheckOutlined style={{ color: "green" }} />
+                                                        : <></>}
+                                        </Space>}
+                                    title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.titre}</em> : item.tache.titre}</a>}
+                                    description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
+                                    
                             />
-                            <Divider type="vertical" />
-                            <div style={{ width: "150px" }}>{item.tache.statut}</div>
-                            <Divider type="vertical" />
-                            <div style={{ width: "150px" }}>{item.tache.criticite}</div>
-                            <Divider type="vertical" />
-                            <div style={{ width: "150px" }}>{item.tache.type}</div>
-                            <Divider type="vertical" />
-                            <div style={{ width: "150px" }} >{item.tache.categorie}</div>
-                            <Divider type="vertical" />
-                            <div style={{ width: "150px" }}>{item.tache.personneAffecteeId}</div>
-                        </List.Item>
+                                <Divider type="vertical" />
+                                <div style={{ width: "200px" }}>{item.tache.type}</div>
+                                <Divider type="vertical" />
+                                <div style={{ width: "200px" }}>{userIds[item.tache.personneAffecteeId]}</div>
+                            </List.Item>
+                        </div>
                     )}
                 />
             </Space>
-            {modalTache}
+            <ModalTache majRender={majRender} setLocalLienTache={setLocalLienTache} afficherSupprimes={afficherSupprimes} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} categorieItems={categorieItems} categorieColors={categorieColors} typeItems={typeItems} criticiteItems={criticiteItems} criticiteColors={criticiteColors} userIds={userIds} />
         </>
     );
 });

@@ -14,7 +14,7 @@ import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";
 
-interface IMyProps { categorieItems, categorieColors, criticiteItems, typeItems, itemsPersonne }
+interface IMyProps { categorieItems, categorieColors, criticiteItems, typeItems/*, itemsPersonne */}
 
 
 function AffecterTaches(props: IMyProps) {
@@ -31,15 +31,15 @@ function AffecterTaches(props: IMyProps) {
         group7: [],
     });
 
-    const itemsPersonne = useState({
+    const itemsPersonne = {
         group1: undefined,
-        group2: ["3FA85F64-5717-4562-B3FC-2C963F66AFA6".toLowerCase(), "Jaques"],
+        group2: ["3fa85f64-5717-4562-b3fc-2c963f66afa6", "Jaques"],
         group3: ["01eea2bd-89f8-4d7b-92cd-1fce8ddd7208", "Daniel"],
-        group4: ["5169E99E-28A5-4D37-C5F0-08DC91D72B61".toLowerCase(), "Harry"],
+        group4: ["3fa85f64-5717-4562-b3fc-2c963f66afa6", "Harry"],
         group5: ["562c1772-06aa-4121-b8cb-692fb72f7229", "Cover"],
         group6: ["076193ee-adc0-4c1d-8f85-2e9ac8c5a047", "Jean"],
         group7: ["0beafe91-5fa7-4883-b9b2-3db519260eba", "Peuplu"]
-    });
+    };
 
     useEffect(() => {
         listAllTaches(false)
@@ -65,6 +65,10 @@ function AffecterTaches(props: IMyProps) {
     const handleAffectation = (tache : Tache, personneAffectee : string) => {
         const updatedTache = new Tache(tache);
         updatedTache.personneAffecteeId = personneAffectee;
+
+        if (personneAffectee == undefined) {
+            updatedTache.affectationDate = undefined;
+        }
 
         const command = new ModifierTacheCommand();
         command.tache = updatedTache;
@@ -171,7 +175,10 @@ function AffecterTaches(props: IMyProps) {
         overIndex,
         item
     ) => {
-        handleAffectation(item.tache, itemsPersonne[overContainer][0]);
+        if (overContainer == "group1") 
+            handleAffectation(item.tache, undefined);
+        else
+            handleAffectation(item.tache, itemsPersonne[overContainer][0]);
         return {
             ...items,
             [activeContainer]: removeAtIndex(items[activeContainer], activeIndex),
