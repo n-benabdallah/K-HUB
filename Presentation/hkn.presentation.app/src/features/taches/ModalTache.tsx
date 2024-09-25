@@ -1,11 +1,11 @@
-import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DeleteOutlined, DownOutlined, EditOutlined, WarningOutlined } from "@ant-design/icons";
-import { Button, Divider, Dropdown, Form, Input, message, Modal, Popover, Radio, Space, Steps, StepsProps } from "antd";
-import { SetStateAction, useEffect, useState } from "react";
+import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DownOutlined, EditOutlined, WarningOutlined } from "@ant-design/icons";
+import { Button, Divider, Dropdown, Form, Input, message, Modal, Popover, Space, Steps, StepsProps } from "antd";
+import TextArea from "antd/es/input/TextArea";
+import { SetStateAction, useState } from "react";
+import { LienTache } from "../../app/models/taches/LienTache";
+import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../notes/TimerButton";
-import { LienTache } from "../../app/models/taches/LienTache";
-import TextArea from "antd/es/input/TextArea";
-import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, setLocalLienTache, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal, categorieItems: any, categorieColors, typeItems, criticiteItems, criticiteColors, userIds }
 

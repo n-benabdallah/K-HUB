@@ -1,12 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import { observer } from "mobx-react-lite";
-import { CheckOutlined, CloseOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Flex, Select, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
-import { LienNote } from '../../app/models/notes/LienNote';
-import { Label } from 'semantic-ui-react';
-import { useStore } from '../../app/stores/Store';
+import { observer } from "mobx-react-lite";
 import { useState } from 'react';
+import { Label } from 'semantic-ui-react';
+import { LienNote } from '../../app/models/notes/LienNote';
+import { useStore } from '../../app/stores/Store';
 
 interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, criticiteItems, statutItems, visibiliteItems }
 

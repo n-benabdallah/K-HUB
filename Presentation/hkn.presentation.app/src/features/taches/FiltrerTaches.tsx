@@ -5,8 +5,8 @@ import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
-import { useStore } from '../../app/stores/Store';
 import { LienTache } from '../../app/models/taches/LienTache';
+import { useStore } from '../../app/stores/Store';
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes, categorieColors, categorieItems, criticiteItems, typeItems, statutItems }
 

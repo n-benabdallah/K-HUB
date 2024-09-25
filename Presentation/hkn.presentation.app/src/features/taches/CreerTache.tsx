@@ -3,9 +3,9 @@ import { CheckOutlined, DeleteOutlined, DownOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
+import { LienTache } from '../../app/models/taches/LienTache';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
 import { useStore } from '../../app/stores/Store';
-import { LienTache } from '../../app/models/taches/LienTache';
 
 const { TextArea } = Input;
 

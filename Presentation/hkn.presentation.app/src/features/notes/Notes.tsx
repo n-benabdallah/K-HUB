@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, ClockCircleOutlined, EllipsisOutlined, EyeOutlined, LockOutlined, WarningOutlined } from '@ant-design/icons';
+import { EllipsisOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
 import { Divider, Dropdown, List, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
@@ -230,13 +230,17 @@ export default observer(function NotesList(props: IMyProps) {
                                         <Space direction="vertical">
                                             <WarningOutlined style={{ color: criticiteColors[item.note.criticite] }} />
                                         </Space>}
-                                    title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <em>{item.note.commentaire}</em> : item.note.commentaire}</a>}
+                                    title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{color:"gray"}}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
 
                                 />
                                 <Divider type="vertical" />
                                 <div style={{ width: "200px" }}>{item.note.visibilite}</div>
                                 <Divider type="vertical" />
-                                <div style={{ width: "200px" }}>{userIds[item.creationUserId] != undefined ? userIds[item.creationUserId] : item.creationUserId}</div>
+                                <div style={{ width: "200px" }}>
+                                    {userIds[item.creationUserId] != undefined ? userIds[item.creationUserId] : item.creationUserId}
+                                    <br/>
+                                    {item.creationDate.substr(0,10)}
+                                </div>
                             </List.Item>
                         </div>
                     )}

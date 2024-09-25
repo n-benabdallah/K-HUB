@@ -1,15 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DownOutlined, EyeOutlined, UndoOutlined, WarningOutlined } from "@ant-design/icons";
+import { CheckOutlined, DownOutlined, UndoOutlined, WarningOutlined } from "@ant-design/icons";
 import { Button, Card, Dropdown, Flex, Form, Input, message, Space } from 'antd';
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useEffect, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
+import { TacheCategorie } from "../../app/models/taches/TacheCategorie";
 import { TacheCriticite } from "../../app/models/taches/TacheCriticite";
+import { TacheType } from "../../app/models/taches/TacheType";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../notes/TimerButton";
-import { TacheCategorie } from "../../app/models/taches/TacheCategorie";
-import { TacheType } from "../../app/models/taches/TacheType";
 
 
 

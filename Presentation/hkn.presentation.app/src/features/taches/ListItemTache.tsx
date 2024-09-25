@@ -1,11 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
+import { WarningOutlined } from '@ant-design/icons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Badge, Collapse } from 'antd';
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { useStore } from "../../app/stores/Store";
-import { WarningOutlined } from '@ant-design/icons';
 
 
 
