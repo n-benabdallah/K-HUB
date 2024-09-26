@@ -31,8 +31,6 @@ const items: MenuItem[] = [
     //getItem('Option 1', '1',),
     //getItem('Option 2', '2',),
     getItem('Notes', 'Notes', '', [
-        getItem('Lister', 'ListerNotes'),
-        getItem('Filtrer', 'FiltrerNotes'),
         getItem('Ajouter', 'AjouterNotes'),
     ]),
     getItem('Taches', 'Taches', '', [
