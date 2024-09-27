@@ -9,7 +9,7 @@ import { TacheCategorie } from "../../app/models/taches/TacheCategorie";
 import { TacheCriticite } from "../../app/models/taches/TacheCriticite";
 import { TacheType } from "../../app/models/taches/TacheType";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../Composants/TimerButton";
+import TimerButton from "../composants/TimerButton";
 
 
 

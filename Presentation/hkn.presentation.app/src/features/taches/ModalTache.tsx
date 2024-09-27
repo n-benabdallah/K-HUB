@@ -5,17 +5,18 @@ import { SetStateAction, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../Composants/TimerButton";
+import TimerButton from "../composants/TimerButton";
 import { criticiteItems } from '../../app/models/taches/TacheCriticite'
 import { categorieItems } from '../../app/models/taches/TacheCategorie'
 import { typeItems } from '../../app/models/taches/TacheType'
 import { users } from '../../app/models/Users'
+import DropdownSelect from "../composants/DropdownSelect";
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, setLocalLienTache, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal }
+interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal }
 
 const ModalTache: React.FC = (props: IMyProps) => {
     const { tacheStore } = useStore();
-    const { loadTache, updateTache, deleteTache, listAllTaches, publishTache, restoreTache } = tacheStore;
+    const { updateTache, deleteTache, listAllTaches, publishTache } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
     const [changeTache, setChangeTache] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
@@ -138,7 +139,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
         updateTache(command)
         .then(() => {
             message.info('Tache mise a jour');
-            props.setLocalLienTache(tacheStore.lienTache);
+            //props.setLocalLienTache(tacheStore.lienTache);
             listAllTaches(props.afficherSupprimes)
             .then(() => {
                 props.majRender(tacheStore.liensTaches!);
@@ -186,14 +187,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                             {changeTache ?
                                 <Form.Item>
-                                    <Dropdown menu={statutMenuProps}>
-                                        <Button value={statut}>
-                                            <Space>
-                                                {statut}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={statut} value={statut} elementMenuProps={statutMenuProps} />
                                 </Form.Item>
                                 :
                                 <></>
@@ -203,14 +197,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <Dropdown menu={criticiteMenuProps}>
-                                        <Button value={criticite}>
-                                            <Space>
-                                                {criticite}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={criticite} value={criticite} elementMenuProps={criticiteMenuProps} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -225,14 +212,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <Dropdown menu={categorieMenuProps}>
-                                        <Button value={categorie}>
-                                            <Space>
-                                                {categorie}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={categorie} value={categorie} elementMenuProps={categorieMenuProps} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -253,14 +233,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <Dropdown menu={typeMenuProps}>
-                                        <Button value={type}>
-                                            <Space>
-                                                {type}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={type} value={type} elementMenuProps={typeMenuProps} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -359,14 +332,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                         <Form.Item>
                             <Space>
                                 <p>Affectation : </p>
-                                <Dropdown menu={userIdsMenuProps}>
-                                    <Button value={personneAffecteeId/*props.lienTache?.tache?.id == undefined ? "" : userIds[props.lienTache?.tache?.id]/*userIdsMenuProps.items.find(e => e.value == props.lienTache?.tache?.id)?.label*/}>
-                                        <Space>
-                                            {userIdsMenuProps.items.find(e => e.value == personneAffecteeId)?.label}
-                                            <DownOutlined />
-                                        </Space>
-                                    </Button>
-                                </Dropdown>
+                                <DropdownSelect element={userIdsMenuProps.items.find(e => e.value == personneAffecteeId)?.label} value={personneAffecteeId} elementMenuProps={userIdsMenuProps} />
                             </Space>
                         </Form.Item>
                     </>
