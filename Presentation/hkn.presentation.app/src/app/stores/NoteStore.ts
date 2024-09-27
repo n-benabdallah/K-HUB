@@ -11,7 +11,7 @@ export default class NoteStore {
     constructor() {
         makeAutoObservable(this)
     }
-
+    // TODO : remettre les noms en fr
     loadNote = async (id: string) => {
         try {
             const note = await agent.Notes.get(id);
@@ -40,9 +40,9 @@ export default class NoteStore {
         }
     }
 
-    createNote = async (command: CreerNoteCommand) => {
+    creerNoteFeature = async (command: CreerNoteCommand) => {
         try {
-            const note = await agent.Notes.create(command);
+            const note = await agent.Notes.creerNote(command);
             //router.navigate(`/notes/${note.id}`);
             this.note = note;
         } catch (error) {
@@ -63,7 +63,7 @@ export default class NoteStore {
 
     deleteNote = async (id: string) => {
         try {
-            const note = await agent.Notes.delete(id);
+            const note = await agent.Notes.supprimerNote(id);
             this.note = note;
         } catch (error) {
             console.log(error);

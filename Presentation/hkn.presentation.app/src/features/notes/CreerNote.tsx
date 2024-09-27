@@ -6,14 +6,16 @@ import { SetStateAction, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
 import { useStore } from '../../app/stores/Store';
+import { criticiteItems } from '../../app/models/notes/NoteCriticite'
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
 
 const { TextArea } = Input;
 
-interface IMyProps { functionMaj: (liens: LienNote[]) => void, criticiteItems, visibiliteItems }
+interface IMyProps { functionMaj: (liens: LienNote[]) => void }
 export default observer(function NoteCreate(props: IMyProps) {
 
     const { noteStore } = useStore();
-    const { createNote, listAllNotes } = noteStore;
+    const { creerNoteFeature, listAllNotes } = noteStore;
 
     const [statut, setStatut] = useState("brouillon");
     const [visibilite, setVisibilite] = useState("Interne");
@@ -29,7 +31,7 @@ export default observer(function NoteCreate(props: IMyProps) {
         message.info('Vous avez selectionne le niveau de criticite ' + e.key);
     };
     const criticiteMenuProps = {
-        items: props.criticiteItems,
+        items: criticiteItems,
         onClick: handleCriticiteMenuClick,
     };
 
@@ -38,7 +40,7 @@ export default observer(function NoteCreate(props: IMyProps) {
         message.info('Vous avez selectionne le niveau de visibilite ' + e.key);
     };
     const visibiliteMenuProps = {
-        items: props.visibiliteItems,
+        items: visibiliteItems,
         onClick: handleVisibiliteMenuClick,
     };
     
@@ -57,7 +59,7 @@ export default observer(function NoteCreate(props: IMyProps) {
         command.coucheMetierId = "17390F27-0707-4F04-808D-08DC91D72B4E";
         command.module = "ModuleNotes";
 
-        createNote(command)
+        creerNoteFeature(command)
             .then(() => {
                 listAllNotes(false)
                     .then(() => {

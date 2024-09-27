@@ -5,7 +5,7 @@ import { LienTache } from "../../app/models/taches/LienTache";
 import ListItemTache from "./ListItemTache";
 
 
-const Droppable = ({ id, taches, majRender, categorieItems, categorieColors, criticiteItems, typeItems }) => {
+const Droppable = ({ id, taches, majRender }) => {
     const { setNodeRef } = useDroppable({ id });
     const [addTache, setAddTache] = useState(false);
 

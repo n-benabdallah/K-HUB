@@ -14,10 +14,7 @@ import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";
 
-interface IMyProps { categorieItems, categorieColors, criticiteItems, typeItems/*, itemsPersonne */}
-
-
-function AffecterTaches(props: IMyProps) {
+function AffecterTaches() {
     const { tacheStore } = useStore();
     const { listAllTaches, updateTache } = tacheStore;
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
@@ -193,14 +190,14 @@ function AffecterTaches(props: IMyProps) {
             onDragOver={handleDragOver}
         >
             <Space>
-                {<Droppable id={"group1"} taches={items["group1"]} majRender={majRender} key={"group1"} categorieItems={props.categorieItems} categorieColors={props.categorieColors} criticiteItems={props.criticiteItems} typeItems={props.typeItems} />}
+                {<Droppable id={"group1"} taches={items["group1"]} majRender={majRender} key={"group1"} />}
                 <Flex style={{ display: "flex",  }}>
                     <Space wrap>
                         {Object.keys(items).map((group) => (
                             group != "group1" ?
                                 <Space wrap direction="vertical">
                                     <span>{itemsPersonne[group][1]} :</span>
-                                    <Droppable id={group} taches={items[group]} majRender={majRender} key={group} categorieItems={props.categorieItems} categorieColors={props.categorieColors} criticiteItems={props.criticiteItems} typeItems={props.typeItems} />
+                                    <Droppable id={group} taches={items[group]} majRender={majRender} />
                                 </Space>
                                 : <></>
                         ))}

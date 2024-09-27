@@ -1,121 +1,18 @@
 /* eslint-disable react-refresh/only-export-components */
-import { EllipsisOutlined, EyeOutlined, WarningOutlined } from '@ant-design/icons';
-import { Divider, Dropdown, List, Space } from 'antd';
+import { WarningOutlined } from '@ant-design/icons';
+import { Divider, List, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import { users } from '../../app/models/Users';
 import { LienNote } from '../../app/models/notes/LienNote';
+import { criticiteItems } from '../../app/models/notes/NoteCriticite';
 import { useStore } from '../../app/stores/Store';
+import MenuTroisPoints from '../Composants/MenuTroisPoints';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ModalNote from './ModalNote';
-import MenuTroisPoints from '../Composants/MenuTroisPoints';
 
 interface IMyProps { selectedOption: string, }
-
-const criticiteColors = {
-    Normal: "lightblue",
-    Alerte: "gold",
-    Important: "orange",
-    Critique: "red",
-};
-
-const criticiteItems = [
-    {
-        label: 'Normal',
-        value: 'Normal',
-        key: 'Normal',
-        icon: <WarningOutlined style={{ color: criticiteColors["Normal"] }} />,
-    },
-    {
-        label: 'Alerte',
-        value: 'Alerte',
-        key: 'Alerte',
-        icon: <WarningOutlined style={{ color: criticiteColors["Alerte"] }} />,
-    },
-    {
-        label: 'Important',
-        value: 'Important',
-        key: 'Important',
-        icon: <WarningOutlined style={{ color: criticiteColors["Important"] }} />,
-    },
-    {
-        label: 'Critique',
-        value: 'Critique',
-        key: 'Critique',
-        icon: <WarningOutlined style={{ color: criticiteColors["Critique"] }} />,
-    },
-];
-
-const visibiliteColors = {
-    Manager: "#800020",
-    Interne: "#DB7093",
-    Assureur: "#002D62",
-    Courtier: "#0066b2",
-    Client: "#5072A7",
-    General: "#6CB4EE",
-};
-
-const visibiliteItems = [
-    {
-        label: 'Manager',
-        value: 'Manager',
-        key: 'Manager',
-        icon: <EyeOutlined style={{ color: visibiliteColors["Manager"] }} />,
-    },
-    {
-        label: 'Interne',
-        value: 'Interne',
-        key: 'Interne',
-        icon: <EyeOutlined style={{ color: visibiliteColors["Manager"] }} />,
-    },
-    {
-        label: 'Assureur',
-        value: 'Assureur',
-        key: 'Assureur',
-        icon: <EyeOutlined style={{ color: visibiliteColors["Manager"] }} />,
-    },
-    {
-        label: 'Courtier',
-        value: 'Courtier',
-        key: 'Courtier',
-        icon: <EyeOutlined style={{ color: visibiliteColors["Manager"] }} />,
-    },
-    {
-        label: 'Client',
-        value: 'Client',
-        key: 'Client',
-        icon: <EyeOutlined style={{ color: "#5072A7" }} />,
-    },
-    {
-        label: 'General',
-        value: 'General',
-        key: 'General',
-        icon: <EyeOutlined style={{ color: "#6CB4EE" }} />,
-    },
-];
-
-const statutItems = [
-    {
-        label: 'Brouillon',
-        value: 'Brouillon',
-        key: 'Brouillon',
-    },
-    {
-        label: 'Publie',
-        value: 'Publie',
-        key: 'Publie',
-    },
-];
-
-const userIds = {
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6": "Jaques",
-    "01eea2bd-89f8-4d7b-92cd-1fce8ddd7208": "Daniel",
-    "5169e99e-28a5-4d37-c5f0-08dc91d72b61": "Harry",
-    "562c1772-06aa-4121-b8cb-692fb72f7229": "Cover",
-    "076193ee-adc0-4c1d-8f85-2e9ac8c5a047": "Jean",
-    "0beafe91-5fa7-4883-b9b2-3db519260eba": "Peuplu",
-    "00000000-0000-0000-0000-000000000000": "Admin"
-};
 
 export default observer(function NotesList(props: IMyProps) {
     const { noteStore } = useStore();
@@ -168,9 +65,10 @@ export default observer(function NotesList(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <CreerNote majRender={majRender} criticiteItems={criticiteItems} visibiliteItems={visibiliteItems} />
-                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} criticiteItems={criticiteItems} statutItems={statutItems} visibiliteItems={visibiliteItems} />
+                <CreerNote majRender={majRender} />
+                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} />
 
+                { /* creer composant*/ }
                 <List
                     itemLayout="horizontal"
                     dataSource={localLiensNotes}
@@ -207,7 +105,7 @@ export default observer(function NotesList(props: IMyProps) {
                                 <List.Item.Meta
                                     avatar={
                                         <Space direction="vertical">
-                                            <WarningOutlined style={{ color: criticiteColors[item.note.criticite] }} />
+                                            <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
                                         </Space>}
                                     title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{color:"gray"}}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
 
@@ -216,7 +114,7 @@ export default observer(function NotesList(props: IMyProps) {
                                 <div style={{ width: "200px" }}>{item.note.visibilite}</div>
                                 <Divider type="vertical" />
                                 <div style={{ width: "200px" }}>
-                                    {userIds[item.creationUserId] != undefined ? userIds[item.creationUserId] : item.creationUserId}
+                                    {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
                                     <br/>
                                     {item.creationDate.substr(0,10)}
                                 </div>
@@ -225,7 +123,7 @@ export default observer(function NotesList(props: IMyProps) {
                     )}
                 />
             </Space>
-            <ModalNote majRender={majRender} setLocalLienNote={setLocalLienNote} afficherSupprimes={afficherSupprimes} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} criticiteItems={criticiteItems} criticiteColors={criticiteColors} userIds={userIds} />
+            <ModalNote majRender={majRender} setLocalLienNote={setLocalLienNote} afficherSupprimes={afficherSupprimes} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
         </>
     );
 });

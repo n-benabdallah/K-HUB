@@ -7,8 +7,11 @@ import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { useStore } from '../../app/stores/Store';
+import { criticiteItems } from '../../app/models/notes/NoteCriticite'
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
+import { statutItems } from '../../app/models/notes/NoteStatut'
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, criticiteItems, statutItems, visibiliteItems }
+interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes}
 
 export default observer(function App(props: IMyProps) {
 
@@ -132,7 +135,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={props.criticiteItems}
+                        options={criticiteItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -144,7 +147,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={props.visibiliteItems}
+                        options={visibiliteItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -157,7 +160,7 @@ export default observer(function App(props: IMyProps) {
                             width: 120,
                         }}
                         allowClear
-                        options={props.statutItems}
+                        options={statutItems}
                     />
                 </Space>
                 <Space direction="vertical">

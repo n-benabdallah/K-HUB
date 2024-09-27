@@ -82,14 +82,14 @@ const request = {
     put: <T>(url: string, body: {}) => axios.put<T>(url, body).then(responseBody),
     del: <T>(url: string) => axios.delete<T>(url).then(responseBody),
 }
-
+//TODO : remettre les noms en francais
 const Notes = {
     list: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
     filter: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
     get: (id: string) => request.get<Note>(`/Notes/${id}`),
-    create: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
+    creerNote: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
-    delete: (id: string) => request.del<Note>(`/Notes/${id}`),
+    supprimerNote: (id: string) => request.del<Note>(`/Notes/${id}`),
     restore: (id: string) => request.post<Note>(`/Notes/${id}/restaurer`, id),
     publish: (id: string) => request.post<Note>(`/Notes/${id}/publier`, id),
 }

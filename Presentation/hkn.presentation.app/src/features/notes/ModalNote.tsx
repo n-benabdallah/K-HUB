@@ -6,8 +6,9 @@ import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../Composants/TimerButton";
+import { criticiteItems } from '../../app/models/notes/NoteCriticite'
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setLocalLienNote, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal, categorieItems: any, categorieColors, typeItems, criticiteItems, criticiteColors, userIds }
+interface IMyProps { majRender: (liens: LienNote[]) => void, setLocalLienNote, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal }
 
 const ModalNote: React.FC = (props: IMyProps) => {
     const { noteStore } = useStore();
@@ -38,7 +39,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
         message.info('Vous avez selectionne le niveau de criticite ' + e.key);
     };
     const criticiteMenuProps = {
-        items: props.criticiteItems,
+        items: criticiteItems,
         onClick: handleCriticiteMenuClick,
     };
 
@@ -135,7 +136,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
                                 :
                                 <Form.Item>
                                     <Space>
-                                        <WarningOutlined style={{ color: props.criticiteColors[criticite] }} />
+                                        <WarningOutlined style={{ color: criticiteItems.find(c => c.label == criticite) != undefined ? criticiteItems.find(c => c.label==criticite)["color"] : "black" }} />
                                         <p style={{ padding: "5px" }}>{criticite}</p>
                                     </Space>
                                 </Form.Item>

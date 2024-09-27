@@ -6,8 +6,12 @@ import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../Composants/TimerButton";
+import { criticiteItems } from '../../app/models/taches/TacheCriticite'
+import { categorieItems } from '../../app/models/taches/TacheCategorie'
+import { typeItems } from '../../app/models/taches/TacheType'
+import { users } from '../../app/models/Users'
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, setLocalLienTache, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal, categorieItems: any, categorieColors, typeItems, criticiteItems, criticiteColors, userIds }
+interface IMyProps { majRender: (liens: LienTache[]) => void, setLocalLienTache, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal }
 
 const ModalTache: React.FC = (props: IMyProps) => {
     const { tacheStore } = useStore();
@@ -60,7 +64,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
         message.info('Vous avez selectionne le type ' + e.key);
     };
     const typeMenuProps = {
-        items: props.typeItems,
+        items: typeItems,
         onClick: handleTypeMenuClick,
     };
 
@@ -69,7 +73,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
         message.info('Vous avez selectionne la categorie ' + e.key);
     };
     const categorieMenuProps = {
-        items: props.categorieItems,
+        items: categorieItems,
         onClick: handleCategorieMenuClick,
     };
 
@@ -78,7 +82,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
         message.info('Vous avez selectionne le niveau de criticite ' + e.key);
     };
     const criticiteMenuProps = {
-        items: props.criticiteItems,
+        items: criticiteItems,
         onClick: handleCriticiteMenuClick,
     };
 
@@ -211,7 +215,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                                 :
                                 <Form.Item>
                                     <Space>
-                                        <WarningOutlined style={{ color: props.criticiteColors[criticite] }} />
+                                        <WarningOutlined style={{ color: criticiteItems.find(c => c.label == criticite)  != undefined ? criticiteItems.find(c => c.label == criticite)["color"] : "black"}} />
                                         <p style={{ padding: "5px" }}>{criticite}</p>
                                     </Space>
                                 </Form.Item>
@@ -236,7 +240,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                                         <span style={{
                                             height: "15px",
                                             width: "15px",
-                                            backgroundColor: props.categorieColors[categorie],
+                                            backgroundColor: categorieItems.find(c => c.label == categorie) != undefined ? categorieItems.find(c => c.label == categorie)["color"] : "black",
                                             borderRadius: "50%",
                                             display: "inline-block"
                                         }}></span>
@@ -368,7 +372,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                     </>
                     :
                     <Form.Item style={{color: "gray"}}>
-                        Affectee a : {props.lienTache?.tache?.id == undefined ? "Personne" : props.userIds[personneAffecteeId] /*userIdsMenuProps.items.find(e => e.value == props.lienTache?.tache?.id)?.label*/}
+                        Affectee a : {props.lienTache?.tache?.id == undefined ? "Personne" : users[personneAffecteeId] /*userIdsMenuProps.items.find(e => e.value == props.lienTache?.tache?.id)?.label*/}
                     </Form.Item>
                 }
                 <Steps

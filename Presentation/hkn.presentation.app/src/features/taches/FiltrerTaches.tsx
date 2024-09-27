@@ -7,8 +7,12 @@ import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
+import { criticiteItems } from '../../app/models/taches/TacheCriticite'
+import { categorieItems } from '../../app/models/taches/TacheCategorie'
+import { typeItems } from '../../app/models/taches/TacheType'
+import { statutItems } from '../../app/models/taches/TacheStatut'
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes, categorieColors, categorieItems, criticiteItems, typeItems, statutItems }
+interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes }
 
 export default observer(function App(props: IMyProps) {
 
@@ -148,7 +152,7 @@ export default observer(function App(props: IMyProps) {
                             width: 100,
                         }}
                         allowClear
-                        options={props.criticiteItems}
+                        options={criticiteItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -160,7 +164,7 @@ export default observer(function App(props: IMyProps) {
                             width: 100,
                         }}
                         allowClear
-                        options={props.categorieItems}
+                        options={categorieItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -172,7 +176,7 @@ export default observer(function App(props: IMyProps) {
                             width: 100,
                         }}
                         allowClear
-                        options={props.typeItems}
+                        options={typeItems}
                     />
                 </Space>
                 <Space direction="vertical">
@@ -185,7 +189,7 @@ export default observer(function App(props: IMyProps) {
                             width: 100,
                         }}
                         allowClear
-                        options={props.statutItems}
+                        options={statutItems}
                     />
                 </Space>
                 <Space direction="vertical">

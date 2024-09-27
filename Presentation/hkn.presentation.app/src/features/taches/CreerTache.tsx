@@ -6,10 +6,13 @@ import { SetStateAction, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
 import { useStore } from '../../app/stores/Store';
+import { criticiteItems } from '../../app/models/taches/TacheCriticite'
+import { categorieItems } from '../../app/models/taches/TacheCategorie'
+import { typeItems } from '../../app/models/taches/TacheType'
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, categorieColors, categorieItems, criticiteItems, typeItems }
+interface IMyProps { majRender: (liens: LienTache[]) => void }
 export default observer(function TacheCreate(props: IMyProps) {
 
     const { tacheStore } = useStore();
@@ -31,7 +34,7 @@ export default observer(function TacheCreate(props: IMyProps) {
         message.info('Vous avez selectionne le type ' + e.key);
     };
     const typeMenuProps = {
-        items: props.typeItems,
+        items: typeItems,
         onClick: handleTypeMenuClick,
     };
 
@@ -40,7 +43,7 @@ export default observer(function TacheCreate(props: IMyProps) {
         message.info('Vous avez selectionne la categorie ' + e.key);
     };
     const categorieMenuProps = {
-        items: props.categorieItems,
+        items: categorieItems,
         onClick: handleCategorieMenuClick,
     };
 
@@ -49,7 +52,7 @@ export default observer(function TacheCreate(props: IMyProps) {
         message.info('Vous avez selectionne le niveau de criticite ' + e.key);
     };
     const criticiteMenuProps = {
-        items: props.criticiteItems,
+        items: criticiteItems,
         onClick: handleCriticiteMenuClick,
     };
 
