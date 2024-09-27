@@ -1,18 +1,20 @@
-import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DownOutlined, EditOutlined, WarningOutlined } from "@ant-design/icons";
+import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DownOutlined, EditOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
 import { Button, Divider, Dropdown, Form, message, Modal, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { SetStateAction, useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../Composants/TimerButton";
+import TimerButton from "../composants/TimerButton";
 import { criticiteItems } from '../../app/models/notes/NoteCriticite'
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
+import DropdownSelect from "../composants/DropdownSelect";
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setLocalLienNote, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal }
+interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal }
 
 const ModalNote: React.FC = (props: IMyProps) => {
     const { noteStore } = useStore();
-    const { loadNote, updateNote, deleteNote, listAllNotes, publishNote, restoreNote } = noteStore;
+    const { updateNote, deleteNote, listAllNotes } = noteStore;
     const [toDelete, setToDelete] = useState(false);
     const [changeNote, setChangeNote] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
@@ -43,6 +45,15 @@ const ModalNote: React.FC = (props: IMyProps) => {
         onClick: handleCriticiteMenuClick,
     };
 
+    const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
+        setVisibilite(e.key);
+        message.info('Vous avez selectionne le niveau de visibilite ' + e.key);
+    };
+    const visibiliteMenuProps = {
+        items: visibiliteItems,
+        onClick: handleVisibiliteMenuClick,
+    };
+
     const handleCommentaireChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         setCommentaire(event.currentTarget.value);
     }
@@ -57,6 +68,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
     const handleChangeClick = () => {
         setStatut(props.lienNote?.note?.statut);
         setCriticite(props.lienNote?.note?.criticite);
+        setVisibilite(props.lienNote?.note?.visibilite);
         setCommentaire(props.lienNote?.note?.commentaire);
         setChangeNote(true);
     };
@@ -64,6 +76,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
     const handleChangeCancel = () => {
         setStatut(props.lienNote?.note?.statut);
         setCriticite(props.lienNote?.note?.criticite);
+        setVisibilite(props.lienNote?.note?.visibilite);
         setCommentaire(props.lienNote?.note?.commentaire);
         setChangeNote(false);
     };
@@ -78,7 +91,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
         updateNote(command)
         .then(() => {
             message.info('Note mise a jour');
-            props.setLocalLienNote(noteStore.lienNote);
+            //props.setLocalLienNote(noteStore.lienNote);
             listAllNotes(props.afficherSupprimes)
             .then(() => {
                 props.majRender(noteStore.liensNotes!);
@@ -99,14 +112,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                             {changeNote ?
                                 <Form.Item>
-                                    <Dropdown menu={statutMenuProps}>
-                                        <Button value={statut}>
-                                            <Space>
-                                                {statut}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={statut} value={statut} elementMenuProps={statutMenuProps} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -124,14 +130,22 @@ const ModalNote: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <Dropdown menu={criticiteMenuProps}>
-                                        <Button value={criticite}>
-                                            <Space>
-                                                {criticite}
-                                                <DownOutlined />
-                                            </Space>
-                                        </Button>
-                                    </Dropdown>
+                                    <DropdownSelect element={visibilite} value={statut} elementMenuProps={visibiliteMenuProps} />
+                                </Form.Item>
+                                :
+                                <Form.Item>
+                                    <Space>
+                                        <EyeOutlined style={{ color: visibiliteItems.find(c => c.label == visibilite) != undefined ? visibiliteItems.find(c => c.label == visibilite)["color"] : "black" }} />
+                                        <p style={{ padding: "5px" }}>{visibilite}</p>
+                                    </Space>
+                                </Form.Item>
+                            }
+                            <Form.Item>
+                                <Divider type="vertical" />
+                            </Form.Item>
+                            {changeNote ?
+                                <Form.Item>
+                                    <DropdownSelect element={criticite} value={statut} elementMenuProps={criticiteMenuProps} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
