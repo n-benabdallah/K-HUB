@@ -113,7 +113,7 @@ export default observer(function NoteCreate(props: IMyProps) {
                     </Form.Item>
                     <Form.Item>
                         <Button danger shape="circle" onClick={resetFormulaire}>
-                            <Space>
+                            <Space> 
                                 <DeleteOutlined />
                             </Space>
                         </Button>
