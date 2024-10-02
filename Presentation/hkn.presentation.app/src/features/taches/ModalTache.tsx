@@ -1,22 +1,22 @@
-import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DownOutlined, EditOutlined, WarningOutlined } from "@ant-design/icons";
-import { Button, Divider, Dropdown, Form, Input, message, Modal, Popover, Space, Steps, StepsProps } from "antd";
+import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, EditOutlined, WarningOutlined } from "@ant-design/icons";
+import { Button, Divider, Form, Input, message, Modal, Popover, Space, Steps, StepsProps } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { SetStateAction, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
+import { categorieItems } from '../../app/models/taches/TacheCategorie';
+import { criticiteItems } from '../../app/models/taches/TacheCriticite';
+import { typeItems } from '../../app/models/taches/TacheType';
+import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../composants/TimerButton";
-import { criticiteItems } from '../../app/models/taches/TacheCriticite'
-import { categorieItems } from '../../app/models/taches/TacheCategorie'
-import { typeItems } from '../../app/models/taches/TacheType'
-import { users } from '../../app/models/Users'
 import DropdownSelect from "../composants/DropdownSelect";
+import TimerButton from "../composants/TimerButton";
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal }
 
 const ModalTache: React.FC = (props: IMyProps) => {
     const { tacheStore } = useStore();
-    const { updateTache, deleteTache, listAllTaches, publishTache } = tacheStore;
+    const { updateTache, deleteTache, listAllTaches } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
     const [changeTache, setChangeTache] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
@@ -39,52 +39,27 @@ const ModalTache: React.FC = (props: IMyProps) => {
     ]);
 
     const handleUserIdsMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setPersonneAffecteeId(e.key);
-    };
-    const userIdsMenuProps = {
-        items: userIds,
-        onClick: handleUserIdsMenuClick,
+        setPersonneAffecteeId(e);
     };
 
     const handleStatutMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setStatut(e.key);
-        message.info('Vous avez selectionne le statut ' + e.key);
-    };
-    const statutMenuProps = {
-        items: [
-            { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
-            { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
-            { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
-            { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
-        ],
-        onClick: handleStatutMenuClick,
+        setStatut(e);
+        message.info('Vous avez selectionne le statut ' + e);
     };
 
     const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setType(e.key);
-        message.info('Vous avez selectionne le type ' + e.key);
-    };
-    const typeMenuProps = {
-        items: typeItems,
-        onClick: handleTypeMenuClick,
+        setType(e);
+        message.info('Vous avez selectionne le type ' + e);
     };
 
     const handleCategorieMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCategorie(e.key);
-        message.info('Vous avez selectionne la categorie ' + e.key);
-    };
-    const categorieMenuProps = {
-        items: categorieItems,
-        onClick: handleCategorieMenuClick,
+        setCategorie(e);
+        message.info('Vous avez selectionne la categorie ' + e);
     };
 
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCriticite(e.key);
-        message.info('Vous avez selectionne le niveau de criticite ' + e.key);
-    };
-    const criticiteMenuProps = {
-        items: criticiteItems,
-        onClick: handleCriticiteMenuClick,
+        setCriticite(e);
+        message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
     const handleTitreChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -187,7 +162,12 @@ const ModalTache: React.FC = (props: IMyProps) => {
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={statut} value={statut} elementMenuProps={statutMenuProps} />
+                                    <DropdownSelect element={statut} value={statut} items={[
+                                        { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
+                                        { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
+                                        { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
+                                        { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
+                                    ]} onclick={handleStatutMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <></>
@@ -197,7 +177,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={criticite} value={criticite} elementMenuProps={criticiteMenuProps} />
+                                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -212,7 +192,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={categorie} value={categorie} elementMenuProps={categorieMenuProps} />
+                                    <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -233,7 +213,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={type} value={type} elementMenuProps={typeMenuProps} />
+                                    <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -332,7 +312,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                         <Form.Item>
                             <Space>
                                 <p>Affectation : </p>
-                                <DropdownSelect element={userIdsMenuProps.items.find(e => e.value == personneAffecteeId)?.label} value={personneAffecteeId} elementMenuProps={userIdsMenuProps} />
+                                <DropdownSelect element={userIds.find(e => e.value == personneAffecteeId)?.label} value={personneAffecteeId} items={userIds} onclick={handleUserIdsMenuClick} allowclear={false} />
                             </Space>
                         </Form.Item>
                     </>

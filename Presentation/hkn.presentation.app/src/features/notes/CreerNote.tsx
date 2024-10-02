@@ -8,6 +8,7 @@ import { CreerNoteCommand } from '../../app/models/notes/Note';
 import { useStore } from '../../app/stores/Store';
 import { criticiteItems } from '../../app/models/notes/NoteCriticite'
 import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
+import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
@@ -27,21 +28,15 @@ export default observer(function NoteCreate(props: IMyProps) {
 
     
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCriticite(e.key);
-        message.info('Vous avez selectionne le niveau de criticite ' + e.key);
-    };
-    const criticiteMenuProps = {
-        items: criticiteItems,
-        onClick: handleCriticiteMenuClick,
+        //setCriticite(e.key);
+        setCriticite(e);
+        message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
     const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setVisibilite(e.key);
-        message.info('Vous avez selectionne le niveau de visibilite ' + e.key);
-    };
-    const visibiliteMenuProps = {
-        items: visibiliteItems,
-        onClick: handleVisibiliteMenuClick,
+        //setVisibilite(e.key);
+        setVisibilite(e);
+        message.info('Vous avez selectionne le niveau de visibilite ' + e);
     };
     
     const handleCommentaireChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -120,27 +115,13 @@ export default observer(function NoteCreate(props: IMyProps) {
                     </Form.Item>
                 </Space>
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                        <Form.Item>
-                            <Dropdown menu={criticiteMenuProps}>
-                                <Button value={criticite}>
-                                    <Space>
-                                        {criticite}
-                                        <DownOutlined />
-                                    </Space>
-                                </Button>
-                            </Dropdown>
-                        </Form.Item>
-                        <Form.Item>
-                            <Dropdown menu={visibiliteMenuProps}>
-                                <Button value={visibilite}>
-                                    <Space>
-                                        {visibilite}
-                                        <DownOutlined />
-                                    </Space>
-                                </Button>
-                            </Dropdown>
-                        </Form.Item>
-                    </Space>
+                    <Form.Item>
+                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
+                    </Form.Item>
+                </Space>
                 <Form.Item>
                     <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
                 </Form.Item>

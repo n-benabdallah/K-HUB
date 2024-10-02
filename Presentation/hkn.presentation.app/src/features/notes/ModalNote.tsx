@@ -26,33 +26,19 @@ const ModalNote: React.FC = (props: IMyProps) => {
     
 
     const handleStatutMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setStatut(e.key);
+        setStatut(e);
         message.info('Vous avez selectionne le statut ' + e.key);
     };
-    const statutMenuProps = {
-        items: [
-            { value: 'Publie', label: 'Publie', key: 'Publie' },
-        ],
-        onClick: handleStatutMenuClick,
-    };
-
+    
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCriticite(e.key);
+        setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e.key);
-    };
-    const criticiteMenuProps = {
-        items: criticiteItems,
-        onClick: handleCriticiteMenuClick,
-    };
+    }; 
 
     const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setVisibilite(e.key);
+        setVisibilite(e);
         message.info('Vous avez selectionne le niveau de visibilite ' + e.key);
-    };
-    const visibiliteMenuProps = {
-        items: visibiliteItems,
-        onClick: handleVisibiliteMenuClick,
-    };
+    }; 
 
     const handleCommentaireChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         setCommentaire(event.currentTarget.value);
@@ -112,7 +98,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={statut} value={statut} elementMenuProps={statutMenuProps} />
+                                    <DropdownSelect element={statut} value={statut} items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]} onclick={handleStatutMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -130,7 +116,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={visibilite} value={visibilite} elementMenuProps={visibiliteMenuProps} />
+                                    <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -145,7 +131,7 @@ const ModalNote: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={criticite} value={criticite} elementMenuProps={criticiteMenuProps} />
+                                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>

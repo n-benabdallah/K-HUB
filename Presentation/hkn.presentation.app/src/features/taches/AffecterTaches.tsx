@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 
 import { arrayMove as dndKitArrayMove } from "@dnd-kit/sortable";
 import { Flex, message, Space } from "antd";
+import * as React from "react";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";

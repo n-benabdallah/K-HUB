@@ -10,6 +10,7 @@ import { useStore } from '../../app/stores/Store';
 import { criticiteItems } from '../../app/models/notes/NoteCriticite'
 import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
 import { statutItems } from '../../app/models/notes/NoteStatut'
+import DropdownSelect from '../composants/DropdownSelect';
 
 interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes}
 
@@ -128,40 +129,43 @@ export default observer(function App(props: IMyProps) {
                 style={{ maxWidth: 800 }}>
                 <Space direction="vertical">
                     <Label>Criticite : </Label>
-                    <Select
-                        title="Criticite"
-                        onChange={handleCriticiteChange}
-                        style={{
-                            width: 120,
-                        }}
-                        allowClear
-                        options={criticiteItems}
-                    />
+                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
+                    {/*<Select*/}
+                    {/*    title="Criticite"*/}
+                    {/*    onChange={handleCriticiteChange}*/}
+                    {/*    style={{*/}
+                    {/*        width: 120,*/}
+                    {/*    }}*/}
+                    {/*    allowClear*/}
+                    {/*    options={criticiteItems}*/}
+                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Visibilite : </Label>
-                    <Select
-                        title="Visibilite"
-                        onChange={handleVisibiliteChange}
-                        style={{
-                            width: 120,
-                        }}
-                        allowClear
-                        options={visibiliteItems}
-                    />
+                    <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteChange} allowclear={true} />
+                    {/*<Select*/}
+                    {/*    title="Visibilite"*/}
+                    {/*    onChange={handleVisibiliteChange}*/}
+                    {/*    style={{*/}
+                    {/*        width: 120,*/}
+                    {/*    }}*/}
+                    {/*    allowClear*/}
+                    {/*    options={visibiliteItems}*/}
+                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Statut : </Label>
-                    <Select
-                        title="Statut"
-                        value={statut}
-                        onChange={handleStatutChange}
-                        style={{
-                            width: 120,
-                        }}
-                        allowClear
-                        options={statutItems}
-                    />
+                    <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
+                    {/*<Select*/}
+                    {/*    title="Statut"*/}
+                    {/*    value={statut}*/}
+                    {/*    onChange={handleStatutChange}*/}
+                    {/*    style={{*/}
+                    {/*        width: 120,*/}
+                    {/*    }}*/}
+                    {/*    allowClear*/}
+                    {/*    options={statutItems}*/}
+                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Mot-cle : </Label>

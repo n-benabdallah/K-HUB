@@ -9,6 +9,7 @@ import { useStore } from '../../app/stores/Store';
 import { criticiteItems } from '../../app/models/taches/TacheCriticite'
 import { categorieItems } from '../../app/models/taches/TacheCategorie'
 import { typeItems } from '../../app/models/taches/TacheType'
+import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
@@ -30,30 +31,18 @@ export default observer(function TacheCreate(props: IMyProps) {
 
 
     const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setType(e.key);
-        message.info('Vous avez selectionne le type ' + e.key);
-    };
-    const typeMenuProps = {
-        items: typeItems,
-        onClick: handleTypeMenuClick,
+        setType(e);
+        message.info('Vous avez selectionne le type ' + e);
     };
 
     const handleCategorieMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCategorie(e.key);
-        message.info('Vous avez selectionne la categorie ' + e.key);
-    };
-    const categorieMenuProps = {
-        items: categorieItems,
-        onClick: handleCategorieMenuClick,
+        setCategorie(e);
+        message.info('Vous avez selectionne la categorie ' + e);
     };
 
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        setCriticite(e.key);
-        message.info('Vous avez selectionne le niveau de criticite ' + e.key);
-    };
-    const criticiteMenuProps = {
-        items: criticiteItems,
-        onClick: handleCriticiteMenuClick,
+        setCriticite(e);
+        message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
     const handleTitreChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -142,34 +131,13 @@ export default observer(function TacheCreate(props: IMyProps) {
                 </Space>
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                     <Form.Item>
-                        <Dropdown menu={criticiteMenuProps}>
-                            <Button value={criticite}>
-                                <Space>
-                                    {criticite}
-                                    <DownOutlined />
-                                </Space>
-                            </Button>
-                        </Dropdown>
+                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
                     </Form.Item>
                     <Form.Item>
-                        <Dropdown menu={categorieMenuProps}>
-                            <Button value={categorie}>
-                                <Space>
-                                    {categorie}
-                                    <DownOutlined />
-                                </Space>
-                            </Button>
-                        </Dropdown>
+                        <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} allowclear={false} />
                     </Form.Item>
                     <Form.Item>
-                        <Dropdown menu={typeMenuProps}>
-                            <Button value={type}>
-                                <Space>
-                                    {type}
-                                    <DownOutlined />
-                                </Space>
-                            </Button>
-                        </Dropdown>
+                        <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} allowclear={false} />
                     </Form.Item>
                 </Space>
                 <Form.Item>

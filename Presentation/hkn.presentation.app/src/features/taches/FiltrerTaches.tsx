@@ -11,6 +11,7 @@ import { criticiteItems } from '../../app/models/taches/TacheCriticite'
 import { categorieItems } from '../../app/models/taches/TacheCategorie'
 import { typeItems } from '../../app/models/taches/TacheType'
 import { statutItems } from '../../app/models/taches/TacheStatut'
+import DropdownSelect from '../composants/DropdownSelect';
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes }
 
@@ -145,52 +146,19 @@ export default observer(function App(props: IMyProps) {
                 style={{ maxWidth: 800 }}>
                 <Space direction="vertical">
                     <Label>Criticite : </Label>
-                    <Select
-                        title="Criticite"
-                        onChange={handleCriticiteChange}
-                        style={{
-                            width: 100,
-                        }}
-                        allowClear
-                        options={criticiteItems}
-                    />
+                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Categorie : </Label>
-                    <Select
-                        title="Categorie"
-                        onChange={handleCategorieChange}
-                        style={{
-                            width: 100,
-                        }}
-                        allowClear
-                        options={categorieItems}
-                    />
+                    <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Type : </Label>
-                    <Select
-                        title="Type"
-                        onChange={handleTypeChange}
-                        style={{
-                            width: 100,
-                        }}
-                        allowClear
-                        options={typeItems}
-                    />
+                    <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Statut : </Label>
-                    <Select
-                        title="Statut"
-                        value={statut}
-                        onChange={handleStatutChange}
-                        style={{
-                            width: 100,
-                        }}
-                        allowClear
-                        options={statutItems}
-                    />
+                    <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Mot-cle : </Label>
