@@ -1,0 +1,49 @@
+import { AgenceCompagnie } from "./AgenceCompagnie";
+import { AgenceStatut } from "./AgenceStatut";
+import { AgenceType } from "./AgenceType";
+
+export class Agence {
+    id: string;
+    type: AgenceType;
+    raisonSociale: string;
+    nomCommercial: string;
+    orias: string;
+    siren: string;
+    statut: AgenceStatut;
+    capitalSocial: number;
+    rcs: string;
+    compagnieId: string;
+    compagnie: AgenceCompagnie;
+
+    creationDate: Date;
+    modificationDate: Date;
+    suppressionDate: Date | undefined;
+    estSupprime: boolean;
+    suppressionToken: string;
+
+    creationUserId: string;
+    modificationUserId: string;
+    suppressionUserId: string | undefined;
+    
+    constructor(init?: Agence) {
+        this.id = init?.id!;
+        this.type = init?.type!;
+        this.raisonSociale = init?.raisonSociale!;
+        this.nomCommercial = init?.nomCommercial!;
+        this.orias = init?.orias!;
+        this.siren = init?.siren!;
+        this.statut = init?.statut!;
+        this.capitalSocial = init?.capitalSocial!;
+        this.rcs = init?.rcs!;
+        this.compagnieId = init?.compagnieId!;
+        this.compagnie = init?.compagnie!;
+        this.creationDate = init?.creationDate!;
+        this.modificationDate = init?.modificationDate!;
+        this.suppressionDate = init?.suppressionDate!;
+        this.estSupprime = init?.estSupprime!;
+        this.suppressionToken = init?.suppressionToken!;
+        this.creationUserId = init?.creationUserId!;
+        this.modificationUserId = init?.modificationUserId!;
+        this.suppressionUserId = init?.suppressionUserId!;
+    }
+}

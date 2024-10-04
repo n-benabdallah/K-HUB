@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace Hkn.Application.CoucheCourtiers.Models.Agences;
+﻿namespace Hkn.Application.CoucheCourtiers.Models.Agences;
 public class AgenceCompagnie
 {
     public Guid Id { get; set; }

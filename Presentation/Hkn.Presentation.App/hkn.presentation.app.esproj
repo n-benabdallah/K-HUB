@@ -9,6 +9,9 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="src\app\models\courtiers\common\" />
+    <Folder Include="src\app\models\courtiers\interlocuteurs\" />
+    <Folder Include="src\app\models\courtiers\groupements\" />
     <Folder Include="src\pages\" />
   </ItemGroup>
 </Project>

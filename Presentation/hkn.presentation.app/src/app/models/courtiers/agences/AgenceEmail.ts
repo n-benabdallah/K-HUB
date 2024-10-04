@@ -1,0 +1,26 @@
+import { Email } from "../common/Email";
+import { EmailFonction } from "../common/EmailFonction";
+
+export class AgenceEmail extends Email {
+    id: string;
+    agenceId: string;
+    fonction: EmailFonction;
+
+    creationDate: Date;
+    modificationDate: Date;
+    suppressionDate: Date;
+    estSupprime: boolean;
+    suppressionToken: string;
+
+    constructor(init?: AgenceEmail) {
+        super(init);
+        this.id = init?.id!;
+        this.agenceId = init?.agenceId!;
+        this.fonction = init?.fonction!;
+        this.creationDate = init?.creationDate!;
+        this.modificationDate = init?.modificationDate!;
+        this.suppressionDate = init?.suppressionDate!;
+        this.estSupprime = init?.estSupprime!;
+        this.suppressionToken = init?.suppressionToken!;
+    }
+}

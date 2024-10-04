@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.CoucheCourtiers.Enums;
-using System.Text.Json.Serialization;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Agences;
 public class AgenceMomentCle
