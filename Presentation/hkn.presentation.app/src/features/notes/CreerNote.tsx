@@ -12,8 +12,8 @@ import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes, coucheMetier, coucheMetierId }
-export default observer(function NoteCreate(props: IMyProps) {
+interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes : boolean, coucheMetier : string, coucheMetierId : string | undefined }
+export default observer(function CreerNote (props: IMyProps) {
 
     const { noteStore } = useStore();
     const { creerNoteFeature, filtrerNotesFeature } = noteStore;

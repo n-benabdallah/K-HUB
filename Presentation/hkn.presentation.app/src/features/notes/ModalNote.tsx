@@ -1,18 +1,20 @@
-import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, DownOutlined, EditOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
-import { Button, Divider, Dropdown, Form, message, Modal, Space } from "antd";
+/* eslint-disable react-refresh/only-export-components */
+import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
+import { Button, Divider, Form, message, Modal, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
+import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
+import { criticiteItems } from '../../app/models/notes/NoteCriticite';
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../composants/TimerButton";
-import { criticiteItems } from '../../app/models/notes/NoteCriticite'
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
 import DropdownSelect from "../composants/DropdownSelect";
+import TimerButton from "../composants/TimerButton";
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, coucheMetier, coucheMetierId, lienNote: LienNote, openModal: boolean, setOpenModal }
+interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, coucheMetier : string, coucheMetierId : string | undefined, lienNote: LienNote | undefined, openModal: boolean, setOpenModal }
 
-const ModalNote: React.FC = (props: IMyProps) => {
+export default observer(function ModalNote(props: IMyProps) {
     const { noteStore } = useStore();
     const { modifierNoteFeature, supprimerNoteFeature, filtrerNotesFeature } = noteStore;
     const [toDelete, setToDelete] = useState(false);
@@ -223,7 +225,6 @@ const ModalNote: React.FC = (props: IMyProps) => {
             </Modal>
         </>
     );
-};
+});
 
-export default ModalNote;
 

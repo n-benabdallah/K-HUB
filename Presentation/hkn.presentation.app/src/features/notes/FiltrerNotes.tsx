@@ -12,9 +12,9 @@ import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, coucheMetier, coucheMetierId }
+interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, coucheMetier : string, coucheMetierId : string | undefined }
 
-export default observer(function App(props: IMyProps) {
+export default observer(function FiltrerNotes(props: IMyProps) {
 
     const { noteStore } = useStore();
     const { filtrerNotesFeature } = noteStore;
@@ -72,6 +72,7 @@ export default observer(function App(props: IMyProps) {
     }
     async function handleInclureSupprimeChange(event: boolean) {
         setInclureSupprime(event);
+        props.setAfficherSupprimes(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, event.toString());
         filtrerNotesFeature(filtre)
             .then(() => {

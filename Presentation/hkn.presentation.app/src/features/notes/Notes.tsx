@@ -55,7 +55,7 @@ export default observer(function Notes(props: IMyProps) {
                     : undefined
                 }
                 <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
-                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setLocalLiensNotes={setLocalLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
             </Space>
             <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
         </>

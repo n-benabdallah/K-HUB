@@ -6,23 +6,25 @@ import { criticiteItems } from '../../app/models/notes/NoteCriticite';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 
-export default function ListeNotes({ majRender, localLiensNotes, setOpen, afficherSupprimes, coucheMetier, coucheMetierId }) {
+interface IMyProps { majRender: (liens: LienNote[]) => void, localLiensNotes: LienNote[] | undefined, setOpen, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined }
+
+export default function ListeNotes(props: IMyProps) {
     const { noteStore } = useStore();
     const { recupererNoteFeature, supprimerNoteFeature, filtrerNotesFeature, restaurerNoteFeature } = noteStore;
 
-    function handleDetailler(id) {
+    function handleDetailler(id : string) {
         recupererNoteFeature(id)
         .then(() => {
             console.log(noteStore.liensNotes);
-            setOpen(true);
+            props.setOpen(true);
         })
     }
 
     return (
         <List
             itemLayout="horizontal"
-            dataSource={localLiensNotes}
-            renderItem={(item: LienNote, index) => (
+            dataSource={props.localLiensNotes}
+            renderItem={(item: LienNote) => (
                 <div style={{ border: "1px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}>
                     <List.Item
                         actions={[
@@ -31,9 +33,9 @@ export default function ListeNotes({ majRender, localLiensNotes, setOpen, affich
                                     actions={[
                                         () => restaurerNoteFeature(item.id)
                                             .then(() => {
-                                                filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + (afficherSupprimes == undefined ? false : afficherSupprimes))
+                                                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                                                 .then(() => {
-                                                    majRender(noteStore.liensNotes!);
+                                                    props.majRender(noteStore.liensNotes!);
                                                 })
                                             })]}
                                     items={['Restaurer']} />
@@ -42,9 +44,9 @@ export default function ListeNotes({ majRender, localLiensNotes, setOpen, affich
                                         () => handleDetailler(item.id),
                                         () => supprimerNoteFeature(item.note.id)
                                         .then(() => {
-                                            filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + (afficherSupprimes == undefined ? false : afficherSupprimes))
+                                            filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                                             .then(() => {
-                                                majRender(noteStore.liensNotes!);
+                                                props.majRender(noteStore.liensNotes!);
                                             })
                                         })
                                     ]}
