@@ -14,7 +14,7 @@ import DropdownSelect from '../composants/DropdownSelect';
 const { TextArea } = Input;
 
 interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes, coucheMetier, coucheMetierId }
-export default observer(function TacheCreate(props: IMyProps) {
+export default observer(function CreerTache(props: IMyProps) {
 
     const { tacheStore } = useStore();
     const { creerTacheFeature, filtrerTachesFeature } = tacheStore;

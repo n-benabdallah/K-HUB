@@ -10,8 +10,9 @@ import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
 import ModalNote from './ModalNote';
 
+interface IMyProps { coucheMetier: string, coucheMetierId: string | undefined }
 
-export default observer(function Notes({ coucheMetier, coucheMetierId }) {
+export default observer(function Notes(props: IMyProps) {
     const { noteStore } = useStore();
     const { filtrerNotesFeature } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
@@ -24,7 +25,7 @@ export default observer(function Notes({ coucheMetier, coucheMetierId }) {
     }
 
     useEffect(() => {
-        filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + false)
+        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
         .then(() => {
             console.log(noteStore.liensNotes);
             setLocalLiensNotes(noteStore.liensNotes);
@@ -50,13 +51,13 @@ export default observer(function Notes({ coucheMetier, coucheMetierId }) {
                     }
                 </Button>
                 {creationNote ?
-                    <CreerNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                    <CreerNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
                     : undefined
                 }
-                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
-                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setLocalLiensNotes={setLocalLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setLocalLiensNotes={setLocalLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
             </Space>
-            <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
+            <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
         </>
     );
 });

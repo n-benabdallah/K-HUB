@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
@@ -6,11 +7,12 @@ import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
-import ModalTache from './ModalTache';
 import ListeTaches from './ListeTaches';
-import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
+import ModalTache from './ModalTache';
 
-export default observer(function Taches(coucheMetier, coucheMetierId ) {
+interface IMyProps { coucheMetier : string, coucheMetierId : string|undefined }
+
+export default observer(function Taches(props: IMyProps) {
     const { tacheStore } = useStore();
     const { filtrerTachesFeature } = tacheStore;
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
@@ -23,7 +25,7 @@ export default observer(function Taches(coucheMetier, coucheMetierId ) {
     }
 
     useEffect(() => {
-        filtrerTachesFeature("CoucheMetierId=" + coucheMetierId + "&CoucheMetier=" + coucheMetier + "&InclureSupprime=" + false)
+        filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
         .then(() => {
             console.log(tacheStore.liensTaches);
             setLocalLiensTaches(tacheStore.liensTaches);
@@ -48,13 +50,13 @@ export default observer(function Taches(coucheMetier, coucheMetierId ) {
                     }
                 </Button>
                 {creationTache ?
-                    <CreerTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                    <CreerTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
                     : undefined
                 }
-                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
-                <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
             </Space>
-            <ModalTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} />
+            <ModalTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} />
         </>
     );
 });
