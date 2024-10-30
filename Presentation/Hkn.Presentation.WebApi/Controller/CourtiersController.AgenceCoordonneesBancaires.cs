@@ -163,7 +163,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/coordonnees-bancaires/filter")]
+    [Route("api/[controller]/agences/coordonnees-bancaires/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCoordonneesBancaires>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

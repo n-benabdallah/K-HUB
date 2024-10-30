@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Space } from 'antd';
+import { Button, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
@@ -8,40 +8,28 @@ import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
 import ModalTache from './ModalTache';
 import ListeTaches from './ListeTaches';
+import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 
-interface IMyProps { selectedOption: string, }
-
-export default observer(function Taches(props: IMyProps) {
+export default observer(function Taches(coucheMetier, coucheMetierId ) {
     const { tacheStore } = useStore();
-    const { listAllTaches } = tacheStore;
+    const { filtrerTachesFeature } = tacheStore;
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
-    //const [localLienTache, setLocalLienTache] = useState(tacheStore.liensTaches);
-    const [localSelectedOption, setLocalSelectedOption] = useState(props.selectedOption);
     const [afficherSupprimes, setAfficherSupprimes] = useState(false);
     const [open, setOpen] = useState(false);
-    
-    if (props.selectedOption != localSelectedOption) {
-        listAllTaches(false)
-        .then(() => {
-            setLocalLiensTaches(tacheStore.liensTaches);
-            majRender(tacheStore.liensTaches!);
-        })
-        setLocalSelectedOption(props.selectedOption);
-    }
+    const [creationTache, setCreationTache] = useState(false);
 
     function majRender(liens: LienTache[]) {
         setLocalLiensTaches(liens);
     }
 
     useEffect(() => {
-        listAllTaches(false)
+        filtrerTachesFeature("CoucheMetierId=" + coucheMetierId + "&CoucheMetier=" + coucheMetier + "&InclureSupprime=" + false)
         .then(() => {
             console.log(tacheStore.liensTaches);
             setLocalLiensTaches(tacheStore.liensTaches);
             majRender(tacheStore.liensTaches!);
         })
-        setLocalSelectedOption(props.selectedOption);
-    }, [listAllTaches])
+    }, [filtrerTachesFeature])
     
 
     return (
@@ -53,11 +41,20 @@ export default observer(function Taches(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <CreerTache majRender={majRender} />
-                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} />
-                <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} setOpen={setOpen} afficherSupprimes={afficherSupprimes} />
+                <Button id="button" style={{ position: "absolute", margin: "10px", right: "0px", color: creationTache ? "gray" : "green", borderColor: creationTache ? "gray" : "green" }} shape="round" onClick={() => setCreationTache(creationTache ? false : true)}>
+                    {creationTache ?
+                        <MinusOutlined />
+                        : <PlusOutlined />
+                    }
+                </Button>
+                {creationTache ?
+                    <CreerTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                    : undefined
+                }
+                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
             </Space>
-            <ModalTache majRender={majRender} afficherSupprimes={afficherSupprimes} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} />
+            <ModalTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} lienTache={tacheStore.lienTache} openModal={open} setOpenModal={setOpen} />
         </>
     );
 });

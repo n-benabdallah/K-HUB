@@ -43,3 +43,39 @@ export class Interlocuteur {
         this.suppressionUserId = init?.suppressionUserId!;
     }
 }
+
+export class AjouterInterlocuteurCommand {
+    type: string = ''
+    raisonSociale: string = '';
+    nomCommercial: string = '';
+    orias: string = '';
+    siren: Date | null = null;
+    compagnieId: string = '';
+    statut: string = '';
+    capitalSocial: string = '';
+    rcs: string = '';
+
+    constructor(command?: AjouterInterlocuteurCommand) {
+        if (command) {
+            this.type = command.type;
+            this.raisonSociale = command.raisonSociale;
+            this.nomCommercial = command.nomCommercial;
+            this.orias = command.orias;
+            this.siren = command.siren;
+            this.compagnieId = command.compagnieId;
+            this.statut = command.statut;
+            this.capitalSocial = command.capitalSocial;
+            this.rcs = command.rcs;
+        }
+    }
+}
+
+export class ModifierInterlocuteurCommand {
+    interlocuteur?: Interlocuteur = undefined;
+
+    constructor(interlocuteur?: ModifierInterlocuteurCommand) {
+        if (interlocuteur) {
+            this.interlocuteur = interlocuteur.interlocuteur;
+        }
+    }
+}

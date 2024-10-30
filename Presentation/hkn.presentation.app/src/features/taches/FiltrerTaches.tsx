@@ -13,27 +13,27 @@ import { typeItems } from '../../app/models/taches/TacheType'
 import { statutItems } from '../../app/models/taches/TacheStatut'
 import DropdownSelect from '../composants/DropdownSelect';
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes }
+interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes, coucheMetier, coucheMetierId }
 
 export default observer(function App(props: IMyProps) {
 
     const { tacheStore } = useStore();
-    const { filterTaches } = tacheStore;
+    const { filtrerTachesFeature } = tacheStore;
 
     const [criticite, setCriticite] = useState("");
     const [statut, setStatut] = useState("");
     const [categorie, setCategorie] = useState("");
     const [type, setType] = useState("");
     const [titre, setTitre] = useState("");
-    const [coucheMetier, setCoucheMetier] = useState("Dossier");
-    const [coucheMetierId, setCoucheMetierId] = useState("17390F27-0707-4F04-808D-08DC91D72B4E");
+    const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier);
+    const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
     const [module, setModule] = useState("ModuleTaches");
     const [inclureSupprime, setInclureSupprime] = useState(false);
 
     function handleStatutChange(event: string) {
         setStatut(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, event, criticite, type, categorie, titre, inclureSupprime.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -43,7 +43,7 @@ export default observer(function App(props: IMyProps) {
     function handleTypeChange(event: string) {
         setType(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, event, categorie, titre, inclureSupprime.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -53,7 +53,7 @@ export default observer(function App(props: IMyProps) {
     function handleCategorieChange(event: string) {
         setCategorie(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, event, titre, inclureSupprime.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -63,7 +63,7 @@ export default observer(function App(props: IMyProps) {
     function handleCriticiteChange(event: string) {
         setCriticite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, event, type, categorie, titre, inclureSupprime.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -75,7 +75,7 @@ export default observer(function App(props: IMyProps) {
     }
     function handleSearch(event: string) {
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, categorie, event, inclureSupprime.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -86,7 +86,7 @@ export default observer(function App(props: IMyProps) {
         setInclureSupprime(event);
         props.setAfficherSupprimes(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, categorie, titre, event.toString());
-        filterTaches(filtre)
+        filtrerTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -143,7 +143,7 @@ export default observer(function App(props: IMyProps) {
             <Flex
                 align="center"
                 justify="space-between"
-                style={{ maxWidth: 800 }}>
+                style={{ maxWidth: "70%" }}>
                 <Space direction="vertical">
                     <Label>Criticite : </Label>
                     <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />

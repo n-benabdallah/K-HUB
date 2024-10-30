@@ -47,3 +47,39 @@ export class Agence {
         this.suppressionUserId = init?.suppressionUserId!;
     }
 }
+
+export class AjouterAgenceCommand {
+    type: string = ''
+    raisonSociale: string = '';
+    nomCommercial: string = '';
+    orias: string = '';
+    siren: Date | null = null;
+    compagnieId: string = '';
+    statut: string = '';
+    capitalSocial: string = '';
+    rcs: string = '';
+
+    constructor(command?: AjouterAgenceCommand) {
+        if (command) {
+            this.type = command.type;
+            this.raisonSociale = command.raisonSociale;
+            this.nomCommercial = command.nomCommercial;
+            this.orias = command.orias;
+            this.siren = command.siren;
+            this.compagnieId = command.compagnieId;
+            this.statut = command.statut;
+            this.capitalSocial = command.capitalSocial;
+            this.rcs = command.rcs;
+        }
+    }
+}
+
+export class ModifierAgenceCommand {
+    agence?: Agence = undefined;
+
+    constructor(agence?: ModifierAgenceCommand) {
+        if (agence) {
+            this.agence = agence.agence;
+        }
+    }
+}

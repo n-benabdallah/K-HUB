@@ -12,9 +12,9 @@ export default class NoteStore {
         makeAutoObservable(this)
     }
     // TODO : remettre les noms en fr
-    loadNote = async (id: string) => {
+    recupererNoteFeature = async (id: string) => {
         try {
-            const note = await agent.Notes.get(id);
+            const note = await agent.Notes.recupererNote(id);
             this.lienNote = note;
             this.note = note.note;
         } catch (error) {
@@ -22,18 +22,18 @@ export default class NoteStore {
         }
     }
 
-    listAllNotes = async (inclureSupprime: boolean) => {
+    listerNotesFeature = async (inclureSupprime: boolean) => {
         try {
-            const liensNotes = await agent.Notes.list(inclureSupprime);
+            const liensNotes = await agent.Notes.listerNotes(inclureSupprime);
             this.liensNotes = liensNotes;
         } catch (error) {
             console.log(error);
         }
     }
 
-    filterNotes = async (filtre: string) => {
+    filtrerNotesFeature = async (filtre: string) => {
         try {
-            const liensNotes = await agent.Notes.filter(filtre);
+            const liensNotes = await agent.Notes.filtrerNotes(filtre);
             this.liensNotes = liensNotes;
         } catch (error) {
             console.log(error);
@@ -50,10 +50,10 @@ export default class NoteStore {
         } 
     }
 
-    updateNote = async (command: ModifierNoteCommand) => {
+    modifierNoteFeature = async (command: ModifierNoteCommand) => {
 
         try {
-            const note = await agent.Notes.update(command);
+            const note = await agent.Notes.modifierNote(command);
             //router.navigate(`/notes/${note.id}`);
             this.note = note;
         } catch (error) {
@@ -61,7 +61,7 @@ export default class NoteStore {
         }
     }
 
-    deleteNote = async (id: string) => {
+    supprimerNoteFeature = async (id: string) => {
         try {
             const note = await agent.Notes.supprimerNote(id);
             this.note = note;
@@ -70,18 +70,18 @@ export default class NoteStore {
         }
     }
 
-    restoreNote = async (id: string) => {
+    restaurerNoteFeature = async (id: string) => {
         try {
-            const note = await agent.Notes.restore(id);
+            const note = await agent.Notes.restaurerNote(id);
             this.note = note;
         } catch (error) {
             console.log(error);
         }
     }
 
-    publishNote = async (id: string) => {
+    publierNoteFeature = async (id: string) => {
         try {
-            const note = await agent.Notes.publish(id);
+            const note = await agent.Notes.publierNote(id);
             this.note = note;
         } catch (error) {
             console.log(error);

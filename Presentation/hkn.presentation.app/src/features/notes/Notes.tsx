@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Space } from 'antd';
+import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
+import { Button, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
@@ -9,55 +10,53 @@ import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
 import ModalNote from './ModalNote';
 
-interface IMyProps { selectedOption: string, }
 
-export default observer(function Notes(props: IMyProps) {
+export default observer(function Notes({ coucheMetier, coucheMetierId }) {
     const { noteStore } = useStore();
-    const { listAllNotes } = noteStore;
+    const { filtrerNotesFeature } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
-    //const [localLienNote, setLocalLienNote] = useState(noteStore.liensNotes);
-    const [localSelectedOption, setLocalSelectedOption] = useState(props.selectedOption);
     const [afficherSupprimes, setAfficherSupprimes] = useState(false);
     const [open, setOpen] = useState(false);
-
-    if (props.selectedOption != localSelectedOption) {
-        listAllNotes(false)
-            .then(() => {
-                setLocalLiensNotes(noteStore.liensNotes);
-                majRender(noteStore.liensNotes!);
-            })
-        setLocalSelectedOption(props.selectedOption);
-    }
+    const [creationNote, setCreationNote] = useState(false);
 
     function majRender(liens: LienNote[]) {
         setLocalLiensNotes(liens);
     }
 
     useEffect(() => {
-        listAllNotes(false)
-            .then(() => {
-                console.log(noteStore.liensNotes);
-                setLocalLiensNotes(noteStore.liensNotes);
-                majRender(noteStore.liensNotes!);
-            })
-        setLocalSelectedOption(props.selectedOption);
-    }, [listAllNotes])
+        filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + false)
+        .then(() => {
+            console.log(noteStore.liensNotes);
+            setLocalLiensNotes(noteStore.liensNotes);
+            majRender(noteStore.liensNotes!);
+        })
+    }, [filtrerNotesFeature])
 
 
     return (
         <>
             <Space
+                id="space"
                 direction="vertical"
                 size="middle"
                 style={{
                     display: 'flex',
                 }}
             >
-                <CreerNote majRender={majRender} />
-                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} />
-                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} />
+                <Button id="button" style={{ position: "absolute", margin: "10px", right:"0px", color: creationNote ? "gray" : "green", borderColor: creationNote ? "gray" : "green" }} shape="round" onClick={() => setCreationNote(creationNote ? false : true)}>
+                    {creationNote ?
+                        <MinusOutlined />
+                        : <PlusOutlined />
+                    }
+                </Button>
+                {creationNote ?
+                    <CreerNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                    : undefined
+                }
+                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
+                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} setLocalLiensNotes={setLocalLiensNotes} setOpen={setOpen} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} />
             </Space>
-            <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
+            <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={coucheMetier} coucheMetierId={coucheMetierId} lienNote={noteStore.lienNote} openModal={open} setOpenModal={setOpen} />
         </>
     );
 });

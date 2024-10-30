@@ -10,11 +10,11 @@ import { criticiteItems } from '../../app/models/notes/NoteCriticite'
 import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
 import DropdownSelect from "../composants/DropdownSelect";
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, lienNote: LienNote, openModal: boolean, setOpenModal }
+interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, coucheMetier, coucheMetierId, lienNote: LienNote, openModal: boolean, setOpenModal }
 
 const ModalNote: React.FC = (props: IMyProps) => {
     const { noteStore } = useStore();
-    const { updateNote, deleteNote, listAllNotes } = noteStore;
+    const { modifierNoteFeature, supprimerNoteFeature, filtrerNotesFeature } = noteStore;
     const [toDelete, setToDelete] = useState(false);
     const [changeNote, setChangeNote] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
@@ -27,17 +27,17 @@ const ModalNote: React.FC = (props: IMyProps) => {
 
     const handleStatutMenuClick = (e: { key: SetStateAction<string>; }) => {
         setStatut(e);
-        message.info('Vous avez selectionne le statut ' + e.key);
+        message.info('Vous avez selectionne le statut ' + e);
     };
     
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
         setCriticite(e);
-        message.info('Vous avez selectionne le niveau de criticite ' + e.key);
+        message.info('Vous avez selectionne le niveau de criticite ' + e);
     }; 
 
     const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
         setVisibilite(e);
-        message.info('Vous avez selectionne le niveau de visibilite ' + e.key);
+        message.info('Vous avez selectionne le niveau de visibilite ' + e);
     }; 
 
     const handleCommentaireChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -71,14 +71,15 @@ const ModalNote: React.FC = (props: IMyProps) => {
         const updatedNote = new Note(props.lienNote?.note);
         updatedNote.statut = statut;
         updatedNote.criticite = criticite;
+        updatedNote.visibilite = visibilite;
         updatedNote.commentaire = commentaire;
         const command = new ModifierNoteCommand();
         command.note = updatedNote;
-        updateNote(command)
+        modifierNoteFeature(command)
         .then(() => {
             message.info('Note mise a jour');
             //props.setLocalLienNote(noteStore.lienNote);
-            listAllNotes(props.afficherSupprimes)
+            filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
             .then(() => {
                 props.majRender(noteStore.liensNotes!);
                 setChangeNote(false);
@@ -166,9 +167,9 @@ const ModalNote: React.FC = (props: IMyProps) => {
                                 :
                                 <Form.Item>
                                     <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
-                                        deleteNote(props.lienNote?.note?.id)
+                                        supprimerNoteFeature(props.lienNote?.note?.id)
                                         .then(() => {
-                                            listAllNotes(props.afficherSupprimes)
+                                            filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                                             .then(() => {
                                                 props.majRender(noteStore.liensNotes!);
                                                 handleCancel();

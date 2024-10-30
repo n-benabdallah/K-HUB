@@ -2,7 +2,6 @@
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
@@ -14,13 +13,13 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone")]
+    [Route("api/[controller]/agences/{agenceId}/telephones")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> AjouterTelephone([Required][FromRoute] Guid agenceId, [Required][FromBody] AjouterAgenceTelephoneCommand command)
+    public async Task<IActionResult> AjouterAgenceTelephone([Required][FromRoute] Guid agenceId, [Required][FromBody] AjouterAgenceTelephoneCommand command)
     {
         if (command.AgenceId != agenceId)
             throw new Exception("Vous devez renseigner un seul identifiant d'agence");
@@ -36,7 +35,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone")]
+    [Route("api/[controller]/agences/{agenceId}/telephones")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceTelephone>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -59,7 +58,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="telephoneId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone/{telephoneId}")]
+    [Route("api/[controller]/agences/{agenceId}/telephones/{telephoneId}")]
     [HttpGet]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -79,7 +78,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="telephoneId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone/{telephoneId}")]
+    [Route("api/[controller]/agences/{agenceId}/telephones/{telephoneId}")]
     [HttpDelete]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -100,7 +99,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="telephoneId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone/{telephoneId}")]
+    [Route("api/[controller]/agences/{agenceId}/telephones/{telephoneId}")]
     [HttpPut]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -125,7 +124,7 @@ public partial class CourtiersController : ControllerBase
     /// <param name="agenceId"></param>
     /// <param name="telephoneId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/{agenceId}/telephone/{telephoneId}/restaurer")]
+    [Route("api/[controller]/agences/{agenceId}/telephones/{telephoneId}/restaurer")]
     [HttpPost]
     [ProducesResponseType(typeof(AgenceTelephone), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -143,7 +142,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les telephones de toutes les agences
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/telephone/filter")]
+    [Route("api/[controller]/agences/telephones/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceTelephone>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

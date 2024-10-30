@@ -1,23 +1,23 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DeleteOutlined, DownOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Form, Input, message, Radio, Space } from 'antd';
+import { CheckOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
+import { categorieItems } from '../../app/models/taches/TacheCategorie';
+import { criticiteItems } from '../../app/models/taches/TacheCriticite';
+import { typeItems } from '../../app/models/taches/TacheType';
 import { useStore } from '../../app/stores/Store';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite'
-import { categorieItems } from '../../app/models/taches/TacheCategorie'
-import { typeItems } from '../../app/models/taches/TacheType'
 import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienTache[]) => void }
+interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes, coucheMetier, coucheMetierId }
 export default observer(function TacheCreate(props: IMyProps) {
 
     const { tacheStore } = useStore();
-    const { createTache, listAllTaches } = tacheStore;
+    const { creerTacheFeature, filtrerTachesFeature } = tacheStore;
 
     const [statut, setStatut] = useState("brouillon");
     const [categorie, setCategorie] = useState("production");
@@ -25,9 +25,9 @@ export default observer(function TacheCreate(props: IMyProps) {
     const [criticite, setCriticite] = useState("normal");
     const [description, setDescription] = useState("");
     const [titre, setTitre] = useState("");
-    //const [coucheMetier, setCoucheMetier] = useState("Dossier"); // TODO : Passer par useParams? ou par les propriétés? ou par tacheStore? 
-    //const [coucheMetierId, setCoucheMetierId] = useState("");
-    //const [module, setModule] = useState("ModuleTaches");
+    const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier); 
+    const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
+    const [module, setModule] = useState("ModuleTaches");
 
 
     const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
@@ -62,14 +62,14 @@ export default observer(function TacheCreate(props: IMyProps) {
         command.description = description;
         command.titre = titre;
         command.personneAffecteeId = undefined;
-        command.coucheMetier = "Dossier";
-        command.coucheMetierId = "17390F27-0707-4F04-808D-08DC91D72B4E";
+        command.coucheMetier = coucheMetier;
+        command.coucheMetierId = coucheMetierId;
+        command.module = module;
         command.createurID = "3fa85f64-5717-4562-b3fc-2c963f66afa6";
-        command.module = "ModuleTaches";
 
-        createTache(command)
+        creerTacheFeature(command)
         .then(() => {
-            listAllTaches(false)
+            filtrerTachesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
             .then(() => {
                 props.majRender(tacheStore.liensTaches!);
             });

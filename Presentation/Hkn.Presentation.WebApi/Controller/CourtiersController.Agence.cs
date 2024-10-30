@@ -33,7 +33,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les agences
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/Filtrer")]
+    [Route("api/[controller]/agences/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

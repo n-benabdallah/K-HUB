@@ -1,18 +1,42 @@
 import { createContext, useContext } from "react";
+import AgenceCoordonneesBancairesStore from "./AgenceCoordonneesBancairesStore";
+import AgenceCoordonneesPostalesStore from "./AgenceCoordonneesPostalesStore";
+import AgenceEmailStore from "./AgenceEmailStore";
+import AgenceStore from "./AgenceStore";
+import AgenceTelephoneStore from "./AgenceTelephoneStore";
 import CommonStore from "./CommonStore";
 import NoteStore from "./NoteStore";
 import TacheStore from "./TacheStore";
+import InterlocuteurStore from "./InterlocuteurStore";
+import InterlocuteurEmailStore from "./InterlocuteurEmailStore";
+import InterlocuteurTelephoneStore from "./InterlocuteurTelephoneStore";
 
 interface Store {
     CommonStore: CommonStore;
     noteStore: NoteStore;
     tacheStore: TacheStore;
+    agenceStore: AgenceStore;
+    agenceCoordonneesBancairesStore: AgenceCoordonneesBancairesStore;
+    agenceCoordonneesPostalesStore: AgenceCoordonneesPostalesStore;
+    agenceEmailStore: AgenceEmailStore;
+    agenceTelephoneStore: AgenceTelephoneStore;
+    interlocuteurStore: InterlocuteurStore;
+    interlocuteurEmailStore: InterlocuteurEmailStore;
+    interlocuteurTelephoneStore: InterlocuteurTelephoneStore;
 }
 
 export const store: Store = {
     CommonStore: new CommonStore(),
     noteStore: new NoteStore(),
-    tacheStore: new TacheStore()
+    tacheStore: new TacheStore(),
+    agenceStore: new AgenceStore(),
+    agenceCoordonneesBancairesStore: new AgenceCoordonneesBancairesStore(),
+    agenceCoordonneesPostalesStore: new AgenceCoordonneesPostalesStore(),
+    agenceEmailStore: new AgenceEmailStore(),
+    agenceTelephoneStore: new AgenceTelephoneStore(),
+    interlocuteurStore: new InterlocuteurStore(),
+    interlocuteurEmailStore: new InterlocuteurEmailStore(),
+    interlocuteurTelephoneStore: new InterlocuteurTelephoneStore()
 }
 
 export const StoreContext = createContext(store);

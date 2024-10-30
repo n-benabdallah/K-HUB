@@ -7,15 +7,14 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";
 
-export default function ListeTaches({ majRender, localLiensTaches, setOpen, afficherSupprimes }) {
+export default function ListeTaches({ majRender, localLiensTaches, setOpen, afficherSupprimes, coucheMetier, coucheMetierId }) {
     const { tacheStore } = useStore();
-    const { loadTache, deleteTache, listAllTaches, restoreTache } = tacheStore;
+    const { recupererTacheFeature, supprimerTacheFeature, filtrerTachesFeature, restaurerTacheFeature } = tacheStore;
 
     function handleDetailler(id) {
-        loadTache(id)
+        recupererTacheFeature(id)
         .then(() => {
             console.log(tacheStore.liensTaches);
-            //setLocalLienTache(tacheStore.lienTache);
             setOpen(true);
         })
     }
@@ -31,9 +30,9 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
                             item.estSupprime ?
                                 <MenuTroisPoints
                                     actions={[
-                                        () => restoreTache(item.id)
+                                        () => restaurerTacheFeature(item.id)
                                         .then(() => {
-                                            listAllTaches(afficherSupprimes)
+                                            filtrerTachesFeature("CoucheMetierId=" + coucheMetierId + "&CoucheMetier=" + coucheMetier + "&InclureSupprime=" + afficherSupprimes)
                                             .then(() => {
                                                 majRender(tacheStore.liensTaches!);
                                             })
@@ -43,9 +42,9 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
                                 : <MenuTroisPoints
                                     actions={[
                                         () => handleDetailler(item.id),
-                                        () => deleteTache(item.tache.id)
+                                        () => supprimerTacheFeature(item.tache.id)
                                         .then(() => {
-                                            listAllTaches(afficherSupprimes)
+                                            filtrerTachesFeature("CoucheMetierId=" + coucheMetierId + "&CoucheMetier=" + coucheMetier + "&InclureSupprime=" + afficherSupprimes)
                                             .then(() => {
                                                 majRender(tacheStore.liensTaches!);
                                             })
@@ -71,9 +70,9 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
                             description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
                         />
                         <Divider type="vertical" />
-                        <div style={{ width: "200px" }}>{item.tache.type}</div>
+                        <div style={{ width: "15%" }}>{item.tache.type}</div>
                         <Divider type="vertical" />
-                        <div style={{ width: "200px" }}>
+                        <div style={{ width: "15%" }}>
                             {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
                             <br />
                             {item.creationDate.substr(0, 10)}

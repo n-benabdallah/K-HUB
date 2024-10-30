@@ -2,7 +2,6 @@
 using Hkn.Application.CoucheCourtiers.Models.Agences;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
@@ -169,7 +168,7 @@ public partial class CourtiersController : ControllerBase
     /// </summary>
     /// <param name="filtre"></param>
     /// <returns></returns>
-    [Route("api/[controller]/agences/coordonnees-postales/filter")]
+    [Route("api/[controller]/agences/coordonnees-postales/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCoordonneesPostales>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

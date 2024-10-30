@@ -41,13 +41,13 @@ public class AjouterInterlocuteurCommand : IRequest<Interlocuteur>
                 throw new Exception("L'agence a été supprimée");
 
             Interlocuteur dtoInterlocuteur = _mapper.Map<Interlocuteur>(request);
-
+            // TODO : bloquer la création de 2 représentatns légaux actifs en meme temps 
             Interlocuteur interlocuteur = await _courtiersServices
                  .CreateInterlocuteurAsync(
                      dtoInterlocuteur,
                      cancellationToken
                  );
-
+                
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return interlocuteur;

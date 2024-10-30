@@ -12,9 +12,9 @@ export default class TacheStore {
         makeAutoObservable(this)
     }
 
-    loadTache = async (id: string) => {
+    recupererTacheFeature = async (id: string) => {
         try {
-            const tache = await agent.Taches.get(id);
+            const tache = await agent.Taches.recupererTache(id);
             this.lienTache = tache;
             this.tache = tache.tache;
         } catch (error) {
@@ -22,27 +22,27 @@ export default class TacheStore {
         }
     }
 
-    listAllTaches = async (inclureSupprime: boolean) => {
+    listerTachesFeature = async (inclureSupprime: boolean) => {
         try {
-            const liensTaches = await agent.Taches.list(inclureSupprime);
+            const liensTaches = await agent.Taches.listerTaches(inclureSupprime);
             this.liensTaches = liensTaches;
         } catch (error) {
             console.log(error);
         }
     }
 
-    filterTaches = async (filtre: string) => {
+    filtrerTachesFeature = async (filtre: string) => {
         try {
-            const liensTaches = await agent.Taches.filter(filtre);
+            const liensTaches = await agent.Taches.filtrerTaches(filtre);
             this.liensTaches = liensTaches;
         } catch (error) {
             console.log(error);
         }
     }
 
-    createTache = async (command: CreerTacheCommand) => {
+    creerTacheFeature = async (command: CreerTacheCommand) => {
         try {
-            const tache = await agent.Taches.create(command);
+            const tache = await agent.Taches.creerTache(command);
             //router.navigate(`/taches/${tache.id}`);
             this.tache = tache;
         } catch (error) {
@@ -50,10 +50,10 @@ export default class TacheStore {
         }
     }
 
-    updateTache = async (command: ModifierTacheCommand) => {
+    modifierTacheFeature = async (command: ModifierTacheCommand) => {
 
         try {
-            const tache = await agent.Taches.update(command);
+            const tache = await agent.Taches.modifierTache(command);
             //router.navigate(`/taches/${tache.id}`);
             this.tache = tache;
         } catch (error) {
@@ -61,27 +61,18 @@ export default class TacheStore {
         }
     }
 
-    deleteTache = async (id: string) => {
+    supprimerTacheFeature = async (id: string) => {
         try {
-            const tache = await agent.Taches.delete(id);
+            const tache = await agent.Taches.supprimerTache(id);
             this.tache = tache;
         } catch (error) {
             console.log(error);
         }
     }
 
-    restoreTache = async (id: string) => {
+    restaurerTacheFeature = async (id: string) => {
         try {
-            const tache = await agent.Taches.restore(id);
-            this.tache = tache;
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-    publishTache = async (id: string) => {
-        try {
-            const tache = await agent.Taches.publish(id);
+            const tache = await agent.Taches.restaurerTache(id);
             this.tache = tache;
         } catch (error) {
             console.log(error);

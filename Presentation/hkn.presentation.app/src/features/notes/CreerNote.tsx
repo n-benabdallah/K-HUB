@@ -1,30 +1,30 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DeleteOutlined, DownOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Form, Input, message, Radio, Space } from 'antd';
+import { CheckOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
+import { criticiteItems } from '../../app/models/notes/NoteCriticite';
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
-import { criticiteItems } from '../../app/models/notes/NoteCriticite'
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
 import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
-interface IMyProps { functionMaj: (liens: LienNote[]) => void }
+interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes, coucheMetier, coucheMetierId }
 export default observer(function NoteCreate(props: IMyProps) {
 
     const { noteStore } = useStore();
-    const { creerNoteFeature, listAllNotes } = noteStore;
+    const { creerNoteFeature, filtrerNotesFeature } = noteStore;
 
     const [statut, setStatut] = useState("brouillon");
     const [visibilite, setVisibilite] = useState("Interne");
     const [criticite, setCriticite] = useState("Normal");
     const [commentaire, setCommentaire] = useState("");
-    //const [coucheMetier, setCoucheMetier] = useState("Dossier"); // TODO : Passer par useParams? ou par les propriétés? ou par noteStore? 
-    //const [coucheMetierId, setCoucheMetierId] = useState("");
-    //const [module, setModule] = useState("ModuleNotes");
+    const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier); // TODO : Passer par useParams? ou par les propriétés? ou par noteStore? 
+    const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
+    const [module, setModule] = useState("ModuleNotes");
 
     
     const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
@@ -50,16 +50,16 @@ export default observer(function NoteCreate(props: IMyProps) {
         command.criticite = criticite;
         command.commentaire = commentaire;
         command.publicationDate = null;
-        command.coucheMetier = "Dossier";
-        command.coucheMetierId = "17390F27-0707-4F04-808D-08DC91D72B4E";
-        command.module = "ModuleNotes";
+        command.coucheMetier = coucheMetier;
+        command.coucheMetierId = coucheMetierId;
+        command.module = module;
 
         creerNoteFeature(command)
             .then(() => {
-                listAllNotes(false)
-                    .then(() => {
-                        props.functionMaj(noteStore.liensNotes!);
-                    });
+                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                .then(() => {
+                    props.majRender(noteStore.liensNotes!);
+                });
 
                 resetFormulaire();
             });

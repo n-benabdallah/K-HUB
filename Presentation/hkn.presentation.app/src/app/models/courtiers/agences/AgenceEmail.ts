@@ -24,3 +24,29 @@ export class AgenceEmail extends Email {
         this.suppressionToken = init?.suppressionToken!;
     }
 }
+
+export class AjouterAgenceEmailCommand {
+    agenceId: string = ''
+    libelle: string = '';
+    adresseMail: string = '';
+    fonction: EmailFonction = EmailFonction.Defaut;
+
+    constructor(command?: AjouterAgenceEmailCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.libelle = command.libelle;
+            this.adresseMail = command.adresseMail;
+            this.fonction = command.fonction;
+        }
+    }
+}
+
+export class ModifierAgenceEmailCommand {
+    email?: AgenceEmail = undefined;
+
+    constructor(email?: ModifierAgenceEmailCommand) {
+        if (email) {
+            this.email = email.email;
+        }
+    }
+}

@@ -12,11 +12,11 @@ import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 import TimerButton from "../composants/TimerButton";
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, lienTache: LienTache, openModal: boolean, setOpenModal }
+interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, coucheMetier, coucheMetierId, lienTache: LienTache, openModal: boolean, setOpenModal }
 
 const ModalTache: React.FC = (props: IMyProps) => {
     const { tacheStore } = useStore();
-    const { updateTache, deleteTache, listAllTaches } = tacheStore;
+    const { modifierTacheFeature, supprimerTacheFeature, filtrerTachesFeature } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
     const [changeTache, setChangeTache] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
@@ -111,11 +111,11 @@ const ModalTache: React.FC = (props: IMyProps) => {
         updatedTache.personneAffecteeId = personneAffecteeId;
         const command = new ModifierTacheCommand();
         command.tache = updatedTache;
-        updateTache(command)
+        modifierTacheFeature(command)
         .then(() => {
             message.info('Tache mise a jour');
             //props.setLocalLienTache(tacheStore.lienTache);
-            listAllTaches(props.afficherSupprimes)
+            filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
             .then(() => {
                 props.majRender(tacheStore.liensTaches!);
                 setChangeTache(false);
@@ -245,9 +245,9 @@ const ModalTache: React.FC = (props: IMyProps) => {
                                 :
                                 <Form.Item>
                                     <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
-                                        deleteTache(props.lienTache?.tache?.id)
+                                        supprimerTacheFeature(props.lienTache?.tache?.id)
                                         .then(() => {
-                                            listAllTaches(props.afficherSupprimes)
+                                            filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
                                             .then(() => {
                                                 props.majRender(tacheStore.liensTaches!);
                                                 handleCancel();

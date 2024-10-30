@@ -31,3 +31,33 @@ export class AgenceCoordonneesBancaires extends CoordonneesBancaires {
         this.finDate = init?.finDate!;
     }
 }
+
+export class AjouterAgenceCoordonneesBancairesCommand {
+    agenceId: string = ''
+    type: CoordonneesBancairesType = CoordonneesBancairesType.Defaut;
+    titulaire: string = '';
+    domiciliation: string = '';
+    iban: Date | null = null;
+    bic: string = '';
+
+    constructor(command?: AjouterAgenceCoordonneesBancairesCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.type = command.type;
+            this.titulaire = command.titulaire;
+            this.domiciliation = command.domiciliation;
+            this.iban = command.iban;
+            this.bic = command.bic;
+        }
+    }
+}
+
+export class ModifierAgenceCoordonneesBancairesCommand {
+    coordonnees?: AgenceCoordonneesBancaires = undefined;
+
+    constructor(coordonnees?: ModifierAgenceCoordonneesBancairesCommand) {
+        if (coordonnees) {
+            this.coordonnees = coordonnees.coordonnees;
+        }
+    }
+}

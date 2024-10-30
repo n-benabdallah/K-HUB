@@ -1,23 +1,15 @@
-import {
-    DndContext,
-    KeyboardSensor,
-    PointerSensor,
-    useSensor,
-    useSensors
-} from "@dnd-kit/core";
+import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useEffect, useState } from "react";
-
 import { arrayMove as dndKitArrayMove } from "@dnd-kit/sortable";
 import { Flex, message, Space } from "antd";
-import * as React from "react";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";
 
 function AffecterTaches() {
     const { tacheStore } = useStore();
-    const { listAllTaches, updateTache } = tacheStore;
+    const { listerTachesFeature, modifierTacheFeature } = tacheStore;
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
     const [items, setItems] = useState({
         group1: [],
@@ -40,13 +32,13 @@ function AffecterTaches() {
     };
 
     useEffect(() => {
-        listAllTaches(false)
+        listerTachesFeature(false)
             .then(() => {
                 console.log(tacheStore.liensTaches);
                 setLocalLiensTaches(tacheStore.liensTaches);
                 majRender();
             })
-    }, [listAllTaches])
+    }, [listerTachesFeature])
 
     function majRender() {
         setItems({
@@ -70,7 +62,7 @@ function AffecterTaches() {
 
         const command = new ModifierTacheCommand();
         command.tache = updatedTache;
-        updateTache(command)
+        modifierTacheFeature(command)
             .then(() => {
                 message.info(personneAffectee + '  a été affectée à la tâche ' + tache.titre);
             });

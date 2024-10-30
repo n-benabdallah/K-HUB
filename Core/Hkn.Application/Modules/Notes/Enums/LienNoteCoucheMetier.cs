@@ -4,5 +4,6 @@ public enum LienNoteCoucheMetier
     Dossier,
     Contrat,
     Sinistre,
-    Tache
+    Tache,
+    Courtier
 }

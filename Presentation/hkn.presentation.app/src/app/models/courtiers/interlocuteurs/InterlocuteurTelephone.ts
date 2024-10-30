@@ -31,3 +31,29 @@ export class InterlocuteurTelephone extends Telephone {
         this.suppressionUserId = init?.suppressionUserId!;
     }
 }
+
+export class AjouterInterlocuteurTelephoneCommand {
+    interlocuteurId: string = ''
+    libelle: string = '';
+    numeroTelephone: string = '';
+    fonction: TelephoneFonction = TelephoneFonction.Defaut;
+
+    constructor(command?: AjouterInterlocuteurTelephoneCommand) {
+        if (command) {
+            this.interlocuteurId = command.interlocuteurId;
+            this.libelle = command.libelle;
+            this.numeroTelephone = command.numeroTelephone;
+            this.fonction = command.fonction;
+        }
+    }
+}
+
+export class ModifierInterlocuteurTelephoneCommand {
+    telephone?: InterlocuteurTelephone = undefined;
+
+    constructor(telephone?: ModifierInterlocuteurTelephoneCommand) {
+        if (telephone) {
+            this.telephone = telephone.telephone;
+        }
+    }
+}

@@ -31,3 +31,51 @@ export class AgenceCoordonneesPostales extends CoordonneesPostales {
         this.finDate = init?.finDate!;
     }
 }
+
+export class AjouterAgenceCoordonneesPostalesCommand {
+    agenceId: string = ''
+    numeroVoie: number | null = null;
+    type: CoordonneesPostalesType = CoordonneesPostalesType.Defaut;
+    bis: string = '';
+    typeVoie: string = '';
+    libelleVoie: string = '';
+    complementAdresse: string = '';
+    codeCommune: string = '';
+    codePostal: string = '';
+    libelleCommune: string = '';
+    cedex: string = '';
+    codePaysEtranger: string = '';
+    adresse: string = '';
+    latitude: string = '';
+    longitude: string = '';
+
+    constructor(command?: AjouterAgenceCoordonneesPostalesCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.numeroVoie = command.numeroVoie;
+            this.type = command.type;
+            this.bis = command.bis;
+            this.typeVoie = command.typeVoie;
+            this.libelleVoie = command.libelleVoie;
+            this.complementAdresse = command.complementAdresse;
+            this.codeCommune = command.codeCommune;
+            this.codePostal = command.codePostal;
+            this.libelleCommune = command.libelleCommune;
+            this.cedex = command.cedex;
+            this.codePaysEtranger = command.codePaysEtranger;
+            this.adresse = command.adresse;
+            this.latitude = command.latitude;
+            this.longitude = command.longitude;
+        }
+    }
+}
+
+export class ModifierAgenceCoordonneesPostalesCommand {
+    coordonnees?: AgenceCoordonneesPostales = undefined;
+
+    constructor(coordonnees?: ModifierAgenceCoordonneesPostalesCommand) {
+        if (coordonnees) {
+            this.coordonnees = coordonnees.coordonnees;
+        }
+    }
+}

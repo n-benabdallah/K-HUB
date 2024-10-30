@@ -14,7 +14,7 @@ interface IMyProps { key: string, idTache: string, isDeleted: boolean }
 export default observer(function ListItemTache(props: IMyProps) {
 
     const { tacheStore } = useStore();
-    const { loadTache } = tacheStore;
+    const { recupererTacheFeature } = tacheStore;
     const id = props.idTache;
     const [localTache, setLocalTache] = useState(tacheStore.tache);
     const [activeKey, setActiveKey] = useState([]);
@@ -61,7 +61,7 @@ export default observer(function ListItemTache(props: IMyProps) {
 
     useEffect(() => {
         if (id)
-            loadTache(id)
+            recupererTacheFeature(id)
                 .then(() => {
                     console.log(tacheStore.tache);
                     setLocalTache(tacheStore.tache);
@@ -74,7 +74,7 @@ export default observer(function ListItemTache(props: IMyProps) {
                     setCategorie(tacheStore.tache?.categorie);
                 })
 
-    }, [id, loadTache])
+    }, [id, recupererTacheFeature])
 
     return (
         <div style={itemStyle} ref={setNodeRef} {...attributes} {...listeners} onDoubleClick={(e) => { setActiveKey([props.idTache]); console.log(activeKey)}} onMouseLeave={() => setActiveKey([])}>

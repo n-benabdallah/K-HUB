@@ -1,37 +1,37 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Flex, Select, Space, Switch } from 'antd';
+import { Flex, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienNote } from '../../app/models/notes/LienNote';
+import { criticiteItems } from '../../app/models/notes/NoteCriticite';
+import { statutItems } from '../../app/models/notes/NoteStatut';
+import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
-import { criticiteItems } from '../../app/models/notes/NoteCriticite'
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite'
-import { statutItems } from '../../app/models/notes/NoteStatut'
 import DropdownSelect from '../composants/DropdownSelect';
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes}
+interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, coucheMetier, coucheMetierId }
 
 export default observer(function App(props: IMyProps) {
 
     const { noteStore } = useStore();
-    const { filterNotes } = noteStore;
+    const { filtrerNotesFeature } = noteStore;
 
     const [visibilite, setVisibilite] = useState("");
     const [criticite, setCriticite] = useState("");
     const [statut, setStatut] = useState("");
     const [commentaire, setCommentaire] = useState("");
-    const [coucheMetier, setCoucheMetier] = useState("Dossier");
-    const [coucheMetierId, setCoucheMetierId] = useState("17390F27-0707-4F04-808D-08DC91D72B4E");
+    const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier);
+    const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
     const [module, setModule] = useState("ModuleNotes");
     const [inclureSupprime, setInclureSupprime] = useState(false);
 
     function handleStatutChange(event: string) {
         setStatut(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, event, criticite, visibilite, commentaire, inclureSupprime.toString());
-        filterNotes(filtre)
+        filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
@@ -41,7 +41,7 @@ export default observer(function App(props: IMyProps) {
     function handleVisibiliteChange(event: string) {
         setVisibilite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, event, commentaire, inclureSupprime.toString());
-        filterNotes(filtre)
+        filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
@@ -51,7 +51,7 @@ export default observer(function App(props: IMyProps) {
     function handleCriticiteChange(event: string) {
         setCriticite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, event, visibilite, commentaire, inclureSupprime.toString());
-        filterNotes(filtre)
+        filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
@@ -63,7 +63,7 @@ export default observer(function App(props: IMyProps) {
     }
     function handleSearch(event: string) {
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, inclureSupprime.toString());
-        filterNotes(filtre)
+        filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
@@ -73,7 +73,7 @@ export default observer(function App(props: IMyProps) {
     async function handleInclureSupprimeChange(event: boolean) {
         setInclureSupprime(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, event.toString());
-        filterNotes(filtre)
+        filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
@@ -83,13 +83,13 @@ export default observer(function App(props: IMyProps) {
 
     const resetFiltre = function (localCoucheMetierId: string, localCoucheMetier: string, localStatut: string, localCriticite: string, localVisibilite: string, localCommentaire: string, localInclureSupprime: string): string {
         let filtre = "";
-        //if (localCoucheMetierId != '' && localCoucheMetierId != undefined) {
-        //    filtre = filtre + `coucheMetierId=${localCoucheMetierId}&`;
-        //}
+        if (localCoucheMetierId != '' && localCoucheMetierId != undefined) {
+            filtre = filtre + `coucheMetierId=${localCoucheMetierId}&`;
+        }
 
-        //if (localCoucheMetier != '' && localCoucheMetier != undefined) {
-        //    filtre = filtre + `coucheMetier=${localCoucheMetier}&`;
-        //}
+        if (localCoucheMetier != '' && localCoucheMetier != undefined) {
+            filtre = filtre + `coucheMetier=${localCoucheMetier}&`;
+        }
 
         if (localStatut != '' && localStatut != undefined) {
             filtre = filtre + `Statut=${localStatut}&`;
@@ -126,46 +126,18 @@ export default observer(function App(props: IMyProps) {
             <Flex
                 align="center"
                 justify="space-between"
-                style={{ maxWidth: 800 }}>
+                style={{ maxWidth: "70%"}}>
                 <Space direction="vertical">
                     <Label>Criticite : </Label>
                     <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
-                    {/*<Select*/}
-                    {/*    title="Criticite"*/}
-                    {/*    onChange={handleCriticiteChange}*/}
-                    {/*    style={{*/}
-                    {/*        width: 120,*/}
-                    {/*    }}*/}
-                    {/*    allowClear*/}
-                    {/*    options={criticiteItems}*/}
-                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Visibilite : </Label>
                     <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteChange} allowclear={true} />
-                    {/*<Select*/}
-                    {/*    title="Visibilite"*/}
-                    {/*    onChange={handleVisibiliteChange}*/}
-                    {/*    style={{*/}
-                    {/*        width: 120,*/}
-                    {/*    }}*/}
-                    {/*    allowClear*/}
-                    {/*    options={visibiliteItems}*/}
-                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Statut : </Label>
                     <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
-                    {/*<Select*/}
-                    {/*    title="Statut"*/}
-                    {/*    value={statut}*/}
-                    {/*    onChange={handleStatutChange}*/}
-                    {/*    style={{*/}
-                    {/*        width: 120,*/}
-                    {/*    }}*/}
-                    {/*    allowClear*/}
-                    {/*    options={statutItems}*/}
-                    {/*/>*/}
                 </Space>
                 <Space direction="vertical">
                     <Label>Mot-cle : </Label>

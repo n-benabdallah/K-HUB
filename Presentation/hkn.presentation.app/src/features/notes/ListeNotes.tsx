@@ -6,18 +6,18 @@ import { criticiteItems } from '../../app/models/notes/NoteCriticite';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 
-export default function ListeNotes({ majRender, localLiensNotes, setOpen, afficherSupprimes }) {
+export default function ListeNotes({ majRender, localLiensNotes, setOpen, afficherSupprimes, coucheMetier, coucheMetierId }) {
     const { noteStore } = useStore();
-    const { loadNote, deleteNote, listAllNotes, restoreNote } = noteStore;
+    const { recupererNoteFeature, supprimerNoteFeature, filtrerNotesFeature, restaurerNoteFeature } = noteStore;
 
     function handleDetailler(id) {
-        loadNote(id)
+        recupererNoteFeature(id)
         .then(() => {
             console.log(noteStore.liensNotes);
-            //setLocalLienNote(noteStore.lienNote);
             setOpen(true);
         })
     }
+
     return (
         <List
             itemLayout="horizontal"
@@ -29,20 +29,20 @@ export default function ListeNotes({ majRender, localLiensNotes, setOpen, affich
                             item.estSupprime ?
                                 <MenuTroisPoints
                                     actions={[
-                                        () => restoreNote(item.id)
-                                        .then(() => {
-                                            listAllNotes(afficherSupprimes)
+                                        () => restaurerNoteFeature(item.id)
                                             .then(() => {
-                                                majRender(noteStore.liensNotes!);
-                                            })
-                                        })]}
+                                                filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + (afficherSupprimes == undefined ? false : afficherSupprimes))
+                                                .then(() => {
+                                                    majRender(noteStore.liensNotes!);
+                                                })
+                                            })]}
                                     items={['Restaurer']} />
                                 : <MenuTroisPoints
                                     actions={[
                                         () => handleDetailler(item.id),
-                                        () => deleteNote(item.note.id)
+                                        () => supprimerNoteFeature(item.note.id)
                                         .then(() => {
-                                            listAllNotes(afficherSupprimes)
+                                            filtrerNotesFeature("coucheMetierId=" + coucheMetierId + "&coucheMetier=" + coucheMetier + "&InclureSupprime=" + (afficherSupprimes == undefined ? false : afficherSupprimes))
                                             .then(() => {
                                                 majRender(noteStore.liensNotes!);
                                             })
@@ -58,12 +58,11 @@ export default function ListeNotes({ majRender, localLiensNotes, setOpen, affich
                                     <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
                                 </Space>}
                             title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
-
                         />
                         <Divider type="vertical" />
-                        <div style={{ width: "200px" }}>{item.note.visibilite}</div>
+                        <div style={{ width: "15%" }}>{item.note.visibilite}</div>
                         <Divider type="vertical" />
-                        <div style={{ width: "200px" }}>
+                        <div style={{ width: "15%" }}>
                             {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
                             <br />
                             {item.creationDate.substr(0, 10)}

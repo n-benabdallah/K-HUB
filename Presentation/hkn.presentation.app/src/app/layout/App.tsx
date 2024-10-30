@@ -1,13 +1,14 @@
-import { Outlet } from 'react-router-dom';
 import { Container } from 'semantic-ui-react';
 
 import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
+import ListerAgences from '../../features/courtiers/ListerAgences';
 import Notes from '../../features/notes/Notes';
 import AffecterTaches from '../../features/taches/AffecterTaches';
 import Taches from '../../features/taches/Taches';
+import Courtiers from '../../pages/Courtiers';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -29,7 +30,7 @@ function getItem(
 
 const items: MenuItem[] = [
     //getItem('Option 1', '1',),
-    //getItem('Option 2', '2',),
+    getItem('Courtiers', 'ListerAgences',),
     getItem('Notes', 'Notes', '', [
         getItem('Ajouter', 'AjouterNotes'),
     ]),
@@ -72,17 +73,18 @@ const App: React.FC = () => {
                         }}
                     >
                         {/*location.pathname === '/' ||*/ selectedItem == "AjouterNotes" ?
-                            <Notes selectedOption={selectedItem} />
+                            <Notes />
                             : selectedItem == "AffecterTaches" ?
                                 <AffecterTaches />
-                            : selectedItem == "CreerTache" ?
-                                <Taches />
-                            :
-                            <>
-                                <Container style={{ marginTop: '7em' }}>
-                                    <Outlet />
-                                </Container>
-                            </>
+                                : selectedItem == "CreerTache" ?
+                                    <Taches />
+                                    : selectedItem == "ListerAgences" ?
+                                        <ListerAgences />
+                                    :
+                                    <>
+                                        <Container style={{ marginTop: '7em' }}>
+                                        </Container>
+                                    </>
                          }
                     </div>
                 </Content>

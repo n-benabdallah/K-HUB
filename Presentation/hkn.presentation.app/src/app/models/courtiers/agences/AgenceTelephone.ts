@@ -24,3 +24,29 @@ export class AgenceTelephone extends Telephone {
         this.suppressionToken = init?.suppressionToken!;
     }
 }
+
+export class AjouterAgenceTelephoneCommand {
+    agenceId: string = ''
+    libelle: string = '';
+    numeroTelephone: string = '';
+    fonction: TelephoneFonction = TelephoneFonction.Defaut;
+
+    constructor(command?: AjouterAgenceTelephoneCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.libelle = command.libelle;
+            this.numeroTelephone = command.numeroTelephone;
+            this.fonction = command.fonction;
+        }
+    }
+}
+
+export class ModifierAgenceTelephoneCommand {
+    telephone?: AgenceTelephone = undefined;
+
+    constructor(telephone?: ModifierAgenceTelephoneCommand) {
+        if (telephone) {
+            this.telephone = telephone.telephone;
+        }
+    }
+}

@@ -142,7 +142,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les emails de toutes les agences
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/emails/filter")]
+    [Route("api/[controller]/agences/emails/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceEmail>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

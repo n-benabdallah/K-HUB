@@ -3,7 +3,6 @@ using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Models.Agences;
-using Hkn.Application.Modules.Siren.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;

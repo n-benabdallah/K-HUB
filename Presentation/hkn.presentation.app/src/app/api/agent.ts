@@ -6,6 +6,15 @@ import { PaginatedResult } from "../models/Pagination";
 import { LienNote } from "../models/notes/LienNote";
 import { CreerTacheCommand, ModifierTacheCommand, Tache } from "../models/taches/Tache";
 import { LienTache } from "../models/taches/LienTache";
+import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
+import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../models/courtiers/agences/AgenceCoordonneesPostales";
+import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
+import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../models/courtiers/agences/AgenceEmail";
+import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../models/courtiers/interlocuteurs/InterlocuteurEmail";
+import { Groupement } from "../models/courtiers/groupements/Groupement";
 
 const sleep = (delay: number) => {
     return new Promise((resolve) => {
@@ -82,32 +91,131 @@ const request = {
     put: <T>(url: string, body: {}) => axios.put<T>(url, body).then(responseBody),
     del: <T>(url: string) => axios.delete<T>(url).then(responseBody),
 }
-//TODO : remettre les noms en francais
 const Notes = {
-    list: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
-    filter: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
-    get: (id: string) => request.get<Note>(`/Notes/${id}`),
+    listerNotes: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filtrerNotes: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
+    recupererNote: (id: string) => request.get<Note>(`/Notes/${id}`),
     creerNote: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
-    update: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
+    modifierNote: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
     supprimerNote: (id: string) => request.del<Note>(`/Notes/${id}`),
-    restore: (id: string) => request.post<Note>(`/Notes/${id}/restaurer`, id),
-    publish: (id: string) => request.post<Note>(`/Notes/${id}/publier`, id),
+    restaurerNote: (id: string) => request.post<Note>(`/Notes/${id}/restaurer`, id),
+    publierNote: (id: string) => request.post<Note>(`/Notes/${id}/publier`, id),
 }
 
 const Taches = {
-    list: (inclureSupprime: boolean) => request.get<LienTache[]>(`/Taches/filtrer-liens?InclureSupprime=${inclureSupprime}`),
-    filter: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
-    get: (id: string) => request.get<Tache>(`/Taches/${id}`),
-    create: (command: CreerTacheCommand) => request.post<Tache>('/Taches', command),
-    update: (command: ModifierTacheCommand) => request.put<Tache>(`/Taches/${command.tache?.id}`, command),
-    delete: (id: string) => request.del<Tache>(`/Taches/${id}`),
-    restore: (id: string) => request.post<Tache>(`/Taches/${id}/restaurer`, id),
-    publish: (id: string) => request.post<Tache>(`/Taches/${id}/publier`, id),
+    listerTaches: (inclureSupprime: boolean) => request.get<LienTache[]>(`/Taches/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filtrerTaches: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
+    recupererTache: (id: string) => request.get<Tache>(`/Taches/${id}`),
+    creerTache: (command: CreerTacheCommand) => request.post<Tache>('/Taches', command),
+    modifierTache: (command: ModifierTacheCommand) => request.put<Tache>(`/Taches/${command.tache?.id}`, command),
+    supprimerTache: (id: string) => request.del<Tache>(`/Taches/${id}`),
+    restaurerTache: (id: string) => request.post<Tache>(`/Taches/${id}/restaurer`, id),
+}
+
+const Agences = {
+    ajouterAgence: (command: AjouterAgenceCommand) => request.post<Agence>('/Courtiers/agences', command),
+    //listerAgences: (inclureSupprime: boolean) => request.get<Agence[]>(`/Courtiers/agences/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filtrerAgences: (filtre: string) => request.get<Agence[]>(`/Courtiers/agences/filtrer?${filtre}`),
+    recupererAgence: (id: string) => request.get<Agence>(`/Courtiers/agences/${id}`),
+    supprimerAgence: (id: string) => request.del<Agence>(`/Courtiers/agences/${id}`),
+    modifierAgence: (command: ModifierAgenceCommand) => request.put<Agence>(`/Courtiers/agences/${command.agence?.id}`, command),
+    restaurerAgence: (id: string) => request.post<Agence>(`/Courtiers/agences/${id}/restaurer`, id),
+    suspendreAgence: (id: string) => request.post<Agence>(`/Courtiers/agences/${id}/suspendre`, id),
+    fermerAgence: (id: string) => request.post<Agence>(`/Courtiers/agences/${id}/fermer`, id),
+    radierAgence: (id: string) => request.post<Agence>(`/Courtiers/agences/${id}/radier`, id),
+    activerAgence: (id: string) => request.post<Agence>(`/Courtiers/agences/${id}/activer`, id),
+    ajouterGroupementsAgence: (id: string, groupementsIds: string[]) => request.post<Agence>(`/Courtiers/agences/${id}/groupements?${groupementsIds}`, id),
+    retirerGroupementsAgence: (id: string, groupementsIds: string[]) => request.del<Agence>(`/Courtiers/agences/${id}/groupements?${groupementsIds}`),
+    filtrerGroupementsAgence: (id: string, filtre: string) => request.get<Groupement[]>(`/Courtiers/agences/${id}/groupements?${filtre}`),
+    filtrerAgenceInterlocuteurs: (id: string, filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/agences/${id}/interlocuteurs?${filtre}`),
+    ajouterCompagnie: (id: string, compagnieId: string) => request.get<Agence>(`/Courtiers/agences/${id}/compagnies/${compagnieId}/ajouter`),
+}
+
+const AgencesCoordonneesBancaires = {
+    ajouterAgenceCoordonneesBancaires: (agenceId: string, command: AjouterAgenceCoordonneesBancairesCommand) => request.post<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires`, command),
+    //listerAgences: (inclureSupprime: boolean) => request.get<Agence[]>(`/Courtiers/agences/filtrer-liens?InclureSupprime=${inclureSupprime}`),
+    filtrerAgenceCoordonneesBancaires: (agenceId: string, filtre: string) => request.get<AgenceCoordonneesBancaires[]>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires?${filtre}`),
+    recupererAgenceCoordonneesBancaires: (agenceId: string, id: string) => request.get<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires/${id}`),
+    supprimerAgenceCoordonneesBancaires: (agenceId: string, id: string) => request.del<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires/${id}`),
+    modifierAgenceCoordonneesBancaires: (agenceId: string, command: ModifierAgenceCoordonneesBancairesCommand) => request.put<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires/${command.coordonnees?.id}`, command),
+    restaurerAgenceCoordonneesBancaires: (agenceId: string, id: string) => request.post<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires/${id}/restaurer`, id),
+    desactiverAgenceCoordonneesBancaires: (agenceId: string, id: string) => request.post<AgenceCoordonneesBancaires>(`/Courtiers/agences/${agenceId}/coordonnees-bancaires/${id}/desactiver`, id),
+    filtrerAgencesCoordonneesBancaires: (filtre: string) => request.get<AgenceCoordonneesBancaires[]>(`/Courtiers/agences/coordonnees-bancaires/filtrer?${filtre}`),
+}
+
+const AgencesCoordonneesPostales = {
+    ajouterAgenceCoordonneesPostales: (agenceId: string, command: AjouterAgenceCoordonneesPostalesCommand) => request.post<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales`, command),
+    filtrerAgenceCoordonneesPostales: (agenceId: string, filtre: string) => request.get<AgenceCoordonneesPostales[]>(`/Courtiers/agences/${agenceId}/coordonnees-postales?${filtre}`),
+    recupererAgenceCoordonneesPostales: (agenceId: string, id: string) => request.get<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales/${id}`),
+    supprimerAgenceCoordonneesPostales: (agenceId: string, id: string) => request.del<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales/${id}`),
+    modifierAgenceCoordonneesPostales: (agenceId: string, command: ModifierAgenceCoordonneesPostalesCommand) => request.put<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales/${command.coordonnees?.id}`, command),
+    restaurerAgenceCoordonneesPostales: (agenceId: string, id: string) => request.post<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales/${id}/restaurer`, id),
+    desactiverAgenceCoordonneesPostales: (agenceId: string, id: string) => request.post<AgenceCoordonneesPostales>(`/Courtiers/agences/${agenceId}/coordonnees-postales/${id}/desactiver`, id),
+    filtrerAgencesCoordonneesPostales: (filtre: string) => request.get<AgenceCoordonneesPostales[]>(`/Courtiers/agences/coordonnees-postales/filtrer?${filtre}`),
+}
+
+const AgencesTelephone = {
+    ajouterAgenceTelephone: (agenceId: string, command: AjouterAgenceTelephoneCommand) => request.post<AgenceTelephone>(`/Courtiers/agences/${agenceId}/telephones`, command),
+    filtrerAgenceTelephone: (agenceId: string, filtre: string) => request.get<AgenceTelephone[]>(`/Courtiers/agences/${agenceId}/telephones?${filtre}`),
+    recupererAgenceTelephone: (agenceId: string, id: string) => request.get<AgenceTelephone>(`/Courtiers/agences/${agenceId}/telephones/${id}`),
+    supprimerAgenceTelephone: (agenceId: string, id: string) => request.del<AgenceTelephone>(`/Courtiers/agences/${agenceId}/telephones/${id}`),
+    modifierAgenceTelephone: (agenceId: string, command: ModifierAgenceTelephoneCommand) => request.put<AgenceTelephone>(`/Courtiers/agences/${agenceId}/telephones/${command.telephone?.id}`, command),
+    restaurerAgenceTelephone: (agenceId: string, id: string) => request.post<AgenceTelephone>(`/Courtiers/agences/${agenceId}/telephones/${id}/restaurer`, id),
+    filtrerAgencesTelephones: (filtre: string) => request.get<AgenceTelephone[]>(`/Courtiers/agences/telephones/filtrer?${filtre}`),
+}
+
+const AgencesEmail = {
+    ajouterAgenceEmail: (agenceId: string, command: AjouterAgenceEmailCommand) => request.post<AgenceEmail>(`/Courtiers/agences/${agenceId}/emails`, command),
+    filtrerAgenceEmail: (agenceId: string, filtre: string) => request.get<AgenceEmail[]>(`/Courtiers/agences/${agenceId}/emails?${filtre}`),
+    recupererAgenceEmail: (agenceId: string, id: string) => request.get<AgenceEmail>(`/Courtiers/agences/${agenceId}/emails/${id}`),
+    supprimerAgenceEmail: (agenceId: string, id: string) => request.del<AgenceEmail>(`/Courtiers/agences/${agenceId}/emails/${id}`),
+    modifierAgenceEmail: (agenceId: string, command: ModifierAgenceEmailCommand) => request.put<AgenceEmail>(`/Courtiers/agences/${agenceId}/emails/${command.email?.id}`, command),
+    restaurerAgenceEmail: (agenceId: string, id: string) => request.post<AgenceEmail>(`/Courtiers/agences/${agenceId}/emails/${id}/restaurer`, id),
+    filtrerAgencesEmails: (filtre: string) => request.get<AgenceEmail[]>(`/Courtiers/agences/emails/filtrer?${filtre}`),
+}
+
+const Interlocuteurs = {
+    ajouterInterlocuteur: (agenceId: string, command: AjouterInterlocuteurCommand) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs`, command),
+    recupererInterlocuteur: (agenceId: string, id: string) => request.get<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}`),
+    supprimerInterlocuteur: (agenceId: string, id: string) => request.del<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}`),
+    modifierInterlocuteur: (agenceId: string, command: ModifierInterlocuteurCommand) => request.put<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${command.interlocuteur?.id}`, command),
+    restaurerInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/restaurer`, id),
+    desactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/desactiver`, id),
+    reactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/reactiver`, id),
+    filtrerInterlocuteurs: (filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/interlocuteurs?${filtre}`),
+}
+
+const InterlocuteursTelephone = {
+    ajouterInterlocuteurTelephone: (interlocuteurId: string, command: AjouterInterlocuteurTelephoneCommand) => request.post<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones`, command),
+    filtrerInterlocuteurTelephone: (interlocuteurId: string, filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones?${filtre}`),
+    recupererInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.get<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}`),
+    supprimerInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.del<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}`),
+    modifierInterlocuteurTelephone: (interlocuteurId: string, command: ModifierInterlocuteurTelephoneCommand) => request.put<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${command.telephone?.id}`, command),
+    restaurerInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.post<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}/restaurer`, id),
+    filtrerInterlocuteursTelephone: (filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/interlocuteurs/telephones/filtrer?${filtre}`),
+}
+
+const InterlocuteursEmail = {
+    ajouterInterlocuteurEmail: (interlocuteurId: string, command: AjouterInterlocuteurEmailCommand) => request.post<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails`, command),
+    filtrerInterlocuteurEmail: (interlocuteurId: string, filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails?${filtre}`),
+    recupererInterlocuteurEmail: (interlocuteurId: string, id: string) => request.get<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}`),
+    supprimerInterlocuteurEmail: (interlocuteurId: string, id: string) => request.del<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}`),
+    modifierInterlocuteurEmail: (interlocuteurId: string, command: ModifierInterlocuteurEmailCommand) => request.put<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${command.email?.id}`, command),
+    restaurerInterlocuteurEmail: (interlocuteurId: string, id: string) => request.post<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}/restaurer`, id),
+    filtrerInterlocuteursEmail: (filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/interlocuteurs/emails/filtrer?${filtre}`),
 }
 
 const agent = {
     Notes,
-    Taches
+    Taches,
+    Agences,
+    AgencesCoordonneesBancaires,
+    AgencesCoordonneesPostales,
+    AgencesTelephone,
+    AgencesEmail,
+    Interlocuteurs,
+    InterlocuteursTelephone,
+    InterlocuteursEmail
 }
 
 export default agent;

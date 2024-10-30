@@ -31,3 +31,29 @@ export class InterlocuteurEmail extends Email {
         this.suppressionUserId = init?.suppressionUserId!;
     }
 }
+
+export class AjouterInterlocuteurEmailCommand {
+    interlocuteurId: string = ''
+    libelle: string = '';
+    adresseMail: string = '';
+    fonction: EmailFonction = EmailFonction.Defaut;
+
+    constructor(command?: AjouterInterlocuteurEmailCommand) {
+        if (command) {
+            this.interlocuteurId = command.interlocuteurId;
+            this.libelle = command.libelle;
+            this.adresseMail = command.adresseMail;
+            this.fonction = command.fonction;
+        }
+    }
+}
+
+export class ModifierInterlocuteurEmailCommand {
+    email?: InterlocuteurEmail = undefined;
+
+    constructor(email?: ModifierInterlocuteurEmailCommand) {
+        if (email) {
+            this.email = email.email;
+        }
+    }
+}
