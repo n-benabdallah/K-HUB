@@ -17,8 +17,8 @@ export default observer(function ResumeAgenceCoordonnees(props: IMyProps) {
         >
             <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>Email : {props.email?.adresseMail != undefined ? props.email?.adresseMail+" ("+props.email?.fonction+" )" : "Non renseigne"} </p>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>Telephone : {props.telephone?.numeroTelephone != undefined ? props.telephone?.numeroTelephone + " (" + props.telephone?.fonction + " )" : "Non renseigne"}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.email?.adresseMail != undefined ? props.email?.adresseMail: "Non renseigne"} </p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.telephone?.numeroTelephone != undefined ? props.telephone?.numeroTelephone : "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
         </div>

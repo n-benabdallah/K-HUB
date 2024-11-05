@@ -16,7 +16,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
         >
             <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>IBAN : {props.coordonneesBancaires?.iban != undefined ? props.coordonneesBancaires?.iban : "Non renseigne"}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.coordonneesBancaires?.iban != undefined ? (props.coordonneesBancaires?.iban.match(/.{1,4}/g))?.join(' ') : "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
         </div>

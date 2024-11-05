@@ -3,10 +3,10 @@ import { Flex, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
-import AfficheNote from "../notes/AfficheNote";
 import ListeNotes from "../notes/ListeNotes";
 
 interface IMyProps { liensNotes: LienNote[], }
+const nbNotesAffichees = 3;
 
 export default observer(function ResumeNotes(props: IMyProps) {
     const [hover, setHover] = useState(false);
@@ -23,8 +23,8 @@ export default observer(function ResumeNotes(props: IMyProps) {
             </Flex>
             <div style={{ paddingLeft: "10px", paddingRight: "10px" }}>
                 {props.liensNotes?.length > 0 ?
-                    <ListeNotes localLiensNotes={[props.liensNotes[props.liensNotes?.length - 1]]} />
-                    : undefined
+                    <ListeNotes localLiensNotes={props.liensNotes?.slice(-nbNotesAffichees)} />
+                    : <p>Aucune note associee</p>
                 }
             </div>
         </div>

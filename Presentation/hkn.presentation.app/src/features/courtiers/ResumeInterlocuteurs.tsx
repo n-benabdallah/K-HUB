@@ -16,7 +16,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
         >
             <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>Representant legal : {props.representantLegal != undefined ? props.representantLegal.civilite + " " + props.representantLegal.nom : "Non renseigne"}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.representantLegal != undefined ? props.representantLegal.civilite + " " + props.representantLegal.nom : "Non renseigne"}</p>
                     <p style={hover ? { fontWeight: "bold" } : {}}>+ {props.interlocuteurs != undefined && props.interlocuteurs.length > 0 ? props.interlocuteurs.length - 1 : 0} collaborateurs</p>
                 </Typography.Title>
             </Flex>

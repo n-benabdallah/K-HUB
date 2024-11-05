@@ -3,22 +3,29 @@
 import { Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
-import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { Email } from "../app/models/courtiers/common/Email";
 import { Telephone } from "../app/models/courtiers/common/Telephone";
 import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
-import Interlocuteurs from "../features/courtiers/Interlocuteurs";
+import Interlocuteurs from "../features/courtiers/DetailInterlocuteurs";
 import ResumeAgence from "../features/courtiers/ResumeAgence";
 import ResumeAgenceCoordonnees from "../features/courtiers/ResumeAgenceCoordonnees";
 import ResumeAgenceCoordonneesBancaires from "../features/courtiers/ResumeAgenceCoordonneesBancaires";
-import ResumeAgenceInterlocuteurs from "../features/courtiers/ResumeAgenceInterlocuteurs";
+import ResumeAgenceInterlocuteurs from "../features/courtiers/ResumeInterlocuteurs";
 import ResumeNotes from "../features/courtiers/ResumeNotes";
 import ResumeTaches from "../features/courtiers/ResumeTaches";
 import Notes from "../features/notes/Notes";
 import Taches from "../features/taches/Taches";
+import AgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
+import Agence from "../features/courtiers/DetailAgence";
+import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import DetailAgenceCoordonneesBancaires from "../features/courtiers/DetailAgenceCoordonneesBancaires";
+import DetailAgence from "../features/courtiers/DetailAgence";
+import DetailInterlocuteurs from "../features/courtiers/DetailInterlocuteurs";
+import DetailAgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
+import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 interface IMyProps { agenceId: string, }
 
@@ -33,8 +40,8 @@ export default observer(function Courtiers(props: IMyProps) {
     const { agenceEmailStore, agenceTelephoneStore } = useStore();
     const { listerAgenceEmailsFeature } = agenceEmailStore;
     const { listerAgenceTelephonesFeature } = agenceTelephoneStore;
-    const [localEmail, setLocalEmail] = useState<Email | undefined>(undefined);
-    const [localTelephone, setLocalTelephone] = useState<Telephone | undefined>(undefined);
+    const [localEmails, setLocalEmails] = useState<Email[] | undefined>(undefined);
+    const [localTelephones, setLocalTelephones] = useState<Telephone[] | undefined>(undefined);
 
 
     const { filtrerAgenceInterlocuteursFeature } = agenceStore;
@@ -44,7 +51,12 @@ export default observer(function Courtiers(props: IMyProps) {
 
     const { agenceCoordonneesBancairesStore } = useStore();
     const { listerAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
-    const [localCoordonneesBancaires, setLocalCoordonneesBancaires] = useState<AgenceCoordonneesBancaires | undefined>(undefined);
+    const [localCoordonneesBancaires, setLocalCoordonneesBancaires] = useState<AgenceCoordonneesBancaires[] | undefined>(undefined);
+
+
+    const { agenceCoordonneesPostalesStore } = useStore();
+    const { listerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
+    const [localCoordonneesPostales, setLocalCoordonneesPostales] = useState<AgenceCoordonneesPostales[] | undefined>(undefined);
 
 
     const { noteStore } = useStore();
@@ -67,21 +79,24 @@ export default observer(function Courtiers(props: IMyProps) {
         listerAgenceEmailsFeature(props.agenceId)
         .then(() => {
             console.log(agenceEmailStore.AgencesEmails);
-            const localEmails = agenceEmailStore.AgencesEmails;
-            localEmails?.map(email => email.fonction == "Default" ? setLocalEmail(email) : undefined);
-            if (localEmail == undefined && localEmails != undefined) {
-                setLocalEmail(localEmails[0]);
-            }
+            setLocalEmails(agenceEmailStore.AgencesEmails?.filter(e => !e.estSupprime));
+            //const localEmails = agenceEmailStore.AgencesEmails;
+            //localEmails?.map(email => email.fonction == "Default" ? setLocalEmail(email) : undefined);
+            //if (localEmail == undefined && localEmails != undefined) {
+            //    setLocalEmail(localEmails[0]);
+            //}
         })
 
         listerAgenceTelephonesFeature(props.agenceId)
         .then(() => {
             console.log(agenceTelephoneStore.AgencesTelephones);
-            const localTelephones = agenceTelephoneStore.AgencesTelephones;
-            localTelephones?.map(telephone => telephone.fonction == "Default" ? setLocalTelephone(telephone) : undefined);
-            if (localTelephone == undefined && localTelephones != undefined) {
-                setLocalTelephone(localTelephones[0]);
-            }
+            
+            setLocalTelephones(agenceTelephoneStore.AgencesTelephones?.filter(e => !e.estSupprime));
+            //const localTelephones = agenceTelephoneStore.AgencesTelephones;
+            //localTelephones?.map(telephone => telephone.fonction == "Default" ? setLocalTelephone(telephone) : undefined);
+            //if (localTelephone == undefined && localTelephones != undefined) {
+            //    setLocalTelephone(localTelephones[0]);
+            //}
         })
 
         filtrerAgenceInterlocuteursFeature(props.agenceId, "AgenceId=" + props.agenceId)
@@ -93,16 +108,23 @@ export default observer(function Courtiers(props: IMyProps) {
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
         .then(() => {
-            console.log(agenceCoordonneesBancairesStore.AgenceCoordonneesBancaires);
-            const localsCoordonneesBancaires = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
-            if (localsCoordonneesBancaires != undefined) {
-                if (localsCoordonneesBancaires.length > 1) {
-                    localsCoordonneesBancaires.map(coordonnees => coordonnees.type == "Default" ? setLocalCoordonneesBancaires(coordonnees) : undefined);
-                }
-                else {
-                    setLocalCoordonneesBancaires(localsCoordonneesBancaires[0])
-                }
-            }
+            console.log(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires);
+            setLocalCoordonneesBancaires(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires?.filter(e => e.estActif && !e.estSupprime));
+            //const localsCoordonneesBancaires = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
+            //if (localsCoordonneesBancaires != undefined) {
+            //    if (localsCoordonneesBancaires.length > 1) {
+            //        localsCoordonneesBancaires.map(coordonnees => coordonnees.type == "Default" ? setLocalCoordonneesBancaires(coordonnees) : undefined);
+            //    }
+            //    else {
+            //        setLocalCoordonneesBancaires(localsCoordonneesBancaires[0])
+            //    }
+            //}
+        })
+
+        listerAgenceCoordonneesPostalesFeature(props.agenceId)
+        .then(() => {
+            console.log(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales);
+            setLocalCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales?.filter(e => e.estActif && !e.estSupprime));
         })
 
         filtrerNotesFeature("coucheMetierId="+props.agenceId+"&coucheMetier=Contrat")
@@ -124,31 +146,39 @@ export default observer(function Courtiers(props: IMyProps) {
         })
     }, [recupererAgenceFeature, listerAgenceEmailsFeature, listerAgenceTelephonesFeature,
         filtrerAgenceInterlocuteursFeature, listerAgenceCoordonneesBancairesFeature,
-        filtrerNotesFeature, filtrerTachesFeature])
+        listerAgenceCoordonneesPostalesFeature, filtrerNotesFeature, filtrerTachesFeature])
 
     return (
         <div>
             <Row>
-                <Col span={24} onClick={() => setAffichage("all")}><ResumeAgence displayAgence={localAgence} /></Col>
+                {affichage == "all" ?
+                    <Col span={24} onClick={() => setAffichage("agence")}><ResumeAgence displayAgence={localAgence} /></Col>
+                    : affichage == "agence" ?
+                        <>
+                            <Col span={24} onClick={() => setAffichage("all")}><ResumeAgence displayAgence={localAgence} /></Col>
+                            <Col span={24}><DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} /></Col>
+                        </>
+                        : <Col span={24} onClick={() => setAffichage("all")}><ResumeAgence displayAgence={localAgence} /></Col>
+                }
             </Row>
             <Row>
                 {affichage == "all" ?
                     <Col span={24} onClick={() => setAffichage("interlocuteurs")}><ResumeAgenceInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} /></Col>
                     : affichage == "interlocuteurs" ?
-                        <Col span={24}><Interlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} /></Col >
+                        <Col span={24}><DetailInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} /></Col >
                         : undefined
                 }
             </Row>
             <Row>
                 {affichage == "all" ?
                     <>
-                        <Col span={12} onClick={() => setAffichage("coordonnees")}><ResumeAgenceCoordonnees email={localEmail} telephone={localTelephone} /></Col>
-                        <Col span={12} onClick={() => setAffichage("coordonneesBancaires")}><ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} /></Col>
+                        <Col span={12} onClick={() => setAffichage("coordonnees")}><ResumeAgenceCoordonnees email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} /></Col>
+                        <Col span={12} onClick={() => setAffichage("coordonneesBancaires")}><ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]} /></Col>
                     </>
                     : affichage == "coordonnees" ?
-                        <Col span={24}><ResumeAgenceCoordonnees email={localEmail} telephone={localTelephone} /></Col>
+                        <Col span={24}><DetailAgenceCoordonnees emails={localEmails} telephones={localTelephones} /></Col>
                         : affichage == "coordonneesBancaires" ?
-                            <Col span={24}><ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} /></Col>
+                            <Col span={24}><DetailAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} /></Col>
                             : undefined
                 }
                 
@@ -165,7 +195,7 @@ export default observer(function Courtiers(props: IMyProps) {
                             <Col span={24} style={{ padding: "10px", border: "1px solid lightgray" }}> <Taches coucheMetier={"Contrat"} coucheMetierId={localAgence?.id} /></Col>
                             : undefined
                 }
-                </Row>
+            </Row>
         </div>
     );
 });

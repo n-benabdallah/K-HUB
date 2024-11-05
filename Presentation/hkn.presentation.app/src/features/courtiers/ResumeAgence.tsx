@@ -17,8 +17,8 @@ export default observer(function ResumeAgence(props: IMyProps) {
             <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
                     {props.displayAgence?.id}
-                    <p style={hover ? { fontWeight: "bold" } : {}}>Nom : {props.displayAgence?.nomCommercial != undefined ? props.displayAgence?.nomCommercial : props.displayAgence?.raisonSociale}</p>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>Orias : {props.displayAgence?.orias != undefined ? props.displayAgence?.orias : "Non renseigne"}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.nomCommercial != undefined ? props.displayAgence?.type + " " + props.displayAgence?.nomCommercial : props.displayAgence?.type + " " + props.displayAgence?.raisonSociale}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.orias != undefined ? props.displayAgence?.orias : "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
         </div>
