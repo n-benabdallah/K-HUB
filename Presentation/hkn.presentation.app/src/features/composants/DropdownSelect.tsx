@@ -1,7 +1,7 @@
 import { DownOutlined } from "@ant-design/icons";
 import { Button, Dropdown, Select, Space } from "antd";
 
-export default function DropdownSelect({ element, value, items, onclick, allowclear }) {
+export default function DropdownSelect({ element, value, items, onclick, allowclear, disabled }) {
     //const menuProps = {
     //    items: items,
     //    onClick: onclick
@@ -17,7 +17,7 @@ export default function DropdownSelect({ element, value, items, onclick, allowcl
             }}
             allowClear={allowclear}
             options={items}
-            
+            disabled={disabled}
         />
         //<Dropdown menu={menuProps}>
         //    <Button value={value}>

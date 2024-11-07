@@ -6,8 +6,8 @@ import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
-import { criticiteItems } from '../../app/models/notes/NoteCriticite';
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
+import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 import TimerButton from "../composants/TimerButton";
@@ -119,12 +119,12 @@ export default observer(function ModalNote(props: IMyProps) {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
+                                    <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
                                     <Space>
-                                        <EyeOutlined style={{ color: visibiliteItems.find(c => c.label == visibilite) != undefined ? visibiliteItems.find(c => c.label == visibilite)["color"] : "black" }} />
+                                        <EyeOutlined style={{ color: noteVisibiliteItems.find(c => c.label == visibilite) != undefined ? noteVisibiliteItems.find(c => c.label == visibilite)["color"] : "black" }} />
                                         <p style={{ padding: "5px" }}>{visibilite}</p>
                                     </Space>
                                 </Form.Item>
@@ -134,12 +134,12 @@ export default observer(function ModalNote(props: IMyProps) {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                                    <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
                                     <Space>
-                                        <WarningOutlined style={{ color: criticiteItems.find(c => c.label == criticite) != undefined ? criticiteItems.find(c => c.label==criticite)["color"] : "black" }} />
+                                        <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == criticite) != undefined ? noteCriticiteItems.find(c => c.label==criticite)["color"] : "black" }} />
                                         <p style={{ padding: "5px" }}>{criticite}</p>
                                     </Space>
                                 </Form.Item>

@@ -13,7 +13,7 @@ export enum NoteCriticite {
 // définition icone
 
 
-export const criticiteItems = [
+export const noteCriticiteItems = [
     {
         label: 'Normal',
         value: 'Normal',

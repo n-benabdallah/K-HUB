@@ -2,7 +2,7 @@ import { WarningOutlined } from "@ant-design/icons";
 import { Divider, List, Space } from "antd";
 import { users } from '../../app/models/Users';
 import { LienNote } from "../../app/models/notes/LienNote";
-import { criticiteItems } from '../../app/models/notes/NoteCriticite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 
@@ -57,7 +57,7 @@ export default function ListeNotes(props: IMyProps) {
                         <List.Item.Meta
                             avatar={
                                 <Space direction="vertical">
-                                    <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
+                                    <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
                                 </Space>}
                             title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
                         />

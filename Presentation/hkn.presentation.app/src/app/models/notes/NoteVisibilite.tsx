@@ -9,7 +9,7 @@ export enum NoteVisibilite {
 	General = 5
 }
 
-export const visibiliteItems = [
+export const noteVisibiliteItems = [
     {
         label: 'Manager',
         value: 'Manager',

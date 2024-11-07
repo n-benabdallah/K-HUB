@@ -6,9 +6,9 @@ import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienNote } from '../../app/models/notes/LienNote';
-import { criticiteItems } from '../../app/models/notes/NoteCriticite';
-import { statutItems } from '../../app/models/notes/NoteStatut';
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
+import { noteStatutItems } from '../../app/models/notes/NoteStatut';
+import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 
@@ -130,15 +130,15 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                 style={{ maxWidth: "70%"}}>
                 <Space direction="vertical">
                     <Label>Criticite : </Label>
-                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
+                    <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Visibilite : </Label>
-                    <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteChange} allowclear={true} />
+                    <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Statut : </Label>
-                    <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
+                    <DropdownSelect element={statut} value={statut} items={noteStatutItems} onclick={handleStatutChange} allowclear={true} />
                 </Space>
                 <Space direction="vertical">
                     <Label>Mot-cle : </Label>

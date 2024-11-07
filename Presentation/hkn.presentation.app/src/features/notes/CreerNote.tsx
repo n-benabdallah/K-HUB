@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
-import { criticiteItems } from '../../app/models/notes/NoteCriticite';
-import { visibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
+import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 
@@ -14,7 +14,6 @@ const { TextArea } = Input;
 
 interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes : boolean, coucheMetier : string, coucheMetierId : string | undefined }
 export default observer(function CreerNote (props: IMyProps) {
-
     const { noteStore } = useStore();
     const { creerNoteFeature, filtrerNotesFeature } = noteStore;
 
@@ -116,10 +115,10 @@ export default observer(function CreerNote (props: IMyProps) {
                 </Space>
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                     <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                        <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={visibilite} value={visibilite} items={visibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
+                        <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
                     </Form.Item>
                 </Space>
                 <Form.Item>

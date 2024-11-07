@@ -4,7 +4,6 @@ import { CoordonneesBancairesType } from "../common/CoordonneesBancairesType";
 export class AgenceCoordonneesBancaires extends CoordonneesBancaires {
     id: string;
     agenceId: string;
-    type: CoordonneesBancairesType;
 
     creationDate: Date;
     modificationDate: Date;
@@ -20,7 +19,6 @@ export class AgenceCoordonneesBancaires extends CoordonneesBancaires {
         super(init);
         this.id = init?.id!;
         this.agenceId = init?.agenceId!;
-        this.type = init?.type!;
         this.creationDate = init?.creationDate!;
         this.modificationDate = init?.modificationDate!;
         this.suppressionDate = init?.suppressionDate!;
@@ -53,11 +51,11 @@ export class AjouterAgenceCoordonneesBancairesCommand {
 }
 
 export class ModifierAgenceCoordonneesBancairesCommand {
-    coordonnees?: AgenceCoordonneesBancaires = undefined;
+    coordonneesBancaires?: AgenceCoordonneesBancaires = undefined;
 
-    constructor(coordonnees?: ModifierAgenceCoordonneesBancairesCommand) {
-        if (coordonnees) {
-            this.coordonnees = coordonnees.coordonnees;
+    constructor(coordonneesBancaires?: ModifierAgenceCoordonneesBancairesCommand) {
+        if (coordonneesBancaires) {
+            this.coordonneesBancaires = coordonneesBancaires.coordonneesBancaires;
         }
     }
 }

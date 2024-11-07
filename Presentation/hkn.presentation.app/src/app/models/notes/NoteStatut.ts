@@ -3,7 +3,7 @@ export enum NoteStatut {
 	Publie = 1  
 }
 
-export const statutItems = [
+export const noteStatutItems = [
     {
         label: 'Brouillon',
         value: 'Brouillon',

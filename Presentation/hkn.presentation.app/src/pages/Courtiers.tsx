@@ -178,7 +178,7 @@ export default observer(function Courtiers(props: IMyProps) {
                     : affichage == "coordonnees" ?
                         <Col span={24}><DetailAgenceCoordonnees emails={localEmails} telephones={localTelephones} /></Col>
                         : affichage == "coordonneesBancaires" ?
-                            <Col span={24}><DetailAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} /></Col>
+                            <Col span={24}><DetailAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} agenceId={localAgence?.id} /></Col>
                             : undefined
                 }
                 
