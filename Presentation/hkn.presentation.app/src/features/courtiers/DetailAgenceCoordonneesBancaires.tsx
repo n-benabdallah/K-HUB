@@ -99,18 +99,21 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             <EditOutlined style={{ color: "darkorange" }} />
                                         </Button>
                                     </Form.Item>
-                                    <Form.Item>
-                                        <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
-                                            supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
-                                            .then(() => {
-                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                .then(() => {
-                                                    majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
-                                                    handleCancel();
-                                                })
-                                            })}
-                                        />
-                                    </Form.Item>
+                                    {coordonnee.type != "Defaut" ?
+                                        <Form.Item>
+                                            <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
+                                                supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
+                                                    .then(() => {
+                                                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                            .then(() => {
+                                                                majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
+                                                                handleCancel();
+                                                            })
+                                                    })}
+                                            />
+                                        </Form.Item>
+                                        : undefined
+                                    }
                                 </Space>
                                 <p>IBAN : {coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</p>
                                 <p>BIC : {coordonnee.bic}</p>
