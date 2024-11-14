@@ -12,7 +12,7 @@ export default observer(function ResumeAgence(props: IMyProps) {
     return (
         <div onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={hover ? { border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { border: "1px solid lightgray", backgroundColor: "transparent" }}
+            //style={hover ? { border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
             <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>

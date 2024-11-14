@@ -14,7 +14,7 @@ export default observer(function ResumeNotes(props: IMyProps) {
     return (
         <div onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={hover ? { height: '100%', border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
+            //style={hover ? { height: '100%', border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
             <Flex justify="center" align="center" style={{ cursor: "pointer" }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>

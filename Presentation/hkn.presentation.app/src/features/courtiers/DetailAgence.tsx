@@ -16,7 +16,7 @@ export default observer(function DetailAgence(props: IMyProps) {
     return (
         <div onMouseEnter={() => { setHover(true); console.log(props.telephone) }}
             onMouseLeave={() => setHover(false)}
-            style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
+            //style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
             <Flex justify="center" align="center" style={{ height: '100%' }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>

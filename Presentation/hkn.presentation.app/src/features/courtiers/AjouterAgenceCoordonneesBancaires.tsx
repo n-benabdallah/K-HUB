@@ -47,11 +47,11 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
     const handleCancel = () => {
         props.setChange(false);
         props.setAjout(false);
-        props.setType(localCoordonnees?.type);
-        props.setIban(localCoordonnees?.iban);
-        props.setBic(localCoordonneese?.bic);
-        props.setTitulaire(localCoordonnees?.titulaire);
-        props.setDomiciliation(localCoordonnees?.domiciliation);
+        //props.setType(localCoordonnees?.type);
+        //props.setIban(localCoordonnees?.iban);
+        //props.setBic(localCoordonneese?.bic);
+        //props.setTitulaire(localCoordonnees?.titulaire);
+        //props.setDomiciliation(localCoordonnees?.domiciliation);
     };
 
     const handleChangeValidate = () => {        

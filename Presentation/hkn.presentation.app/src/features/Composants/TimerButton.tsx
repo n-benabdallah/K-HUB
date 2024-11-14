@@ -3,7 +3,7 @@ import { Button, Progress } from 'antd';
 import { useState } from 'react';
 import { useTimer } from 'react-timer-hook';
 
-export default function MyTimer({ timer, whileWaiting, onClick }) {
+export default function MyTimer({ timer, whileWaiting, disabled, onClick }) {
     const {
         totalSeconds,
         seconds,
@@ -21,7 +21,7 @@ export default function MyTimer({ timer, whileWaiting, onClick }) {
     const initial = timer;
 
     return (
-        <Button danger shape="circle" onClick={() => {
+        <Button danger shape="circle" disabled={disabled} onClick={() => {
             if (toDelete) {
                 setToDelete(false);
                 whileWaiting(false);

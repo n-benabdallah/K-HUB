@@ -1,7 +1,6 @@
 ﻿using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Swashbuckle.AspNetCore.Annotations;
-using System.Text.Json.Serialization;
 
 namespace Hkn.Application.CoucheCourtiers.Models.Agences;
 public class AgenceEmail : IEmail, IAuditable

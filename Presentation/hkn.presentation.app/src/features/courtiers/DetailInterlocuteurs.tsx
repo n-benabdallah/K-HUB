@@ -12,7 +12,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     return (
         <div onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
+            //style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
             <Flex justify="center" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>

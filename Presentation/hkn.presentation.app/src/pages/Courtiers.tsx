@@ -1,15 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { Col, Row } from "antd";
+import { Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
+import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/AgenceCoordonneesPostales";
 import { Email } from "../app/models/courtiers/common/Email";
 import { Telephone } from "../app/models/courtiers/common/Telephone";
 import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
-import Interlocuteurs from "../features/courtiers/DetailInterlocuteurs";
+import DetailAgence from "../features/courtiers/DetailAgence";
+import DetailAgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
+import DetailAgenceCoordonneesBancaires from "../features/courtiers/DetailAgenceCoordonneesBancaires";
+import DetailInterlocuteurs from "../features/courtiers/DetailInterlocuteurs";
 import ResumeAgence from "../features/courtiers/ResumeAgence";
 import ResumeAgenceCoordonnees from "../features/courtiers/ResumeAgenceCoordonnees";
 import ResumeAgenceCoordonneesBancaires from "../features/courtiers/ResumeAgenceCoordonneesBancaires";
@@ -18,14 +23,6 @@ import ResumeNotes from "../features/courtiers/ResumeNotes";
 import ResumeTaches from "../features/courtiers/ResumeTaches";
 import Notes from "../features/notes/Notes";
 import Taches from "../features/taches/Taches";
-import AgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
-import Agence from "../features/courtiers/DetailAgence";
-import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
-import DetailAgenceCoordonneesBancaires from "../features/courtiers/DetailAgenceCoordonneesBancaires";
-import DetailAgence from "../features/courtiers/DetailAgence";
-import DetailInterlocuteurs from "../features/courtiers/DetailInterlocuteurs";
-import DetailAgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
-import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 interface IMyProps { agenceId: string, }
 
@@ -152,33 +149,71 @@ export default observer(function Courtiers(props: IMyProps) {
         <div>
             <Row>
                 {affichage == "all" ?
-                    <Col span={24} onClick={() => setAffichage("agence")}><ResumeAgence displayAgence={localAgence} /></Col>
+                    <Col span={24} onClick={() => setAffichage("agence")}>
+                        <Card hoverable={true} style={{ margin: "10px" }}>
+                            <ResumeAgence displayAgence={localAgence} />
+                        </Card>
+                    </Col>
                     : affichage == "agence" ?
                         <>
-                            <Col span={24} onClick={() => setAffichage("all")}><ResumeAgence displayAgence={localAgence} /></Col>
-                            <Col span={24}><DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} /></Col>
+                            <Col span={24} onClick={() => setAffichage("all")}>
+                                <Card hoverable={true} style={{ margin: "10px" }}>
+                                    <ResumeAgence displayAgence={localAgence} />
+                                </Card>
+                            </Col>
+                            <Col span={24}>
+                                <Card style={{ margin: "10px" }}>
+                                    <DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} />
+                                </Card>
+                            </Col>
                         </>
-                        : <Col span={24} onClick={() => setAffichage("all")}><ResumeAgence displayAgence={localAgence} /></Col>
+                        : <Col span={24} onClick={() => setAffichage("all")}>
+                            <Card hoverable={true} style={{ margin: "10px" }}>
+                                <ResumeAgence displayAgence={localAgence} />
+                            </Card>
+                         </Col>
                 }
             </Row>
             <Row>
                 {affichage == "all" ?
-                    <Col span={24} onClick={() => setAffichage("interlocuteurs")}><ResumeAgenceInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} /></Col>
+                    <Col span={24} onClick={() => setAffichage("interlocuteurs")}>
+                        <Card hoverable={true} style={{ margin: "10px" }}>
+                            <ResumeAgenceInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} />
+                        </Card>
+                    </Col>
                     : affichage == "interlocuteurs" ?
-                        <Col span={24}><DetailInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} /></Col >
+                        <Col span={24}>
+                            <Card style={{ margin: "10px" }}>
+                                <DetailInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} />
+                            </Card>
+                        </Col >
                         : undefined
                 }
             </Row>
             <Row>
                 {affichage == "all" ?
                     <>
-                        <Col span={12} onClick={() => setAffichage("coordonnees")}><ResumeAgenceCoordonnees email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} /></Col>
-                        <Col span={12} onClick={() => setAffichage("coordonneesBancaires")}><ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]} /></Col>
+                        <Col span={12} onClick={() => setAffichage("coordonnees")}>
+                            <Card hoverable={true} style={{ margin: "10px" }}>
+                                <ResumeAgenceCoordonnees email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} />
+                            </Card>
+                        </Col>
+                        <Col span={12} onClick={() => setAffichage("coordonneesBancaires")}>
+                            <Card hoverable={true} style={{ margin: "10px", height: '90%' }}>
+                                <ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]} />
+                            </Card>
+                        </Col>
                     </>
                     : affichage == "coordonnees" ?
-                        <Col span={24}><DetailAgenceCoordonnees emails={localEmails} telephones={localTelephones} /></Col>
+                        <Col span={24}>
+                            <DetailAgenceCoordonnees agenceId={localAgence?.id} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} />
+                        </Col>
                         : affichage == "coordonneesBancaires" ?
-                            <Col span={24}><DetailAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} agenceId={localAgence?.id} /></Col>
+                            <Col span={24}>
+                                <Card style={{ margin: "10px" }}>
+                                    <DetailAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} agenceId={localAgence?.id} />
+                                </Card>
+                            </Col>
                             : undefined
                 }
                 
@@ -186,13 +221,29 @@ export default observer(function Courtiers(props: IMyProps) {
             <Row>
                 {affichage == "all" ?
                     <>
-                        <Col span={12} onClick={() => setAffichage("notes")}><ResumeNotes liensNotes={localLiensNotes} /></Col>
-                        <Col span={12} onClick={() => setAffichage("taches")}><ResumeTaches liensTaches={localLiensTaches} /></Col>
+                        <Col span={12} onClick={() => setAffichage("notes")}>
+                            <Card hoverable={true} style={{ margin: "10px", height: '100%' }}>
+                                <ResumeNotes liensNotes={localLiensNotes} />
+                            </Card>
+                        </Col>
+                        <Col span={12} onClick={() => setAffichage("taches")}>
+                            <Card hoverable={true} style={{ margin: "10px", height: '100%' }}>
+                                <ResumeTaches liensTaches={localLiensTaches} />
+                            </Card>
+                        </Col>
                     </>
                     : affichage == "notes" ?
-                        <Col span={24} style={{ padding: "10px", border: "1px solid lightgray" }}><Notes coucheMetier={"Contrat"} coucheMetierId={localAgence?.id} /></Col>
+                        <Col span={24}>
+                            <Card style={{ margin: "10px", height: '100%' }}>
+                                <Notes coucheMetier={"Contrat"} coucheMetierId={localAgence?.id} />
+                            </Card>
+                        </Col >
                         : affichage == "taches" ?
-                            <Col span={24} style={{ padding: "10px", border: "1px solid lightgray" }}> <Taches coucheMetier={"Contrat"} coucheMetierId={localAgence?.id} /></Col>
+                            <Col span={24} >
+                                <Card style={{ margin: "10px", height: '100%' }}>
+                                    <Taches coucheMetier={"Contrat"} coucheMetierId={localAgence?.id} />
+                                </Card>
+                            </Col >
                             : undefined
                 }
             </Row>

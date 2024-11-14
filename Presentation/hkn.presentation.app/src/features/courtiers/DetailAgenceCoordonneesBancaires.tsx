@@ -66,17 +66,18 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     return (
         <div onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={{ height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
+            //style={{ height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
             <Flex justify="center" align="center" style={{ height: '100%' }}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+
                     <Button id="button" shape="round" onClick={handleAjoutClick}
                         style={{
                             position: "absolute",
                             margin: "10px",
                             right: "0px",
-                            color: ajoutCoordonnees || changeCoordonnees ? "gray" : "green",
-                            borderColor: ajoutCoordonnees || changeCoordonnees ? "gray" : "green"
+                            color: ajoutCoordonnees || changeCoordonnees ? "red" : "green",
+                            borderColor: ajoutCoordonnees || changeCoordonnees ? "red" : "green"
                         }}
                         disabled={props.coordonneesBancaires?.length == 2 }
                     >
@@ -85,11 +86,13 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                             : <PlusOutlined />
                         }
                     </Button>
+
                     {ajoutCoordonnees || changeCoordonnees ?
                         <AjouterAgenceCoordonneesBancaires majRender={majRender} agenceId={props.agenceId} ajout={ajoutCoordonnees} setAjout={setAjoutCoordonnees} change={changeCoordonnees} setChange={setChangeCoordonnees} coordonneesBancaires={localCoordonnees}
                             type={type} setType={setType} iban={iban} setIban={setIban} bic={bic} setBic={setBic} titulaire={titulaire} setTitulaire={setTitulaire} domiciliation={domiciliation} setDomiciliation={setDomiciliation} />
                         : undefined
                     }
+
                     <Row justify="center">
                         {props.coordonneesBancaires?.map(coordonnee => (
                             <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px" }}>
@@ -99,21 +102,18 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             <EditOutlined style={{ color: "darkorange" }} />
                                         </Button>
                                     </Form.Item>
-                                    {coordonnee.type != "Defaut" ?
-                                        <Form.Item>
-                                            <TimerButton timer={10} whileWaiting={setToDelete} onClick={() =>
-                                                supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
-                                                    .then(() => {
-                                                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                            .then(() => {
-                                                                majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
-                                                                handleCancel();
-                                                            })
-                                                    })}
-                                            />
-                                        </Form.Item>
-                                        : undefined
-                                    }
+                                    <Form.Item>
+                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={coordonnee.type == "Defaut"} onClick={() =>
+                                            supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
+                                            .then(() => {
+                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                .then(() => {
+                                                    majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
+                                                    handleCancel();
+                                                })
+                                            })}
+                                        />
+                                    </Form.Item>
                                 </Space>
                                 <p>IBAN : {coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</p>
                                 <p>BIC : {coordonnee.bic}</p>
