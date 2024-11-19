@@ -10,55 +10,55 @@ export default class InterlocuteurTelephoneStore {
         makeAutoObservable(this)
     }
 
-    recupererInterlocuteurTelephoneFeature = async (interlocuteurId: string, id: string) => {
+    recupererInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.recupererInterlocuteurTelephone(interlocuteurId, id);
+            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.recupererInterlocuteurTelephone(agenceId, interlocuteurId, id);
             this.InterlocuteurTelephone = InterlocuteurTelephone;
         } catch (error) {
             console.log(error);
         }
     }
 
-    ajouterInterlocuteurTelephoneFeature = async (interlocuteurId: string, command: AjouterInterlocuteurTelephoneCommand) => {
+    ajouterInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, command: AjouterInterlocuteurTelephoneCommand) => {
         try {
-            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.ajouterInterlocuteurTelephone(interlocuteurId, command);
+            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.ajouterInterlocuteurTelephone(agenceId, interlocuteurId, command);
             this.InterlocuteurTelephone = InterlocuteurTelephone;
         } catch (error) {
             console.log(error);
         }
     }
 
-    filtrerInterlocuteurTelephoneFeature = async (interlocuteurId: string, filtre: string) => {
+    filtrerInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, filtre: string) => {
         try {
-            const InterlocuteursTelephone = await agent.InterlocuteursTelephone.filtrerInterlocuteurTelephone(interlocuteurId, filtre);
+            const InterlocuteursTelephone = await agent.InterlocuteursTelephone.filtrerInterlocuteurTelephone(agenceId, interlocuteurId, filtre);
             this.InterlocuteursTelephone = InterlocuteursTelephone;
         } catch (error) {
             console.log(error);
         }
     }
 
-    modifierInterlocuteurTelephoneFeature = async (interlocuteurId: string, command: ModifierInterlocuteurTelephoneCommand) => {
+    modifierInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, command: ModifierInterlocuteurTelephoneCommand) => {
 
         try {
-            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.modifierInterlocuteurTelephone(interlocuteurId, command);
+            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.modifierInterlocuteurTelephone(agenceId, interlocuteurId, command);
             this.InterlocuteurTelephone = InterlocuteurTelephone;
         } catch (error) {
             console.log(error);
         }
     }
 
-    supprimerInterlocuteurTelephoneFeature = async (interlocuteurId: string, id: string) => {
+    supprimerInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.supprimerInterlocuteurTelephone(interlocuteurId, id);
+            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.supprimerInterlocuteurTelephone(agenceId, interlocuteurId, id);
             this.InterlocuteurTelephone = InterlocuteurTelephone;
         } catch (error) {
             console.log(error);
         }
     }
 
-    restaurerInterlocuteurTelephoneFeature = async (interlocuteurId: string, id: string) => {
+    restaurerInterlocuteurTelephoneFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.restaurerInterlocuteurTelephone(interlocuteurId, id);
+            const InterlocuteurTelephone = await agent.InterlocuteursTelephone.restaurerInterlocuteurTelephone(agenceId, interlocuteurId, id);
             this.InterlocuteurTelephone = InterlocuteurTelephone;
         } catch (error) {
             console.log(error);

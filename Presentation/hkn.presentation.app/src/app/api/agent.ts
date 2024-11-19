@@ -175,34 +175,34 @@ const AgencesEmail = {
 }
 
 const Interlocuteurs = {
-    ajouterInterlocuteur: (agenceId: string, command: AjouterInterlocuteurCommand) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs`, command),
-    recupererInterlocuteur: (agenceId: string, id: string) => request.get<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}`),
-    supprimerInterlocuteur: (agenceId: string, id: string) => request.del<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}`),
-    modifierInterlocuteur: (agenceId: string, command: ModifierInterlocuteurCommand) => request.put<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${command.interlocuteur?.id}`, command),
-    restaurerInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/restaurer`, id),
-    desactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/desactiver`, id),
-    reactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/${agenceId}/interlocuteurs/${id}/reactiver`, id),
+    ajouterInterlocuteur: (agenceId: string, command: AjouterInterlocuteurCommand) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs`, command),
+    recupererInterlocuteur: (agenceId: string, id: string) => request.get<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}`),
+    supprimerInterlocuteur: (agenceId: string, id: string) => request.del<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}`),
+    modifierInterlocuteur: (agenceId: string, command: ModifierInterlocuteurCommand) => request.put<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${command.interlocuteur?.id}`, command),
+    restaurerInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/restaurer`, id),
+    desactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/desactiver`, id),
+    reactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/reactiver`, id),
     filtrerInterlocuteurs: (filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/interlocuteurs?${filtre}`),
 }
 
 const InterlocuteursTelephone = {
-    ajouterInterlocuteurTelephone: (interlocuteurId: string, command: AjouterInterlocuteurTelephoneCommand) => request.post<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones`, command),
-    filtrerInterlocuteurTelephone: (interlocuteurId: string, filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones?${filtre}`),
-    recupererInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.get<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}`),
-    supprimerInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.del<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}`),
-    modifierInterlocuteurTelephone: (interlocuteurId: string, command: ModifierInterlocuteurTelephoneCommand) => request.put<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${command.telephone?.id}`, command),
-    restaurerInterlocuteurTelephone: (interlocuteurId: string, id: string) => request.post<InterlocuteurTelephone>(`/Courtiers/interlocuteurs/${interlocuteurId}/telephones/${id}/restaurer`, id),
-    filtrerInterlocuteursTelephone: (filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/interlocuteurs/telephones/filtrer?${filtre}`),
+    ajouterInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, command: AjouterInterlocuteurTelephoneCommand) => request.post<InterlocuteurTelephone>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone`, command),
+    filtrerInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone?${filtre}`),
+    recupererInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, id: string) => request.get<InterlocuteurTelephone>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone/${id}`),
+    supprimerInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, id: string) => request.del<InterlocuteurTelephone>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone/${id}`),
+    modifierInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, command: ModifierInterlocuteurTelephoneCommand) => request.put<InterlocuteurTelephone>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone/${command.telephone?.id}`, command),
+    restaurerInterlocuteurTelephone: (agenceId: string, interlocuteurId: string, id: string) => request.post<InterlocuteurTelephone>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/telephone/${id}/restaurer`, id),
+    filtrerInterlocuteursTelephone: (filtre: string) => request.get<InterlocuteurTelephone[]>(`/Courtiers/interlocuteurs/telephone/filtrer?${filtre}`),
 }
 
 const InterlocuteursEmail = {
-    ajouterInterlocuteurEmail: (interlocuteurId: string, command: AjouterInterlocuteurEmailCommand) => request.post<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails`, command),
-    filtrerInterlocuteurEmail: (interlocuteurId: string, filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails?${filtre}`),
-    recupererInterlocuteurEmail: (interlocuteurId: string, id: string) => request.get<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}`),
-    supprimerInterlocuteurEmail: (interlocuteurId: string, id: string) => request.del<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}`),
-    modifierInterlocuteurEmail: (interlocuteurId: string, command: ModifierInterlocuteurEmailCommand) => request.put<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${command.email?.id}`, command),
-    restaurerInterlocuteurEmail: (interlocuteurId: string, id: string) => request.post<InterlocuteurEmail>(`/Courtiers/interlocuteurs/${interlocuteurId}/emails/${id}/restaurer`, id),
-    filtrerInterlocuteursEmail: (filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/interlocuteurs/emails/filtrer?${filtre}`),
+    ajouterInterlocuteurEmail: (agenceId: string, interlocuteurId: string, command: AjouterInterlocuteurEmailCommand) => request.post<InterlocuteurEmail>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email`, command),
+    filtrerInterlocuteurEmail: (agenceId: string, interlocuteurId: string, filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email?${filtre}`),
+    recupererInterlocuteurEmail: (agenceId: string, interlocuteurId: string, id: string) => request.get<InterlocuteurEmail>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email/${id}`),
+    supprimerInterlocuteurEmail: (agenceId: string, interlocuteurId: string, id: string) => request.del<InterlocuteurEmail>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email/${id}`),
+    modifierInterlocuteurEmail: (agenceId: string, interlocuteurId: string, command: ModifierInterlocuteurEmailCommand) => request.put<InterlocuteurEmail>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email/${command.email?.id}`, command),
+    restaurerInterlocuteurEmail: (agenceId: string, interlocuteurId: string, id: string) => request.post<InterlocuteurEmail>(`/Courtiers/agences/${agenceId}/interlocuteurs/${interlocuteurId}/email/${id}/restaurer`, id),
+    filtrerInterlocuteursEmail: (filtre: string) => request.get<InterlocuteurEmail[]>(`/Courtiers/interlocuteurs/email/filtrer?${filtre}`),
 }
 
 const agent = {

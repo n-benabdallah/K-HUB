@@ -10,55 +10,55 @@ export default class InterlocuteurEmailStore {
         makeAutoObservable(this)
     }
 
-    recupererInterlocuteurEmailFeature = async (interlocuteurId: string, id: string) => {
+    recupererInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurEmail = await agent.InterlocuteursEmail.recupererInterlocuteurEmail(interlocuteurId, id);
+            const InterlocuteurEmail = await agent.InterlocuteursEmail.recupererInterlocuteurEmail(agenceId, interlocuteurId, id);
             this.InterlocuteurEmail = InterlocuteurEmail;
         } catch (error) {
             console.log(error);
         }
     }
 
-    ajouterInterlocuteurEmailFeature = async (interlocuteurId: string, command: AjouterInterlocuteurEmailCommand) => {
+    ajouterInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, command: AjouterInterlocuteurEmailCommand) => {
         try {
-            const InterlocuteurEmail = await agent.InterlocuteursEmail.ajouterInterlocuteurEmail(interlocuteurId, command);
+            const InterlocuteurEmail = await agent.InterlocuteursEmail.ajouterInterlocuteurEmail(agenceId, interlocuteurId, command);
             this.InterlocuteurEmail = InterlocuteurEmail;
         } catch (error) {
             console.log(error);
         }
     }
 
-    filtrerInterlocuteurEmailFeature = async (interlocuteurId: string, filtre: string) => {
+    filtrerInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, filtre: string) => {
         try {
-            const InterlocuteursEmail = await agent.InterlocuteursEmail.filtrerInterlocuteurEmail(interlocuteurId, filtre);
+            const InterlocuteursEmail = await agent.InterlocuteursEmail.filtrerInterlocuteurEmail(agenceId, interlocuteurId, filtre);
             this.InterlocuteursEmail = InterlocuteursEmail;
         } catch (error) {
             console.log(error);
         }
     }
 
-    modifierInterlocuteurEmailFeature = async (interlocuteurId: string, command: ModifierInterlocuteurEmailCommand) => {
+    modifierInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, command: ModifierInterlocuteurEmailCommand) => {
 
         try {
-            const InterlocuteurEmail = await agent.InterlocuteursEmail.modifierInterlocuteurEmail(interlocuteurId, command);
+            const InterlocuteurEmail = await agent.InterlocuteursEmail.modifierInterlocuteurEmail(agenceId, interlocuteurId, command);
             this.InterlocuteurEmail = InterlocuteurEmail;
         } catch (error) {
             console.log(error);
         }
     }
 
-    supprimerInterlocuteurEmailFeature = async (interlocuteurId: string, id: string) => {
+    supprimerInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurEmail = await agent.InterlocuteursEmail.supprimerInterlocuteurEmail(interlocuteurId, id);
+            const InterlocuteurEmail = await agent.InterlocuteursEmail.supprimerInterlocuteurEmail(agenceId, interlocuteurId, id);
             this.InterlocuteurEmail = InterlocuteurEmail;
         } catch (error) {
             console.log(error);
         }
     }
 
-    restaurerInterlocuteurEmailFeature = async (interlocuteurId: string, id: string) => {
+    restaurerInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, id: string) => {
         try {
-            const InterlocuteurEmail = await agent.InterlocuteursEmail.restaurerInterlocuteurEmail(interlocuteurId, id);
+            const InterlocuteurEmail = await agent.InterlocuteursEmail.restaurerInterlocuteurEmail(agenceId, interlocuteurId, id);
             this.InterlocuteurEmail = InterlocuteurEmail;
         } catch (error) {
             console.log(error);
