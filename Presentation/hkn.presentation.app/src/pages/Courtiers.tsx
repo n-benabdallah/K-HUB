@@ -52,7 +52,8 @@ export default observer(function Courtiers(props: IMyProps) {
     const { filtrerInterlocuteurEmailFeature } = interlocuteurEmailStore;
     const { filtrerInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
     const [interlocuteurEmails, setInterlocuteurEmails] = useState <InterlocuteurEmail[] | undefined>(undefined);
-    const [interlocuteurTelephones, setInterlocuteurTelephones] = useState <InterlocuteurTelephone[] | undefined > (undefined);
+    const [interlocuteurTelephones, setInterlocuteurTelephones] = useState<InterlocuteurTelephone[] | undefined>(undefined);
+
 
     const { agenceCoordonneesBancairesStore } = useStore();
     const { listerAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
@@ -76,10 +77,10 @@ export default observer(function Courtiers(props: IMyProps) {
 
     useEffect(() => {
         recupererAgenceFeature(props.agenceId)
-            .then(() => {
-                console.log(agenceStore.Agence);
-                setLocalAgence(agenceStore.Agence);
-            })
+        .then(() => {
+            console.log(agenceStore.Agence);
+            setLocalAgence(agenceStore.Agence);
+        })
 
         listerAgenceEmailsFeature(props.agenceId)
         .then(() => {
@@ -99,7 +100,7 @@ export default observer(function Courtiers(props: IMyProps) {
         filtrerAgenceInterlocuteursFeature(props.agenceId, "AgenceId=" + props.agenceId)
         .then(() => {
             console.log(agenceStore.AgenceInterlocuteurs);
-            setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs);
+            setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
             (agenceStore.AgenceInterlocuteurs)?.map(interlocuteur => {
             if (interlocuteur.role == "RepresentantLegal")
                     setRepresentantLegal(interlocuteur);
@@ -107,13 +108,13 @@ export default observer(function Courtiers(props: IMyProps) {
             filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
             .then(() => {
                 if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                    interlocuteurEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0].adresseMail);
+                    interlocuteurEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0]/*.adresseMail*/);
             });
 
             filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
             .then(() => {
                 if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                    interlocuteurTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0].numeroTelephone);
+                    interlocuteurTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0]/*.numeroTelephone*/);
             })})
         })
         .then(() => {
@@ -142,7 +143,7 @@ export default observer(function Courtiers(props: IMyProps) {
         })
 
         filtrerTachesFeature("coucheMetierId="+props.agenceId+"&coucheMetier=Contrat")
-            .then(() => {
+        .then(() => {
             // TODO : trouver comment trier par creationDate
             console.log("taches")
             tacheStore.liensTaches?.map(t => console.log(t.creationDate));

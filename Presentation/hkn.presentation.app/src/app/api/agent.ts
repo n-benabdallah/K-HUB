@@ -182,7 +182,7 @@ const Interlocuteurs = {
     restaurerInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/restaurer`, id),
     desactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/desactiver`, id),
     reactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/reactiver`, id),
-    filtrerInterlocuteurs: (filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/interlocuteurs?${filtre}`),
+    filtrerInterlocuteurs: (filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/interlocuteurs/filtrer?${filtre}`),
 }
 
 const InterlocuteursTelephone = {

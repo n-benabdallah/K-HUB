@@ -94,7 +94,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                         renderItem={(telephone, index) => (
                             <List.Item key={telephone}>
                                 <List.Item.Meta
-                                    avatar={telephone.fonction != "Defaut" ? <Tag>{telephone.fonction}</Tag> : undefined}
+                                    avatar={telephone.fonction != "Defaut" ? <Tag style={{ width: "150px" }}>{telephone.fonction}</Tag> : undefined}
                                     title={telephone.numeroTelephone}
                                     style={{ display: "flex", justifyContent: "space-between" }}
                                 />

@@ -45,27 +45,21 @@ export class Interlocuteur {
 }
 
 export class AjouterInterlocuteurCommand {
-    type: string = ''
-    raisonSociale: string = '';
-    nomCommercial: string = '';
-    orias: string = '';
-    siren: Date | null = null;
-    compagnieId: string = '';
+    agenceId: string = '';
+    nom: string = '';
+    prenom: string = '';
+    civilite: Date | null = null;
+    role: string = '';
     statut: string = '';
-    capitalSocial: string = '';
-    rcs: string = '';
 
     constructor(command?: AjouterInterlocuteurCommand) {
         if (command) {
-            this.type = command.type;
-            this.raisonSociale = command.raisonSociale;
-            this.nomCommercial = command.nomCommercial;
-            this.orias = command.orias;
-            this.siren = command.siren;
-            this.compagnieId = command.compagnieId;
+            this.agenceId = command.agenceId;
+            this.nom = command.nom;
+            this.prenom = command.prenom;
+            this.civilite = command.civilite;
+            this.role = command.role;
             this.statut = command.statut;
-            this.capitalSocial = command.capitalSocial;
-            this.rcs = command.rcs;
         }
     }
 }

@@ -1,13 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Divider, Flex, Form, List, Skeleton, Space, Tag, Typography } from "antd";
+import { Button, Flex, Form, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../composants/TimerButton";
 import AjouterAgenceEmail from "./AjouterAgenceEmail";
-import InfiniteScroll from "react-infinite-scroll-component";
 
 interface IMyProps { agenceId: string, emails: AgenceEmail[], setEmails}
 
@@ -92,31 +91,32 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                         style={{ width: document.getElementById("flexEmail")?.clientWidth }}
                         renderItem={(email, index) => (
                             <List.Item key={email}>
+                                
                                 <List.Item.Meta
-                                    avatar={email.fonction != "Defaut" ? <Tag>{email.fonction}</Tag> : undefined}
+                                    avatar={email.fonction != "Defaut" ? <Tag style={{ width:"150px" }}>{email.fonction}</Tag> : undefined}
                                     title={email.adresseMail}
                                     style={{ display: "flex", justifyContent: "space-between" }}
                                 />
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                     <div>{email.libelle}</div>
-                                        <Form.Item>
-                                            <Button shape="circle" style={{ borderColor: "darkorange", marginLeft:"10px" }} onClick={() => handleChangeClick(email)}>
-                                                <EditOutlined style={{ color: "darkorange" }} />
-                                            </Button>
-                                        </Form.Item>
-                                        <Form.Item>
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
-                                            onClick={() =>
-                                                supprimerAgenceEmailFeature(props.agenceId, email.id)
+                                    <Form.Item>
+                                        <Button shape="circle" style={{ borderColor: "darkorange", marginLeft:"10px" }} onClick={() => handleChangeClick(email)}>
+                                            <EditOutlined style={{ color: "darkorange" }} />
+                                        </Button>
+                                    </Form.Item>
+                                    <Form.Item>
+                                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
+                                        onClick={() =>
+                                            supprimerAgenceEmailFeature(props.agenceId, email.id)
+                                            .then(() => {
+                                                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                                                 .then(() => {
-                                                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                    .then(() => {
-                                                        majRender(agenceEmailStore.AgencesEmails!);
-                                                        handleCancel();
-                                                    })
-                                                })}
-                                            />
-                                        </Form.Item>
+                                                    majRender(agenceEmailStore.AgencesEmails!);
+                                                    handleCancel();
+                                                })
+                                            })}
+                                        />
+                                    </Form.Item>
                                 </Space>
                             </List.Item>
                         )}

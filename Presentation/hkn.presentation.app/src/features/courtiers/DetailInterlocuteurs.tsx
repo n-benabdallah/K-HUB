@@ -8,6 +8,7 @@ import { useStore } from "../../app/stores/Store";
 import TimerButton from "../composants/TimerButton";
 import { InterlocuteurEmail } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { InterlocuteurTelephone } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import AjouterAgenceInterlocuteur from "./AjouterAgenceInterlocuteur";
 
 interface IMyProps { agenceId: string, interlocuteurs: Interlocuteur[], setInterlocuteurs, interlocuteurEmails, setInterlocuteurEmails, interlocuteurTelephones, setInterlocuteurTelephones }
 
@@ -20,15 +21,21 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     const [toDelete, setToDelete] = useState(false);
     const [ajoutInterlocuteur, setAjoutInterlocuteur] = useState(false);
     const [changeInterlocuteur, setChangeInterlocuteur] = useState(false);
+
     const [localInterlocuteur, setLocalInterlocuteur] = useState(undefined);
+    const [localEmail, setLocalEmail] = useState(undefined);
+    const [localTelephone, setLocalTelephone] = useState(undefined);
 
-    const [adresseInterlocuteur, setAdresseInterlocuteur] = useState("");
-    const [libelle, setLibelle] = useState("");
-    const [fonction, setFonction] = useState("Supplementaire");
-
+    const [statut, setStatut] = useState("Actif");
+    const [role, setRole] = useState("Collaborateur");
+    const [civilite, setCivilite] = useState("Mme");
+    const [nom, setNom] = useState("");
+    const [prenom, setPrenom] = useState("");
+    const [adresseMail, setAdresseMail] = useState("");
+    const [numeroTelephone, setNumeroTelephone] = useState("");
 
     function majRender(interlocuteurs: Interlocuteur[], interlocuteurEmails: InterlocuteurEmail[], interlocuteurTelephones: InterlocuteurTelephone[]) {
-        props.setInterlocuteurs(interlocuteurs);
+        props.setInterlocuteurs(interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
         props.setInterlocuteurEmails(interlocuteurEmails);
         props.setInterlocuteurTelephones(interlocuteurTelephones);
         //recupererCoordonneesInterlocuteurs(interlocuteurs);
@@ -40,11 +47,24 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
         setChangeInterlocuteur(false);
     };
 
-    const handleChangeClick = (interlocuteur) => {
+    const handleChangeClick = (interlocuteur, index) => {
+        setAjoutInterlocuteur(false);
+        setCivilite("Mme");
+        setNom("");
+        setPrenom("");
+        setAdresseMail("");
+        setNumeroTelephone("");
+
         setLocalInterlocuteur(interlocuteur);
-        setAdresseInterlocuteur(interlocuteur?.adresseMail);
-        setLibelle(interlocuteur?.libelle);
-        setFonction(interlocuteur?.fonction);
+        setLocalEmail(props.interlocuteurEmails[index]);
+        setLocalTelephone(props.interlocuteurTelephones[index]);
+        setStatut(interlocuteur?.statut);
+        setRole(interlocuteur?.role);
+        setCivilite(interlocuteur?.civilite);
+        setNom(interlocuteur?.nom);
+        setPrenom(interlocuteur?.prenom);
+        setAdresseMail(props.interlocuteurEmails[index] != undefined ? props.interlocuteurEmails[index].adresseMail : undefined);
+        setNumeroTelephone(props.interlocuteurTelephones[index] != undefined ? props.interlocuteurTelephones[index].numeroTelephone : undefined);
         setChangeInterlocuteur(true);
     };
 
@@ -54,39 +74,18 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
             setAjoutInterlocuteur(false);
             setChangeInterlocuteur(false);
         } else {
-            const addedFonction = props.interlocuteurs?.length == 0 ? "Defaut" : "Supplementaire";
-            setFonction(addedFonction);
-            setAdresseInterlocuteur("");
-            setLibelle("");
+            const addedRole = props.interlocuteurs?.length == 0 ? "RepresentantLegal" : "Collaborateur";
+            setStatut("Actif");
+            setRole(addedRole);
+            setCivilite("Mme");
+            setNom("");
+            setPrenom("");
+            setAdresseMail("");
+            setNumeroTelephone("");
             setAjoutInterlocuteur(true);
         }
     };
 
-    //useEffect(() => {
-    //    if (props.interlocuteurs != undefined)
-    //        recupererCoordonneesInterlocuteurs(props.interlocuteurs);
-    //}, [props.interlocuteurs])
-
-    //const recupererCoordonneesInterlocuteurs = (interlocuteurs: Interlocuteur[]) => {
-    //    const intTelephones = [];
-    //    const intEmails = [];
-        
-    //    interlocuteurs.map(interlocuteur => { 
-    //        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-    //        .then(() => {
-    //            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-    //                intEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0]);
-    //        });
-            
-    //        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-    //        .then(() => {
-    //            if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-    //                intTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0]);
-    //        });
-    //    })
-    //    setInterlocuteurTelephones(intTelephones);
-    //    setInterlocuteurEmails(intEmails);
-    //}
 
     return (
         <div onMouseEnter={() => setHover(true)}
@@ -98,8 +97,10 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                     <Flex justify="space-between" align="baseline">
                         <div>
                             {ajoutInterlocuteur || changeInterlocuteur ?
-                                <AjouterAgenceInterlocuteur majRender={majRender} agenceId={props.agenceId} ajout={ajoutInterlocuteur} setAjout={setAjoutInterlocuteur} change={changeInterlocuteur} setChange={setChangeInterlocuteur} interlocuteur={localInterlocuteur}
-                                    fonction={fonction} setFonction={setFonction} numeroInterlocuteur={adresseInterlocuteur} setNumeroInterlocuteur={setAdresseInterlocuteur} libelle={libelle} setLibelle={setLibelle} interlocuteurDefaut={props.interlocuteurs?.length == 0} />
+                                <AjouterAgenceInterlocuteur setInterlocuteurs={props.setInterlocuteurs} setInterlocuteurEmails={props.setInterlocuteurEmails} setInterlocuteurTelephones={props.setInterlocuteurTelephones} agenceId={props.agenceId} ajout={ajoutInterlocuteur} setAjout={setAjoutInterlocuteur} change={changeInterlocuteur} 
+                                    setChange={setChangeInterlocuteur} interlocuteur={localInterlocuteur} statut={statut} setStatut={setStatut} role={role} setRole={setRole} civilite={civilite} 
+                                    setCivilite={setCivilite} nom={nom} setNom={setNom} prenom={prenom} setPrenom={setPrenom} email={localEmail} adresseMail={adresseMail} setAdresseMail={setAdresseMail}
+                                    telephone={localTelephone} numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone} representantLegal={props.interlocuteurs?.length == 0} />
                                 : undefined
                             }
                         </div>
@@ -129,18 +130,18 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                 <List.Item.Meta
                                     avatar={interlocuteur.role != "Collaborateur" ? <Tag>{interlocuteur.role}</Tag> : undefined}
                                     title={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom}
-                                    description=<><div>{props.interlocuteurEmails[index]}</div><div>{props.interlocuteurTelephones[index]}</div></>
+                                    description=<><div>{props.interlocuteurEmails[index]?.adresseMail}</div><div>{props.interlocuteurTelephones[index]?.numeroTelephone}</div></>
                                     style={{ display: "flex", justifyContent: "space-between" }}
                                 />
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                     <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
                                     <Form.Item>
-                                        <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(interlocuteur)}>
+                                        <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(interlocuteur, index)}>
                                             <EditOutlined style={{ color: "darkorange" }} />
                                         </Button>
                                     </Form.Item>
                                     <Form.Item>
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal"}
+                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
                                             onClick={() => {
                                                 const interlocuteurEmails = [];
                                                 const interlocuteurTelephones = [];
@@ -151,19 +152,21 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                                         (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
                                                             filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
                                                             .then(() => {
-                                                                if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                                                                    interlocuteurEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0].adresseMail);
-                                                            });
+                                                                if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
+                                                                    interlocuteurEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0]);
+                                                                    props.setInterlocuteurEmails(interlocuteurEmails);
+                                                                }
+                                                            })
 
                                                             filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
                                                             .then(() => {
-                                                                if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                                                                    interlocuteurTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0].numeroTelephone);
+                                                                if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
+                                                                    interlocuteurTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0]);
+                                                                    props.setInterlocuteurTelephones(interlocuteurTelephones);
+                                                                }
                                                             })
                                                         })
-                                                    })
-                                                    .then(() => {
-                                                        majRender(interlocuteurStore.AgencesInterlocuteurs!, interlocuteurEmails, interlocuteurTelephones);
+                                                        props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
                                                         handleCancel();
                                                     })
                                                 })
