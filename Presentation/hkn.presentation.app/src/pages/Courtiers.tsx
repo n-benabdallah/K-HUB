@@ -94,13 +94,11 @@ export default observer(function Courtiers(props: IMyProps) {
 
             setLocalTelephones(agenceTelephoneStore.AgencesTelephones?.filter(e => !e.estSupprime));
         })
-
-        const interlocuteurEmails = [];
-        const interlocuteurTelephones = [];
+        
         filtrerAgenceInterlocuteursFeature(props.agenceId, "AgenceId=" + props.agenceId)
         .then(() => {
             console.log(agenceStore.AgenceInterlocuteurs);
-            setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
+            
             (agenceStore.AgenceInterlocuteurs)?.map(interlocuteur => {
             if (interlocuteur.role == "RepresentantLegal")
                     setRepresentantLegal(interlocuteur);
@@ -108,18 +106,17 @@ export default observer(function Courtiers(props: IMyProps) {
             filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
             .then(() => {
                 if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                    interlocuteurEmails.push(interlocuteurEmailStore.InterlocuteursEmail[0]/*.adresseMail*/);
+                    interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
             });
 
             filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
             .then(() => {
                 if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                    interlocuteurTelephones.push(interlocuteurTelephoneStore.InterlocuteursTelephone[0]/*.numeroTelephone*/);
+                    interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
             })})
         })
         .then(() => {
-            setInterlocuteurEmails(interlocuteurEmails);
-            setInterlocuteurTelephones(interlocuteurTelephones);
+            setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
         })
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
@@ -193,7 +190,7 @@ export default observer(function Courtiers(props: IMyProps) {
                     : affichage == "interlocuteurs" ?
                         <Col span={24}>
                             <Card style={{ margin: "10px" }}>
-                                <DetailInterlocuteurs agenceId={localAgence?.id} interlocuteurs={localInterlocuteurs} setInterlocuteurs={setLocalInterlocuteurs} interlocuteurEmails={interlocuteurEmails} setInterlocuteurEmails={setInterlocuteurEmails} interlocuteurTelephones={interlocuteurTelephones} setInterlocuteurTelephones={setInterlocuteurTelephones} />
+                                <DetailInterlocuteurs agenceId={localAgence?.id} interlocuteurs={localInterlocuteurs} setInterlocuteurs={setLocalInterlocuteurs}/>
                             </Card>
                         </Col >
                         : undefined

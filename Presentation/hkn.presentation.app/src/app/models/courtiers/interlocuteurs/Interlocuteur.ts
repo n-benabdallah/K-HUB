@@ -1,7 +1,9 @@
 import { Agence } from "../agences/Agence";
 import { InterlocuteurCivilite } from "./InterlocuteurCivilite";
+import { InterlocuteurEmail } from "./InterlocuteurEmail";
 import { InterlocuteurRole } from "./InterlocuteurRole";
 import { InterlocuteurStatut } from "./InterlocuteurStatut";
+import { InterlocuteurTelephone } from "./InterlocuteurTelephone";
 
 export class Interlocuteur {
     id: string;
@@ -13,6 +15,8 @@ export class Interlocuteur {
     statut: InterlocuteurStatut;
 
     agence: Agence;
+    email: InterlocuteurEmail | undefined;
+    telephone: InterlocuteurTelephone | undefined;
 
     creationDate: Date;
     modificationDate: Date;
