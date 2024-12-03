@@ -49,7 +49,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les moments clés de toutes les agences
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/agences/moment-cle/filter")]
+    [Route("api/[controller]/agences/moment-cle/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceMomentCle>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

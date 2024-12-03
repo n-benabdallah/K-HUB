@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Col, Flex, Form, Row, Space, Typography } from "antd";
+import { Button, Col, Empty, Flex, Form, Row, Space, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -64,67 +64,66 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     };
 
     return (
-        <div onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            //style={{ height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
-        >
-            <Flex justify="center" align="center" style={{ height: '100%' }}>
-                <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+        <Flex justify="center" align="center" style={{ height: '100%' }}>
+            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
 
-                    <Button id="button" shape="round" onClick={handleAjoutClick}
-                        style={{
-                            position: "absolute",
-                            margin: "10px",
-                            right: "0px",
-                            color: ajoutCoordonnees || changeCoordonnees ? "red" : "green",
-                            borderColor: ajoutCoordonnees || changeCoordonnees ? "red" : "green"
-                        }}
-                        disabled={props.coordonneesBancaires?.length == 2 }
-                    >
-                        {ajoutCoordonnees || changeCoordonnees ?
-                            <MinusOutlined />
-                            : <PlusOutlined />
-                        }
-                    </Button>
-
+                <Button id="button" shape="round" onClick={handleAjoutClick}
+                    style={{
+                        position: "absolute",
+                        margin: "10px",
+                        right: "0px",
+                        color: ajoutCoordonnees || changeCoordonnees ? "red" : "green",
+                        borderColor: ajoutCoordonnees || changeCoordonnees ? "red" : "green"
+                    }}
+                    disabled={props.coordonneesBancaires?.length == 2 }
+                >
                     {ajoutCoordonnees || changeCoordonnees ?
-                        <AjouterAgenceCoordonneesBancaires majRender={majRender} agenceId={props.agenceId} ajout={ajoutCoordonnees} setAjout={setAjoutCoordonnees} change={changeCoordonnees} setChange={setChangeCoordonnees} coordonneesBancaires={localCoordonnees}
-                            type={type} setType={setType} iban={iban} setIban={setIban} bic={bic} setBic={setBic} titulaire={titulaire} setTitulaire={setTitulaire} domiciliation={domiciliation} setDomiciliation={setDomiciliation} />
+                        <MinusOutlined />
+                        : <PlusOutlined />
+                    }
+                </Button>
+
+                {ajoutCoordonnees || changeCoordonnees ?
+                    <AjouterAgenceCoordonneesBancaires majRender={majRender} agenceId={props.agenceId} ajout={ajoutCoordonnees} setAjout={setAjoutCoordonnees} change={changeCoordonnees} setChange={setChangeCoordonnees} coordonneesBancaires={localCoordonnees}
+                        type={type} setType={setType} iban={iban} setIban={setIban} bic={bic} setBic={setBic} titulaire={titulaire} setTitulaire={setTitulaire} domiciliation={domiciliation} setDomiciliation={setDomiciliation} />
+                    : undefined
+                }
+
+                <Row justify="center">
+                    {props.coordonneesBancaires?.map(coordonnee => (
+                        <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px" }}>
+                            <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
+                                <Form.Item>
+                                    <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleChangeClick(coordonnee)}>
+                                        <EditOutlined style={{ color: "darkorange" }} />
+                                    </Button>
+                                </Form.Item>
+                                <Form.Item>
+                                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={coordonnee.type == "Defaut"} onClick={() =>
+                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
+                                        .then(() => {
+                                            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                            .then(() => {
+                                                majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
+                                                handleCancel();
+                                            })
+                                        })}
+                                    />
+                                </Form.Item>
+                            </Space>
+                            <p>IBAN : {coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</p>
+                            <p>BIC : {coordonnee.bic}</p>
+                            <p>Type : {coordonnee.type}</p>
+                            <p>Titulaire : {coordonnee.titulaire}</p>
+                            <p>Domiciliation : {coordonnee.domiciliation}</p>
+                        </Col>
+                    ))}
+                    {props.coordonneesBancaires?.length == 0
+                        ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
                         : undefined
                     }
-
-                    <Row justify="center">
-                        {props.coordonneesBancaires?.map(coordonnee => (
-                            <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px" }}>
-                                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                                    <Form.Item>
-                                        <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleChangeClick(coordonnee)}>
-                                            <EditOutlined style={{ color: "darkorange" }} />
-                                        </Button>
-                                    </Form.Item>
-                                    <Form.Item>
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={coordonnee.type == "Defaut"} onClick={() =>
-                                            supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
-                                            .then(() => {
-                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                .then(() => {
-                                                    majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
-                                                    handleCancel();
-                                                })
-                                            })}
-                                        />
-                                    </Form.Item>
-                                </Space>
-                                <p>IBAN : {coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</p>
-                                <p>BIC : {coordonnee.bic}</p>
-                                <p>Type : {coordonnee.type}</p>
-                                <p>Titulaire : {coordonnee.titulaire}</p>
-                                <p>Domiciliation : {coordonnee.domiciliation}</p>
-                            </Col>
-                        ))}
-                    </Row>
-                </Typography.Title>
-            </Flex>
-        </div>
+                </Row>
+            </Typography.Title>
+        </Flex>
     );
 });

@@ -7,3 +7,8 @@ interface ImportMetaEnv {
 interface ImportMeta {
     readonly env: ImportMetaEnv
 }
+
+export default defineConfig(() => ({
+    // ... other config
+    plugins: [svgr({ svgrOptions: { icon: true } })],
+}));

@@ -17,12 +17,6 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
     const { agenceCoordonneesBancairesStore } = useStore();
     const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, modifierAgenceCoordonneesBancairesFeature    } = agenceCoordonneesBancairesStore;
 
-    //const [type, setType] = useState<CoordonneesBancairesType | string>(props.coordonneesBancaires?.type);
-    //const [titulaire, setTitulaire] = useState(props.coordonneesBancaires?.titulaire);
-    //const [domiciliation, setDomiciliation] = useState(props.coordonneesBancaires?.domiciliation);
-    //const [iban, setIban] = useState(props.coordonneesBancaires?.iban);
-    //const [bic, setBic] = useState(props.coordonneesBancaires?.bic);
-
     const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
         props.setType(e);
         message.info('Vous avez selectionne le type ' + e);
@@ -47,11 +41,6 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
     const handleCancel = () => {
         props.setChange(false);
         props.setAjout(false);
-        //props.setType(localCoordonnees?.type);
-        //props.setIban(localCoordonnees?.iban);
-        //props.setBic(localCoordonneese?.bic);
-        //props.setTitulaire(localCoordonnees?.titulaire);
-        //props.setDomiciliation(localCoordonnees?.domiciliation);
     };
 
     const handleChangeValidate = () => {        

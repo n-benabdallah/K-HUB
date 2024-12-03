@@ -3,12 +3,14 @@ import agent from "../api/agent";
 import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
 import { Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
+import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
 
 export default class AgenceStore {
     Agence: Agence | undefined;
     Agences: Agence[] | undefined;
     AgenceInterlocuteurs: Interlocuteur[] | undefined;
     AgenceGroupements: Groupement[] | undefined;
+    AgenceMomentsCles: AgenceMomentCle[] | undefined;
 
     constructor() {
         makeAutoObservable(this)
@@ -152,6 +154,24 @@ export default class AgenceStore {
         try {
             const Agence = await agent.Agences.ajouterCompagnie(id, compagnieId);
             this.Agence = Agence;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    filtrerAgencesMomentsClesFeature = async (filtre: string) => {
+        try {
+            const AgencesMomentsCles = await agent.AgencesMomentCle.filtrerAgencesMomentsCles(filtre);
+            this.AgenceMomentsCles = AgencesMomentsCles;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    supprimerAgenceMomentCleFeature = async(agenceId: string, id: string) => {
+        try {
+            const AgenceMomentCle = await agent.AgencesMomentCle.supprimerAgenceMomentCle(agenceId, id);
+            //this. = AgenceMomentCle;
         } catch (error) {
             console.log(error);
         }

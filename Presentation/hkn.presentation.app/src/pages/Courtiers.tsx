@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { Card, Col, Row } from "antd";
+import { Badge, Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -53,6 +53,7 @@ export default observer(function Courtiers(props: IMyProps) {
     const { filtrerInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
     const [interlocuteurEmails, setInterlocuteurEmails] = useState <InterlocuteurEmail[] | undefined>(undefined);
     const [interlocuteurTelephones, setInterlocuteurTelephones] = useState<InterlocuteurTelephone[] | undefined>(undefined);
+    const [interlocuteursNoms, setInterlocuteursNoms] = useState(undefined);
 
 
     const { agenceCoordonneesBancairesStore } = useStore();
@@ -116,7 +117,12 @@ export default observer(function Courtiers(props: IMyProps) {
             })})
         })
         .then(() => {
+            const noms = [];
             setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
+            agenceStore.AgenceInterlocuteurs?.map(e => (
+                noms.push({ label: e.nom + " " + e.prenom, value: e.id})
+            ));
+            setInterlocuteursNoms(noms);
         })
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
@@ -156,27 +162,38 @@ export default observer(function Courtiers(props: IMyProps) {
             <Row>
                 {affichage == "all" ?
                     <Col span={24} onClick={() => setAffichage("agence")}>
-                        <Card hoverable={true} style={{ margin: "10px" }}>
-                            <ResumeAgence displayAgence={localAgence} />
-                        </Card>
+                        <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
+                            <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
+                            <Card hoverable={true} style={{ margin: "10px" }}>
+                                <ResumeAgence displayAgence={localAgence} />
+                            </Card>
+                        </Badge.Ribbon>
+                        </Badge.Ribbon>
                     </Col>
                     : affichage == "agence" ?
                         <>
                             <Col span={24} onClick={() => setAffichage("all")}>
-                                <Card hoverable={true} style={{ margin: "10px" }}>
-                                    <ResumeAgence displayAgence={localAgence} />
-                                </Card>
+                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
+                                    <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform:"translate(0px,40px)"}}>
+                                    <Card hoverable={true} style={{ margin: "10px" }}>
+                                        <ResumeAgence displayAgence={localAgence} />
+                                    </Card>
+                                </Badge.Ribbon>
+                                </Badge.Ribbon>
                             </Col>
                             <Col span={24}>
-                                <Card style={{ margin: "10px" }}>
-                                    <DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} />
-                                </Card>
+                                {/*<DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} />*/}
+                                <DetailAgence agence={localAgence} setAgence={setLocalAgence} representantLegal={representantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
                             </Col>
                         </>
                         : <Col span={24} onClick={() => setAffichage("all")}>
-                            <Card hoverable={true} style={{ margin: "10px" }}>
-                                <ResumeAgence displayAgence={localAgence} />
-                            </Card>
+                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
+                                <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
+                                <Card hoverable={true} style={{ margin: "10px" }}>
+                                    <ResumeAgence displayAgence={localAgence} />
+                                </Card>
+                            </Badge.Ribbon>
+                            </Badge.Ribbon>
                          </Col>
                 }
             </Row>
