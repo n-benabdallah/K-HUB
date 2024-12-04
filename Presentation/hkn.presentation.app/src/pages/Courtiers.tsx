@@ -161,24 +161,24 @@ export default observer(function Courtiers(props: IMyProps) {
         <div>
             <Row>
                 {affichage == "all" ?
-                    <Col span={24} onClick={() => setAffichage("agence")}>
+                    <Col span={24} /*onClick={() => setAffichage("agence")}*/>
                         <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
                             <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
-                            <Card hoverable={true} style={{ margin: "10px" }}>
-                                <ResumeAgence displayAgence={localAgence} />
-                            </Card>
-                        </Badge.Ribbon>
+                            <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
+                                    <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
+                                </Card>
+                            </Badge.Ribbon>
                         </Badge.Ribbon>
                     </Col>
                     : affichage == "agence" ?
                         <>
-                            <Col span={24} onClick={() => setAffichage("all")}>
+                            <Col span={24} /*onClick={() => setAffichage("all")}*/>
                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
                                     <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform:"translate(0px,40px)"}}>
-                                    <Card hoverable={true} style={{ margin: "10px" }}>
-                                        <ResumeAgence displayAgence={localAgence} />
-                                    </Card>
-                                </Badge.Ribbon>
+                                        <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
+                                            <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
+                                        </Card>
+                                    </Badge.Ribbon>
                                 </Badge.Ribbon>
                             </Col>
                             <Col span={24}>
@@ -186,22 +186,22 @@ export default observer(function Courtiers(props: IMyProps) {
                                 <DetailAgence agence={localAgence} setAgence={setLocalAgence} representantLegal={representantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
                             </Col>
                         </>
-                        : <Col span={24} onClick={() => setAffichage("all")}>
+                        : <Col span={24} /*onClick={() => setAffichage("all")}*/>
                             <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
                                 <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
-                                <Card hoverable={true} style={{ margin: "10px" }}>
-                                    <ResumeAgence displayAgence={localAgence} />
-                                </Card>
-                            </Badge.Ribbon>
+                                    <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
+                                            <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
+                                    </Card>
+                                </Badge.Ribbon>
                             </Badge.Ribbon>
                          </Col>
                 }
             </Row>
             <Row>
                 {affichage == "all" ?
-                    <Col span={24} onClick={() => setAffichage("interlocuteurs")}>
-                        <Card hoverable={true} style={{ margin: "10px" }}>
-                            <ResumeAgenceInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} />
+                    <Col span={24} /*onClick={() => setAffichage("interlocuteurs")}*/>
+                        <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
+                            <ResumeAgenceInterlocuteurs interlocuteurs={localInterlocuteurs} representantLegal={representantLegal} setAffichage={setAffichage} />
                         </Card>
                     </Col>
                     : affichage == "interlocuteurs" ?
@@ -216,14 +216,14 @@ export default observer(function Courtiers(props: IMyProps) {
             <Row>
                 {affichage == "all" ?
                     <>
-                        <Col span={12} onClick={() => setAffichage("coordonnees")}>
-                            <Card hoverable={true} style={{ margin: "10px" }}>
-                                <ResumeAgenceCoordonnees email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} />
+                        <Col span={12} /*onClick={() => setAffichage("coordonnees")}*/>
+                            <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
+                                <ResumeAgenceCoordonnees email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} setAffichage={setAffichage} />
                             </Card>
                         </Col>
-                        <Col span={12} onClick={() => setAffichage("coordonneesBancaires")}>
-                            <Card hoverable={true} style={{ margin: "10px", height: '90%' }}>
-                                <ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]} />
+                        <Col span={12} /*onClick={() => setAffichage("coordonneesBancaires")}*/>
+                            <Card hoverable={true} style={{ margin: "10px", height: '90%', cursor: "default" }}>
+                                <ResumeAgenceCoordonneesBancaires coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]} setAffichage={setAffichage} />
                             </Card>
                         </Col>
                     </>
@@ -243,14 +243,14 @@ export default observer(function Courtiers(props: IMyProps) {
             <Row>
                 {affichage == "all" ?
                     <>
-                        <Col span={12} onClick={() => setAffichage("notes")}>
-                            <Card hoverable={true} style={{ margin: "10px", height: '100%' }}>
-                                <ResumeNotes liensNotes={localLiensNotes} />
+                        <Col span={12} /*onClick={() => setAffichage("notes")}*/>
+                            <Card hoverable={true} style={{ margin: "10px", height: '100%', cursor: "default" }}>
+                                <ResumeNotes liensNotes={localLiensNotes} setAffichage={setAffichage} />
                             </Card>
                         </Col>
-                        <Col span={12} onClick={() => setAffichage("taches")}>
-                            <Card hoverable={true} style={{ margin: "10px", height: '100%' }}>
-                                <ResumeTaches liensTaches={localLiensTaches} />
+                        <Col span={12} /*onClick={() => setAffichage("taches")}*/>
+                            <Card hoverable={true} style={{ margin: "10px", height: '100%', cursor: "default" }}>
+                                <ResumeTaches liensTaches={localLiensTaches} setAffichage={setAffichage} />
                             </Card>
                         </Col>
                     </>

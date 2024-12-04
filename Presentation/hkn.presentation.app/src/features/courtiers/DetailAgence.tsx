@@ -67,7 +67,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                         <DetailAgenceCoordonneesBancaires coordonneesBancaires={props.coordonneesBancaires} setCoordonneesBancaires={props.setCoordonneesBancaires} agenceId={props.agence?.id} />
                     </Card>
                 </Col>
-        </Row>
+            </Row>
         </>
         //<div onMouseEnter={() => { setHover(true); console.log(props.telephone) }}
         //    onMouseLeave={() => setHover(false)}

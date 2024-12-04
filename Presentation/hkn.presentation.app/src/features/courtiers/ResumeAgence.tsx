@@ -3,9 +3,9 @@ import { Flex, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { useState } from "react";
-import { CopyOutlined } from "@ant-design/icons";
+import { CopyOutlined, HomeOutlined } from "@ant-design/icons";
 
-interface IMyProps { displayAgence: Agence, }
+interface IMyProps { displayAgence: Agence, setAffichage }
 
 export default observer(function ResumeAgence(props: IMyProps) {
     const [hover, setHover] = useState(false);
@@ -13,15 +13,17 @@ export default observer(function ResumeAgence(props: IMyProps) {
     return (
         <div onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            //style={hover ? { border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
-            <Flex justify="center" align="center" style={{ height: '100%', cursor: "pointer" }}>
+            <HomeOutlined onClick={() => props.setAffichage("all")} />
+            <Flex justify="center" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap'}}>
-                    {props.displayAgence?.id}<CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.id)} />
+                    {props.displayAgence?.id} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.id)} />
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.nomCommercial != undefined ? props.displayAgence?.nomCommercial : props.displayAgence?.type + " " + props.displayAgence?.raisonSociale}</p>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.orias != undefined ? props.displayAgence?.orias : "Non renseigne"}</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.orias != undefined ? <>{props.displayAgence?.orias} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.orias)} /></>: "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
+
+            <a onClick={() => props.setAffichage("agence")} style={{ position: "absolute", bottom: "15px" }} >voir plus</a>
         </div>
     );
 });
