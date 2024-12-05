@@ -71,11 +71,11 @@ export class AjouterAgenceCoordonneesPostalesCommand {
 }
 
 export class ModifierAgenceCoordonneesPostalesCommand {
-    coordonnees?: AgenceCoordonneesPostales = undefined;
+    coordonneesPostales?: AgenceCoordonneesPostales = undefined;
 
-    constructor(coordonnees?: ModifierAgenceCoordonneesPostalesCommand) {
-        if (coordonnees) {
-            this.coordonnees = coordonnees.coordonnees;
+    constructor(coordonneesPostales?: ModifierAgenceCoordonneesPostalesCommand) {
+        if (coordonneesPostales) {
+            this.coordonneesPostales = coordonneesPostales.coordonneesPostales;
         }
     }
 }

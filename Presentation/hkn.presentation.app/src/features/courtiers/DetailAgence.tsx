@@ -13,9 +13,10 @@ import DetailAgenceCoordonneesBancaires from "./DetailAgenceCoordonneesBancaires
 import DetailAgenceEmails from "./DetailAgenceEmails";
 import DetailAgenceTelephones from "./DetailAgenceTelephones";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
+import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 
-interface IMyProps { agence: Agence, setAgence, representantLegal: Interlocuteur, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
+interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales, setCoordonneesPostales, representantLegal: Interlocuteur, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
 
 export default observer(function DetailAgence(props: IMyProps) {
     const [change, setChange] = useState(false);
@@ -37,11 +38,11 @@ export default observer(function DetailAgence(props: IMyProps) {
                     <Card style={{ margin: "10px" }}>
                         <div>
                             {change ?
-                                <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} dirigeant={dirigeant} setDirigeant={setDirigeant} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} />
-                        : undefined
+                                <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} dirigeant={dirigeant} setDirigeant={setDirigeant} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} />
+                                : undefined
                             }
                         </div>
-                        <AgenceInfos agence={props.agence} representantLegal={props.representantLegal} change={change} setChange={setChange} />
+                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales} representantLegal={props.representantLegal} change={change} setChange={setChange} />
                     </Card>
                 </Col>
                 <Col span={12} >

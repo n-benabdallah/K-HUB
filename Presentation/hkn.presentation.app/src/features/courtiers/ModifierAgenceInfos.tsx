@@ -1,20 +1,35 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Form, Input, message, Space } from "antd";
+import { Button, Flex, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
-import { SetStateAction } from "react";
+import { SetStateAction, useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
+import { AgenceCoordonneesPostales, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 
 interface IMyProps {
     majRender: (coordonnees: Agence[]) => void, agenceId: string, change: boolean, setChange, agence: Agence, interlocuteursNoms,
-    dirigeant, setDirigeant, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs
+    dirigeant, setDirigeant, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs,
+    coordonneesPostales, setCoordonneesPostales
 }
 export default observer(function ModifierAgenceInfos(props: IMyProps) {
-    const { agenceStore } = useStore();
+    const { agenceStore, agenceCoordonneesPostalesStore } = useStore();
     const { modifierAgenceFeature, recupererAgenceFeature } = agenceStore;
+    const { modifierAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
+    const [modifierAdresse, setModifierAdresse] = useState(false);
+
+    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.numeroVoie);
+    const [bis, setBis] = useState(props.coordonneesPostales?.bis);
+    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.typeVoie);
+    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.libelleVoie);
+    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.complementAdresse);
+    const [cedex, setCedex] = useState(props.coordonneesPostales?.cedex);
+    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.codePostal);
+    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.codeCommune);
+    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.libelleCommune);
+    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.codePaysEtranger);
 
     const handleDirigeantMenuClick = (e: { key: SetStateAction<string>; }) => {
         //props.set(e);
@@ -37,11 +52,51 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         props.setRcs(event.currentTarget.value);
     }
 
+    const handleNumeroVoieChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setNumeroVoie(event.currentTarget.value);
+    }
+
+    const handleBisChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setBis(event.currentTarget.value);
+    }
+
+    const handleTypeVoieChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setTypeVoie(event.currentTarget.value);
+    }
+
+    const handleLibelleVoieChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setLibelleVoie(event.currentTarget.value);
+    }
+
+    const handleComplementAdresseChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setComplementAdresse(event.currentTarget.value);
+    }
+
+    const handleCedexChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setCedex(event.currentTarget.value);
+    }
+
+    const handleCodePostalChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setCodePostal(event.currentTarget.value);
+    }
+
+    const handleCodeCommuneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setCodeCommune(event.currentTarget.value);
+    }
+
+    const handleLibelleCommuneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setLibelleCommune(event.currentTarget.value);
+    }
+
+    const handleCodePaysEtrangerChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setCodePaysEtranger(event.currentTarget.value);
+    }
+
     const handleCancel = () => {
         props.setChange(false);
     };
 
-    const handleChangeValidate = () => {
+    const modifierAgence = () => {
         const newAgence = new Agence(props.agence);
         newAgence.statut = props.statut;
         newAgence.raisonSociale = props.raisonSociale;
@@ -60,6 +115,47 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                 props.setChange(false);
             })
         });
+    }
+
+    const modifierCoordonneesPostales = () => {
+        const newCoordonneesPostales = new AgenceCoordonneesPostales(props.coordonneesPostales);
+        newCoordonneesPostales.numeroVoie = numeroVoie;
+        newCoordonneesPostales.bis = bis;
+        newCoordonneesPostales.typeVoie = typeVoie;
+        newCoordonneesPostales.libelleVoie = libelleVoie;
+        newCoordonneesPostales.complementAdresse = complementAdresse;
+        newCoordonneesPostales.cedex = cedex;
+        newCoordonneesPostales.codePostal = codePostal;
+        newCoordonneesPostales.codeCommune = codeCommune;
+        newCoordonneesPostales.libelleCommune = libelleCommune;
+        newCoordonneesPostales.codePaysEtranger = codePaysEtranger;
+        newCoordonneesPostales.adresse = numeroVoie + " " + bis + " " + typeVoie + " " + libelleVoie + " " + complementAdresse + " " + cedex + " " + codePostal;
+        const command = new ModifierAgenceCoordonneesPostalesCommand();
+        command.coordonneesPostales = newCoordonneesPostales;
+        modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
+        .then(() => {
+            message.info('Coordonnees Postales mise a jour');
+            filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Defaut")
+            .then(() => {
+                props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales[0]);
+                props.setChange(false);
+            })
+        });
+    }
+
+    const handleChangeValidate = () => {
+        if (props.agence.statut != props.statut || props.agence.raisonSociale != props.raisonSociale || props.agence.nomCommercial != props.nomCommercial ||
+            props.agence.capitalSocial != props.capitalSocial || props.agence.rcs != props.rcs)
+        {
+            modifierAgence();
+        }
+        if (props.coordonneesPostales.numeroVoie != numeroVoie || props.coordonneesPostales.bis != bis || props.coordonneesPostales.typeVoie != typeVoie ||
+            props.coordonneesPostales.libelleVoie != libelleVoie || props.coordonneesPostales.complementAdresse != complementAdresse ||
+            props.coordonneesPostales.cedex != cedex || props.coordonneesPostales.codePostal != codePostal || props.coordonneesPostales.codeCommune != codeCommune ||
+            props.coordonneesPostales.libelleCommune != libelleCommune || props.coordonneesPostales.codePaysEtranger != codePaysEtranger)
+        {
+            modifierCoordonneesPostales();
+        }
     };
 
     return (
@@ -108,6 +204,51 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                 <Form.Item>
                     <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
                 </Form.Item>
+                <Form.Item>
+                    <a onClick={() => setModifierAdresse(true)} style={{ position: "absolute", bottom: "15px" }}>Modifier l'adresse ...</a>
+                </Form.Item>
+                {modifierAdresse ?
+                    <>
+                        <Flex justify="space-between">
+                            <Form.Item>
+                                <Input placeholder="Numero voie" maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
+                            </Form.Item>
+                        </Flex>
+                        <Form.Item>
+                            <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
+                        </Form.Item>
+                        <Flex justify="space-between">
+                            <Form.Item>
+                                <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
+                            </Form.Item>
+                        </Flex>
+                        <Space>
+                            
+                        </Space>
+                    </>
+                    : undefined
+                }
             </Form>
         </>
     );

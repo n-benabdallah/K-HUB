@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { EditOutlined } from "@ant-design/icons";
 import { Button, Descriptions, DescriptionsProps, Flex } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
@@ -6,9 +7,9 @@ import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import Pappers from '../../assets/pappers-logo.svg';
 import Societe from '../../assets/societe-logo.svg';
-import { EditOutlined } from "@ant-design/icons";
+import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
-interface IMyProps { agence: Agence, representantLegal: Interlocuteur, setChange }
+interface IMyProps { agence: Agence, coordonneesPostales: AgenceCoordonneesPostales, representantLegal: Interlocuteur, setChange }
 
 export default observer(function AgenceInfos(props: IMyProps) {
     const [hover, setHover] = useState(false);
@@ -48,6 +49,11 @@ export default observer(function AgenceInfos(props: IMyProps) {
             key: "6",
             label: "RCS",
             children: props.agence?.rcs
+        },
+        {
+            key: "7",
+            label: "Adresse",
+            children: props.coordonneesPostales?.adresse 
         },
     ];
 
