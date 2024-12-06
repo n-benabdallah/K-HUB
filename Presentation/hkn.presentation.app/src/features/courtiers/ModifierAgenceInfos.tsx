@@ -6,7 +6,8 @@ import { SetStateAction, useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
-import { AgenceCoordonneesPostales, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
+import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
+import { CoordonneesPostalesType } from "../../app/models/courtiers/common/CoordonneesPostalesType";
 
 
 interface IMyProps {
@@ -17,7 +18,7 @@ interface IMyProps {
 export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const { agenceStore, agenceCoordonneesPostalesStore } = useStore();
     const { modifierAgenceFeature, recupererAgenceFeature } = agenceStore;
-    const { modifierAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
+    const { modifierAgenceCoordonneesPostalesFeature, ajouterAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
     const [modifierAdresse, setModifierAdresse] = useState(false);
 
     const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.numeroVoie);
@@ -117,6 +118,36 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         });
     }
 
+    const ajouterCoordonneesPostales = () => {
+        const command = new AjouterAgenceCoordonneesPostalesCommand();
+        command.agenceId = props.agenceId;
+        command.numeroVoie = numeroVoie;
+        command.type = CoordonneesPostalesType.Defaut;
+        command.bis = bis;
+        command.typeVoie = typeVoie;
+        command.libelleVoie = libelleVoie;
+        command.complementAdresse = complementAdresse;
+        command.cedex = cedex;
+        command.codePostal = codePostal;
+        command.codeCommune = codeCommune;
+        command.libelleCommune = libelleCommune;
+        command.codePaysEtranger = codePaysEtranger;
+        command.adresse = numeroVoie + " " + bis + " " + typeVoie + " " + libelleVoie + " " + complementAdresse + " " + cedex + " " + codePostal;
+
+        const newCoordonneesPostales = ajouterAgenceCoordonneesPostalesFeature(props.agenceId, command)
+            .then(() => {
+                message.info('Coordonnees Postales mise a jour');
+                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Defaut")
+                    .then(() => {
+                        if (agenceCoordonneesPostalesStore.AgencesCoordonneesPostales != undefined && agenceCoordonneesPostalesStore.AgencesCoordonneesPostales.length > 0)
+                            return agenceCoordonneesPostalesStore.AgencesCoordonneesPostales[0];
+                        else
+                            return undefined;
+                    })
+            });
+        return newCoordonneesPostales;
+    }
+
     const modifierCoordonneesPostales = () => {
         const newCoordonneesPostales = new AgenceCoordonneesPostales(props.coordonneesPostales);
         newCoordonneesPostales.numeroVoie = numeroVoie;
@@ -132,15 +163,20 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         newCoordonneesPostales.adresse = numeroVoie + " " + bis + " " + typeVoie + " " + libelleVoie + " " + complementAdresse + " " + cedex + " " + codePostal;
         const command = new ModifierAgenceCoordonneesPostalesCommand();
         command.coordonneesPostales = newCoordonneesPostales;
-        modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
-        .then(() => {
-            message.info('Coordonnees Postales mise a jour');
-            filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Defaut")
+
+        const coordonnees = modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
             .then(() => {
-                props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales[0]);
-                props.setChange(false);
-            })
-        });
+                message.info('Coordonnees Postales mise a jour');
+                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Defaut")
+                    .then(() => {
+                        if (agenceCoordonneesPostalesStore.AgencesCoordonneesPostales != undefined && agenceCoordonneesPostalesStore.AgencesCoordonneesPostales.length > 0)
+                            return agenceCoordonneesPostalesStore.AgencesCoordonneesPostales[0];
+                        else
+                            return undefined;
+                    })
+            });
+
+        return coordonnees;
     }
 
     const handleChangeValidate = () => {
@@ -149,13 +185,23 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         {
             modifierAgence();
         }
-        if (props.coordonneesPostales.numeroVoie != numeroVoie || props.coordonneesPostales.bis != bis || props.coordonneesPostales.typeVoie != typeVoie ||
+        if (props.coordonneesPostales == undefined) {
+            ajouterCoordonneesPostales()
+            .then(newCoordonnees => {
+                props.setCoordonneesPostales(newCoordonnees);
+            })
+        }
+        else if (props.coordonneesPostales.numeroVoie != numeroVoie || props.coordonneesPostales.bis != bis || props.coordonneesPostales.typeVoie != typeVoie ||
             props.coordonneesPostales.libelleVoie != libelleVoie || props.coordonneesPostales.complementAdresse != complementAdresse ||
             props.coordonneesPostales.cedex != cedex || props.coordonneesPostales.codePostal != codePostal || props.coordonneesPostales.codeCommune != codeCommune ||
             props.coordonneesPostales.libelleCommune != libelleCommune || props.coordonneesPostales.codePaysEtranger != codePaysEtranger)
         {
-            modifierCoordonneesPostales();
+            modifierCoordonneesPostales()
+            .then(newCoordonnees => {
+                props.setCoordonneesPostales(newCoordonnees);
+            })
         }
+        props.setChange(false);
     };
 
     return (

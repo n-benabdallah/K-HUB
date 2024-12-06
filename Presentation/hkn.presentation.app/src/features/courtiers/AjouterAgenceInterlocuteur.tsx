@@ -61,13 +61,13 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
         command.statut = props.statut;
 
         const updatedInterlocuteurs = ajouterInterlocuteurFeature(props.agenceId, command)
-        .then(() => {
-            message.info('AgenceInterlocuteur ajoutee');
-            return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                .then(() => {
-                    return interlocuteurStore.Interlocuteurs;
-                });
-        });
+            .then(() => {
+                message.info('AgenceInterlocuteur ajoutee');
+                return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                    .then(() => {
+                        return interlocuteurStore.Interlocuteurs;
+                    });
+            });
 
         return updatedInterlocuteurs;
     }

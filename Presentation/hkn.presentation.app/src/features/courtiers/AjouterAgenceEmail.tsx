@@ -42,15 +42,15 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
             const command = new ModifierAgenceEmailCommand();
             command.email = newEmail;
             modifierAgenceEmailFeature(props.agenceId, command)
+            .then(() => {
+                message.info('AgenceEmail mise a jour');
+                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                 .then(() => {
-                    message.info('AgenceEmail mise a jour');
-                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                        .then(() => {
-                            props.majRender(agenceEmailStore.AgencesEmails!);
-                            props.setChange(false);
-                            props.setAjout(false);
-                        })
-                });
+                    props.majRender(agenceEmailStore.AgencesEmails!);
+                    props.setChange(false);
+                    props.setAjout(false);
+                })
+            });
         }
         if (props.ajout) {
             const command = new AjouterAgenceEmailCommand();
