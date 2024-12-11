@@ -77,3 +77,14 @@ export class ModifierInterlocuteurCommand {
         }
     }
 }
+export class EchangerRepresentantLegalCommand {
+    ancienRepresentantLegalId?: string = undefined; 
+    nouveauRepresentantLegalId?: string = undefined;
+
+    constructor(command?: EchangerRepresentantLegalCommand) {
+        if (command) {
+            this.ancienRepresentantLegalId = command.ancienRepresentantLegalId;
+            this.nouveauRepresentantLegalId = command.nouveauRepresentantLegalId;
+        }
+    }
+}

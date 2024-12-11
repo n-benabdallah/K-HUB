@@ -183,7 +183,7 @@ export default observer(function Courtiers(props: IMyProps) {
                             </Col>
                             <Col span={24}>
                                 {/*<DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} />*/}
-                                <DetailAgence agence={localAgence} setAgence={setLocalAgence} coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales} representantLegal={representantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
+                                <DetailAgence agence={localAgence} setAgence={setLocalAgence} coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales} representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
                             </Col>
                         </>
                         : <Col span={24} /*onClick={() => setAffichage("all")}*/>

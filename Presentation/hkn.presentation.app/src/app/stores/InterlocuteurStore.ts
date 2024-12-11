@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { Interlocuteur, AjouterInterlocuteurCommand, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { Interlocuteur, AjouterInterlocuteurCommand, ModifierInterlocuteurCommand, EchangerRepresentantLegalCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
 
 export default class InterlocuteurStore {
     Interlocuteur: Interlocuteur | undefined;
@@ -32,6 +32,16 @@ export default class InterlocuteurStore {
 
         try {
             const Interlocuteur = await agent.Interlocuteurs.modifierInterlocuteur(agenceId, command);
+            this.Interlocuteur = Interlocuteur;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    echangerRepresentantLegalFeature = async (agenceId: string, command: EchangerRepresentantLegalCommand) => {
+
+        try {
+            const Interlocuteur = await agent.Interlocuteurs.echangerRepresentantLegal(agenceId, command);
             this.Interlocuteur = Interlocuteur;
         } catch (error) {
             console.log(error);

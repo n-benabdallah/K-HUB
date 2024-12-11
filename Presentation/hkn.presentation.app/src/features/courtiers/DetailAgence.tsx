@@ -16,7 +16,7 @@ import ModifierAgenceInfos from "./ModifierAgenceInfos";
 import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 
-interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales, setCoordonneesPostales, representantLegal: Interlocuteur, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
+interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales, setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
 
 export default observer(function DetailAgence(props: IMyProps) {
     const [change, setChange] = useState(false);
@@ -25,7 +25,6 @@ export default observer(function DetailAgence(props: IMyProps) {
     const [nomCommercial, setNomCommercial] = useState(props.agence?.nomCommercial);
     const [capitalSocial, setCapitalSocial] = useState(props.agence?.capitalSocial);
     const [rcs, setRcs] = useState(props.agence?.rcs);
-    const [dirigeant, setDirigeant] = useState(props.representantLegal);
 
     const majRender = (agence: Agence) => {
         props.setAgence(agence);
@@ -38,7 +37,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                     <Card style={{ margin: "10px" }}>
                         <div>
                             {change ?
-                                <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} dirigeant={dirigeant} setDirigeant={setDirigeant} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} />
+                                <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} />
                                 : undefined
                             }
                         </div>
@@ -81,7 +80,7 @@ export default observer(function DetailAgence(props: IMyProps) {
         //                    <p>Nom commercial : {props.displayAgence?.nomCommercial != undefined ? props.displayAgence?.nomCommercial : "Non renseigne"}</p>
         //                    <p>Raison sociale : {props.displayAgence?.raisonSociale != undefined ? props.displayAgence?.raisonSociale : "Non renseigne"}</p>
         //                    <p>Statut : {props.displayAgence?.statut != undefined ? props.displayAgence?.statut : "Non renseigne"}</p>
-        //                    <p>Dirigeant : {props.dirigeant != undefined ? props.dirigeant.nom.toUpperCase() + " " + props.dirigeant.prenom : "Non renseigne"}</p>
+        //                    <p>RepresentantLegal : {props.representantLegal != undefined ? props.representantLegal.nom.toUpperCase() + " " + props.representantLegal.prenom : "Non renseigne"}</p>
         //                </Col>
         //                <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px" }}>
         //                    <p>Orias : {props.displayAgence?.orias != undefined ? props.displayAgence?.orias : "Non renseigne"}</p>

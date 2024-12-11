@@ -11,7 +11,7 @@ import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, M
 import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../models/courtiers/agences/AgenceCoordonneesPostales";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
 import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../models/courtiers/agences/AgenceEmail";
-import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { AjouterInterlocuteurCommand, EchangerRepresentantLegalCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
 import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
@@ -185,6 +185,7 @@ const Interlocuteurs = {
     recupererInterlocuteur: (agenceId: string, id: string) => request.get<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}`),
     supprimerInterlocuteur: (agenceId: string, id: string) => request.del<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}`),
     modifierInterlocuteur: (agenceId: string, command: ModifierInterlocuteurCommand) => request.put<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${command.interlocuteur?.id}`, command),
+    echangerRepresentantLegal: (agenceId: string, command: EchangerRepresentantLegalCommand) => request.put<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/echanger-representant`, command),
     restaurerInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/restaurer`, id),
     desactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/desactiver`, id),
     reactiverInterlocuteur: (agenceId: string, id: string) => request.post<Interlocuteur>(`/Courtiers/agences/${agenceId}/interlocuteurs/${id}/reactiver`, id),

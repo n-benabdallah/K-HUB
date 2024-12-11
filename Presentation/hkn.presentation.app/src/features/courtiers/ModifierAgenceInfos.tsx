@@ -8,17 +8,19 @@ import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 import { CoordonneesPostalesType } from "../../app/models/courtiers/common/CoordonneesPostalesType";
+import { EchangerRepresentantLegalCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 
 
 interface IMyProps {
     majRender: (coordonnees: Agence[]) => void, agenceId: string, change: boolean, setChange, agence: Agence, interlocuteursNoms,
-    dirigeant, setDirigeant, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs,
+    representantLegal, setRepresentantLegal, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs,
     coordonneesPostales, setCoordonneesPostales
 }
 export default observer(function ModifierAgenceInfos(props: IMyProps) {
-    const { agenceStore, agenceCoordonneesPostalesStore } = useStore();
+    const { agenceStore, agenceCoordonneesPostalesStore, interlocuteurStore } = useStore();
     const { modifierAgenceFeature, recupererAgenceFeature } = agenceStore;
     const { modifierAgenceCoordonneesPostalesFeature, ajouterAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
+    const { echangerRepresentantLegalFeature } = interlocuteurStore;
     const [modifierAdresse, setModifierAdresse] = useState(false);
 
     const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.numeroVoie);
@@ -31,10 +33,14 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.codeCommune);
     const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.libelleCommune);
     const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.codePaysEtranger);
+    const [representantLegal, setRepresentantLegal] = useState({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });
 
-    const handleDirigeantMenuClick = (e: { key: SetStateAction<string>; }) => {
-        //props.set(e);
-        message.info('Vous avez selectionne le type ' + e);
+
+    const handleRepresentantLegalMenuClick = (e: { key: SetStateAction<string>; }) => {
+        const int = props.interlocuteursNoms?.find(elem => elem.value == e);
+        setRepresentantLegal(int);
+        message.info('Vous avez selectionne le type ' + int.label);
+        
     };
 
     const handleRaisonSocialeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -95,6 +101,21 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
 
     const handleCancel = () => {
         props.setChange(false);
+        props.setRaisonSociale(props.agence?.raisonSociale);
+        props.setNomCommercial(props.agence?.nomCommercial);
+        props.setCapitalSocial(props.agence?.capitalSocial);
+        props.setRcs(props.agence?.rcs);
+        setNumeroVoie(props.coordonneesPostales?.numeroVoie);
+        setBis(props.coordonneesPostales?.bis);
+        setTypeVoie(props.coordonneesPostales?.typeVoie);
+        setLibelleVoie(props.coordonneesPostales?.libelleVoie);
+        setComplementAdresse(props.coordonneesPostales?.complementAdresse);
+        setCedex(props.coordonneesPostales?.cedex);
+        setCodePostal(props.coordonneesPostales?.codePostal);
+        setCodeCommune(props.coordonneesPostales?.codeCommune);
+        setLibelleCommune(props.coordonneesPostales?.libelleCommune);
+        setCodePaysEtranger(props.coordonneesPostales?.codePaysEtranger);
+        setRepresentantLegal({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });    
     };
 
     const modifierAgence = () => {
@@ -179,12 +200,35 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         return coordonnees;
     }
 
+    const echangerRepresentantLegal = () => {
+        const command = new EchangerRepresentantLegalCommand();
+        command.ancienRepresentantLegalId = props.representantLegal?.id;
+        command.nouveauRepresentantLegalId = representantLegal?.value;
+
+
+        const newRepresentantLegal = echangerRepresentantLegalFeature(props.agenceId, command)
+            .then(() => {
+                message.info('Interlocuteur mise a jour');
+                return interlocuteurStore.Interlocuteur;
+            });
+
+        return newRepresentantLegal;
+    }
+
     const handleChangeValidate = () => {
         if (props.agence.statut != props.statut || props.agence.raisonSociale != props.raisonSociale || props.agence.nomCommercial != props.nomCommercial ||
             props.agence.capitalSocial != props.capitalSocial || props.agence.rcs != props.rcs)
         {
             modifierAgence();
         }
+
+        if (representantLegal?.value != props.representantLegal?.id) {
+            echangerRepresentantLegal()
+            .then(representant => {
+                props.setRepresentantLegal(representant);
+            });
+        }
+
         if (props.coordonneesPostales == undefined) {
             ajouterCoordonneesPostales()
             .then(newCoordonnees => {
@@ -236,7 +280,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     </Form.Item>
                 </Space>
                 <Form.Item>
-                    <DropdownSelect element={props.dirigeant?.nom + " " + props.dirigeant?.prenom} value={props.dirigeant?.id} items={props.interlocuteursNoms} onclick={handleDirigeantMenuClick} allowclear={false} disabled={false} />
+                    <DropdownSelect element={representantLegal} value={representantLegal.value} items={props.interlocuteursNoms} onclick={handleRepresentantLegalMenuClick} allowclear={false} disabled={false} />
                 </Form.Item>
                 <Form.Item>
                     <Input placeholder="Raison Sociale" showCount maxLength={200} onChange={handleRaisonSocialeChange} value={props.raisonSociale} />
@@ -289,9 +333,6 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
                             </Form.Item>
                         </Flex>
-                        <Space>
-                            
-                        </Space>
                     </>
                     : undefined
                 }

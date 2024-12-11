@@ -96,6 +96,25 @@ public partial class CourtiersController : ControllerBase
     }
 
     /// <summary>
+    /// Remplacer le représentant légal d'une agence par un autre
+    /// </summary>
+    /// <param name="agenceId"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/agences/{agenceId}/interlocuteurs/echanger-representant")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Interlocuteur), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> EchangerRepresentantLegal([Required][FromRoute] Guid agenceId, [Required][FromBody] EchangerRepresentantLegalCommand command)
+    {
+        Interlocuteur result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Restaurer un interlocuteur d'une agence
     /// </summary>
     /// <param name="agenceId"></param>
