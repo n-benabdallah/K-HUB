@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
-import ListerAgences from '../../features/courtiers/ListerAgences';
+import ListerAgences2 from '../../features/courtiers-v2/ListerAgences';
+import ListerAgences3 from '../../features/courtiers-v3/ListerAgences';
 import Notes from '../../features/notes/Notes';
 import AffecterTaches from '../../features/taches/AffecterTaches';
 import Taches from '../../features/taches/Taches';
-import Courtiers from '../../pages/Courtiers';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -30,7 +30,8 @@ function getItem(
 
 const items: MenuItem[] = [
     //getItem('Option 1', '1',),
-    getItem('Courtiers', 'ListerAgences',),
+    getItem('Courtiers-v2', 'ListerAgences2',),
+    getItem('Courtiers-v3', 'ListerAgences3',),
     getItem('Notes', 'Notes', '', [
         getItem('Ajouter', 'AjouterNotes'),
     ]),
@@ -78,8 +79,10 @@ const App: React.FC = () => {
                                 <AffecterTaches />
                                 : selectedItem == "CreerTache" ?
                                     <Taches />
-                                    : selectedItem == "ListerAgences" ?
-                                        <ListerAgences />
+                                    : selectedItem == "ListerAgences2" ?
+                                        <ListerAgences2 />
+                                    : selectedItem == "ListerAgences3" ?
+                                        <ListerAgences3 />
                                     :
                                     <>
                                         <Container style={{ marginTop: '7em' }}>

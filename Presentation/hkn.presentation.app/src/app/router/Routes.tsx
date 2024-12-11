@@ -1,6 +1,6 @@
 import { RouteObject, createBrowserRouter } from "react-router-dom";
 //import Taches from "../../features/taches/Taches";
-import Courtiers from "../../pages/Courtiers";
+import Courtiers from "../../pages/Courtiers-v2";
 import App from "../layout/App";
 
 export const routes: RouteObject[] = [
@@ -9,7 +9,7 @@ export const routes: RouteObject[] = [
         element: <App />,
         children: [
             {
-                path: 'courtier/:id', element: <Courtiers />
+                path: 'courtier/:id', element: <Courtiers agenceId={""} />
             },
             //{ path: 'taches/', element: <Taches /> },
         ]
