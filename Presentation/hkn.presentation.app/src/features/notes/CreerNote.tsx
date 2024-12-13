@@ -115,10 +115,10 @@ export default observer(function CreerNote (props: IMyProps) {
                 </Space>
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                     <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                        <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
+                        <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} />
                     </Form.Item>
                 </Space>
                 <Form.Item>

@@ -167,7 +167,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                                         { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
                                         { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
                                         { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
-                                    ]} onclick={handleStatutMenuClick} allowclear={false} />
+                                    ]} onclick={handleStatutMenuClick} />
                                 </Form.Item>
                                 :
                                 <></>
@@ -177,7 +177,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -192,7 +192,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} allowclear={false} />
+                                    <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -213,7 +213,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                             </Form.Item>
                             {changeTache ?
                                 <Form.Item>
-                                    <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} allowclear={false} />
+                                    <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -312,7 +312,7 @@ const ModalTache: React.FC = (props: IMyProps) => {
                         <Form.Item>
                             <Space>
                                 <p>Affectation : </p>
-                                <DropdownSelect element={userIds.find(e => e.value == personneAffecteeId)?.label} value={personneAffecteeId} items={userIds} onclick={handleUserIdsMenuClick} allowclear={false} />
+                                <DropdownSelect element={userIds.find(e => e.value == personneAffecteeId)?.label} value={personneAffecteeId} items={userIds} onclick={handleUserIdsMenuClick} />
                             </Space>
                         </Form.Item>
                     </>

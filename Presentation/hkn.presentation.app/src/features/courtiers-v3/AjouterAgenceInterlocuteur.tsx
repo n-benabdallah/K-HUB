@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined } from "@ant-design/icons";
-import { Button, Form, Input, message, Space } from "antd";
+import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
+import { Button, Drawer, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { useStore } from "../../app/stores/Store";
@@ -50,6 +50,11 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
     const handlePrenomChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         props.setPrenom(event.currentTarget.value);
     }
+
+    const handleCancel = () => {
+        props.setChange(false);
+        props.setAjout(false);
+    };
     
     const creerInterlocuteur = () => {
         const command = new AjouterInterlocuteurCommand();
@@ -218,51 +223,45 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
 
     return (
         <>
-            <Form
-                name="layout-multiple-horizontal"
-                layout="horizontal"
-                style={{
-                    maxWidth: 800,
-                    //border: "1px solid lightGray",
-                    borderRadius: "10px",
-                    padding: "10px",
-                    marginBottom: "10px"
-                }}
-                labelCol={{
-                    span: 4,
-                }}
-                wrapperCol={{
-                    span: 24,
-                }}
-            >
-                <Space>
+            <Drawer
+                title={props.ajout ? "Ajouter interlocuteur" : props.change ? "Modifier interlocuteur" : undefined}
+                placement="right"
+                onClose={handleCancel}
+                open={props.ajout || props.change}
+                closable={false}
+                extra={
                     <Space>
-                        <Form.Item>
-                            <DropdownSelect element={props.role} value={props.role} items={interlocuteurRoleItems} onclick={handleRoleMenuClick} allowclear={false} disabled={props.representantLegal} />
-                        </Form.Item>
-                        <Form.Item>
-                            <DropdownSelect element={props.civilite} value={props.civilite} items={interlocuteurCiviliteItems} onclick={handleCiviliteMenuClick} allowclear={false} disabled={false}/>
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="Nom" showCount maxLength={100} onChange={handleNomChange} value={props.nom} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="Prenom" showCount maxLength={100} onChange={handlePrenomChange} value={props.prenom} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="Adresse Mail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Button shape="circle" style={{ borderColor: "green", marginLeft: "10px" }} onClick={handleChangeValidate}>
-                                <CheckOutlined style={{ color: "green" }} />
-                            </Button>
-                        </Form.Item>
+
+                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
+                            <CloseOutlined style={{ color: "gray" }} />
+                        </Button>
+                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
+                            <CheckOutlined style={{ color: "green" }} />
+                        </Button>
                     </Space>
-                </Space>
-            </Form>
+                }
+            >
+                <Form>
+                    <Form.Item>
+                        <DropdownSelect element={props.role} value={props.role} items={interlocuteurRoleItems} onclick={handleRoleMenuClick} disabled={props.representantLegal} />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect element={props.civilite} value={props.civilite} items={interlocuteurCiviliteItems} onclick={handleCiviliteMenuClick}/>
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Nom" showCount maxLength={100} onChange={handleNomChange} value={props.nom} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Prenom" showCount maxLength={100} onChange={handlePrenomChange} value={props.prenom} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Adresse Mail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
+                    </Form.Item>
+                </Form>
+            </Drawer>
         </>
     );
 });

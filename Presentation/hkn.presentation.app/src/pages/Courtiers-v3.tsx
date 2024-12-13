@@ -8,6 +8,8 @@ import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/Agenc
 import { Email } from "../app/models/courtiers/common/Email";
 import { Telephone } from "../app/models/courtiers/common/Telephone";
 import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocuteur";
+import { InterlocuteurEmail } from "../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
+import { InterlocuteurTelephone } from "../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
@@ -21,10 +23,8 @@ import ResumeAgenceCoordonneesBancaires from "../features/courtiers-v3/ResumeAge
 import ResumeAgenceInterlocuteurs from "../features/courtiers-v3/ResumeInterlocuteurs";
 import ResumeNotes from "../features/courtiers-v3/ResumeNotes";
 import ResumeTaches from "../features/courtiers-v3/ResumeTaches";
-import Notes from "../features/notes/Notes";
-import Taches from "../features/taches/Taches";
-import { InterlocuteurEmail } from "../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
-import { InterlocuteurTelephone } from "../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import Notes from "../features/notes-v3/Notes";
+import Taches from "../features/taches-v3/Taches";
 
 interface IMyProps { agenceId: string, }
 

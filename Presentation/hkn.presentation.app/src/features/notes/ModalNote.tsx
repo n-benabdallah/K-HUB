@@ -101,7 +101,7 @@ export default observer(function ModalNote(props: IMyProps) {
                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={statut} value={statut} items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]} onclick={handleStatutMenuClick} allowclear={false} />
+                                    <DropdownSelect element={statut} value={statut} items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]} onclick={handleStatutMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -119,7 +119,7 @@ export default observer(function ModalNote(props: IMyProps) {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} allowclear={false} />
+                                    <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>
@@ -134,7 +134,7 @@ export default observer(function ModalNote(props: IMyProps) {
                             </Form.Item>
                             {changeNote ?
                                 <Form.Item>
-                                    <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                                    <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} />
                                 </Form.Item>
                                 :
                                 <Form.Item>

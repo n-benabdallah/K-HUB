@@ -131,13 +131,13 @@ export default observer(function CreerTache(props: IMyProps) {
                 </Space>
                 <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                     <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} allowclear={false} />
+                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} allowclear={false} />
+                        <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} allowclear={false} />
+                        <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} />
                     </Form.Item>
                 </Space>
                 <Form.Item>

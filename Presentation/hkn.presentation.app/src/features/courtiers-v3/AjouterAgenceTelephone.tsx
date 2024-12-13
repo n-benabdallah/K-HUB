@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined } from "@ant-design/icons";
-import { Button, Form, Input, message, Space } from "antd";
+import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
+import { Button, Drawer, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
@@ -31,6 +31,11 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
     const handleLibelleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         props.setLibelle(event.currentTarget.value);
     }
+
+    const handleCancel = () => {
+        props.setChange(false);
+        props.setAjout(false);
+    };
 
     const handleChangeValidate = () => {
 
@@ -74,42 +79,36 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
 
     return (
         <>
-            <Form
-                name="layout-multiple-horizontal"
-                layout="horizontal"
-                style={{
-                    maxWidth: 800,
-                    //border: "1px solid lightGray",
-                    borderRadius: "10px",
-                    padding: "10px",
-                    marginBottom: "10px"
-                }}
-                labelCol={{
-                    span: 4,
-                }}
-                wrapperCol={{
-                    span: 24,
-                }}
-            >
-                <Space>
+            <Drawer
+                title={props.ajout ? "Ajouter telephone" : props.change ? "Modifier telephone" : undefined}
+                placement="right"
+                onClose={handleCancel}
+                open={props.ajout || props.change}
+                closable={false}
+                extra={
                     <Space>
-                        <Form.Item>
-                            <DropdownSelect element={props.fonction} value={props.fonction} items={telephoneFonctionItems} onclick={handleFonctionMenuClick} allowclear={false} disabled={props.telephoneDefaut} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
-                        </Form.Item>
-                        <Form.Item>
-                            <Button shape="circle" style={{ borderColor: "green", marginLeft: "10px" }} onClick={handleChangeValidate}>
-                                <CheckOutlined style={{ color: "green" }} />
-                            </Button>
-                        </Form.Item>
+
+                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
+                            <CloseOutlined style={{ color: "gray" }} />
+                        </Button>
+                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
+                            <CheckOutlined style={{ color: "green" }} />
+                        </Button>
                     </Space>
-                </Space>
-            </Form>
+                }
+            >
+                <Form>
+                    <Form.Item>
+                        <DropdownSelect element={props.fonction} value={props.fonction} items={telephoneFonctionItems} onclick={handleFonctionMenuClick} disabled={props.telephoneDefaut} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
+                    </Form.Item>
+                </Form>
+            </Drawer>
         </>
     );
 });

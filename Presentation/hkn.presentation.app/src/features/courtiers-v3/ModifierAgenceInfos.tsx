@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Flex, Form, Input, message, Space } from "antd";
+import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
@@ -250,93 +250,85 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
 
     return (
         <>
-            <Form
-                name="layout-multiple-horizontal"
-                layout="horizontal"
-                style={{
-                    maxWidth: 800,
-                    border: "1px solid lightGray",
-                    borderRadius: "10px",
-                    padding: "10px",
-                    marginBottom: "10px"
-                }}
-                labelCol={{
-                    span: 4,
-                }}
-                wrapperCol={{
-                    span: 24,
-                }}
-            >
-                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                    <Form.Item>
-                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
-                            <CheckOutlined style={{ color: "green" }} />
-                        </Button>
-                    </Form.Item>
-                    <Form.Item>
+            <Drawer
+                title={props.change ? "Modifier informations" : undefined}
+                placement="right"
+                onClose={handleCancel}
+                open={props.change}
+                closable={false}
+                width={600}
+                extra={
+                    <Space>
                         <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
                             <CloseOutlined style={{ color: "gray" }} />
                         </Button>
+                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
+                            <CheckOutlined style={{ color: "green" }} />
+                        </Button>
+                    </Space>
+                }
+            >
+                <Form>
+                    <Form.Item>
+                        <DropdownSelect element={representantLegal} value={representantLegal.value} items={props.interlocuteursNoms} onclick={handleRepresentantLegalMenuClick} />
                     </Form.Item>
-                </Space>
-                <Form.Item>
-                    <DropdownSelect element={representantLegal} value={representantLegal.value} items={props.interlocuteursNoms} onclick={handleRepresentantLegalMenuClick} allowclear={false} disabled={false} />
-                </Form.Item>
-                <Form.Item>
-                    <Input placeholder="Raison Sociale" showCount maxLength={200} onChange={handleRaisonSocialeChange} value={props.raisonSociale} />
-                </Form.Item>
-                <Form.Item>
-                    <Input placeholder="Nom Commercial" showCount maxLength={200} onChange={handleNomCommercialChange} value={props.nomCommercial} />
-                </Form.Item>
-                <Form.Item>
-                    <Input placeholder="Capital" showCount maxLength={100} onChange={handleCapitalChange} value={props.capitalSocial} />
-                </Form.Item>
-                <Form.Item>
-                    <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
-                </Form.Item>
-                <Form.Item>
-                    <a onClick={() => setModifierAdresse(true)} style={{ position: "absolute", bottom: "15px" }}>Modifier l'adresse ...</a>
-                </Form.Item>
-                {modifierAdresse ?
-                    <>
-                        <Flex justify="space-between">
+                    <Form.Item>
+                        <Input placeholder="Raison Sociale" showCount maxLength={200} onChange={handleRaisonSocialeChange} value={props.raisonSociale} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Nom Commercial" showCount maxLength={200} onChange={handleNomCommercialChange} value={props.nomCommercial} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="Capital" showCount maxLength={100} onChange={handleCapitalChange} value={props.capitalSocial} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
+                    </Form.Item>
+                    <Form.Item>
+                        <a onClick={() => setModifierAdresse(true)} style={{ position: "absolute", bottom: "15px" }}>Modifier l'adresse ...</a>
+                    </Form.Item>
+                    {modifierAdresse ?
+                        <>
+                            <Flex justify="space-between">
+                                <Form.Item>
+                                    <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
+                                </Form.Item>
+                            </Flex>
                             <Form.Item>
-                                <Input placeholder="Numero voie" maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                                <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
                             </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
-                            </Form.Item>
-                        </Flex>
-                        <Form.Item>
-                            <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
-                        </Form.Item>
-                        <Flex justify="space-between">
-                            <Form.Item>
-                                <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
-                            </Form.Item>
+                            <Flex justify="space-between">
+                                <Form.Item>
+                                    <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
+                                </Form.Item>
+                            </Flex>
+
                             <Form.Item>
                                 <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
                             </Form.Item>
-                        </Flex>
-                    </>
-                    : undefined
-                }
-            </Form>
+                        </>
+                        : undefined
+                    }
+                </Form>
+            </Drawer>
         </>
     );
 });
