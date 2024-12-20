@@ -7,7 +7,7 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";
 
-export default function ListeTaches({ majRender, localLiensTaches, setOpen, afficherSupprimes, coucheMetier, coucheMetierId }) {
+export default function ListeTaches({ majRender, localLiensTaches, handleDetailClick, handleChangeClick, afficherSupprimes, coucheMetier, coucheMetierId }) {
     const { tacheStore } = useStore();
     const { recupererTacheFeature, supprimerTacheFeature, filtrerTachesFeature, restaurerTacheFeature } = tacheStore;
 
@@ -15,7 +15,15 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
         recupererTacheFeature(id)
         .then(() => {
             console.log(tacheStore.liensTaches);
-            setOpen(true);
+            handleDetailClick();
+        })
+    }
+
+    function handleModifier(id) {
+        recupererTacheFeature(id)
+        .then(() => {
+            console.log(tacheStore.liensTaches);
+            handleChangeClick();
         })
     }
 
@@ -42,6 +50,7 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
                                 : <MenuTroisPoints
                                     actions={[
                                         () => handleDetailler(item.id),
+                                        () => handleModifier(item.id),
                                         () => supprimerTacheFeature(item.tache.id)
                                         .then(() => {
                                             filtrerTachesFeature("CoucheMetierId=" + coucheMetierId + "&CoucheMetier=" + coucheMetier + "&InclureSupprime=" + afficherSupprimes)
@@ -50,7 +59,7 @@ export default function ListeTaches({ majRender, localLiensTaches, setOpen, affi
                                             })
                                         })
                                     ]}
-                                    items={['Modifier', 'Supprimer']}
+                                    items={['Detailler', 'Modifier', 'Supprimer']}
                                 />
                         ]}
                     >

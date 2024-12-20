@@ -65,7 +65,7 @@ export default observer(function CreerNote (props: IMyProps) {
                     props.majRender(noteStore.liensNotes!);
                 });
 
-                resetFormulaire();
+                handleCancel();
             });
     }
 

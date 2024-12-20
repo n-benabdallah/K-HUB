@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Form, Input, message, Radio, Space } from 'antd';
+import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Drawer, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
@@ -13,7 +13,7 @@ import DropdownSelect from '../composants/DropdownSelect';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes, coucheMetier, coucheMetierId }
+interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes, coucheMetier, coucheMetierId, creationTache, setCreationTache }
 export default observer(function CreerTache(props: IMyProps) {
 
     const { tacheStore } = useStore();
@@ -53,6 +53,11 @@ export default observer(function CreerTache(props: IMyProps) {
         setDescription(event.currentTarget.value);
     }
 
+    const handleCancel = () => {
+        props.setCreationTache(false);
+        resetFormulaire();
+    };
+
     const creerTache = () => {
         const command = new CreerTacheCommand();
         command.statut = statut;
@@ -74,7 +79,7 @@ export default observer(function CreerTache(props: IMyProps) {
                 props.majRender(tacheStore.liensTaches!);
             });
 
-            resetFormulaire();
+            handleCancel();
         });
     }
 
@@ -89,24 +94,24 @@ export default observer(function CreerTache(props: IMyProps) {
 
     return (
         <>
-            <Form
-                name="layout-multiple-horizontal"
-                layout="horizontal"
-                style={{
-                    maxWidth: 800,
-                    border: "1px solid lightGray",
-                    borderRadius: "10px",
-                    padding: "10px",
-                    marginBottom: "10px"
-                }}
-                labelCol={{
-                    span: 4,
-                }}
-                wrapperCol={{
-                    span: 24,
-                }}
+            <Drawer
+                title={props.creationTache ? "Creer tache" : undefined}
+                placement="right"
+                onClose={handleCancel}
+                open={props.creationTache}
+                closable={false}
+                extra={
+                    <Space>
+                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
+                            <CloseOutlined style={{ color: "gray" }} />
+                        </Button>
+                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerTache}>
+                            <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
+                        </Button>
+                    </Space>
+                }
             >
-                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
+            <Form>
                     <Form.Item>
                         <Radio.Group
                             value={statut}
@@ -117,20 +122,6 @@ export default observer(function CreerTache(props: IMyProps) {
                         </Radio.Group>
                     </Form.Item>
                     <Form.Item>
-                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerTache}>
-                            <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
-                        </Button>
-                    </Form.Item>
-                    <Form.Item>
-                        <Button danger shape="circle" onClick={resetFormulaire}>
-                            <Space>
-                                <DeleteOutlined />
-                            </Space>
-                        </Button>
-                    </Form.Item>
-                </Space>
-                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                    <Form.Item>
                         <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} />
                     </Form.Item>
                     <Form.Item>
@@ -139,14 +130,14 @@ export default observer(function CreerTache(props: IMyProps) {
                     <Form.Item>
                         <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} />
                     </Form.Item>
-                </Space>
-                <Form.Item>
-                    <Input placeholder="Titre" maxLength={100} onChange={handleTitreChange} value={titre} />
-                </Form.Item>
-                <Form.Item>
-                    <TextArea placeholder="Description" showCount maxLength={200} rows={2} onChange={handleDescriptionChange} value={description} />
-                </Form.Item>
-            </Form>
+                    <Form.Item>
+                        <Input placeholder="Titre" maxLength={100} onChange={handleTitreChange} value={titre} />
+                    </Form.Item>
+                    <Form.Item>
+                        <TextArea placeholder="Description" showCount maxLength={200} rows={2} onChange={handleDescriptionChange} value={description} />
+                    </Form.Item>
+                </Form>
+            </Drawer>
         </>
     );
 });
