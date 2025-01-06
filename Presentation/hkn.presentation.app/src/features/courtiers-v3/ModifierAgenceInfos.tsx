@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
+import { CheckOutlined, CloseOutlined, EditOutlined, HomeOutlined } from "@ant-design/icons";
+import { Button, Drawer, Flex, Form, Input, List, message, Popconfirm, Space, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
@@ -9,30 +9,32 @@ import DropdownSelect from "../composants/DropdownSelect";
 import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 import { CoordonneesPostalesType } from "../../app/models/courtiers/common/CoordonneesPostalesType";
 import { EchangerRepresentantLegalCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
+import TimerButton from "../composants/TimerButton";
 
 
 interface IMyProps {
-    majRender: (coordonnees: Agence[]) => void, agenceId: string, change: boolean, setChange, agence: Agence, interlocuteursNoms,
+    majRender: (agence: Agence) => void, agenceId: string, change: boolean, setChange, agence: Agence, interlocuteursNoms,
     representantLegal, setRepresentantLegal, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs,
     coordonneesPostales, setCoordonneesPostales
 }
 export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const { agenceStore, agenceCoordonneesPostalesStore, interlocuteurStore } = useStore();
-    const { modifierAgenceFeature, recupererAgenceFeature } = agenceStore;
-    const { modifierAgenceCoordonneesPostalesFeature, ajouterAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
+    const { modifierAgenceFeature, recupererAgenceFeature, suspendreAgenceFeature, fermerAgenceFeature, radierAgenceFeature, activerAgenceFeature } = agenceStore;
+    const { modifierAgenceCoordonneesPostalesFeature, ajouterAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature, supprimerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
     const { echangerRepresentantLegalFeature } = interlocuteurStore;
     const [modifierAdresse, setModifierAdresse] = useState(false);
+    const [modifierStatut, setModifierStatut] = useState(true);
 
-    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.numeroVoie);
-    const [bis, setBis] = useState(props.coordonneesPostales?.bis);
-    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.typeVoie);
-    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.libelleVoie);
-    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.complementAdresse);
-    const [cedex, setCedex] = useState(props.coordonneesPostales?.cedex);
-    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.codePostal);
-    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.codeCommune);
-    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.libelleCommune);
-    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.codePaysEtranger);
+    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").numeroVoie);
+    const [bis, setBis] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").bis);
+    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").typeVoie);
+    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").libelleVoie);
+    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").complementAdresse);
+    const [cedex, setCedex] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").cedex);
+    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codePostal);
+    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codeCommune);
+    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").libelleCommune);
+    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codePaysEtranger);
     const [representantLegal, setRepresentantLegal] = useState({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });
 
 
@@ -248,10 +250,72 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         props.setChange(false);
     };
 
+    const handleSuspendreValidate = () => {
+        suspendreAgenceFeature(props.agenceId)
+        .then(() => {
+            message.info('Agence mise a jour');
+            recupererAgenceFeature(props.agenceId)
+            .then(() => {
+                props.majRender(agenceStore.Agence!);
+                props.setChange(false);
+            })
+        });
+    }
+
+    const handleFermerValidate = () => {
+        fermerAgenceFeature(props.agenceId)
+        .then(() => {
+            message.info('Agence mise a jour');
+            recupererAgenceFeature(props.agenceId)
+            .then(() => {
+                props.majRender(agenceStore.Agence!);
+                props.setChange(false);
+            })
+        });
+    }
+
+    const handleRadierValidate = () => {
+        radierAgenceFeature(props.agenceId)
+        .then(() => {
+            message.info('Agence mise a jour');
+            recupererAgenceFeature(props.agenceId)
+            .then(() => {
+                props.majRender(agenceStore.Agence!);
+                props.setChange(false);
+            })
+        }); 
+    }
+
+    const handleActiverValidate = () => {
+        activerAgenceFeature(props.agenceId)
+        .then(() => {
+            message.info('Agence mise a jour');
+            recupererAgenceFeature(props.agenceId)
+            .then(() => {
+                props.majRender(agenceStore.Agence!);
+                props.setChange(false);
+            })
+        });
+    }
+
+    const handleModifierAdresse = (item) => {
+        setNumeroVoie(item?.numeroVoie);
+        setBis(item.bis);
+        setTypeVoie(item?.typeVoie);
+        setLibelleVoie(item?.libelleVoie);
+        setComplementAdresse(item?.complementAdresse);
+        setCedex(item?.cedex);
+        setCodePostal(item?.codePostal);
+        setCodeCommune(item?.codeCommune);
+        setLibelleCommune(item?.libelleCommune);
+        setCodePaysEtranger(item?.codePaysEtranger);
+        setModifierAdresse(true);
+    }
+
     return (
         <>
             <Drawer
-                title={props.change ? "Modifier informations" : undefined}
+                title={props.change ? "Modifier informations generales" : undefined}
                 placement="right"
                 onClose={handleCancel}
                 open={props.change}
@@ -284,49 +348,156 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     <Form.Item>
                         <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
                     </Form.Item>
+                    <Flex gap="middle">
+                        {props.agence.statut == "Actif" || props.agence.statut == "Inscrit"
+                            ? <Popconfirm
+                                title="Suspendre l'agence ?"
+                                onConfirm={handleSuspendreValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button danger>Suspendre</Button>
+                            </Popconfirm>
+                            : undefined
+                        }
+                        {props.agence.statut == "Actif" || props.agence.statut == "Inscrit" || props.agence.statut == "Suspendu"
+                            ? <Popconfirm
+                                title="Fermer l'agence ?"
+                                onConfirm={handleFermerValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button danger>Fermer</Button>
+                            </Popconfirm>
+                            : undefined
+                        }
+                        {props.agence.statut == "Actif" || props.agence.statut == "Inscrit" || props.agence.statut == "Suspendu" || props.agence.statut == "Ferme"
+                            ? <Popconfirm
+                                title="Radier l'agence ?"
+                                onConfirm={handleRadierValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button danger>Radier</Button>
+                            </Popconfirm>
+                            : undefined
+                        }
+                        {props.agence.statut == "Inscrit" 
+                            ? <Popconfirm
+                                title="Radier l'agence ?"
+                                onConfirm={handleActiverValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button success>Activer</Button>
+                            </Popconfirm>
+                            : undefined
+                        }
+                        {props.agence.statut == "Suspendu" || props.agence.statut == "Ferme"
+                            ? <Popconfirm
+                                title="Reactiver l'agence ?"
+                                onConfirm={handleActiverValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button success>Reactiver</Button>
+                            </Popconfirm>
+                            : undefined
+                        }
+                        
+                        
+                    </Flex>
+                    <br/>
                     <Form.Item>
                         <a onClick={() => setModifierAdresse(true)} style={{ position: "absolute", bottom: "15px" }}>Modifier l'adresse ...</a>
                     </Form.Item>
-                    {modifierAdresse ?
-                        <>
-                            <Flex justify="space-between">
-                                <Form.Item>
-                                    <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
-                                </Form.Item>
-                            </Flex>
+                    <List
+                        size="small"
+                        dataSource={[props.coordonneesPostales, props.coordonneesPostales]}
+                        renderItem={(item: AgenceCoordonneesPostales) => (
+                            <List.Item
+                                key={item.id}
+                                actions={[
+                                    <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
+                                        {item.type != "Defaut" ? <Button shape="circle"><HomeOutlined /></Button> : undefined}
+                                        <Button shape="circle" style={{ borderColor: "darkorange"}} onClick={() => handleModifierAdresse(item)}>
+                                            <EditOutlined style={{ color: "darkorange" }} />
+                                        </Button>
+                                        <TimerButton timer={10} /*whileWaiting={setToDelete}*/ disabled={item.type == "Defaut"}
+                                            onClick={() => 
+                                                supprimerAgenceCoordonneesPostalesFeature(props.agenceId, item.id)
+                                                .then(() => {
+                                                    //filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                    //.then(() => {
+                                                    //    majRender(agenceEmailStore.AgencesEmails!);
+                                                    //    handleCancel();
+                                                    //})
+                                            })}
+                                        />
+                                    </Space>
+                                ]}
+                            >
+                                <List.Item.Meta
+                                    title={item.type == "Defaut" ? item.adresse : undefined}
+                                />
+                                {item.type != "Defaut" ? item.adresse : undefined}
+                            </List.Item>
+                        )}
+                    />
+                    <Drawer
+                        title={props.change ? "Modifier informations generales" : undefined}
+                        placement="right"
+                        onClose={() => setModifierAdresse(false)}
+                        open={modifierAdresse}
+                        closable={false}
+                        width={600}
+                        extra={
+                            <Space>
+                                <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
+                                    <CloseOutlined style={{ color: "gray" }} />
+                                </Button>
+                                <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
+                                    <CheckOutlined style={{ color: "green" }} />
+                                </Button>
+                            </Space>
+                        }
+                    >
+                        <Flex justify="space-between">
                             <Form.Item>
-                                <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
+                                <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
                             </Form.Item>
-                            <Flex justify="space-between">
-                                <Form.Item>
-                                    <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
-                                </Form.Item>
-                                <Form.Item>
-                                    <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
-                                </Form.Item>
-                            </Flex>
+                            <Form.Item>
+                                <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
+                            </Form.Item>
+                        </Flex>
+                        <Form.Item>
+                            <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
+                        </Form.Item>
+                        <Flex justify="space-between">
+                            <Form.Item>
+                                <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
+                            </Form.Item>
+                            <Form.Item>
+                                <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
+                            </Form.Item>
+                        </Flex>
 
-                            <Form.Item>
-                                <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
-                            </Form.Item>
-                        </>
-                        : undefined
-                    }
+                        <Form.Item>
+                            <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
+                        </Form.Item>
+                    </Drawer>
                 </Form>
             </Drawer>
         </>

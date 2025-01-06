@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Form, Input, message, Space } from "antd";
+import { Button, Drawer, Form, Input, message, Popconfirm, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -15,7 +15,7 @@ interface IMyProps {
 }
 export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyProps) {
     const { agenceCoordonneesBancairesStore } = useStore();
-    const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, modifierAgenceCoordonneesBancairesFeature    } = agenceCoordonneesBancairesStore;
+    const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, modifierAgenceCoordonneesBancairesFeature, desactiverAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
 
     const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
         props.setType(e);
@@ -85,6 +85,18 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
         }
     };
 
+    const handleDesactivateValidate = () => {
+        desactiverAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires.id)
+            .then(() => {
+            message.info('AgenceCoordonneesBancaires desactivee');
+            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+            .then(() => {
+                props.majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
+                props.setChange(false);
+            })
+        });
+    }
+
     return (
         <>
             <Drawer
@@ -121,6 +133,17 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                     <Form.Item>
                         <Input placeholder="Domiciliation" showCount maxLength={200} onChange={handleDomiciliationChange} value={props.domiciliation} />
                     </Form.Item>
+                    {props.change ?
+                        <Popconfirm
+                            title="Desactiver la coordonnee bancaire ?"
+                            onConfirm={handleDesactivateValidate}
+                            okText="Oui"
+                            cancelText="Non"
+                        >
+                            <Button danger>Desactiver</Button>
+                        </Popconfirm>
+                        : undefined
+                    }                    
                 </Form>
             </Drawer>
         </>

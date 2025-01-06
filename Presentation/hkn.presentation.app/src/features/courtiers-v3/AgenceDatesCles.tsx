@@ -16,11 +16,11 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
             .then(() => {
                 const items = [];
                 agenceStore.AgenceMomentsCles?.map(moment => (
-                    items.push({ label: moment.evenementDate.toString().substr(0, 10), children: moment.evenement, color: moment.evenement == "Suspension" ? "orange" : moment.evenement == "Radiation" ? "red" : "blue" })
+                    items.push({ label: moment.evenementDate.toString().substr(0, 10), children: moment.evenement, color: moment.evenement == "Suspension" ? "orange" : moment.evenement == "Fermeture" ? "orange" : moment.evenement == "Radiation" ? "red" :moment.evenement == "Inscription" ? "blue" : "green" })
                 ))
                 setMomentsCles(items);
         })
-    }, [filtrerAgencesMomentsClesFeature])
+    }, [filtrerAgencesMomentsClesFeature, props.agence])
 
     return (
         <Flex justify="center" align="center">

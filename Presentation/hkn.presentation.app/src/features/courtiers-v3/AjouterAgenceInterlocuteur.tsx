@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Form, Input, message, Space } from "antd";
+import { Button, Drawer, Form, Input, message, Popconfirm, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { useStore } from "../../app/stores/Store";
@@ -22,7 +22,7 @@ interface IMyProps {
 
 export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
     const { interlocuteurStore, interlocuteurEmailStore, interlocuteurTelephoneStore } = useStore();
-    const { ajouterInterlocuteurFeature, filtrerInterlocuteursFeature, modifierInterlocuteurFeature } = interlocuteurStore;
+    const { ajouterInterlocuteurFeature, filtrerInterlocuteursFeature, modifierInterlocuteurFeature, desactiverInterlocuteurFeature } = interlocuteurStore;
     const { ajouterInterlocuteurEmailFeature, filtrerInterlocuteurEmailFeature, modifierInterlocuteurEmailFeature } = interlocuteurEmailStore;
     const { ajouterInterlocuteurTelephoneFeature, filtrerInterlocuteurTelephoneFeature, modifierInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
 
@@ -221,6 +221,19 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
         }
     };
 
+    const handleDesactivateInterlocuteur = () => {
+        desactiverInterlocuteurFeature(props.agenceId, props.interlocuteur.id)
+        .then(() => {
+            message.info('Interlocuteur mis a jour');
+            return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                .then(() => {
+                    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
+                    props.setChange(false);
+                    props.setAjout(false);
+                })
+        })
+    };
+
     return (
         <>
             <Drawer
@@ -260,6 +273,17 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                     <Form.Item>
                         <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
                     </Form.Item>
+                    {props.change ?
+                        <Popconfirm
+                            title="Desactiver l'interlocuteur ?"
+                            onConfirm={handleDesactivateInterlocuteur}
+                            okText="Oui"
+                            cancelText="Non"
+                        >
+                            <Button danger>Desactiver</Button>
+                        </Popconfirm>
+                        :undefined
+                      }
                 </Form>
             </Drawer>
         </>

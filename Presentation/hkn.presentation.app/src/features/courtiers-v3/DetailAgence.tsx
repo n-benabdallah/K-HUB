@@ -16,7 +16,7 @@ import ModifierAgenceInfos from "./ModifierAgenceInfos";
 import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 
-interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales, setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
+interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales[], setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
 
 export default observer(function DetailAgence(props: IMyProps) {
     const [change, setChange] = useState(false);

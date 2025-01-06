@@ -15,7 +15,7 @@ interface IMyProps {
 
 const ModalTache: React.FC = (props: IMyProps) => {
     const { tacheStore } = useStore();
-    const { modifierTacheFeature, supprimerTacheFeature, filtrerTachesFeature } = tacheStore;
+    const { supprimerTacheFeature, filtrerTachesFeature } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
     //const [changeTache, setChangeTache] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
