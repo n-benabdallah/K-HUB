@@ -14,8 +14,8 @@ import TimerButton from "../composants/TimerButton";
 
 interface IMyProps {
     majRender: (agence: Agence) => void, agenceId: string, change: boolean, setChange, agence: Agence, interlocuteursNoms,
-    representantLegal, setRepresentantLegal, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial, capitalSocial, setCapitalSocial, rcs, setRcs,
-    coordonneesPostales, setCoordonneesPostales
+    representantLegal, setRepresentantLegal, statut, setStatut, raisonSociale, setRaisonSociale, nomCommercial, setNomCommercial,
+    capitalSocial, setCapitalSocial, rcs, setRcs, coordonneesPostales: AgenceCoordonneesPostales[], setCoordonneesPostales
 }
 export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const { agenceStore, agenceCoordonneesPostalesStore, interlocuteurStore } = useStore();
@@ -25,16 +25,16 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const [modifierAdresse, setModifierAdresse] = useState(false);
     const [modifierStatut, setModifierStatut] = useState(true);
 
-    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").numeroVoie);
-    const [bis, setBis] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").bis);
-    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").typeVoie);
-    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").libelleVoie);
-    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").complementAdresse);
-    const [cedex, setCedex] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").cedex);
-    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codePostal);
-    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codeCommune);
-    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").libelleCommune);
-    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut").codePaysEtranger);
+    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.numeroVoie);
+    const [bis, setBis] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.bis);
+    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.typeVoie);
+    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.libelleVoie);
+    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.complementAdresse);
+    const [cedex, setCedex] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.cedex);
+    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codePostal);
+    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codeCommune);
+    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.libelleCommune);
+    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codePaysEtranger);
     const [representantLegal, setRepresentantLegal] = useState({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });
 
 
@@ -413,7 +413,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     </Form.Item>
                     <List
                         size="small"
-                        dataSource={[props.coordonneesPostales, props.coordonneesPostales]}
+                        dataSource={props.coordonneesPostales}
                         renderItem={(item: AgenceCoordonneesPostales) => (
                             <List.Item
                                 key={item.id}

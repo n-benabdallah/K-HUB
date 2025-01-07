@@ -41,7 +41,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                                 : undefined
                             }
                         </div>
-                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales} representantLegal={props.representantLegal} change={change} setChange={setChange} />
+                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")} representantLegal={props.representantLegal} change={change} setChange={setChange} />
                     </Card>
                 </Col>
                 <Col span={12} >

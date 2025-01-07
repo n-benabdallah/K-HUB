@@ -9,7 +9,7 @@ import Pappers from '../../assets/pappers-logo.svg';
 import Societe from '../../assets/societe-logo.svg';
 import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
-interface IMyProps { agence: Agence, coordonneesPostales: AgenceCoordonneesPostales[], representantLegal: Interlocuteur, setChange }
+interface IMyProps { agence: Agence, coordonneesPostales: AgenceCoordonneesPostales, representantLegal: Interlocuteur, setChange }
 
 export default observer(function AgenceInfos(props: IMyProps) {
     const [hover, setHover] = useState(false);
@@ -53,7 +53,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
         {
             key: "7",
             label: "Adresse",
-            children: props.coordonneesPostales != undefined ? props.coordonneesPostales.find(elem => console.log("e" + elem.id)/*elem.type == "Defaut"*/).adresse : undefined
+            children: props.coordonneesPostales?.adresse
         },
     ];
 

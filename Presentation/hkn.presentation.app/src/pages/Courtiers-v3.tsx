@@ -134,7 +134,7 @@ export default observer(function Courtiers(props: IMyProps) {
         listerAgenceCoordonneesPostalesFeature(props.agenceId)
         .then(() => {
             console.log(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales);
-            setLocalCoordonneesPostales((agenceCoordonneesPostalesStore.AgencesCoordonneesPostales?.filter(e => e.estActif && !e.estSupprime && e.type == 'Defaut'))[0]);
+            setLocalCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales?.filter(e => e.estActif && !e.estSupprime));
         })
 
         filtrerNotesFeature("coucheMetierId="+props.agenceId+"&coucheMetier=Contrat")
