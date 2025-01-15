@@ -13,7 +13,7 @@ interface IMyProps { agenceId: string, emails: AgenceEmail[], setEmails}
 export default observer(function DetailAgenceEmails(props: IMyProps) {
     const { agenceEmailStore } = useStore();
     const { filtrerAgenceEmailFeature, supprimerAgenceEmailFeature } = agenceEmailStore;
-    const [hover, setHover] = useState(false);
+    const [boutonAction, setBoutonAction] = useState(false);
     const [toDelete, setToDelete] = useState(false);
     const [ajoutEmail, setAjoutEmail] = useState(false);
     const [changeEmail, setChangeEmail] = useState(false);
@@ -56,73 +56,84 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
     };
 
     return (
-        <div onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-        //style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
-        >
-            <Flex id="flexEmail" style={{ height: '100%' }}>
-                <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                    <Flex justify="space-between" align="baseline">
-                        <div>
-                            {ajoutEmail || changeEmail ?
-                                <AjouterAgenceEmail majRender={majRender} agenceId={props.agenceId} ajout={ajoutEmail} setAjout={setAjoutEmail} change={changeEmail} setChange={setChangeEmail} email={localEmail}
-                                    fonction={fonction} setFonction={setFonction} adresseMail={adresseEmail} setAdresseMail={setAdresseEmail} libelle={libelle} setLibelle={setLibelle} emailDefaut={props.emails?.length == 0} />
-                                : undefined
-                            }
-                        </div>
-                        <Button
-                            style={{
-                                color: ajoutEmail || changeEmail ? "gray" : "green", borderColor: ajoutEmail || changeEmail ? "gray" : "green",
-                                position: "relative", justifyItems: "right"
-                            }}
-                            id="button"
-                            shape="round"
-                            onClick={handleAjoutClick}
-                        >
-                            {ajoutEmail || changeEmail ?
-                                <MinusOutlined />
-                                : <PlusOutlined />
-                            }
-                        </Button>
-                    </Flex>
+        <Flex id="flexEmail" style={{ height: '100%' }}>
+            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+                <Flex justify="space-between" align="baseline">
+                    <div>
+                        {ajoutEmail || changeEmail ?
+                            <AjouterAgenceEmail majRender={majRender} agenceId={props.agenceId} ajout={ajoutEmail} setAjout={setAjoutEmail} change={changeEmail} setChange={setChangeEmail} email={localEmail}
+                                fonction={fonction} setFonction={setFonction} adresseMail={adresseEmail} setAdresseMail={setAdresseEmail} libelle={libelle} setLibelle={setLibelle} emailDefaut={props.emails?.length == 0} />
+                            : undefined
+                        }
+                    </div>
+                    <Button
+                        style={{
+                            color: ajoutEmail || changeEmail ? "gray" : "green", borderColor: ajoutEmail || changeEmail ? "gray" : "green",
+                            position: "relative", justifyItems: "right"
+                        }}
+                        id="button"
+                        shape="round"
+                        onClick={handleAjoutClick}
+                    >
+                        {ajoutEmail || changeEmail ?
+                            <MinusOutlined />
+                            : <PlusOutlined />
+                        }
+                    </Button>
+                </Flex>
+                <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                     <List
+                        size="small"
                         itemLayout="horizontal"
                         dataSource={props.emails}
                         style={{ width: document.getElementById("flexEmail")?.clientWidth }}
                         renderItem={(email, index) => (
                             <List.Item key={email}>
-                                
                                 <List.Item.Meta
-                                    avatar={email.fonction != "Defaut" ? <Tag style={{ width:"150px" }}>{email.fonction}</Tag> : undefined}
+                                    avatar={email.fonction != "Defaut" ?
+                                        <Tag>
+                                        {email.fonction == "Affichage" ? "Aff"
+                                        : email.fonction == "BordereauCommissions" ? "Com"
+                                        : email.fonction == "Production" ? "Prd"
+                                        : email.fonction == "Impaye" ? "Imp"
+                                        : email.fonction == "Supplementaire" ? "Sup"
+                                        : undefined}
+                                        </Tag>
+                                        : undefined}
                                     title={email.adresseMail}
+                                    description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div> }
                                     style={{ display: "flex", justifyContent: "space-between" }}
                                 />
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <div>{email.libelle}</div>
-                                    <Form.Item>
-                                        <Button shape="circle" style={{ borderColor: "darkorange", marginLeft:"10px" }} onClick={() => handleChangeClick(email)}>
-                                            <EditOutlined style={{ color: "darkorange" }} />
-                                        </Button>
-                                    </Form.Item>
-                                    <Form.Item>
-                                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
-                                        onClick={() =>
-                                            supprimerAgenceEmailFeature(props.agenceId, email.id)
-                                            .then(() => {
-                                                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                .then(() => {
-                                                    majRender(agenceEmailStore.AgencesEmails!);
-                                                    handleCancel();
-                                                })
-                                            })}
-                                        />
-                                    </Form.Item>
+                                    {boutonAction ?
+                                        <>
+                                            <Form.Item>
+                                                <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(email)}>
+                                                    <EditOutlined style={{ color: "darkorange" }} />
+                                                </Button>
+                                            </Form.Item>
+                                            <Form.Item>
+                                                <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
+                                                    onClick={() =>
+                                                        supprimerAgenceEmailFeature(props.agenceId, email.id)
+                                                            .then(() => {
+                                                                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                    .then(() => {
+                                                                        majRender(agenceEmailStore.AgencesEmails!);
+                                                                        handleCancel();
+                                                                    })
+                                                            })}
+                                                />
+                                            </Form.Item>
+                                        </>
+                                        : undefined
+                                    }
                                 </Space>
                             </List.Item>
                         )}
                     />
-                </Typography.Title>
-            </Flex>
-        </div>
+                </div>
+            </Typography.Title>
+        </Flex>
     );
 });

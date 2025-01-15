@@ -13,7 +13,7 @@ interface IMyProps { agenceId: string, telephones: AgenceTelephone[], setTelepho
 export default observer(function DetailAgenceTelephones(props: IMyProps) {
     const { agenceTelephoneStore } = useStore();
     const { filtrerAgenceTelephoneFeature, supprimerAgenceTelephoneFeature } = agenceTelephoneStore;
-    const [hover, setHover] = useState(false);
+    const [boutonAction, setBoutonAction] = useState(false);
     const [toDelete, setToDelete] = useState(false);
     const [ajoutTelephone, setAjoutTelephone] = useState(false);
     const [changeTelephone, setChangeTelephone] = useState(false);
@@ -56,74 +56,82 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
     };
 
     return (
-        <div onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-        //style={{ border: "1px solid lightgray", backgroundColor: "transparent" }}
-        >
-            <Flex id="flexTelephone" style={{ height: '100%' }}>
-                <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                    <Flex justify="space-between" align="baseline">
-                        <div>
-                            {ajoutTelephone || changeTelephone ?
-                                <AjouterAgenceTelephone majRender={majRender} agenceId={props.agenceId} ajout={ajoutTelephone} setAjout={setAjoutTelephone} change={changeTelephone} setChange={setChangeTelephone} telephone={localTelephone}
-                                    fonction={fonction} setFonction={setFonction} numeroTelephone={adresseTelephone} setNumeroTelephone={setAdresseTelephone} libelle={libelle} setLibelle={setLibelle} telephoneDefaut={props.telephones?.length == 0} />
-                                : undefined
-                            }
-                        </div>
-                        <Button
-                            style={{
-                                color: ajoutTelephone || changeTelephone ? "gray" : "green", borderColor: ajoutTelephone || changeTelephone ? "gray" : "green",
-                                position: "relative", justifyItems: "right"
-                            }}
-                            id="button"
-                            shape="round"
-                            onClick={handleAjoutClick}
-                        >
-                            {ajoutTelephone || changeTelephone ?
-                                <MinusOutlined />
-                                : <PlusOutlined />
-                            }
-                        </Button>
-                    </Flex>
+        <Flex id="flexTelephone" style={{ height: '100%' }}>
+            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+                <Flex justify="space-between" align="baseline">
+                    <div>
+                        {ajoutTelephone || changeTelephone ?
+                            <AjouterAgenceTelephone majRender={majRender} agenceId={props.agenceId} ajout={ajoutTelephone} setAjout={setAjoutTelephone} change={changeTelephone} setChange={setChangeTelephone} telephone={localTelephone}
+                                fonction={fonction} setFonction={setFonction} numeroTelephone={adresseTelephone} setNumeroTelephone={setAdresseTelephone} libelle={libelle} setLibelle={setLibelle} telephoneDefaut={props.telephones?.length == 0} />
+                            : undefined
+                        }
+                    </div>
+                    <Button
+                        style={{
+                            color: ajoutTelephone || changeTelephone ? "gray" : "green", borderColor: ajoutTelephone || changeTelephone ? "gray" : "green",
+                            position: "relative", justifyItems: "right"
+                        }}
+                        id="button"
+                        shape="round"
+                        onClick={handleAjoutClick}
+                    >
+                        {ajoutTelephone || changeTelephone ?
+                            <MinusOutlined />
+                            : <PlusOutlined />
+                        }
+                    </Button>
+                </Flex>
 
-
+                <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                     <List
+                        size="small"
                         itemLayout="horizontal"
                         dataSource={props.telephones}
                         style={{ width: document.getElementById("flexTelephone")?.clientWidth }}
                         renderItem={(telephone, index) => (
                             <List.Item key={telephone}>
                                 <List.Item.Meta
-                                    avatar={telephone.fonction != "Defaut" ? <Tag style={{ width: "150px" }}>{telephone.fonction}</Tag> : undefined}
+                                    avatar={telephone.fonction != "Defaut" ?
+                                        <Tag>
+                                            {telephone.fonction == "Affichage" ? "Aff"
+                                                : telephone.fonction == "Supplementaire" ? "Sup"
+                                                    : undefined}
+                                        </Tag>
+                                        : undefined}
                                     title={telephone.numeroTelephone}
+                                    description={<div style={{ fontStyle: "italic" }}>{telephone.libelle}</div>}
                                     style={{ display: "flex", justifyContent: "space-between" }}
                                 />
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <div>{telephone.libelle}</div>
-                                    <Form.Item>
-                                        <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(telephone)}>
-                                            <EditOutlined style={{ color: "darkorange" }} />
-                                        </Button>
-                                    </Form.Item>
-                                    <Form.Item>
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={telephone.fonction == "Defaut"}
-                                            onClick={() =>
-                                                supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
-                                                .then(() => {
-                                                    filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                    .then(() => {
-                                                        majRender(agenceTelephoneStore.AgencesTelephones!);
-                                                        handleCancel();
-                                                    })
-                                                })}
-                                    />
-                                    </Form.Item>
+                                    {boutonAction ?
+                                        <>
+                                            <Form.Item>
+                                                <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(telephone)}>
+                                                    <EditOutlined style={{ color: "darkorange" }} />
+                                                </Button>
+                                            </Form.Item>
+                                            <Form.Item>
+                                                <TimerButton timer={10} whileWaiting={setToDelete} disabled={telephone.fonction == "Defaut"}
+                                                    onClick={() =>
+                                                        supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
+                                                            .then(() => {
+                                                                filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                    .then(() => {
+                                                                        majRender(agenceTelephoneStore.AgencesTelephones!);
+                                                                        handleCancel();
+                                                                    })
+                                                            })}
+                                                />
+                                            </Form.Item>
+                                        </>
+                                        : undefined
+                                    }
                                 </Space>
                             </List.Item>
                         )}
                     />
-                </Typography.Title>
-            </Flex>
-        </div>
+                </div>
+            </Typography.Title>
+        </Flex>
     );
 });

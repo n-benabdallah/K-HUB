@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Form, Input, message, Space } from "antd";
+import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
@@ -85,16 +85,15 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                 onClose={handleCancel}
                 open={props.ajout || props.change}
                 closable={false}
-                extra={
-                    <Space>
-
-                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
-                            <CloseOutlined style={{ color: "gray" }} />
+                footer={
+                    <Flex justify="space-between">
+                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
+                            Annuler
                         </Button>
-                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
-                            <CheckOutlined style={{ color: "green" }} />
+                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
+                            Valider
                         </Button>
-                    </Space>
+                    </Flex>
                 }
             >
                 <Form>

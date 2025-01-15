@@ -15,15 +15,15 @@ export default observer(function ResumeAgence(props: IMyProps) {
             onMouseLeave={() => setHover(false)}
         >
             <HomeOutlined onClick={() => props.setAffichage("all")} />
-            <Flex justify="center" align="center" style={{ height: '100%'}}>
+            <Flex justify="left" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap'}}>
                     {props.displayAgence?.id} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.id)} />
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.nomCommercial != undefined ? props.displayAgence?.nomCommercial : props.displayAgence?.type + " " + props.displayAgence?.raisonSociale}</p>
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.displayAgence?.orias != undefined ? <>{props.displayAgence?.orias} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.orias)} /></>: "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
-
-            <a onClick={() => props.setAffichage("agence")} style={{ position: "absolute", bottom: "15px" }} >voir plus</a>
+            <br/>
+            <a onClick={() => props.setAffichage("agence")} style={{ position: "absolute", bottom: "15px"}} >voir plus</a>
         </div>
     );
 });

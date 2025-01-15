@@ -8,8 +8,6 @@ import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/Agenc
 import { Email } from "../app/models/courtiers/common/Email";
 import { Telephone } from "../app/models/courtiers/common/Telephone";
 import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocuteur";
-import { InterlocuteurEmail } from "../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
-import { InterlocuteurTelephone } from "../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
@@ -32,7 +30,7 @@ interface IMyProps { agenceId: string, }
 export default observer(function Courtiers(props: IMyProps) {
     const [affichage, setAffichage] = useState("all");
     const { agenceStore } = useStore();
-    const { recupererAgenceFeature } = agenceStore;
+    const { recupererAgenceFeature, recupererCompagnieFeature } = agenceStore;
     const [localAgence, setLocalAgence] = useState(agenceStore.Agence);
 
 
@@ -51,8 +49,8 @@ export default observer(function Courtiers(props: IMyProps) {
     const { interlocuteurEmailStore, interlocuteurTelephoneStore } = useStore();
     const { filtrerInterlocuteurEmailFeature } = interlocuteurEmailStore;
     const { filtrerInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
-    const [interlocuteurEmails, setInterlocuteurEmails] = useState <InterlocuteurEmail[] | undefined>(undefined);
-    const [interlocuteurTelephones, setInterlocuteurTelephones] = useState<InterlocuteurTelephone[] | undefined>(undefined);
+    //const [interlocuteurEmails, setInterlocuteurEmails] = useState <InterlocuteurEmail[] | undefined>(undefined);
+    //const [interlocuteurTelephones, setInterlocuteurTelephones] = useState<InterlocuteurTelephone[] | undefined>(undefined);
     const [interlocuteursNoms, setInterlocuteursNoms] = useState(undefined);
 
 
@@ -96,30 +94,32 @@ export default observer(function Courtiers(props: IMyProps) {
             setLocalTelephones(agenceTelephoneStore.AgencesTelephones?.filter(e => !e.estSupprime));
         })
         
-        filtrerAgenceInterlocuteursFeature(props.agenceId, "AgenceId=" + props.agenceId)
+        filtrerAgenceInterlocuteursFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Statut=Actif")
         .then(() => {
             console.log(agenceStore.AgenceInterlocuteurs);
             
             (agenceStore.AgenceInterlocuteurs)?.map(interlocuteur => {
-            if (interlocuteur.role == "RepresentantLegal")
-                    setRepresentantLegal(interlocuteur);
+                if (interlocuteur.role == "RepresentantLegal")
+                        setRepresentantLegal(interlocuteur);
 
-            filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            .then(() => {
-                if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                    interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-            });
+                filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
+                .then(() => {
+                    if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
+                        interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
+                });
 
-            filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            .then(() => {
-                if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                    interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-            })})
+                filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
+                .then(() => {
+                    if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
+                        interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
+                })
+            })
         })
         .then(() => {
             const noms = [];
-            setLocalInterlocuteurs(agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-            agenceStore.AgenceInterlocuteurs?.map(e => (
+            const sortedInterlocuteursList = agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1);
+            setLocalInterlocuteurs(sortedInterlocuteursList);
+            sortedInterlocuteursList?.map(e => (
                 noms.push({ label: e.nom + " " + e.prenom, value: e.id})
             ));
             setInterlocuteursNoms(noms);
@@ -163,7 +163,7 @@ export default observer(function Courtiers(props: IMyProps) {
                 {affichage == "all" ?
                     <Col span={24} /*onClick={() => setAffichage("agence")}*/>
                         <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                            <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
+                            <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie.libelle : "")} color="blue" style={{ transform: "translate(0px,40px)" }}>
                                 <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
                                     <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
                                 </Card>
@@ -174,7 +174,7 @@ export default observer(function Courtiers(props: IMyProps) {
                         <>
                             <Col span={24} /*onClick={() => setAffichage("all")}*/>
                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                    <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform:"translate(0px,40px)"}}>
+                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie.libelle : "")} color="blue" style={{ transform:"translate(0px,40px)"}}>
                                         <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
                                             <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
                                         </Card>
@@ -183,12 +183,12 @@ export default observer(function Courtiers(props: IMyProps) {
                             </Col>
                             <Col span={24}>
                                 {/*<DetailAgence displayAgence={localAgence} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} adresse={localCoordonneesPostales?.filter(e => e.type == "Defaut")[0]} dirigeant={representantLegal} />*/}
-                                <DetailAgence agence={localAgence} setAgence={setLocalAgence} coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales} representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} emails={localEmails} setEmails={setLocalEmails} telephones={localTelephones} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
+                                <DetailAgence agence={localAgence} setAgence={setLocalAgence} coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales} representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal} interlocuteursNoms={interlocuteursNoms} interlocuteurs={localInterlocuteurs} email={localEmails?.filter(e => e.fonction == "Defaut")[0]} setEmails={setLocalEmails} telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]} setTelephones={setLocalTelephones} coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires} />
                             </Col>
                         </>
                         : <Col span={24} /*onClick={() => setAffichage("all")}*/>
                             <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                <Badge.Ribbon text={localAgence?.type} color="blue" style={{ transform: "translate(0px,40px)" }}>
+                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie.libelle : "")} color="blue" style={{ transform: "translate(0px,40px)" }}>
                                     <Card hoverable={true} style={{ margin: "10px", cursor: "default" }}>
                                         <ResumeAgence displayAgence={localAgence} setAffichage={setAffichage} />
                                     </Card>

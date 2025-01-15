@@ -16,12 +16,13 @@ export default observer(function ResumeAgenceCoordonnees(props: IMyProps) {
             onMouseLeave={() => setHover(false)}
             //style={hover ? { border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
-            <Flex justify="center" align="center" style={{ height: '100%'}}>
+            <Flex justify="left" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.email?.adresseMail != undefined ? <>{props.email?.adresseMail} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.email?.adresseMail)} /></> : "Non renseigne"} </p>
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.telephone?.numeroTelephone != undefined ? <>{props.telephone?.numeroTelephone} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.telephone?.numeroTelephone)} /></> : "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
+            <br />
             <a onClick={() => props.setAffichage("coordonnees")} style={{ position: "absolute", bottom: "15px" }} >voir plus</a>
         </div>
     );

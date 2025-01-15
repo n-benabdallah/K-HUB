@@ -16,6 +16,7 @@ import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierI
 import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
 import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
+import { AgenceCompagnie } from "../models/courtiers/agences/AgenceCompagnie";
 
 const sleep = (delay: number) => {
     return new Promise((resolve) => {
@@ -129,6 +130,7 @@ const Agences = {
     retirerGroupementsAgence: (id: string, groupementsIds: string[]) => request.del<Agence>(`/Courtiers/agences/${id}/groupements?${groupementsIds}`),
     filtrerGroupementsAgence: (id: string, filtre: string) => request.get<Groupement[]>(`/Courtiers/agences/${id}/groupements?${filtre}`),
     filtrerAgenceInterlocuteurs: (id: string, filtre: string) => request.get<Interlocuteur[]>(`/Courtiers/agences/${id}/interlocuteurs?${filtre}`),
+    recupererCompagnie: (id: string, compagnieId: string) => request.get<AgenceCompagnie>(`/Courtiers/agences/${id}/compagnies/${compagnieId}`),
     ajouterCompagnie: (id: string, compagnieId: string) => request.get<Agence>(`/Courtiers/agences/${id}/compagnies/${compagnieId}/ajouter`),
 }
 

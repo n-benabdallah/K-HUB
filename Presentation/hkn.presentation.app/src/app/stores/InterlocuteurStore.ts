@@ -33,6 +33,9 @@ export default class InterlocuteurStore {
         try {
             const Interlocuteur = await agent.Interlocuteurs.modifierInterlocuteur(agenceId, command);
             this.Interlocuteur = Interlocuteur;
+            //if (this.Interlocuteurs != undefined && this.Interlocuteurs.length > 0) {
+            //    this.Interlocuteurs.filter(int => int.id == Interlocuteur.id)[0] = Interlocuteur;                
+            //}
         } catch (error) {
             console.log(error);
         }

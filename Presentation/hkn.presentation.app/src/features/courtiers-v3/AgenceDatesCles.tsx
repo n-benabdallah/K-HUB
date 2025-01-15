@@ -23,12 +23,11 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
     }, [filtrerAgencesMomentsClesFeature, props.agence])
 
     return (
-        <Flex justify="center" align="center">
+        <Flex justify="left" align="center">
             <Timeline 
                 mode={"left"}
                 items={momentsCles}
-                style={{ width: "300px" }}
-                
+                style={{ width: "300px" }}                
             />
         </Flex>
     );

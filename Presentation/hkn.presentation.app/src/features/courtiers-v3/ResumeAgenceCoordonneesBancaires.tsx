@@ -15,11 +15,12 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
             onMouseLeave={() => setHover(false)}
             //style={hover ? { height: '100%', border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { height: '100%', border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
-            <Flex justify="center" align="center" style={{ height: '100%'}}>
+            <Flex justify="left" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.coordonneesBancaires?.iban != undefined ? <>{(props.coordonneesBancaires?.iban.match(/.{1,4}/g))?.join(' ')} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.coordonneesBancaires?.iban)} /></> : "Non renseigne"}</p>
                 </Typography.Title>
             </Flex>
+            <br />
             <a onClick={() => props.setAffichage("coordonneesBancaires")} style={{ position: "absolute", bottom: "15px" }}>voir plus</a>
         </div>
     );

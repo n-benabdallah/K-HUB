@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
-import { Button, Divider, Drawer, Form, message, Modal, Space } from "antd";
+import { Button, Divider, Drawer, Flex, Form, message, Modal, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
@@ -82,15 +82,15 @@ export default observer(function ModalNote(props: IMyProps) {
                 open={props.changeNote}
                 closable={false}
                 width={600}
-                extra={
-                    <Space>
-                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleChangeCancel}>
-                            <CloseOutlined style={{ color: "gray" }} />
+                footer={
+                    <Flex justify="space-between">
+                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleChangeCancel}>
+                            Annuler
                         </Button>
-                        <Button type={props.statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: props.statut == "brouillon" ? "lightgreen" : "green" }} onClick={handleChangeValidate}>
-                            <CheckOutlined style={{ color: props.statut == "brouillon" ? "lightgreen" : "green" }} />
+                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
+                            Valider
                         </Button>
-                    </Space>
+                    </Flex>
                 }
             >
                 <Form.Item>

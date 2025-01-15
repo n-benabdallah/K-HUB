@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Drawer, Form, Input, message, Radio, Space } from 'antd';
+import { Button, Drawer, Flex, Form, Input, message, Radio, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
@@ -84,16 +84,16 @@ export default observer(function CreerNote (props: IMyProps) {
                 onClose={handleCancel}
                 open={props.creationNote}
                 closable={false}
-                extra={
-                    <Space>
-                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
-                            <CloseOutlined style={{ color: "gray" }} />
+                footer={
+                    <Flex justify="space-between">
+                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
+                            Annuler
                         </Button>
-                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerNote}>
-                            <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
+                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={creerNote}>
+                            Valider
                         </Button>
-                    </Space>
-                }
+                    </Flex>
+                } 
             >
                 <Form>
                     <Form.Item>

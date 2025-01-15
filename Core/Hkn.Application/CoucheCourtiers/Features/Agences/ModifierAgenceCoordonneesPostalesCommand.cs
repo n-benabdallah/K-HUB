@@ -27,8 +27,8 @@ public class ModifierAgenceCoordonneesPostalesCommand : IRequest<AgenceCoordonne
                      cancellationToken
                  );
 
-            if (coordonneesPostales.Type != request.CoordonneesPostales.Type)
-                throw new ArgumentException("On ne peut pas modifier le type des coordonnées postales");
+            //if (coordonneesPostales.Type != request.CoordonneesPostales.Type)
+            //    throw new ArgumentException("On ne peut pas modifier le type des coordonnées postales");
 
             AgenceCoordonneesPostales coordonnees = await _courtiersServices
                 .UpdateAgenceCoordonneesPostalesAsync(

@@ -8,7 +8,7 @@ import { useStore } from '../../app/stores/Store';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
-import ModalNote from './ModalNote';
+import ModifierNote from './ModifierNote';
 
 interface IMyProps { coucheMetier: string, coucheMetierId: string | undefined }
 
@@ -67,7 +67,7 @@ export default observer(function Notes(props: IMyProps) {
                 <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
                 <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} handleChangeClick={handleChangeClick} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
             </Space>
-            <ModalNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} changeNote={changeNote} setChangeNote={setChangeNote}
+            <ModifierNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} changeNote={changeNote} setChangeNote={setChangeNote}
                 visibilite={visibilite} setVisibilite={setVisibilite} criticite={criticite} setCriticite={setCriticite} statut={statut} setStatut={setStatut} commentaire={commentaire} setCommentaire={setCommentaire} />
         </>
     );

@@ -14,13 +14,14 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
             onMouseLeave={() => setHover(false)}
             //style={hover ? { border: "2px solid lightgray", backgroundColor: "#f5f6f7" } : { border: "1px solid lightgray", backgroundColor: "transparent" }}
         >
-            <Flex justify="center" align="center" style={{ height: '100%'}}>
+            <Flex justify="leff" align="center" style={{ height: '100%'}}>
                 <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
                     <p style={hover ? { fontWeight: "bold" } : {}}>{props.representantLegal != undefined ? props.representantLegal.civilite + " " + props.representantLegal.nom : "Non renseigne"}</p>
-                    <p style={hover ? { fontWeight: "bold" } : {}}>+ {props.interlocuteurs != undefined && props.interlocuteurs.length > 0 ? props.interlocuteurs.length - 1 : 0} collaborateurs</p>
+                    <p style={hover ? { fontWeight: "bold" } : {}}>+ {props.interlocuteurs != undefined && props.interlocuteurs.length > 0 ? props.interlocuteurs.length - 1 : 0} collaborateur{props.interlocuteurs?.length == 2 ? "" : "s"}</p>
                 </Typography.Title>
             </Flex>
-            <a onClick={() => props.setAffichage("interlocuteurs")} style={{ position: "absolute", bottom: "15px" }} >voir plus</a>
+            <br />
+            <a onClick={() => props.setAffichage("interlocuteurs")} style={{ position: "absolute", bottom: "15px"}} >voir plus</a>
         </div>
     );
 });

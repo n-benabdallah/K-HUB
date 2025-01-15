@@ -52,7 +52,7 @@ export class AjouterInterlocuteurCommand {
     agenceId: string = '';
     nom: string = '';
     prenom: string = '';
-    civilite: Date | null = null;
+    civilite: string = '';
     role: string = '';
     statut: string = '';
 

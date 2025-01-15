@@ -3,20 +3,16 @@ import { Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
-import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
-import { Email } from "../../app/models/courtiers/common/Email";
-import { Telephone } from "../../app/models/courtiers/common/Telephone";
+import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
+import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
+import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import AgenceDatesCles from "./AgenceDatesCles";
 import AgenceInfos from "./AgenceInfos";
-import DetailAgenceCoordonneesBancaires from "./DetailAgenceCoordonneesBancaires";
-import DetailAgenceEmails from "./DetailAgenceEmails";
-import DetailAgenceTelephones from "./DetailAgenceTelephones";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
-import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 
-interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales[], setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], emails: Email[], setEmails, telephones: Telephone[], setTelephones, coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires }
+interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales[], setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], email: AgenceEmail, telephone: AgenceTelephone }
 
 export default observer(function DetailAgence(props: IMyProps) {
     const [change, setChange] = useState(false);
@@ -41,7 +37,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                                 : undefined
                             }
                         </div>
-                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")} representantLegal={props.representantLegal} change={change} setChange={setChange} />
+                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")} representantLegal={props.representantLegal} change={change} setChange={setChange} email={props.email} telephone={props.telephone} />
                     </Card>
                 </Col>
                 <Col span={12} >
@@ -50,24 +46,26 @@ export default observer(function DetailAgence(props: IMyProps) {
                     </Card>
                 </Col>
             </Row>
-            <Row justify="center" style={{ alignItems:"center" }} >        
-                <Col span={8}>
-                    <Card style={{ margin: "10px" }}>
-                        <DetailAgenceEmails agenceId={props.agence?.id} emails={props.emails} setEmails={props.setEmails} />
-                    </Card>
-                </Col>
-                <Col span={8} >
-                    <Card>
-                        {/*<Title level={5}>Telephones</Title>*/}
-                        <DetailAgenceTelephones agenceId={props.agence?.id} telephones={props.telephones} setTelephones={props.setTelephones} />
-                    </Card>
-                </Col>
-                <Col span={8} >
-                    <Card style={{ margin: "10px" }}>
-                        <DetailAgenceCoordonneesBancaires coordonneesBancaires={props.coordonneesBancaires} setCoordonneesBancaires={props.setCoordonneesBancaires} agenceId={props.agence?.id} />
-                    </Card>
-                </Col>
-            </Row>
+            {/*
+                <Row justify="center" style={{ alignItems: "center" }} >
+                    <Col span={8}>
+                        <Card style={{ margin: "10px" }}>
+                            <DetailAgenceEmails agenceId={props.agence?.id} emails={props.emails} setEmails={props.setEmails} />
+                        </Card>
+                    </Col>
+                    <Col span={8} >
+                        <Card>
+                            <DetailAgenceTelephones agenceId={props.agence?.id} telephones={props.telephones} setTelephones={props.setTelephones} />
+                        </Card>
+                    </Col>
+                    <Col span={8} >
+                        <Card style={{ margin: "10px" }}>
+                            <DetailAgenceCoordonneesBancaires coordonneesBancaires={props.coordonneesBancaires} setCoordonneesBancaires={props.setCoordonneesBancaires} agenceId={props.agence?.id} />
+                        </Card>
+                    </Col>
+                </Row>*/
+            }
+            
         </>
     );
 });

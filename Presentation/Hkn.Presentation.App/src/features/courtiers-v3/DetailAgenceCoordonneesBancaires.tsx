@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Col, Drawer, Empty, Flex, Form, Row, Space, Typography } from "antd";
+import { Button, Col, Drawer, Empty, Flex, Form, Row, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -14,7 +14,7 @@ interface IMyProps { coordonneesBancaires: AgenceCoordonneesBancaires[], setCoor
 export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProps) {
     const { agenceCoordonneesBancairesStore } = useStore();
     const { filtrerAgenceCoordonneesBancairesFeature, supprimerAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
-    const [hover, setHover] = useState(false);
+    const [boutonAction, setBoutonAction] = useState(false);
 
     const [changeCoordonnees, setChangeCoordonnees] = useState(false);
     const [ajoutCoordonnees, setAjoutCoordonnees] = useState(false);
@@ -64,7 +64,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     };
 
     return (
-        <Flex justify="center" align="center" style={{ height: '100%' }}>
+        <Flex justify="left" align="center" style={{ height: '100%' }}>
             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
 
                 <Button id="button" shape="round" onClick={handleAjoutClick}
@@ -87,31 +87,36 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
 
                 <Row justify="center">
                     {props.coordonneesBancaires?.map(coordonnee => (
-                        <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px" }}>
-                            <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                                <Form.Item>
-                                    <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleChangeClick(coordonnee)}>
-                                        <EditOutlined style={{ color: "darkorange" }} />
-                                    </Button>
-                                </Form.Item>
-                                <Form.Item>
-                                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={coordonnee.type == "Defaut"} onClick={() =>
-                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
-                                        .then(() => {
-                                            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                            .then(() => {
-                                                majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
-                                                handleCancel();
-                                            })
-                                        })}
-                                    />
-                                </Form.Item>
-                            </Space>
-                            <p>IBAN : {coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</p>
-                            <p>BIC : {coordonnee.bic}</p>
-                            <p>Type : {coordonnee.type}</p>
-                            <p>Titulaire : {coordonnee.titulaire}</p>
-                            <p>Domiciliation : {coordonnee.domiciliation}</p>
+                        <Col style={{ border: "solid 1px gray", borderRadius: "10px", margin: "10px", padding: "10px", alignContent: "end" }}>
+                            <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
+                                    <Flex justify="space-between">
+                                    {coordonnee.type == "Remboursement" ? <Tag style={{ height: "22px" }}>Remboursement</Tag> : undefined}
+                                    <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
+                                            {boutonAction ?
+                                            <>
+                                                <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleChangeClick(coordonnee)}>
+                                                    <EditOutlined style={{ color: "darkorange" }} />
+                                                </Button>
+                                                <TimerButton timer={10} whileWaiting={setToDelete} disabled={coordonnee.type == "Defaut"} onClick={() =>
+                                                    supprimerAgenceCoordonneesBancairesFeature(props.agenceId, coordonnee.id)
+                                                        .then(() => {
+                                                            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                .then(() => {
+                                                                    majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
+                                                                    handleCancel();
+                                                                })
+                                                        })}
+                                                />
+                                            </>
+                                            : undefined
+                                            }
+                                        </Space>
+                                    </Flex>
+                                <p>{coordonnee.titulaire}</p>
+                                <p><b>{coordonnee.iban.match(/.{1,4}/g)?.join(' ')}</b></p>
+                                <p>{coordonnee.bic}</p>
+                                    <p style={{ fontSize: "80%" }}>{coordonnee.domiciliation}</p>
+                            </div>
                         </Col>
                     ))}
                     {props.coordonneesBancaires?.length == 0

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Form, Input, message, Popconfirm, Space } from "antd";
+import { Button, Divider, Drawer, Flex, Form, Input, message, Popconfirm, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -105,19 +105,32 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                 onClose={handleCancel}
                 open={props.ajout || props.change}
                 closable={false}
-                extra={
-                    <Space>
-
-                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
-                            <CloseOutlined style={{ color: "gray" }} />
+                footer={
+                    <Flex justify="space-between">
+                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
+                            Annuler
                         </Button>
-                        <Button shape="circle" style={{ borderColor: "green" }} onClick={handleChangeValidate}>
-                            <CheckOutlined style={{ color: "green" }} />
+                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
+                            Valider
                         </Button>
-                    </Space>
+                    </Flex>
                 }
             >
-                <Form>             
+                <Form>
+                    {props.change ?
+                        <>
+                            <Popconfirm
+                                title="Desactiver la coordonnee bancaire ?"
+                                onConfirm={handleDesactivateValidate}
+                                okText="Oui"
+                                cancelText="Non"
+                            >
+                                <Button danger>Desactiver</Button>
+                            </Popconfirm>
+                            <Divider />
+                        </>                        
+                        : undefined
+                    }
                     <Form.Item>
                         <DropdownSelect element={props.type} value={props.type} items={coordonneesBancairesTypeItems} onclick={handleTypeMenuClick} allowclear={false} disabled={true} />
                     </Form.Item>
@@ -132,18 +145,7 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="Domiciliation" showCount maxLength={200} onChange={handleDomiciliationChange} value={props.domiciliation} />
-                    </Form.Item>
-                    {props.change ?
-                        <Popconfirm
-                            title="Desactiver la coordonnee bancaire ?"
-                            onConfirm={handleDesactivateValidate}
-                            okText="Oui"
-                            cancelText="Non"
-                        >
-                            <Button danger>Desactiver</Button>
-                        </Popconfirm>
-                        : undefined
-                    }                    
+                    </Form.Item>        
                 </Form>
             </Drawer>
         </>

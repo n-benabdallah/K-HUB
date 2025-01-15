@@ -4,12 +4,15 @@ import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/c
 import { Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
 import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
+import { AgenceType } from "../models/courtiers/agences/AgenceType";
+//import { AgenceCompagnie } from "../models/courtiers/agences/AgenceCompagnie";
 
 export default class AgenceStore {
     Agence: Agence | undefined;
     Agences: Agence[] | undefined;
     AgenceInterlocuteurs: Interlocuteur[] | undefined;
     AgenceGroupements: Groupement[] | undefined;
+    //AgenceCompagnie: AgenceCompagnie | undefined; 
     AgenceMomentsCles: AgenceMomentCle[] | undefined;
 
     constructor() {
@@ -20,6 +23,8 @@ export default class AgenceStore {
         try {
             const Agence = await agent.Agences.recupererAgence(id);
             this.Agence = Agence;
+            if (Agence.type == AgenceType.Agent)
+                this.recupererCompagnieFeature(id, Agence.compagnieId);
         } catch (error) {
             console.log(error);
         }
@@ -145,6 +150,16 @@ export default class AgenceStore {
         try {
             const AgenceInterlocuteurs = await agent.Agences.filtrerAgenceInterlocuteurs(id, filtre);
             this.AgenceInterlocuteurs = AgenceInterlocuteurs;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    recupererCompagnieFeature = async (id: string, compagnieId: string) => {
+        try {
+            const AgenceCompagnie = await agent.Agences.recupererCompagnie(id, compagnieId);
+            if (this.Agence != undefined)
+                this.Agence.compagnie = AgenceCompagnie;
         } catch (error) {
             console.log(error);
         }

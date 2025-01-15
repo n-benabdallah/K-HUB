@@ -1,5 +1,5 @@
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Form, Input, message, Space } from "antd";
+import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { SetStateAction, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
@@ -115,15 +115,15 @@ const ModifierTache: React.FC = (props: IMyProps) => {
                 open={props.changeTache}
                 closable={false}
                 width={600}
-                extra={
-                    <Space>
-                        <Button shape="circle" style={{ borderColor: "gray" }} onClick={handleCancel}>
-                            <CloseOutlined style={{ color: "gray" }} />
+                footer={
+                    <Flex justify="space-between">
+                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
+                            Annuler
                         </Button>
-                        <Button type={props.statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: props.statut == "brouillon" ? "lightgreen" : "green" }} onClick={handleChangeValidate}>
-                            <CheckOutlined style={{ color: props.statut == "brouillon" ? "lightgreen" : "green" }} />
+                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
+                            Valider
                         </Button>
-                    </Space>
+                    </Flex>
                 }
             >
                 <Form.Item>
