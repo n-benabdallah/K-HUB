@@ -1,6 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Drawer, Flex, Form, Input, message, Radio, Space } from 'antd';
+import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
@@ -9,7 +8,9 @@ import { categorieItems } from '../../app/models/taches/TacheCategorie';
 import { criticiteItems } from '../../app/models/taches/TacheCriticite';
 import { typeItems } from '../../app/models/taches/TacheType';
 import { useStore } from '../../app/stores/Store';
+import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
+import NeutralButton from '../composants/NeutralButton';
 
 const { TextArea } = Input;
 
@@ -102,12 +103,8 @@ export default observer(function CreerTache(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={creerTache}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={creerTache} shape={undefined} />
                     </Flex>
                 }
             >

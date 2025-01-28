@@ -1,10 +1,10 @@
 /* eslint-disable react-refresh/only-export-components */
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
-import { LienNote } from '../../app/models/notes/LienNote';
 import { useStore } from '../../app/stores/Store';
+import ActionButton from '../composants/ActionButton';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
@@ -25,16 +25,12 @@ export default observer(function Notes(props: IMyProps) {
     const [statut, setStatut] = useState(noteStore.note?.statut.toString());
     const [commentaire, setCommentaire] = useState(noteStore.note?.commentaire);
 
-    function majRender(liens: LienNote[]) {
-        setLocalLiensNotes(liens);
-    }
 
     useEffect(() => {
         filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
         .then(() => {
             console.log(noteStore.liensNotes);
-            setLocalLiensNotes(noteStore.liensNotes);
-            majRender(noteStore.liensNotes!);
+            setLocalLiensNotes(noteStore.liensNotes!);
         })
     }, [filtrerNotesFeature])
 
@@ -57,17 +53,14 @@ export default observer(function Notes(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <Button id="button" style={{ position: "absolute", margin: "10px", right:"0px", color: creationNote ? "gray" : "green", borderColor: creationNote ? "gray" : "green" }} shape="round" onClick={() => setCreationNote(creationNote ? false : true)}>
-                    {creationNote ?
-                        <MinusOutlined />
-                        : <PlusOutlined />
-                    }
-                </Button>
-                <CreerNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} creationNote={creationNote} setCreationNote={setCreationNote }/>
-                <FiltrerNotes majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
-                <ListeNotes majRender={majRender} localLiensNotes={localLiensNotes} handleChangeClick={handleChangeClick} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <div style={{ position: "absolute", margin: "10px", right: "0px"/* float: "right"/*position: "relative", justifyItems: "right" */ }}>
+                    <ActionButton content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} shape={"round"} size={undefined} />
+                </div>
+                <CreerNote setLiensNotes={setLocalLiensNotes} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} creationNote={creationNote} setCreationNote={setCreationNote }/>
+                <FiltrerNotes setLiensNotes={setLocalLiensNotes} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <ListeNotes liensNotes={localLiensNotes} setLiensNotes={setLocalLiensNotes} handleChangeClick={handleChangeClick} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
             </Space>
-            <ModifierNote majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} changeNote={changeNote} setChangeNote={setChangeNote}
+            <ModifierNote setLiensNotes={setLocalLiensNotes} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienNote={noteStore.lienNote} changeNote={changeNote} setChangeNote={setChangeNote}
                 visibilite={visibilite} setVisibilite={setVisibilite} criticite={criticite} setCriticite={setCriticite} statut={statut} setStatut={setStatut} commentaire={commentaire} setCommentaire={setCommentaire} />
         </>
     );

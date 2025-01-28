@@ -1,18 +1,18 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, CloseOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Drawer, Flex, Form, Input, message, Radio, Space } from 'antd';
+import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
-import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
+import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
+import NeutralButton from '../composants/NeutralButton';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, creationNote: boolean, setCreationNote }
+interface IMyProps { setLiensNotes, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, creationNote: boolean, setCreationNote }
 export default observer(function CreerNote (props: IMyProps) {
     const { noteStore } = useStore();
     const { creerNoteFeature, filtrerNotesFeature } = noteStore;
@@ -62,7 +62,7 @@ export default observer(function CreerNote (props: IMyProps) {
             .then(() => {
                 filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
                 .then(() => {
-                    props.majRender(noteStore.liensNotes!);
+                    props.setLiensNotes(noteStore.liensNotes);
                 });
 
                 handleCancel();
@@ -86,12 +86,8 @@ export default observer(function CreerNote (props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={creerNote}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={creerNote} shape={undefined} />
                     </Flex>
                 } 
             >

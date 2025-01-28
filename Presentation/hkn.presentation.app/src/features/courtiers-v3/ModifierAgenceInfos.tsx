@@ -10,6 +10,10 @@ import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, Mod
 import { CoordonneesPostalesType, coordonneesPostalesTypeItems } from "../../app/models/courtiers/common/CoordonneesPostalesType";
 import { EchangerRepresentantLegalCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import TimerButton from "../composants/TimerButton";
+import ActionButton from "../composants/ActionButton";
+import NeutralButton from "../composants/NeutralButton";
+import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
+import DangerButton from "../composants/DangerButton";
 
 
 interface IMyProps {
@@ -363,12 +367,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                 width={600}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green", float: "right" }} onClick={handleChangeValidate}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
                     </Flex>
                 }
             >
@@ -381,7 +381,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button danger>Suspendre</Button>
+                                <DangerButton content={"Suspendre"} onClick={undefined} disabled={undefined} shape={undefined} size={undefined} />
                             </Popconfirm>
                             : undefined
                         }
@@ -392,7 +392,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button danger>Fermer</Button>
+                                <DangerButton content={"Fermer"} onClick={undefined} disabled={undefined} shape={undefined} size={undefined} />
                             </Popconfirm>
                             : undefined
                         }
@@ -403,18 +403,18 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button danger>Radier</Button>
+                                <DangerButton content={"Radier"} onClick={undefined} disabled={undefined} shape={undefined} size={undefined} />
                             </Popconfirm>
                             : undefined
                         }
                         {props.agence.statut == "Inscrit"
                             ? <Popconfirm
-                                title="Radier l'agence ?"
+                                title="Activer l'agence ?"
                                 onConfirm={handleActiverValidate}
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button success>Activer</Button>
+                                <DangerButton content={"Activer"} onClick={undefined} shape={undefined} size={undefined} disabled={undefined} />
                             </Popconfirm>
                             : undefined
                         }
@@ -425,7 +425,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button success>Reactiver</Button>
+                                <DangerButton content={"Reactiver"} onClick={undefined} shape={undefined} size={undefined} disabled={undefined} />
                             </Popconfirm>
                             : undefined
                         }
@@ -447,49 +447,39 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                         <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
                     </Form.Item>
                     <Divider />
-                    <Button id="button" style={{ float: "right", color: ajouterAdresse ? "gray" : "green", borderColor: ajouterAdresse ? "gray" : "green" }} shape="round" onClick={handleAjouterAdresse}>
-                        {ajouterAdresse ?
-                            <MinusOutlined />
-                            : <PlusOutlined />
-                        }
-                    </Button>
+                    <div style={{ float: "right" }}>
+                        <ActionButton content={ajouterAdresse? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} shape={"round"} size={undefined} />
+                    </div>
                     <br /><br />
                     <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                         <List
                             size="small"
                             dataSource={props.coordonneesPostales}
                             renderItem={(item: AgenceCoordonneesPostales) => (
-                                <List.Item key={item.id}>
-                                    <List.Item.Meta
-                                        description=<p style={{ color: "black" }} >{item.type != "Defaut" ? item.adresse : <b>{item.adresse}</b>}</p>
-                                    />
-                                    <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
-                                        {boutonAction ?
+                                <ItemListInvisibleActions key={item.id} 
+                                avatar={undefined} 
+                                titre={undefined} 
+                                description={<p style={{ color: "black" }} >{item.type != "Defaut" ? item.adresse : <b>{item.adresse}</b>}</p>} 
+                                action={<Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                             <>
-                                                {
-                                                    item.type != "Defaut" ?
-                                                        <Button shape="circle" onClick={() => handleDefinirAdresseParDefaut(item)}><HomeOutlined /></Button>
-                                                        : undefined
+                                                {item.type != "Defaut" ?
+                                                    <NeutralButton content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} shape={"circle"} size={undefined} disabled={undefined} />
+                                                    : undefined
                                                 }
-                                                < Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleModifierAdresse(item)}>
-                                                    <EditOutlined style={{ color: "darkorange" }} />
-                                                </Button>
+                                                <ActionButton content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} shape={"circle"} size={undefined} />
                                                 <TimerButton timer={10} whileWaiting={setToDelete} disabled={item.type == "Defaut"}
                                                     onClick={() =>
                                                         supprimerAgenceCoordonneesPostalesFeature(props.agenceId, item.id)
+                                                        .then(() => {
+                                                            filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
                                                             .then(() => {
-                                                                filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
-                                                                    .then(() => {
-                                                                        props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales);
-                                                                    })
-                                                            })}
+                                                                props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales);
+                                                            })
+                                                        })}
                                                 />
                                             </>
-                                            : undefined
-                                        }
-                                    
-                                    </Space>
-                                </List.Item>
+                                    </Space>}
+                                />
                             )}
                         />
                     </div>
@@ -502,12 +492,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                         width={600}
                         footer={
                             <Flex justify="space-between">
-                                <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) } /* TODO: handleCancelCoordonnees*/}>
-                                    Annuler
-                                </Button>
-                                <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined}>
-                                    Valider
-                                </Button>
+                                <NeutralButton content={"Annuler"} size="large" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false); } } shape={undefined} disabled={undefined} />
+                                <ActionButton content={"Valider"} size="large" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} shape={undefined} />
                             </Flex>
                         }
                     >

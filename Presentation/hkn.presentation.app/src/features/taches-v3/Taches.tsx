@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
+import ActionButton from '../composants/ActionButton';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
 import ListeTaches from './ListeTaches';
@@ -76,12 +77,9 @@ export default observer(function Taches(props: IMyProps) {
                     display: 'flex',
                 }}
             >
-                <Button id="button" style={{ position: "absolute", margin: "10px", right: "0px", color: creationTache ? "gray" : "green", borderColor: creationTache ? "gray" : "green" }} shape="round" onClick={() => setCreationTache(creationTache ? false : true)}>
-                    {creationTache ?
-                        <MinusOutlined />
-                        : <PlusOutlined />
-                    }
-                </Button>
+                <div style={{ position: "absolute", margin: "10px", right: "0px" /*float: "right"/*position: "relative", justifyItems: "right" */ }}>
+                    <ActionButton content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} shape={"round"} size={undefined} />
+                </div>
                 <CreerTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} creationTache={creationTache} setCreationTache={setCreationTache} />
                 <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
                 <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} handleDetailClick={handleDetailClick} handleChangeClick={handleChangeClick} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />

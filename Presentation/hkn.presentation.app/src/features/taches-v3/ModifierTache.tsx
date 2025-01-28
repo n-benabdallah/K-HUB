@@ -1,5 +1,4 @@
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
+import { Drawer, Flex, Form, Input, message, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { SetStateAction, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
@@ -8,7 +7,9 @@ import { categorieItems } from '../../app/models/taches/TacheCategorie';
 import { criticiteItems } from '../../app/models/taches/TacheCriticite';
 import { typeItems } from '../../app/models/taches/TacheType';
 import { useStore } from "../../app/stores/Store";
+import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
+import NeutralButton from "../composants/NeutralButton";
 
 interface IMyProps {
     majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, coucheMetier, coucheMetierId, lienTache: LienTache, changeTache: boolean, setChangeTache, setOpenDetail,
@@ -117,12 +118,8 @@ const ModifierTache: React.FC = (props: IMyProps) => {
                 width={600}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
                     </Flex>
                 }
             >

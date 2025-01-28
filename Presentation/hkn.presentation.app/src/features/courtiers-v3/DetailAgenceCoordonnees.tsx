@@ -13,16 +13,14 @@ export default observer(function DetailAgenceCoordonnees(props: IMyProps) {
     const [hover, setHover] = useState(false);
 
     return (
-        <Flex justify="center" align="center">
+        <Flex justify="center" align="top" style={{marginTop:"10px"}}>
             <Col span={12}>
-                <Card style={{ margin: "10px" }}>
-                    <Col span={"100%"}>
-                        <DetailAgenceEmails agenceId={props.agenceId} emails={props.emails} setEmails={props.setEmails} />
-                    </Col>
+                <Card style={{ marginLeft: "10px", marginRight: "5px", border: "1px solid #0568b4", borderRadius: "0px" }}>                    
+                    <DetailAgenceEmails agenceId={props.agenceId} emails={props.emails} setEmails={props.setEmails} />                   
                 </Card>
             </Col>
             <Col span={12} >
-                <Card >
+                <Card style={{ marginLeft: "5px", marginRight: "10px", border: "1px solid #0568b4", borderRadius: "0px" }} >
                     <DetailAgenceTelephones agenceId={props.agenceId} telephones={props.telephones} setTelephones={props.setTelephones} />
                 </Card>
             </Col>

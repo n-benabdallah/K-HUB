@@ -9,6 +9,9 @@ import { InterlocuteurTelephone } from "../../app/models/courtiers/interlocuteur
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../composants/TimerButton";
 import AjouterAgenceInterlocuteur from "./AjouterAgenceInterlocuteur";
+import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
+import ActionButton from "../composants/ActionButton";
+import InfoCopiable from "../composants/InfoCopiable";
 
 interface IMyProps { agenceId: string, interlocuteurs: Interlocuteur[], setInterlocuteurs }
 
@@ -20,7 +23,6 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     const [toDelete, setToDelete] = useState(false);
     const [ajoutInterlocuteur, setAjoutInterlocuteur] = useState(false);
     const [changeInterlocuteur, setChangeInterlocuteur] = useState(false);
-    const [boutonAction, setBoutonAction] = useState(false);
 
     const [localInterlocuteur, setLocalInterlocuteur] = useState(undefined);
     //const [localEmail, setLocalEmail] = useState(undefined);
@@ -85,82 +87,109 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                             : undefined
                         }
                     </div>
-                    <Button
-                        style={{
-                            color: ajoutInterlocuteur || changeInterlocuteur ? "gray" : "green", borderColor: ajoutInterlocuteur || changeInterlocuteur ? "gray" : "green",
-                            position: "relative", justifyItems: "right"
-                        }}
-                        id="button"
-                        shape="round"
-                        onClick={handleAjoutClick}
-                    >
-                        {ajoutInterlocuteur || changeInterlocuteur ?
-                            <MinusOutlined />
-                            : <PlusOutlined />
-                        }
-                    </Button>
+                    <div style={{ float: "right" }}>
+                        <ActionButton content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} shape={"round"} size={undefined}/>
+                    </div>
                 </Flex>
+                <List
+                    itemLayout="horizontal"
+                    dataSource={props.interlocuteurs}
+                    style={{ width: document.getElementById("flexInterlocuteur")?.clientWidth }}
+                    renderItem={(interlocuteur, index) => (
+                        <ItemListInvisibleActions key={index}
+                            avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : undefined}
+                            titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom} />}
+                            description=<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>
+                            
+                            action={
+                            <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
+                                <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
+                                <>
+                                    <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur, index)} shape={"circle"} size={undefined} />
+                                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
+                                        onClick={() => {
+                                            supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
+                                            .then(() => {
+                                                filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                                                .then(() => {
+                                                    (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
+                                                        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                        .then(() => {
+                                                            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
+                                                                interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
+                                                            }
+                                                        })
 
-                <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
-                    <List
-                        itemLayout="horizontal"
-                        dataSource={props.interlocuteurs}
-                        style={{ width: document.getElementById("flexInterlocuteur")?.clientWidth }}
-                        renderItem={(interlocuteur, index) => (
-                            <List.Item key={interlocuteur}>
-                                <List.Item.Meta
-                                    avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : undefined}
-                                    title={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom}
-                                    description=<><div>{interlocuteur.email?.adresseMail}</div><div>{interlocuteur.telephone?.numeroTelephone}</div></>
-                                    style={{ display: "flex", justifyContent: "space-between" }}
-                                />
-                                <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
-                                    {boutonAction ?
-                                        <>
-                                            <Form.Item>
-                                                <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(interlocuteur, index)}>
-                                                    <EditOutlined style={{ color: "darkorange" }} />
-                                                </Button>
-                                            </Form.Item>
-                                            <Form.Item>
-                                                <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
-                                                    onClick={() => {
-                                                        supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
-                                                            .then(() => {
-                                                                filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                                                                    .then(() => {
-                                                                        (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                                                                            filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-                                                                                .then(() => {
-                                                                                    if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
-                                                                                        interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-                                                                                    }
-                                                                                })
+                                                        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                        .then(() => {
+                                                            if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
+                                                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
+                                                            }
+                                                        })
+                                                    })
+                                                    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
+                                                    setToDelete(false);
+                                                    //handleCancel();
+                                                })
+                                            })
+                                        }}
+                                    />
+                                </>
+                            </Space>}
+                        />
+                        //<List.Item key={interlocuteur}>
+                        //    <List.Item.Meta
+                        //        avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : undefined}
+                        //        title={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom}
+                        //        description=<><div>{interlocuteur.email?.adresseMail}</div><div>{interlocuteur.telephone?.numeroTelephone}</div></>
+                        //        style={{ display: "flex", justifyContent: "space-between" }}
+                        //    />
+                        //    <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
+                        //        <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
+                        //        {boutonAction ?
+                        //            <>
+                        //                <Form.Item>
+                        //                    <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(interlocuteur, index)}>
+                        //                        <EditOutlined style={{ color: "darkorange" }} />
+                        //                    </Button>
+                        //                </Form.Item>
+                        //                <Form.Item>
+                        //                    <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
+                        //                        onClick={() => {
+                        //                            supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
+                        //                                .then(() => {
+                        //                                    filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                        //                                        .then(() => {
+                        //                                            (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
+                        //                                                filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                        //                                                    .then(() => {
+                        //                                                        if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
+                        //                                                            interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
+                        //                                                        }
+                        //                                                    })
 
-                                                                            filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-                                                                                .then(() => {
-                                                                                    if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
-                                                                                        interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-                                                                                    }
-                                                                                })
-                                                                        })
-                                                                        props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-                                                                        setToDelete(false);
-                                                                        //handleCancel();
-                                                                    })
-                                                            })
-                                                    }}
-                                                />
-                                            </Form.Item>
-                                        </>
-                                        : undefined
-                                    }
-                                </Space>
-                            </List.Item>
-                        )}
-                    />
-                </div>
+                        //                                                filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                        //                                                    .then(() => {
+                        //                                                        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
+                        //                                                            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
+                        //                                                        }
+                        //                                                    })
+                        //                                            })
+                        //                                            props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
+                        //                                            setToDelete(false);
+                        //                                            //handleCancel();
+                        //                                        })
+                        //                                })
+                        //                        }}
+                        //                    />
+                        //                </Form.Item>
+                        //            </>
+                        //            : undefined
+                        //        }
+                        //    </Space>
+                        //</List.Item>
+                    )}
+                />
             </Typography.Title>
         </Flex>
     );

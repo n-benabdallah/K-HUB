@@ -5,14 +5,13 @@ import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
-import { LienNote } from '../../app/models/notes/LienNote';
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
 import { noteStatutItems } from '../../app/models/notes/NoteStatut';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, coucheMetier : string, coucheMetierId : string | undefined }
+interface IMyProps { setLiensNotes, setAfficherSupprimes, coucheMetier : string, coucheMetierId : string | undefined }
 
 export default observer(function FiltrerNotes(props: IMyProps) {
 
@@ -35,7 +34,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
     function handleVisibiliteChange(event: string) {
@@ -45,7 +44,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
     function handleCriticiteChange(event: string) {
@@ -55,7 +54,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
     function handleCommentaireChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -67,7 +66,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
     async function handleInclureSupprimeChange(event: boolean) {
@@ -78,7 +77,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
 

@@ -1,12 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
+import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
 import { emailFonctionItems } from "../../app/models/courtiers/common/EmailFonction";
 import { useStore } from "../../app/stores/Store";
+import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
+import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
@@ -87,12 +88,8 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
                     </Flex>
                 }
             >

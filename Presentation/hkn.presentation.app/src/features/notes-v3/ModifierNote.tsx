@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CaretDownOutlined, CaretUpOutlined, CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, WarningOutlined } from "@ant-design/icons";
-import { Button, Divider, Drawer, Flex, Form, message, Modal, Space } from "antd";
+import { CaretDownOutlined, CaretUpOutlined } from "@ant-design/icons";
+import { Button, Drawer, Flex, Form, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { observer } from "mobx-react-lite";
 import { SetStateAction, useState } from "react";
@@ -9,17 +9,18 @@ import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
 import { useStore } from "../../app/stores/Store";
+import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
-import TimerButton from "../composants/TimerButton";
+import NeutralButton from "../composants/NeutralButton";
 
 interface IMyProps {
-    majRender: (liens: LienNote[]) => void, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, lienNote: LienNote | undefined, changeNote: boolean, setChangeNote,
+    setLiensNotes, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, lienNote: LienNote | undefined, changeNote: boolean, setChangeNote,
     visibilite, setVisibilite, criticite, setCriticite, statut, setStatut, commentaire, setCommentaire
 }
 
 export default observer(function ModalNote(props: IMyProps) {
     const { noteStore } = useStore();
-    const { modifierNoteFeature, supprimerNoteFeature, filtrerNotesFeature } = noteStore;
+    const { modifierNoteFeature, filtrerNotesFeature } = noteStore;
     const [toDelete, setToDelete] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);    
 
@@ -67,7 +68,7 @@ export default observer(function ModalNote(props: IMyProps) {
             //props.setLocalLienNote(noteStore.lienNote);
             filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
             .then(() => {
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
                 props.setChangeNote(false);
             })
         });
@@ -84,12 +85,8 @@ export default observer(function ModalNote(props: IMyProps) {
                 width={600}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleChangeCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleChangeCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
                     </Flex>
                 }
             >

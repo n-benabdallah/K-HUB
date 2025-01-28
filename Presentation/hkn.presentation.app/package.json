@@ -20,7 +20,8 @@
     "react-infinite-scroll-component": "^6.1.0",
     "react-router-dom": "^6.25.1",
     "react-toastify": "^10.0.5",
-    "semantic-ui-react": "^2.1.5"
+    "semantic-ui-react": "^2.1.5",
+    "utf8": "^3.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

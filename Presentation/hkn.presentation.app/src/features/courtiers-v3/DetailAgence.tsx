@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Card, Col, Row } from "antd";
+import { Card, Col, Flex, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
@@ -28,9 +28,9 @@ export default observer(function DetailAgence(props: IMyProps) {
 
     return (
         <>
-            <Row justify="center" style={{ alignItems:"center" }} >        
+            <Flex justify="center" align="top" style={{ marginTop: "10px" }} >        
                 <Col span={12}>
-                    <Card style={{ margin: "10px" }}>
+                    <Card style={{ marginLeft: "10px", marginRight: "5px", border: "1px solid #0568b4", borderRadius: "0px" }}>
                         <div>
                             {change ?
                                 <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} />
@@ -41,11 +41,11 @@ export default observer(function DetailAgence(props: IMyProps) {
                     </Card>
                 </Col>
                 <Col span={12} >
-                    <Card >
+                    <Card style={{ marginLeft: "5px", marginRight: "10px", border: "1px solid #0568b4", borderRadius: "0px" }}>
                         <AgenceDatesCles agence={props.agence} />
                     </Card>
                 </Col>
-            </Row>
+            </Flex>
             {/*
                 <Row justify="center" style={{ alignItems: "center" }} >
                     <Col span={8}>

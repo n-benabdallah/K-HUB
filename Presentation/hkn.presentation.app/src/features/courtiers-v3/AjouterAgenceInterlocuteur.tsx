@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Divider } from "@mui/material";
-import { Button, Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
+import { Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { EmailFonction } from "../../app/models/courtiers/common/EmailFonction";
@@ -11,7 +11,10 @@ import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocu
 import { interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRole";
 import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { useStore } from "../../app/stores/Store";
+import ActionButton from "../composants/ActionButton";
+import DangerButton from "../composants/DangerButton";
 import DropdownSelect from "../composants/DropdownSelect";
+import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
@@ -336,10 +339,10 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                             commandEmail.email = newEmail;
 
                             modifierInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, commandEmail)
-                                .then(() => {
-                                    message.info('Email mis a jour');
-                                    interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
-                                })
+                            .then(() => {
+                                message.info('Email mis a jour');
+                                interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
+                            })
                         }
                         else if (currentIntEmail == undefined && props.adresseMail != undefined && props.adresseMail != "") {
                             //creerEmail(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/); // TODO : reprendre ici avec telephones puis avec l'ajout puis voir pourquoi le validate met mal à jour les infos
@@ -350,10 +353,10 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                             command.libelle = props.nom + " " + props.prenom;
 
                             ajouterInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, command)
-                                .then(() => {
-                                    message.info('Email ajoute');
-                                    interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
-                                })
+                            .then(() => {
+                                message.info('Email ajoute');
+                                interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
+                            })
                         }
                         else {
                             interlocuteur.email = currentIntEmail;
@@ -370,10 +373,10 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                             commandTelephone.telephone = newTelephone;
 
                             modifierInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, commandTelephone)
-                                .then(() => {
-                                    message.info('Telephone mis a jour');
-                                    interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-                                })
+                            .then(() => {
+                                message.info('Telephone mis a jour');
+                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
+                            })
                         }
                         else if (currentIntTelephone == undefined && props.numeroTelephone != undefined && props.numeroTelephone != "") {
                             //creerTelephone(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/); // TODO : reprendre ici avec telephones puis avec l'ajout puis voir pourquoi le validate met mal à jour les infos
@@ -384,10 +387,10 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                             command.libelle = props.nom + " " + props.prenom;
 
                             ajouterInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, command)
-                                .then(() => {
-                                    message.info('Telephone ajoute');
-                                    interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-                                })
+                            .then(() => {
+                                message.info('Telephone ajoute');
+                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
+                            })
                         }
                         else {
                             interlocuteur.telephone = currentIntTelephone;
@@ -567,12 +570,8 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <Button size="large" style={{ borderColor: "gray", color: "gray" }} onClick={handleCancel}>
-                            Annuler
-                        </Button>
-                        <Button size="large" style={{ borderColor: "green", color: "green" }} onClick={handleChangeValidate}>
-                            Valider
-                        </Button>
+                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
+                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
                     </Flex>
                 }
             >
@@ -585,7 +584,7 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <Button danger>Desactiver</Button>
+                                <DangerButton content="Desactiver" onClick={undefined} disabled={undefined} shape={undefined} size={undefined}/>
                             </Popconfirm>
                             <br />
                             <br />

@@ -7,7 +7,7 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";
 
-export default function ListeTaches({ majRender, localLiensTaches, handleDetailClick, handleChangeClick, afficherSupprimes, coucheMetier, coucheMetierId }) {
+export default function ListeTaches({ majRender, localLiensTaches, handleDetailClick, handleChangeClick, afficherSupprimes, coucheMetier, coucheMetierId, actionsDisabeled }) {
     const { tacheStore } = useStore();
     const { recupererTacheFeature, supprimerTacheFeature, filtrerTachesFeature, restaurerTacheFeature } = tacheStore;
 
@@ -32,10 +32,11 @@ export default function ListeTaches({ majRender, localLiensTaches, handleDetailC
             itemLayout="horizontal"
             dataSource={localLiensTaches}
             renderItem={(item: LienTache, index) => (
-                <div style={{ border: "1px " + (item.estSupprime ? "dashed " : "solid ") + categorieItems.find(c => c.label == item.tache.categorie)["color"], padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}>
-                    <List.Item
-                        actions={[
-                            item.estSupprime ?
+                <List.Item
+                    style={{ borderLeft: "2px " + (item.estSupprime ? "dashed " : "solid ") + categorieItems.find(c => c.label == item.tache.categorie)["color"], padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                    actions={[
+                        !actionsDisabeled || actionsDisabeled == undefined ?
+                            (item.estSupprime ?
                                 <MenuTroisPoints
                                     actions={[
                                         () => restaurerTacheFeature(item.id)
@@ -60,34 +61,34 @@ export default function ListeTaches({ majRender, localLiensTaches, handleDetailC
                                         })
                                     ]}
                                     items={['Detailler', 'Modifier', 'Supprimer']}
-                                />
-                        ]}
-                    >
-                        <List.Item.Meta
-                            avatar={
-                                <Space direction="vertical">
-                                    <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.tache.criticite)["color"] }} />
-                                    {item.tache.statut == "EnCours" ?
-                                        <LockOutlined style={{ color: "red" }} />
-                                        : item.tache.statut == "EnAttente" ?
-                                            < ClockCircleOutlined style={{ color: "darkOrange" }} />
-                                            : item.tache.statut == "Termine" ?
-                                                <CheckOutlined style={{ color: "green" }} />
-                                                : <></>}
-                                </Space>}
-                            title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.tache.titre}</em></> : item.tache.titre}</a>}
-                            description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
-                        />
-                        <Divider type="vertical" />
-                        <div style={{ width: "15%" }}>{item.tache.type}</div>
-                        <Divider type="vertical" />
-                        <div style={{ width: "15%" }}>
-                            {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
-                            <br />
-                            {item.creationDate.substr(0, 10)}
-                        </div>
-                    </List.Item>
-                </div>
+                                />)
+                            : undefined
+                    ]}
+                >
+                    <List.Item.Meta
+                        avatar={
+                            <Space direction="vertical">
+                                <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.tache.criticite)["color"] }} />
+                                {item.tache.statut == "EnCours" ?
+                                    <LockOutlined style={{ color: "red" }} />
+                                    : item.tache.statut == "EnAttente" ?
+                                        < ClockCircleOutlined style={{ color: "darkOrange" }} />
+                                        : item.tache.statut == "Termine" ?
+                                            <CheckOutlined style={{ color: "green" }} />
+                                            : <></>}
+                            </Space>}
+                        title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.tache.titre}</em></> : item.tache.titre}</a>}
+                        description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
+                    />
+                    <Divider type="vertical" />
+                    <div style={{ width: "15%" }}>{item.tache.type}</div>
+                    <Divider type="vertical" />
+                    <div style={{ width: "15%" }}>
+                        {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
+                        <br />
+                        {item.creationDate.substr(0, 10)}
+                    </div>
+                </List.Item>
             )}
         />
     );

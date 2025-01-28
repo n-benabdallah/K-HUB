@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Flex, Timeline } from "antd";
+import { ConfigProvider, Flex, Timeline } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
@@ -24,11 +24,23 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
 
     return (
         <Flex justify="left" align="center">
-            <Timeline 
-                mode={"left"}
-                items={momentsCles}
-                style={{ width: "300px" }}                
-            />
+            <ConfigProvider
+                theme={{
+                    components: {
+                        Timeline: {
+                            tailColor: "#0568b4",
+                            tailWidth: "1px"
+                        },
+                    },
+                }}
+            >
+                <Timeline
+
+                    mode={"left"}
+                    items={momentsCles}
+                    style={{ width: "300px", borderColor: "#0568b4" }}
+                />
+            </ConfigProvider>
         </Flex>
     );
 });

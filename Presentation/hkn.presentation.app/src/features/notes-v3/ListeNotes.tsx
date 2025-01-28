@@ -6,7 +6,7 @@ import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, localLiensNotes: LienNote[] | undefined, handleChangeClick, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined }
+interface IMyProps { liensNotes: LienNote[] | undefined, setLiensNotes, handleChangeClick, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, actionsDisabeled : boolean }
 
 export default function ListeNotes(props: IMyProps) {
     const { noteStore } = useStore();
@@ -23,19 +23,20 @@ export default function ListeNotes(props: IMyProps) {
     return (
         <List
             itemLayout="horizontal"
-            dataSource={props.localLiensNotes}
+            dataSource={props.liensNotes}
             renderItem={(item: LienNote) => (
-                <div style={{ border: "1px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", marginBottom: "10px", borderRadius: "5px", cursor: item.estSupprime ? "not-allowed" : "default " }}>
-                    <List.Item
-                        actions={[
-                            item.estSupprime ?
+                <List.Item
+                    style={{ borderLeft: "2px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                    actions={[
+                        !props.actionsDisabeled || props.actionsDisabeled == undefined ?
+                            (item.estSupprime ?
                                 <MenuTroisPoints
                                     actions={[
                                         () => restaurerNoteFeature(item.id)
                                             .then(() => {
                                                 filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                                                 .then(() => {
-                                                    props.majRender(noteStore.liensNotes!);
+                                                    props.setLiensNotes(noteStore.liensNotes);
                                                 })
                                             })]}
                                     items={['Restaurer']} />
@@ -46,31 +47,31 @@ export default function ListeNotes(props: IMyProps) {
                                         .then(() => {
                                             filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                                             .then(() => {
-                                                props.majRender(noteStore.liensNotes!);
+                                                props.setLiensNotes(noteStore.liensNotes);
                                             })
                                         })
                                     ]}
                                     items={['Modifier', 'Supprimer']}
-                                />
-                        ]}
-                    >
-                        <List.Item.Meta
-                            avatar={
-                                <Space direction="vertical">
-                                    <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
-                                </Space>}
-                            title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
-                        />
-                        <Divider type="vertical" />
-                        <div style={{ width: "15%" }}>{item.note.visibilite}</div>
-                        <Divider type="vertical" />
-                        <div style={{ width: "15%" }}>
-                            {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
-                            <br />
-                            {item.creationDate.substr(0, 10)}
-                        </div>
-                    </List.Item>
-                </div>
+                                />)
+                            : undefined
+                    ]}
+                >
+                    <List.Item.Meta
+                        avatar={
+                            <Space direction="vertical">
+                                <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == item.note.criticite)["color"] }} />
+                            </Space>}
+                        title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>{item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}</a>}
+                    />
+                    <Divider type="vertical" />
+                    <div style={{ width: "15%" }}>{item.note.visibilite}</div>
+                    <Divider type="vertical" />
+                    <div style={{ width: "15%" }}>
+                        {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
+                        <br />
+                        {item.creationDate.substr(0, 10)}
+                    </div>
+                </List.Item>
             )}
         />
     );

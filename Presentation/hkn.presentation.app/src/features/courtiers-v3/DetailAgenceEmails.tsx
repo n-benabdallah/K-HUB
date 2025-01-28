@@ -1,19 +1,21 @@
 /* eslint-disable react-refresh/only-export-components */
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Flex, Form, List, Space, Tag, Typography } from "antd";
+import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
 import { useStore } from "../../app/stores/Store";
+import ActionButton from "../composants/ActionButton";
+import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import TimerButton from "../composants/TimerButton";
 import AjouterAgenceEmail from "./AjouterAgenceEmail";
+import InfoCopiable from "../composants/InfoCopiable";
 
 interface IMyProps { agenceId: string, emails: AgenceEmail[], setEmails}
 
 export default observer(function DetailAgenceEmails(props: IMyProps) {
     const { agenceEmailStore } = useStore();
     const { filtrerAgenceEmailFeature, supprimerAgenceEmailFeature } = agenceEmailStore;
-    const [boutonAction, setBoutonAction] = useState(false);
     const [toDelete, setToDelete] = useState(false);
     const [ajoutEmail, setAjoutEmail] = useState(false);
     const [changeEmail, setChangeEmail] = useState(false);
@@ -66,73 +68,51 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                             : undefined
                         }
                     </div>
-                    <Button
-                        style={{
-                            color: ajoutEmail || changeEmail ? "gray" : "green", borderColor: ajoutEmail || changeEmail ? "gray" : "green",
-                            position: "relative", justifyItems: "right"
-                        }}
-                        id="button"
-                        shape="round"
-                        onClick={handleAjoutClick}
-                    >
-                        {ajoutEmail || changeEmail ?
-                            <MinusOutlined />
-                            : <PlusOutlined />
-                        }
-                    </Button>
+                    <div style={{ float: "right"/*position: "relative", justifyItems: "right" */}}>
+                        <ActionButton content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} shape={"round"} size={undefined} />
+                    </div>
                 </Flex>
-                <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
-                    <List
-                        size="small"
-                        itemLayout="horizontal"
-                        dataSource={props.emails}
-                        style={{ width: document.getElementById("flexEmail")?.clientWidth }}
-                        renderItem={(email, index) => (
-                            <List.Item key={email}>
-                                <List.Item.Meta
-                                    avatar={email.fonction != "Defaut" ?
-                                        <Tag>
-                                        {email.fonction == "Affichage" ? "Aff"
-                                        : email.fonction == "BordereauCommissions" ? "Com"
-                                        : email.fonction == "Production" ? "Prd"
-                                        : email.fonction == "Impaye" ? "Imp"
-                                        : email.fonction == "Supplementaire" ? "Sup"
-                                        : undefined}
-                                        </Tag>
-                                        : undefined}
-                                    title={email.adresseMail}
-                                    description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div> }
-                                    style={{ display: "flex", justifyContent: "space-between" }}
-                                />
+                <List
+                    size="small"
+                    itemLayout="horizontal"
+                    dataSource={props.emails}
+                    style={{ width: document.getElementById("flexEmail")?.clientWidth }}
+                    renderItem={(email, index) => (
+                        <ItemListInvisibleActions key={index} 
+                            avatar={email.fonction != "Defaut" ?
+                                <Tag>
+                                {email.fonction == "Affichage" ? "Aff"
+                                : email.fonction == "BordereauCommissions" ? "Com"
+                                : email.fonction == "Production" ? "Prd"
+                                : email.fonction == "Impaye" ? "Imp"
+                                : email.fonction == "Supplementaire" ? "Sup"
+                                : undefined}
+                                </Tag>
+                                : undefined}
+                            titre={<InfoCopiable info={email.adresseMail} />/* email.adresseMail*/}
+                            description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div> }
+                            action={    
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    {boutonAction ?
-                                        <>
-                                            <Form.Item>
-                                                <Button shape="circle" style={{ borderColor: "darkorange", marginLeft: "10px" }} onClick={() => handleChangeClick(email)}>
-                                                    <EditOutlined style={{ color: "darkorange" }} />
-                                                </Button>
-                                            </Form.Item>
-                                            <Form.Item>
-                                                <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
-                                                    onClick={() =>
-                                                        supprimerAgenceEmailFeature(props.agenceId, email.id)
-                                                            .then(() => {
-                                                                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                                    .then(() => {
-                                                                        majRender(agenceEmailStore.AgencesEmails!);
-                                                                        handleCancel();
-                                                                    })
-                                                            })}
-                                                />
-                                            </Form.Item>
-                                        </>
-                                        : undefined
-                                    }
+                                    <>
+                                        <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(email)} shape={"circle"} size={undefined} />
+                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
+                                            onClick={() =>
+                                                supprimerAgenceEmailFeature(props.agenceId, email.id)
+                                                .then(() => {
+                                                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                    .then(() => {
+                                                        majRender(agenceEmailStore.AgencesEmails!);
+                                                        handleCancel();
+                                                    })
+                                                })
+                                            }
+                                        />
+                                    </>
                                 </Space>
-                            </List.Item>
-                        )}
-                    />
-                </div>
+                            }
+                        />
+                    )}
+                />
             </Typography.Title>
         </Flex>
     );
