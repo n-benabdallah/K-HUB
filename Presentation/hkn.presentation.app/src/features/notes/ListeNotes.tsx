@@ -2,7 +2,7 @@ import { WarningOutlined } from "@ant-design/icons";
 import { Divider, List, Space } from "antd";
 import { users } from '../../app/models/Users';
 import { LienNote } from "../../app/models/notes/LienNote";
-import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 

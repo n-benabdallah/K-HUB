@@ -13,7 +13,14 @@ import Societe from '../../assets/societe-logo.svg';
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
 
-interface IMyProps { agence: Agence, coordonneesPostales: AgenceCoordonneesPostales, representantLegal: Interlocuteur, setChange, email: AgenceEmail, telephone: AgenceTelephone }
+interface IMyProps {
+    agence: Agence | undefined,
+    coordonneesPostales: AgenceCoordonneesPostales | undefined,
+    representantLegal: Interlocuteur | undefined,
+    email: AgenceEmail | undefined,
+    telephone: AgenceTelephone | undefined,
+    setChange: (arg0: boolean) => void,
+}
 
 export default observer(function AgenceInfos(props: IMyProps) {
     const [boutonAction, setBoutonAction] = useState(false);
@@ -77,20 +84,10 @@ export default observer(function AgenceInfos(props: IMyProps) {
 
     return (
         <>
-
-                {/*//<Descriptions*/}
-                {/*//    title="Informations generales"*/}
-                {/*//    extra={*/}
-                {/*//        <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={() => handleChangeClick()}>*/}
-                {/*//            <EditOutlined style={{ color: "darkorange" }} />*/}
-                {/*//        </Button>}*/}
-                {/*//    items={items}*/}
-                {/*///>*/}
-            
             <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                 {boutonAction ?
                     <div style={{ float: "right" }}>
-                        <ActionButton shape="circle"  onClick={() => handleChangeClick()} content=<EditOutlined/> />
+                        <ActionButton shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
                     </div>
                         
                     : undefined

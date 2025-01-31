@@ -4,7 +4,7 @@ import { Button, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
-import { emailFonctionItems } from "../../app/models/courtiers/common/EmailFonction";
+import { emailFonctionItems } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 

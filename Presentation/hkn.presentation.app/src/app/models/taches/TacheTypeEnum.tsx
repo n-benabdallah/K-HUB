@@ -1,4 +1,4 @@
-export enum TacheType {
+export enum TacheTypeEnum {
     Etude = 0,
     Relance = 1,
     MiseEnDemeure = 2,

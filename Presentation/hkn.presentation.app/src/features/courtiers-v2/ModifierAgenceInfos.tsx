@@ -7,7 +7,7 @@ import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agence
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
-import { CoordonneesPostalesType } from "../../app/models/courtiers/common/CoordonneesPostalesType";
+import { CoordonneesPostalesTypeEnum } from "../../app/models/courtiers/common/CoordonneesPostalesTypeEnum";
 import { EchangerRepresentantLegalCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 
 
@@ -143,7 +143,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         const command = new AjouterAgenceCoordonneesPostalesCommand();
         command.agenceId = props.agenceId;
         command.numeroVoie = numeroVoie;
-        command.type = CoordonneesPostalesType.Defaut;
+        command.type = CoordonneesPostalesTypeEnum.Defaut;
         command.bis = bis;
         command.typeVoie = typeVoie;
         command.libelleVoie = libelleVoie;

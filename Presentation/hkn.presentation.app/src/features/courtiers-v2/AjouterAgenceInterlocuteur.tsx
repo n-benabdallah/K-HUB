@@ -3,15 +3,15 @@ import { CheckOutlined } from "@ant-design/icons";
 import { Button, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
+import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
+import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
+import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
+import { interlocuteurCiviliteItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCiviliteEnum";
+import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
+import { interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRoleEnum";
+import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
-import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
-import { interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRole";
-import { interlocuteurCiviliteItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCivilite";
-import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
-import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
-import { EmailFonction } from "../../app/models/courtiers/common/EmailFonction";
-import { TelephoneFonction } from "../../app/models/courtiers/common/TelephoneFonction";
 
 
 interface IMyProps {
@@ -98,7 +98,7 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
         const command = new AjouterInterlocuteurEmailCommand();
         command.interlocuteurId = interlocueurAjoute.id;
         command.adresseMail = props.adresseMail;
-        command.fonction = EmailFonction.Defaut;
+        command.fonction = EmailFonctionEnum.Defaut;
         command.libelle = interlocueurAjoute.nom + " " + interlocueurAjoute.prenom;
 
         ajouterInterlocuteurEmailFeature(props.agenceId, interlocueurAjoute.id, command)
@@ -142,7 +142,7 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
         const command = new AjouterInterlocuteurTelephoneCommand();
         command.interlocuteurId = interlocueurAjoute.id;
         command.numeroTelephone = props.numeroTelephone;
-        command.fonction = TelephoneFonction.Defaut;
+        command.fonction = TelephoneFonctionEnum.Defaut;
         command.libelle = interlocueurAjoute.nom + " " + interlocueurAjoute.prenom;
 
         ajouterInterlocuteurTelephoneFeature(props.agenceId, interlocueurAjoute.id, command)

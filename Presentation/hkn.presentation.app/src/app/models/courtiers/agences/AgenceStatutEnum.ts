@@ -1,4 +1,4 @@
-export enum AgenceStatut {
+export enum AgenceStatutEnum {
 	Inscrit = 0,
 	Actif = 1,
 	Suspendu = 2,

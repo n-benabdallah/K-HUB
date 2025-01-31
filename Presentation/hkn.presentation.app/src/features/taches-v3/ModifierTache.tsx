@@ -1,27 +1,40 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
-import { SetStateAction, useState } from "react";
+import { observer } from "mobx-react-lite";
+import { useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
-import { categorieItems } from '../../app/models/taches/TacheCategorie';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite';
-import { typeItems } from '../../app/models/taches/TacheType';
+import { categorieItems, TacheCategorieEnum } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems, TacheCriticiteEnum } from '../../app/models/taches/TacheCriticiteEnum';
+import { TacheStatutEnum } from "../../app/models/taches/TacheStatutEnum";
+import { TacheTypeEnum, typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
 
 interface IMyProps {
-    majRender: (liens: LienTache[]) => void, afficherSupprimes: boolean, coucheMetier, coucheMetierId, lienTache: LienTache, changeTache: boolean, setChangeTache, setOpenDetail,
-    statut, setStatut, categorie, setCategorie, type, setType, criticite, setCriticite, description, setDescription, titre, setTitre, personneAffecteeId, setPersonneAffecteeId
+    lienTache: LienTache, 
+    setLiensTaches: (arg0: LienTache[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string,  
+    statut: string | TacheStatutEnum | undefined, setStatut: (arg0: string | TacheStatutEnum | undefined) => void,
+    categorie: string | TacheCategorieEnum | undefined, setCategorie: (arg0: string | TacheCategorieEnum | undefined) => void,
+    type: string | TacheTypeEnum | undefined, setType: (arg0: string | TacheTypeEnum | undefined) => void,
+    criticite: string | TacheCriticiteEnum | undefined, setCriticite: (arg0: string | TacheCriticiteEnum | undefined) => void,
+    titre: string | undefined, setTitre: (arg0: string | undefined) => void,
+    description: string | undefined, setDescription: (arg0: string | undefined) => void,
+    personneAffecteeId: string | undefined, setPersonneAffecteeId: (arg0: string | undefined) => void,
+    changeTache: boolean, setChangeTache: (arg0: boolean) => void,
+    setOpenDetail: (arg0: boolean) => void,
+    afficherSupprimes: boolean,
 }
 
-const ModifierTache: React.FC = (props: IMyProps) => {
+export default observer(function ModifierTache(props: IMyProps) {
     const { tacheStore } = useStore();
     const { modifierTacheFeature, filtrerTachesFeature } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
-    //const [changeTache, setChangeTache] = useState(false);
-    //const [afficheDetails, setOpenDetail] = useState(false);
 
     const userIds = ([
         { value: "3fa85f64-5717-4562-b3fc-2c963f66afa6", key: "3fa85f64-5717-4562-b3fc-2c963f66afa6", label: "Jaques" },
@@ -32,43 +45,61 @@ const ModifierTache: React.FC = (props: IMyProps) => {
         { value: "0beafe91-5fa7-4883-b9b2-3db519260eba", key: "0beafe91-5fa7-4883-b9b2-3db519260eba", label: "Peuplu" }
     ]);
 
-    const handleUserIdsMenuClick = (e: { key: SetStateAction<string>; }) => {
+
+    const handleUserIdsMenuClick = (e: string) => {
         props.setPersonneAffecteeId(e);
     };
 
-    const handleStatutMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleStatutMenuClick = (e: string) => {
         props.setStatut(e);
         message.info('Vous avez selectionne le statut ' + e);
     };
 
-    const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleTypeMenuClick = (e: string) => {
         props.setType(e);
         message.info('Vous avez selectionne le type ' + e);
     };
 
-    const handleCategorieMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCategorieMenuClick = (e: string) => {
         props.setCategorie(e);
         message.info('Vous avez selectionne la categorie ' + e);
     };
 
-    const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCriticiteMenuClick = (e: string) => {
         props.setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
     const handleTitreChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         props.setTitre(event.currentTarget.value);
-    }
+    };
 
     const handleDescriptionChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         props.setDescription(event.currentTarget.value);
-    }
+    };
 
-    //const handleCancel = () => {
-    //    setToDelete(false);
-    //    props.setChangeTache(false);
-    //    setOpenDetail(false);
-    //};
+
+    const handleChangeValidate = () => {
+        const updatedTache = new Tache(props.lienTache?.tache);
+        updatedTache.statut = props.statut;
+        updatedTache.categorie = props.categorie;
+        updatedTache.type = props.type;
+        updatedTache.criticite = props.criticite;
+        updatedTache.description = props.description;
+        updatedTache.titre = props.titre;
+        updatedTache.personneAffecteeId = props.personneAffecteeId;
+        const command = new ModifierTacheCommand();
+        command.tache = updatedTache;
+        modifierTacheFeature(command)
+            .then(() => {
+                message.info('Tache mise a jour');
+                filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                    .then(() => {
+                        props.setLiensTaches(tacheStore.liensTaches);
+                        props.setChangeTache(false);
+                    });
+            });
+    };
 
     const handleCancel = () => {
         props.setStatut(props.lienTache?.tache?.statut);
@@ -84,29 +115,6 @@ const ModifierTache: React.FC = (props: IMyProps) => {
         props.setOpenDetail(false);
     };
 
-    const handleChangeValidate = () => {
-        const updatedTache = new Tache(props.lienTache?.tache);
-        updatedTache.statut = props.statut;
-        updatedTache.categorie = props.categorie;
-        updatedTache.type = props.type;
-        updatedTache.criticite = props.criticite;
-        updatedTache.description = props.description;
-        updatedTache.titre = props.titre;
-        updatedTache.personneAffecteeId = props.personneAffecteeId;
-        const command = new ModifierTacheCommand();
-        command.tache = updatedTache;
-        modifierTacheFeature(command)
-        .then(() => {
-            message.info('Tache mise a jour');
-            //props.setLocalLienTache(tacheStore.lienTache);
-            filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
-            .then(() => {
-                props.majRender(tacheStore.liensTaches!);
-                props.setChangeTache(false);
-            })
-        });
-    };
-
     return (
         <>
             <Drawer
@@ -118,27 +126,47 @@ const ModifierTache: React.FC = (props: IMyProps) => {
                 width={600}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel}/>
+                        <ActionButton shape="default" size="large" content="Valider"onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
                 <Form.Item>
-                    <DropdownSelect element={props.statut} value={props.statut} items={[
-                        { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
-                        { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
-                        { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
-                        { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
-                    ]} onclick={handleStatutMenuClick} />
+                    <DropdownSelect
+                        element={props.statut}
+                        value={props.statut}
+                        items={[
+                            { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
+                            { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
+                            { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
+                            { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
+                        ]}
+                        onclick={handleStatutMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
-                    <DropdownSelect element={props.criticite} value={props.criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} />
+                    <DropdownSelect
+                        element={props.criticite}
+                        value={props.criticite}
+                        items={criticiteItems}
+                        onclick={handleCriticiteMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
-                    <DropdownSelect element={props.categorie} value={props.categorie} items={categorieItems} onclick={handleCategorieMenuClick} />
+                    <DropdownSelect
+                        element={props.categorie}
+                        value={props.categorie}
+                        items={categorieItems}
+                        onclick={handleCategorieMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
-                    <DropdownSelect element={props.type} value={props.type} items={typeItems} onclick={handleTypeMenuClick} />
+                    <DropdownSelect
+                        element={props.type}
+                        value={props.type}
+                        items={typeItems}
+                        onclick={handleTypeMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
                     <Input disabled={props.lienTache?.estSupprime || toDelete} maxLength={100} onChange={handleTitreChange} value={props.titre} />
@@ -149,13 +177,16 @@ const ModifierTache: React.FC = (props: IMyProps) => {
                 <Form.Item>
                     <Space>
                         <p>Affectation : </p>
-                        <DropdownSelect element={userIds.find(e => e.value == props.personneAffecteeId)?.label} value={props.personneAffecteeId} items={userIds} onclick={handleUserIdsMenuClick} />
+                        <DropdownSelect
+                            element={userIds.find(e => e.value == props.personneAffecteeId)?.label}
+                            value={props.personneAffecteeId}
+                            items={userIds}
+                            onclick={handleUserIdsMenuClick}
+                        />
                     </Space>
                 </Form.Item>
             </Drawer>
         </>
     );
-};
-
-export default ModifierTache;
+});
 

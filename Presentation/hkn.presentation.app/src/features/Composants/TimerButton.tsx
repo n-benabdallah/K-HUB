@@ -1,5 +1,5 @@
 import { DeleteOutlined } from '@ant-design/icons';
-import { Button, Progress } from 'antd';
+import { Progress } from 'antd';
 import { useState } from 'react';
 import { useTimer } from 'react-timer-hook';
 import DangerButton from './DangerButton';
@@ -24,7 +24,8 @@ export default function MyTimer({ timer, whileWaiting, disabled, onClick }) {
     return (
         <DangerButton
             shape="circle"
-            disabled={disabled} 
+            size="medium"
+            disabled={disabled}
             onClick={() => {
                 if (toDelete) {
                     setToDelete(false);
@@ -39,12 +40,11 @@ export default function MyTimer({ timer, whileWaiting, disabled, onClick }) {
 
                     restart(time);
                 }
-            }}
+            } }
             content={toDelete ?
                 <Progress type="circle" percent={(totalSeconds * 100 / initial)} size={30} status="exception" />
                 :
-                <DeleteOutlined />
-            }
+                <DeleteOutlined />}
         />  
     );
 }

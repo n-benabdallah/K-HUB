@@ -2,13 +2,13 @@
 import { Divider } from "@mui/material";
 import { Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
 import { observer } from "mobx-react-lite";
-import { SetStateAction } from "react";
-import { EmailFonction } from "../../app/models/courtiers/common/EmailFonction";
-import { TelephoneFonction } from "../../app/models/courtiers/common/TelephoneFonction";
+import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
+import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
-import { interlocuteurCiviliteItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCivilite";
+import { InterlocuteurCiviliteEnum, interlocuteurCiviliteItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCiviliteEnum";
 import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
-import { interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRole";
+import { InterlocuteurRoleEnum, interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRoleEnum";
+import { InterlocuteurStatutEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurStatutEnum";
 import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
@@ -18,23 +18,33 @@ import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
-    interlocuteurs, setInterlocuteurs,agenceId: string, ajout: boolean, setAjout, change: boolean, setChange, 
-    interlocuteur: Interlocuteur, setInterlocuteur, statut, setStatut, role, setRole, civilite, setCivilite, nom, setNom, prenom, setPrenom, 
-    adresseMail, setAdresseMail, numeroTelephone, setNumeroTelephone, representantLegal: boolean
+    agenceId: string,
+    interlocuteur: Interlocuteur, setInterlocuteur: (arg0: Interlocuteur) => void,
+    interlocuteurs: Interlocuteur[], setInterlocuteurs: (arg0: Interlocuteur[]) => void,
+    statut: string | InterlocuteurStatutEnum, setStatut: (arg0: string | InterlocuteurStatutEnum) => void,
+    role: string | InterlocuteurRoleEnum, setRole: (arg0: string | InterlocuteurRoleEnum) => void,
+    civilite: string | InterlocuteurCiviliteEnum, setCivilite: (arg0: string | InterlocuteurCiviliteEnum) => void,
+    nom: string, setNom: (arg0: string) => void,
+    prenom: string, setPrenom: (arg0: string) => void, 
+    adresseMail: string | undefined, setAdresseMail: (arg0: string) => void,
+    numeroTelephone: string | undefined, setNumeroTelephone: (arg0: string) => void,
+    ajout: boolean, setAjout: (arg0: boolean) => void,
+    change: boolean, setChange: (arg0: boolean) => void,
+    representantLegal: boolean
 }
 
 export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
     const { interlocuteurStore, interlocuteurEmailStore, interlocuteurTelephoneStore } = useStore();
     const { ajouterInterlocuteurFeature, filtrerInterlocuteursFeature, modifierInterlocuteurFeature, desactiverInterlocuteurFeature } = interlocuteurStore;
-    const { ajouterInterlocuteurEmailFeature, filtrerInterlocuteurEmailFeature, modifierInterlocuteurEmailFeature } = interlocuteurEmailStore;
-    const { ajouterInterlocuteurTelephoneFeature, filtrerInterlocuteurTelephoneFeature, modifierInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
+    const { ajouterInterlocuteurEmailFeature, modifierInterlocuteurEmailFeature } = interlocuteurEmailStore;
+    const { ajouterInterlocuteurTelephoneFeature, modifierInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
 
 
-    const handleRoleMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleRoleMenuClick = (e: string) => {
         props.setRole(e);
     };
 
-    const handleCiviliteMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCiviliteMenuClick = (e: string) => {
         props.setCivilite(e);
     };
 
@@ -58,238 +68,8 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
         props.setChange(false);
         props.setAjout(false);
     };
-    
-    const creerInterlocuteur = () => {
-        const command = new AjouterInterlocuteurCommand();
-        command.agenceId = props.agenceId;
-        command.nom = props.nom;
-        command.prenom = props.prenom;
-        command.civilite = props.civilite;
-        command.role = props.role;
-        command.statut = props.statut;
 
-        const feature = ajouterInterlocuteurFeature(props.agenceId, command)
-            .then(() => {
-                message.info('AgenceInterlocuteur ajoutee');
-                props.setInterlocuteur(interlocuteurStore.Interlocuteur);
-                //const intList = props.interlocuteurs;
-                //intList.add(interlocuteurStore.Interlocuteur);
-                //props.setInterlocuteurs(intList.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-
-                // TODO : obligée de filtrer pour que la liste du store soit ausi à jour que la liste locale, donc obligée de filtrer
-                // les mails et telephones aussi derriere pour chaque interlocuteur recupéré
-                // => seule manière d'etre 100% accurate et à jour partout
-
-                //filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                //.then(() => {
-                //    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-                //});
-
-                //return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                //    .then(() => {
-                //        return interlocuteurStore.Interlocuteurs;
-                //    });
-
-                filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                .then(() => {
-                    console.log(interlocuteurStore.Interlocuteurs);
-
-                    (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-                        .then(() => {
-                            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                                interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-                        });
-
-                        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-                        .then(() => {
-                            if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-                        })
-                    })
-                })
-                .then(() => {
-                    console.log(interlocuteurStore.Interlocuteurs);
-                    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs);
-                })
-                //.then(() => {
-                //    const noms = [];
-                //    const sortedInterlocuteursList = agenceStore.AgenceInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1);
-                //    setLocalInterlocuteurs(sortedInterlocuteursList);
-                //    sortedInterlocuteursList?.map(e => (
-                //        noms.push({ label: e.nom + " " + e.prenom, value: e.id })
-                //    ));
-                //    setInterlocuteursNoms(noms);
-                //})
-            });
-
-        return feature;
-    }
-
-    const modifierInterlocuteur = () => {
-        const newInterlocuteur = new Interlocuteur(props.interlocuteur);
-        newInterlocuteur.statut = props.statut;
-        newInterlocuteur.role = props.role;
-        newInterlocuteur.civilite = props.civilite;
-        newInterlocuteur.nom = props.nom;
-        newInterlocuteur.prenom = props.prenom;
-
-        const commandInterlocuteur = new ModifierInterlocuteurCommand();
-        commandInterlocuteur.interlocuteur = newInterlocuteur;
-
-        const feature = modifierInterlocuteurFeature(props.agenceId, commandInterlocuteur)
-        .then(() => {
-            message.info('Interlocuteur mis a jour');
-            props.setInterlocuteur(interlocuteurStore.Interlocuteur);
-            //props.setInterlocuteur(interlocuteurStore.Interlocuteur);
-            //const intList = props.interlocuteurs;
-            //intList.filter(int => int.id == props.interlocuteur.id)[0] = interlocuteurStore.Interlocuteur;
-            //props.setInterlocuteurs(intList.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-            //filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-            //.then(() => {
-            //    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-            //    //return interlocuteurStore.Interlocuteurs;
-            //});
-            filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-            .then(() => {
-                console.log(interlocuteurStore.Interlocuteurs);
-
-                (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-                    .then(() => {
-                        if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-                            interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-                    });
-
-                    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-                    .then(() => {
-                        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-                            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-                    })
-                })
-            })
-            .then(() => {
-                console.log(interlocuteurStore.Interlocuteurs);
-                props.setInterlocuteurs(interlocuteurStore.Interlocuteurs);
-            })
-        })
-
-        return feature;
-    }
-
-    const creerEmail = (/*interlocueurAjoute, interlocuteurs: Interlocuteur[]*/) => {
-        const command = new AjouterInterlocuteurEmailCommand();
-        command.interlocuteurId = props.interlocuteur.id;
-        command.adresseMail = props.adresseMail;
-        command.fonction = EmailFonction.Defaut;
-        command.libelle = props.interlocuteur.nom + " " + props.interlocuteur.prenom;
-
-        ajouterInterlocuteurEmailFeature(props.agenceId, props.interlocuteur.id, command)
-        .then(() => {
-            message.info('Email ajoute');
-            const int = props.interlocuteur
-            int.email = interlocuteurEmailStore.InterlocuteurEmail;
-            props.setInterlocuteur(int);
-            const intList = props.interlocuteurs;
-            intList.filter(int => int.id == props.interlocuteur.id)[0].email = interlocuteurEmailStore.InterlocuteurEmail;
-            props.setInterlocuteurs(intList);
-
-            //interlocuteurs.map(interlocuteur => {
-            //    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            //        .then(() => {
-            //            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
-            //                interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-            //            }
-            //        })
-            //})
-        });
-    }
-
-    const modifierEmail = () => {
-        const newEmail = new InterlocuteurEmail(props.interlocuteur.email);
-        newEmail.adresseMail = props.adresseMail;
-
-        const commandEmail = new ModifierInterlocuteurEmailCommand();
-        commandEmail.email = newEmail;
-
-        modifierInterlocuteurEmailFeature(props.agenceId, props.interlocuteur.id, commandEmail)
-        .then(() => {
-            message.info('Email mis a jour');
-            const int = props.interlocuteur
-            int.email = interlocuteurEmailStore.InterlocuteurEmail;
-            props.setInterlocuteur(int);
-            const intList = props.interlocuteurs;
-            intList.filter(int => int.id == props.interlocuteur.id)[0].email = interlocuteurEmailStore.InterlocuteurEmail;
-            props.setInterlocuteurs(intList);
-
-            //interlocuteurs.map(interlocuteur => {
-            //    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            //    .then(() => {
-            //        if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
-            //            interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-            //        }
-            //    })
-            //})
-        });
-    }
-
-    const creerTelephone = (/*interlocueurAjoute, interlocuteurs: Interlocuteur[]*/) => {
-        const command = new AjouterInterlocuteurTelephoneCommand();
-        command.interlocuteurId = props.interlocuteur.id;
-        command.numeroTelephone = props.numeroTelephone;
-        command.fonction = TelephoneFonction.Defaut;
-        command.libelle = props.interlocuteur.nom + " " + props.interlocuteur.prenom;
-
-        ajouterInterlocuteurTelephoneFeature(props.agenceId, props.interlocuteur.id, command)
-        .then(() => {
-            message.info('Telephone ajoute');
-            const int = props.interlocuteur
-            int.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-            props.setInterlocuteur(int);
-            const intList = props.interlocuteurs;
-            intList.filter(int => int.id == props.interlocuteur.id)[0].telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-            props.setInterlocuteurs(intList);
-
-            //interlocuteurs.map(interlocuteur => {
-            //    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            //    .then(() => {
-            //        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
-            //            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-            //        }
-            //    })
-            //})
-        });
-    }
-
-    const modifierTelephone = (/*interlocuteurs: Interlocuteur[]*/) => {
-        const newTelephone = new InterlocuteurTelephone(props.interlocuteur.telephone);
-        newTelephone.numeroTelephone = props.numeroTelephone;
-
-        const commandTelephone = new ModifierInterlocuteurTelephoneCommand();
-        commandTelephone.telephone = newTelephone;
-
-        modifierInterlocuteurTelephoneFeature(props.agenceId, props.interlocuteur.id, commandTelephone)
-        .then(() => {
-            message.info('Telephone mis a jour');
-            const int = props.interlocuteur
-            int.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-            props.setInterlocuteur(int);
-            const intList = props.interlocuteurs;
-            intList.filter(int => int.id == props.interlocuteur.id)[0].telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-            props.setInterlocuteurs(intList);
-
-            //interlocuteurs.map(interlocuteur => {
-            //    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-            //    .then(() => {
-            //        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
-            //            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-            //        }
-            //    })
-            //})
-        });
-    }
-
-    const ajoutOrChange = (ajout : bool)=>  {
+    const ajoutOrChange = (ajout : boolean)=>  {
         if (ajout) {
             const command = new AjouterInterlocuteurCommand();
             command.agenceId = props.agenceId;
@@ -300,7 +80,8 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
             command.statut = props.statut;
 
             return ajouterInterlocuteurFeature(props.agenceId, command)
-        } else {
+        }
+        else {
             const newInterlocuteur = new Interlocuteur(props.interlocuteur);
             newInterlocuteur.statut = props.statut;
             newInterlocuteur.role = props.role;
@@ -313,251 +94,111 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
 
             return modifierInterlocuteurFeature(props.agenceId, commandInterlocuteur)
         }
-
     }
 
     const handleChangeValidate = () => {
         ajoutOrChange(props.ajout)
-        .then(() => {
-            message.info('AgenceInterlocuteur ajoutee');
-            props.setInterlocuteur(interlocuteurStore.Interlocuteur);
-
-            filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
             .then(() => {
-                console.log(interlocuteurStore.Interlocuteurs);
+                message.info('AgenceInterlocuteur ajoutee');
+                props.setInterlocuteur(interlocuteurStore.Interlocuteur!);
 
-                (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                    if (interlocuteur.id == interlocuteurStore.Interlocuteur?.id) {
-                        const currentIntEmail = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.email;
+                filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                    .then(() => {
+                        console.log(interlocuteurStore.Interlocuteurs);
 
-                        if (currentIntEmail != undefined && currentIntEmail.adresseMail != props.adresseMail) {
-                            //modifierEmail();
-                            const newEmail = new InterlocuteurEmail(currentIntEmail);
-                            newEmail.adresseMail = props.adresseMail;
+                        (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
+                            if (interlocuteur.id == interlocuteurStore.Interlocuteur?.id) {
+                                const currentIntEmail = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.email;
 
-                            const commandEmail = new ModifierInterlocuteurEmailCommand();
-                            commandEmail.email = newEmail;
+                                if (currentIntEmail != undefined && currentIntEmail.adresseMail != props.adresseMail) {
+                                    const newEmail = new InterlocuteurEmail(currentIntEmail);
+                                    newEmail.adresseMail = props.adresseMail;
 
-                            modifierInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, commandEmail)
-                            .then(() => {
-                                message.info('Email mis a jour');
-                                interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
-                            })
-                        }
-                        else if (currentIntEmail == undefined && props.adresseMail != undefined && props.adresseMail != "") {
-                            //creerEmail(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/); // TODO : reprendre ici avec telephones puis avec l'ajout puis voir pourquoi le validate met mal à jour les infos
-                            const command = new AjouterInterlocuteurEmailCommand();
-                            command.interlocuteurId = interlocuteur.id;
-                            command.adresseMail = props.adresseMail;
-                            command.fonction = EmailFonction.Defaut;
-                            command.libelle = props.nom + " " + props.prenom;
+                                    const commandEmail = new ModifierInterlocuteurEmailCommand();
+                                    commandEmail.email = newEmail;
 
-                            ajouterInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, command)
-                            .then(() => {
-                                message.info('Email ajoute');
-                                interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
-                            })
-                        }
-                        else {
-                            interlocuteur.email = currentIntEmail;
-                        }
+                                    modifierInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, commandEmail)
+                                        .then(() => {
+                                            message.info('Email mis a jour');
+                                            interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
+                                        })
+                                }
+                                else if (currentIntEmail == undefined && props.adresseMail != undefined && props.adresseMail != "") {
+                                    const command = new AjouterInterlocuteurEmailCommand();
+                                    command.interlocuteurId = interlocuteur.id;
+                                    command.adresseMail = props.adresseMail;
+                                    command.fonction = EmailFonctionEnum.Defaut;
+                                    command.libelle = props.nom + " " + props.prenom;
 
-                        const currentIntTelephone = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.telephone;
+                                    ajouterInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, command)
+                                        .then(() => {
+                                            message.info('Email ajoute');
+                                            interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
+                                        })
+                                }
+                                else {
+                                    interlocuteur.email = currentIntEmail;
+                                }
 
-                        if (currentIntTelephone != undefined && currentIntTelephone.numeroTelephone != props.numeroTelephone) {
-                            //modifierTelephone();
-                            const newTelephone = new InterlocuteurTelephone(currentIntTelephone);
-                            newTelephone.numeroTelephone = props.numeroTelephone;
+                                const currentIntTelephone = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.telephone;
 
-                            const commandTelephone = new ModifierInterlocuteurTelephoneCommand();
-                            commandTelephone.telephone = newTelephone;
+                                if (currentIntTelephone != undefined && currentIntTelephone.numeroTelephone != props.numeroTelephone) {
+                                    const newTelephone = new InterlocuteurTelephone(currentIntTelephone);
+                                    newTelephone.numeroTelephone = props.numeroTelephone;
 
-                            modifierInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, commandTelephone)
-                            .then(() => {
-                                message.info('Telephone mis a jour');
-                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-                            })
-                        }
-                        else if (currentIntTelephone == undefined && props.numeroTelephone != undefined && props.numeroTelephone != "") {
-                            //creerTelephone(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/); // TODO : reprendre ici avec telephones puis avec l'ajout puis voir pourquoi le validate met mal à jour les infos
-                            const command = new AjouterInterlocuteurTelephoneCommand();
-                            command.interlocuteurId = interlocuteur.id;
-                            command.numeroTelephone = props.numeroTelephone;
-                            command.fonction = TelephoneFonction.Defaut;
-                            command.libelle = props.nom + " " + props.prenom;
+                                    const commandTelephone = new ModifierInterlocuteurTelephoneCommand();
+                                    commandTelephone.telephone = newTelephone;
 
-                            ajouterInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, command)
-                            .then(() => {
-                                message.info('Telephone ajoute');
-                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-                            })
-                        }
-                        else {
-                            interlocuteur.telephone = currentIntTelephone;
-                        }
+                                    modifierInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, commandTelephone)
+                                        .then(() => {
+                                            message.info('Telephone mis a jour');
+                                            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
+                                        })
+                                }
+                                else if (currentIntTelephone == undefined && props.numeroTelephone != undefined && props.numeroTelephone != "") {
+                                    const command = new AjouterInterlocuteurTelephoneCommand();
+                                    command.interlocuteurId = interlocuteur.id;
+                                    command.numeroTelephone = props.numeroTelephone;
+                                    command.fonction = TelephoneFonctionEnum.Defaut;
+                                    command.libelle = props.nom + " " + props.prenom;
 
-                        //if (interlocuteur.telephone != undefined && interlocuteur.telephone?.numeroTelephone != props.numeroTelephone)
-                        //    modifierTelephone();
-                        //else if (interlocuteur.telephone == undefined && props.numeroTelephone != undefined && props.numeroTelephone != "")
-                        //    creerTelephone(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/);
-                    }
-                    else {
-                        interlocuteur.email = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.email;
-                        interlocuteur.telephone = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.telephone;
-                    }
-                })
+                                    ajouterInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, command)
+                                        .then(() => {
+                                            message.info('Telephone ajoute');
+                                            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
+                                        })
+                                }
+                                else {
+                                    interlocuteur.telephone = currentIntTelephone;
+                                }
+                            }
+                            else {
+                                interlocuteur.email = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.email;
+                                interlocuteur.telephone = props.interlocuteurs.filter(int => int.id == interlocuteur.id)[0]?.telephone;
+                            }
+                        })
+                    })
+                    .then(() => {
+                        const int = interlocuteurStore.Interlocuteurs;
+                        props.setInterlocuteurs(int == undefined ? [] : int);
+                        props.setChange(false);
+                        props.setAjout(false);
+                    })
             })
-            .then(() => {
-                props.setInterlocuteurs(interlocuteurStore.Interlocuteurs);
-                props.setChange(false);
-                props.setAjout(false);
-            })
-        })
-
-
-
-
-        ///////////////////////////////////////////////////////
-        //if (props.change) {
-        //    modifierInterlocuteur()
-        //    .then(() => {
-        //        if (props.interlocuteur.email != undefined && props.interlocuteur.email?.adresseMail != props.adresseMail)
-        //            modifierEmail();
-        //        else if (props.interlocuteur.email == undefined && props.adresseMail != undefined && props.adresseMail != "")
-        //            creerEmail(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/); // TODO : reprendre ici avec telephones puis avec l'ajout puis voir pourquoi le validate met mal à jour les infos
-
-        //        if (props.interlocuteur.telephone != undefined && props.interlocuteur.telephone?.numeroTelephone != props.numeroTelephone) 
-        //            modifierTelephone();
-        //        else if (props.interlocuteur.telephone == undefined && props.numeroTelephone != undefined && props.numeroTelephone != "")
-        //            creerTelephone(/*interlocuteurStore.Interlocuteur, updatedInterlocuteurs*/);
-
-        //        //props.setInterlocuteurs(updatedInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-        //        props.setChange(false);
-        //        props.setAjout(false);
-        //    })
-        //}
-        //if (props.ajout) {
-        //    const command = new AjouterInterlocuteurCommand();
-        //    command.agenceId = props.agenceId;
-        //    command.nom = props.nom;
-        //    command.prenom = props.prenom;
-        //    command.civilite = props.civilite;
-        //    command.role = props.role;
-        //    command.statut = props.statut;
-
-        //    ajouterInterlocuteurFeature(props.agenceId, command)
-        //    .then(() => {
-        //        message.info('AgenceInterlocuteur ajoutee');
-        //        props.setInterlocuteur(interlocuteurStore.Interlocuteur);
-
-        //        filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-        //        .then(() => {
-        //            console.log(interlocuteurStore.Interlocuteurs);
-
-        //            (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-        //                if (interlocuteurStore.Interlocuteur?.id == interlocuteur.id) {
-        //                    if (props.adresseMail != undefined && props.adresseMail != "") {
-        //                        const command = new AjouterInterlocuteurEmailCommand();
-        //                        command.interlocuteurId = interlocuteur.id;
-        //                        command.adresseMail = props.adresseMail;
-        //                        command.fonction = EmailFonction.Defaut;
-        //                        command.libelle = props.nom + " " + props.prenom;
-
-        //                        ajouterInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, command)
-        //                            .then(() => {
-        //                                message.info('Email ajoute');
-        //                                //const int = props.interlocuteur
-        //                                interlocuteur.email = interlocuteurEmailStore.InterlocuteurEmail;
-        //                                props.setInterlocuteur(interlocuteur);
-        //                                //const intList = props.interlocuteurs;
-        //                                //intList.filter(int => int.id == props.interlocuteur.id)[0].email = interlocuteurEmailStore.InterlocuteurEmail;
-        //                                //props.setInterlocuteurs(intList);
-
-        //                                //interlocuteurs.map(interlocuteur => {
-        //                                //    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-        //                                //        .then(() => {
-        //                                //            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
-        //                                //                interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-        //                                //            }
-        //                                //        })
-        //                                //})
-        //                            });
-        //                    }
-        //                    //creerEmail();
-
-        //                    if (props.numeroTelephone != undefined && props.numeroTelephone != "") {
-        //                        const command = new AjouterInterlocuteurTelephoneCommand();
-        //                        command.interlocuteurId = interlocuteur.id;
-        //                        command.numeroTelephone = props.numeroTelephone;
-        //                        command.fonction = TelephoneFonction.Defaut;
-        //                        command.libelle = props.nom + " " + props.prenom;
-
-        //                        ajouterInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, command)
-        //                            .then(() => {
-        //                                message.info('Telephone ajoute');
-        //                                //const int = interlocuteur
-        //                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-        //                                props.setInterlocuteur(interlocuteur);
-        //                                //const intList = props.interlocuteurs;
-        //                                //intList.filter(int => int.id == props.interlocuteur.id)[0].telephone = interlocuteurTelephoneStore.InterlocuteurTelephone;
-        //                                //props.setInterlocuteurs(intList);
-
-        //                                //interlocuteurs.map(interlocuteur => {
-        //                                //    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-        //                                //    .then(() => {
-        //                                //        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
-        //                                //            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-        //                                //        }
-        //                                //    })
-        //                                //})
-        //                            });
-        //                    }
-        //                    //creerTelephone();
-        //                } else {
-        //                    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-        //                    .then(() => {
-        //                        if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0)
-        //                            interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-        //                    });
-
-        //                    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id + "&fonction=Defaut")
-        //                    .then(() => {
-        //                        if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0)
-        //                            interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-        //                    })
-        //                    }
-        //                })
-        //        })
-        //        .then(() => {
-        //            console.log(interlocuteurStore.Interlocuteurs);
-        //            props.setInterlocuteurs(interlocuteurStore.Interlocuteurs);
-        //        })
-        //    });
-        //    //creerInterlocuteur()
-        //    //.then(() => {
-        //    //    if (props.adresseMail != undefined && props.adresseMail != "")
-            //        creerEmail();
-            //    if (props.numeroTelephone != undefined && props.numeroTelephone != "")
-            //        creerTelephone();
-
-            //    //props.setInterlocuteurs(updatedInterlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-            //    props.setChange(false);
-            //    props.setAjout(false);
-            //});
-        //}
     };
 
     const handleDesactivateInterlocuteur = () => {
         desactiverInterlocuteurFeature(props.agenceId, props.interlocuteur.id)
-        .then(() => {
-            message.info('Interlocuteur mis a jour');
-            return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                .then(() => {
-                    props.setInterlocuteurs(interlocuteurStore.Interlocuteurs?.sort((a, b) => a.role == "RepresentantLegal" ? -1 : 1));
-                    props.setChange(false);
-                    props.setAjout(false);
-                })
-        })
+            .then(() => {
+                message.info('Interlocuteur mis a jour');
+                return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                    .then(() => {
+                        const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
+                        props.setInterlocuteurs(int == undefined ? [] : int);
+                        props.setChange(false);
+                        props.setAjout(false);
+                    })
+            })
     };
 
     return (
@@ -570,8 +211,8 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
@@ -584,7 +225,7 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <DangerButton content="Desactiver" onClick={undefined} disabled={undefined} shape={undefined} size={undefined}/>
+                                <DangerButton shape="defalut" size="medium" content="Desactiver" onClick={undefined} />
                             </Popconfirm>
                             <br />
                             <br />
@@ -594,10 +235,21 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
                         : undefined
                     }
                     <Form.Item>
-                        <DropdownSelect element={props.role} value={props.role} items={interlocuteurRoleItems} onclick={handleRoleMenuClick} disabled={props.representantLegal} />
+                        <DropdownSelect
+                            element={props.role}
+                            value={props.role}
+                            items={interlocuteurRoleItems}
+                            onclick={handleRoleMenuClick}
+                            disabled={props.representantLegal}
+                        />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={props.civilite} value={props.civilite} items={interlocuteurCiviliteItems} onclick={handleCiviliteMenuClick}/>
+                        <DropdownSelect
+                            element={props.civilite}
+                            value={props.civilite}
+                            items={interlocuteurCiviliteItems}
+                            onclick={handleCiviliteMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="Nom" showCount maxLength={100} onChange={handleNomChange} value={props.nom} />

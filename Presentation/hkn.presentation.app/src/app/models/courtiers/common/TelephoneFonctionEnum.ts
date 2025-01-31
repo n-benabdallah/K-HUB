@@ -1,4 +1,4 @@
-export enum TelephoneFonction {
+export enum TelephoneFonctionEnum {
 	Defaut = 0,
 	Affichage = 1,
 	Supplementaire = 2

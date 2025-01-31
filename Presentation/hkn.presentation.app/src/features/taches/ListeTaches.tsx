@@ -1,8 +1,8 @@
 import { CheckOutlined, ClockCircleOutlined, LockOutlined, WarningOutlined } from "@ant-design/icons";
 import { Divider, List, Space } from "antd";
 import { LienTache } from "../../app/models/taches/LienTache";
-import { categorieItems } from '../../app/models/taches/TacheCategorie';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite';
+import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
 import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";

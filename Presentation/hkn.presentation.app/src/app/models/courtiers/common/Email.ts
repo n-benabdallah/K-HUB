@@ -1,9 +1,9 @@
-import { EmailFonction } from "./EmailFonction";
+import { EmailFonctionEnum } from "./EmailFonctionEnum";
 
 export class Email {
     libelle: string;
-    adresseMail: string;
-    fonction: EmailFonction;
+    adresseMail: string | undefined;
+    fonction: EmailFonctionEnum | string;
 
     constructor(init?: Email) {
         this.libelle = init?.libelle!;

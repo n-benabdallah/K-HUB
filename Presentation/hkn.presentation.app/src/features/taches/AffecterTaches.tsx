@@ -1,8 +1,7 @@
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
-import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { useEffect, useState } from "react";
-import { arrayMove as dndKitArrayMove } from "@dnd-kit/sortable";
+import { arrayMove as dndKitArrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { Flex, message, Space } from "antd";
+import { useEffect, useState } from "react";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";

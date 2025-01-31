@@ -1,4 +1,4 @@
-export enum EmailFonction {
+export enum EmailFonctionEnum {
 	Defaut = 0,
 	Affichage = 1,
 	BordereauCommissions = 2,

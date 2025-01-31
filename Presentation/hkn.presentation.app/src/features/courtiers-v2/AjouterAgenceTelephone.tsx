@@ -4,7 +4,7 @@ import { Button, Form, Input, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { SetStateAction } from "react";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
-import { telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonction";
+import { telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import DropdownSelect from "../composants/DropdownSelect";
 

@@ -5,11 +5,11 @@ import AgenceEmailStore from "./AgenceEmailStore";
 import AgenceStore from "./AgenceStore";
 import AgenceTelephoneStore from "./AgenceTelephoneStore";
 import CommonStore from "./CommonStore";
+import InterlocuteurEmailStore from "./InterlocuteurEmailStore";
+import InterlocuteurStore from "./InterlocuteurStore";
+import InterlocuteurTelephoneStore from "./InterlocuteurTelephoneStore";
 import NoteStore from "./NoteStore";
 import TacheStore from "./TacheStore";
-import InterlocuteurStore from "./InterlocuteurStore";
-import InterlocuteurEmailStore from "./InterlocuteurEmailStore";
-import InterlocuteurTelephoneStore from "./InterlocuteurTelephoneStore";
 
 interface Store {
     CommonStore: CommonStore;

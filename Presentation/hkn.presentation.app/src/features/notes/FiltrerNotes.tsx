@@ -6,9 +6,9 @@ import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienNote } from '../../app/models/notes/LienNote';
-import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
-import { noteStatutItems } from '../../app/models/notes/NoteStatut';
-import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
+import { noteStatutItems } from '../../app/models/notes/NoteStatutEnum';
+import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 

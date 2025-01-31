@@ -1,9 +1,9 @@
-import { TelephoneFonction } from "./TelephoneFonction";
+import { TelephoneFonctionEnum } from "./TelephoneFonctionEnum";
 
 export class Telephone {
     libelle: string;
-    numeroTelephone: string;
-    fonction: TelephoneFonction;
+    numeroTelephone: string | undefined;
+    fonction: TelephoneFonctionEnum | string;
 
     constructor(init?: Telephone) {
         this.libelle = init?.libelle!;

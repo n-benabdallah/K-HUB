@@ -1,14 +1,14 @@
-import { NoteCriticite } from "./NoteCriticite";
-import { NoteStatut } from "./NoteStatut";
-import { NoteVisibilite } from "./NoteVisibilite";
+import { NoteCriticiteEnum } from "./NoteCriticiteEnum";
+import { NoteStatutEnum } from "./NoteStatutEnum";
+import { NoteVisibiliteEnum } from "./NoteVisibiliteEnum";
 
 export class Note {
     id: string;
     moduleId: string;
-    statut: NoteStatut | NoteStatut.Brouillon;
-    visibilite: NoteVisibilite;
-    criticite: NoteCriticite | NoteCriticite.Normal;
-    commentaire: string;
+    statut: NoteStatutEnum | undefined | string;
+    visibilite: NoteVisibiliteEnum | string | undefined;
+    criticite: NoteCriticiteEnum | undefined | string;
+    commentaire: string | undefined;
     publicationDate: Date;
 
     constructor(init?: Note) {

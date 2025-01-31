@@ -2,12 +2,12 @@
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Flex, Form, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
-import { useStore } from "../../app/stores/Store";
-import TimerButton from "../composants/TimerButton";
 import { InterlocuteurEmail } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { InterlocuteurTelephone } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import { useStore } from "../../app/stores/Store";
+import TimerButton from "../composants/TimerButton";
 import AjouterAgenceInterlocuteur from "./AjouterAgenceInterlocuteur";
 
 interface IMyProps { agenceId: string, interlocuteurs: Interlocuteur[], setInterlocuteurs }

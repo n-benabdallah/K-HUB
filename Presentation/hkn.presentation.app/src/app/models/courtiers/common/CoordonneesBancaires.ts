@@ -1,11 +1,11 @@
-import { CoordonneesBancairesType } from "./CoordonneesBancairesType";
+import { CoordonneesBancairesTypeEnum } from "./CoordonneesBancairesTypeEnum";
 
 export class CoordonneesBancaires {
     titulaire: string;
     domiciliation: string;
     iban: string;
     bic: string;
-    type: CoordonneesBancairesType;
+    type: CoordonneesBancairesTypeEnum | string;
 
     constructor(init?: CoordonneesBancaires) {
         this.titulaire = init?.titulaire!;

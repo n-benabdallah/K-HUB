@@ -1,4 +1,4 @@
-export enum CoordonneesBancairesType {
+export enum CoordonneesBancairesTypeEnum {
 	Defaut = 0,
 	Remboursement = 1
 }

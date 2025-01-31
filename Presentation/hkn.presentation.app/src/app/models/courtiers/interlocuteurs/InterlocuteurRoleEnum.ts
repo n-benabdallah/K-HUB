@@ -1,4 +1,4 @@
-export enum InterlocuteurRole {
+export enum InterlocuteurRoleEnum {
 	Collaborateur = 0,
 	RepresentantLegal = 1
 }

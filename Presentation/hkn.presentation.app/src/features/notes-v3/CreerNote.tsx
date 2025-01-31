@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { SetStateAction, useState } from 'react';
+import { useState } from 'react';
+import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
-import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
-import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
+import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
@@ -12,7 +13,13 @@ import NeutralButton from '../composants/NeutralButton';
 
 const { TextArea } = Input;
 
-interface IMyProps { setLiensNotes, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, creationNote: boolean, setCreationNote }
+interface IMyProps {
+    setLiensNotes: (arg0: LienNote[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string,
+    afficherSupprimes: boolean,
+    creationNote: boolean, setCreationNote: (arg0: boolean) => void
+}
 export default observer(function CreerNote (props: IMyProps) {
     const { noteStore } = useStore();
     const { creerNoteFeature, filtrerNotesFeature } = noteStore;
@@ -26,14 +33,12 @@ export default observer(function CreerNote (props: IMyProps) {
     const [module, setModule] = useState("ModuleNotes");
 
     
-    const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        //setCriticite(e.key);
+    const handleCriticiteMenuClick = (e: string) => {
         setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
-    const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        //setVisibilite(e.key);
+    const handleVisibiliteMenuClick = (e: string) => {
         setVisibilite(e);
         message.info('Vous avez selectionne le niveau de visibilite ' + e);
     };
@@ -41,11 +46,6 @@ export default observer(function CreerNote (props: IMyProps) {
     const handleCommentaireChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         setCommentaire(event.currentTarget.value);
     }
-
-    const handleCancel = () => {
-        props.setCreationNote(false);
-        resetFormulaire();
-    };
 
     const creerNote = () => {
         const command = new CreerNoteCommand();
@@ -61,9 +61,9 @@ export default observer(function CreerNote (props: IMyProps) {
         creerNoteFeature(command)
             .then(() => {
                 filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
-                .then(() => {
-                    props.setLiensNotes(noteStore.liensNotes);
-                });
+                    .then(() => {
+                        props.setLiensNotes(noteStore.liensNotes);
+                    });
 
                 handleCancel();
             });
@@ -76,6 +76,11 @@ export default observer(function CreerNote (props: IMyProps) {
         setCommentaire("");
     }
 
+    const handleCancel = () => {
+        props.setCreationNote(false);
+        resetFormulaire();
+    };
+
     return (
         <>
             <Drawer
@@ -86,26 +91,33 @@ export default observer(function CreerNote (props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={creerNote} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel}  />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={creerNote} />
                     </Flex>
                 } 
             >
                 <Form>
                     <Form.Item>
-                        <Radio.Group
-                            value={statut}
-                            onChange={(e) => setStatut(e.target.value)}
-                        >
+                        <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
                             <Radio.Button value="brouillon">Brouillon</Radio.Button>
                             <Radio.Button value="publie">Publier</Radio.Button>
                         </Radio.Group>
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} />
+                        <DropdownSelect
+                            element={criticite}
+                            value={criticite}
+                            items={noteCriticiteItems}
+                            onclick={handleCriticiteMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} />
+                        <DropdownSelect
+                            element={visibilite}
+                            value={visibilite}
+                            items={noteVisibiliteItems}
+                            onclick={handleVisibiliteMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />

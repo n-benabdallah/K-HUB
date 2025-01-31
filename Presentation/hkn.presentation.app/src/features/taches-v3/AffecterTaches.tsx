@@ -1,25 +1,35 @@
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
-import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { useEffect, useState } from "react";
-import { arrayMove as dndKitArrayMove } from "@dnd-kit/sortable";
+import { arrayMove as dndKitArrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { Flex, message, Space } from "antd";
+import { useEffect, useState } from "react";
+import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import Droppable from "./Droppable";
 
+//type Items = {
+//    group1: LienTache[] | undefined,
+//    group2: LienTache[] | undefined,
+//    group3: LienTache[] | undefined,
+//    group4: LienTache[] | undefined,
+//    group5: LienTache[] | undefined,
+//    group6: LienTache[] | undefined,
+//    group7: LienTache[] | undefined
+//}
+
 function AffecterTaches() {
     const { tacheStore } = useStore();
     const { listerTachesFeature, modifierTacheFeature } = tacheStore;
-    const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
+
     const [items, setItems] = useState({
-        group1: [],
-        group2: [],
-        group3: [],
-        group4: [],
-        group5: [],
-        group6: [],
-        group7: [],
-    });
+            group1: [],
+            group2: [],
+            group3: [],
+            group4: [],
+            group5: [],
+            group6: [],
+            group7: [],
+        });        
 
     const itemsPersonne = {
         group1: undefined,
@@ -35,24 +45,20 @@ function AffecterTaches() {
         listerTachesFeature(false)
             .then(() => {
                 console.log(tacheStore.liensTaches);
-                setLocalLiensTaches(tacheStore.liensTaches);
-                majRender();
+                setItems({
+                    group1: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group1"]),
+                    group2: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group2"][0]),
+                    group3: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group3"][0]),
+                    group4: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group4"][0]),
+                    group5: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group5"][0]),
+                    group6: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group6"][0]),
+                    group7: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group7"][0]),
+                });
             })
     }, [listerTachesFeature])
 
-    function majRender() {
-        setItems({
-            group1: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group1"]),
-            group2: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group2"][0]),
-            group3: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group3"][0]),
-            group4: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group4"][0]),
-            group5: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group5"][0]),
-            group6: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group6"][0]),
-            group7: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group7"][0]),
-        })
-    }
 
-    const handleAffectation = (tache : Tache, personneAffectee : string) => {
+    const handleAffectation = (tache: Tache, personneAffectee: string | undefined) => {
         const updatedTache = new Tache(tache);
         updatedTache.personneAffecteeId = personneAffectee;
 
@@ -75,15 +81,15 @@ function AffecterTaches() {
         })
     );
 
-    const removeAtIndex = (array, index) => {
+    const removeAtIndex = (array : [], index: number) => {
         return [...array.slice(0, index), ...array.slice(index + 1)];
     };
 
-    const insertAtIndex = (array, index, item) => {
+    const insertAtIndex = (array: [], index: number, item: LienTache) => {
         return [...array.slice(0, index), item, ...array.slice(index)];
     };
 
-    const arrayMove = (array, oldIndex, newIndex) => {
+    const arrayMove = (array: [], oldIndex: number, newIndex: number) => {
         return dndKitArrayMove(array, oldIndex, newIndex);
     };
 
@@ -159,11 +165,11 @@ function AffecterTaches() {
 
     const moveBetweenContainers = (
         items,
-        activeContainer,
-        activeIndex,
-        overContainer,
-        overIndex,
-        item
+        activeContainer: string | number,
+        activeIndex: number,
+        overContainer: string,
+        overIndex: number,
+        item: LienTache
     ) => {
         if (overContainer == "group1") 
             handleAffectation(item.tache, undefined);
@@ -183,14 +189,14 @@ function AffecterTaches() {
             onDragOver={handleDragOver}
         >
             <Space>
-                {<Droppable id={"group1"} taches={items["group1"]} majRender={majRender} key={"group1"} />}
+                <Droppable id={"group1"} taches={items["group1"]} key={"group1"} />
                 <Flex style={{ display: "flex",  }}>
                     <Space wrap>
                         {Object.keys(items).map((group) => (
                             group != "group1" ?
                                 <Space wrap direction="vertical">
                                     <span>{itemsPersonne[group][1]} :</span>
-                                    <Droppable id={group} taches={items[group]} majRender={majRender} />
+                                    <Droppable id={group} taches={items[group]} />
                                 </Space>
                                 : <></>
                         ))}

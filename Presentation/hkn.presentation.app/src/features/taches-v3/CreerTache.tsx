@@ -1,12 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { SetStateAction, useState } from 'react';
+import { useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
-import { categorieItems } from '../../app/models/taches/TacheCategorie';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite';
-import { typeItems } from '../../app/models/taches/TacheType';
+import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
+import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
@@ -14,7 +14,13 @@ import NeutralButton from '../composants/NeutralButton';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, afficherSupprimes, coucheMetier, coucheMetierId, creationTache, setCreationTache }
+interface IMyProps {
+    setLiensTaches: (arg0: LienTache[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string,
+    creationTache: boolean , setCreationTache: (arg0: boolean) => void
+    afficherSupprimes: boolean,
+}
 export default observer(function CreerTache(props: IMyProps) {
 
     const { tacheStore } = useStore();
@@ -31,17 +37,17 @@ export default observer(function CreerTache(props: IMyProps) {
     const [module, setModule] = useState("ModuleTaches");
 
 
-    const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleTypeMenuClick = (e: string) => {
         setType(e);
         message.info('Vous avez selectionne le type ' + e);
     };
 
-    const handleCategorieMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCategorieMenuClick = (e: string) => {
         setCategorie(e);
         message.info('Vous avez selectionne la categorie ' + e);
     };
 
-    const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCriticiteMenuClick = (e: string) => {
         setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
@@ -53,11 +59,6 @@ export default observer(function CreerTache(props: IMyProps) {
     const handleDescriptionChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         setDescription(event.currentTarget.value);
     }
-
-    const handleCancel = () => {
-        props.setCreationTache(false);
-        resetFormulaire();
-    };
 
     const creerTache = () => {
         const command = new CreerTacheCommand();
@@ -74,14 +75,14 @@ export default observer(function CreerTache(props: IMyProps) {
         command.createurID = "3fa85f64-5717-4562-b3fc-2c963f66afa6";
 
         creerTacheFeature(command)
-        .then(() => {
-            filtrerTachesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
             .then(() => {
-                props.majRender(tacheStore.liensTaches!);
-            });
+                filtrerTachesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                    .then(() => {
+                        props.setLiensTaches(tacheStore.liensTaches);
+                    });
 
-            handleCancel();
-        });
+                handleCancel();
+            });
     }
 
     const resetFormulaire = () => {
@@ -93,6 +94,11 @@ export default observer(function CreerTache(props: IMyProps) {
         setTitre("");
     }
 
+    const handleCancel = () => {
+        props.setCreationTache(false);
+        resetFormulaire();
+    };
+
     return (
         <>
             <Drawer
@@ -103,29 +109,41 @@ export default observer(function CreerTache(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={creerTache} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={creerTache} />
                     </Flex>
                 }
             >
             <Form>
                     <Form.Item>
-                        <Radio.Group
-                            value={statut}
-                            onChange={(e) => setStatut(e.target.value)}
-                        >
+                        <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
                             <Radio.Button value="brouillon">Brouillon</Radio.Button>
                             <Radio.Button value="publie">Publier</Radio.Button>
                         </Radio.Group>
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteMenuClick} />
+                        <DropdownSelect
+                            element={criticite}
+                            value={criticite}
+                            items={criticiteItems}
+                            onclick={handleCriticiteMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieMenuClick} />
+                        <DropdownSelect
+                            element={categorie}
+                            value={categorie}
+                            items={categorieItems}
+                            onclick={handleCategorieMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
-                        <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeMenuClick} />
+                        <DropdownSelect
+                            element={type}
+                            value={type}
+                            items={typeItems}
+                            onclick={handleTypeMenuClick}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="Titre" maxLength={100} onChange={handleTitreChange} value={titre} />

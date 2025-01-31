@@ -1,4 +1,4 @@
-export enum InterlocuteurCivilite {
+export enum InterlocuteurCiviliteEnum {
 	Mr = 0,
 	Mme = 1
 }

@@ -1,29 +1,27 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
 import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
-import { Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
-import { Groupement } from "../models/courtiers/groupements/Groupement";
 import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
-import { AgenceType } from "../models/courtiers/agences/AgenceType";
-//import { AgenceCompagnie } from "../models/courtiers/agences/AgenceCompagnie";
+import { AgenceTypeEnum } from "../models/courtiers/agences/AgenceTypeEnum";
+import { Groupement } from "../models/courtiers/groupements/Groupement";
+import { Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
 
 export default class AgenceStore {
     Agence: Agence | undefined;
     Agences: Agence[] | undefined;
     AgenceInterlocuteurs: Interlocuteur[] | undefined;
     AgenceGroupements: Groupement[] | undefined;
-    //AgenceCompagnie: AgenceCompagnie | undefined; 
     AgenceMomentsCles: AgenceMomentCle[] | undefined;
 
     constructor() {
         makeAutoObservable(this)
     }
-    // TODO : remettre les noms en fr
+
     recupererAgenceFeature = async (id: string) => {
         try {
             const Agence = await agent.Agences.recupererAgence(id);
             this.Agence = Agence;
-            if (Agence.type == AgenceType.Agent)
+            if (Agence.type == AgenceTypeEnum.Agent)
                 this.recupererCompagnieFeature(id, Agence.compagnieId);
         } catch (error) {
             console.log(error);

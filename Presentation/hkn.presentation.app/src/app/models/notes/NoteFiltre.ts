@@ -1,11 +1,11 @@
-import { NoteCriticite } from "./NoteCriticite";
-import { NoteStatut } from "./NoteStatut";
-import { NoteVisibilite } from "./NoteVisibilite";
+import { NoteCriticiteEnum } from "./NoteCriticiteEnum";
+import { NoteStatutEnum } from "./NoteStatutEnum";
+import { NoteVisibiliteEnum } from "./NoteVisibiliteEnum";
 
 export class NoteFiltre {
-    statut?: NoteStatut | null;
-    visibilite?: NoteVisibilite | null;
-    criticite?: NoteCriticite | null;
+    statut?: NoteStatutEnum | null | string;
+    visibilite?: NoteVisibiliteEnum | null | string;
+    criticite?: NoteCriticiteEnum | null | string;
     commentaire?: string | null;
     inclureSupprime?: boolean | null;
     //publicationDate: Date;

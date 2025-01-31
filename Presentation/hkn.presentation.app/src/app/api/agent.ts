@@ -1,22 +1,22 @@
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note";
 import { toast } from "react-toastify";
-import { store } from "../stores/Store";
 import { PaginatedResult } from "../models/Pagination";
-import { LienNote } from "../models/notes/LienNote";
-import { CreerTacheCommand, ModifierTacheCommand, Tache } from "../models/taches/Tache";
-import { LienTache } from "../models/taches/LienTache";
 import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
+import { AgenceCompagnie } from "../models/courtiers/agences/AgenceCompagnie";
 import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../models/courtiers/agences/AgenceCoordonneesBancaires";
 import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../models/courtiers/agences/AgenceCoordonneesPostales";
-import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
 import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../models/courtiers/agences/AgenceEmail";
-import { AjouterInterlocuteurCommand, EchangerRepresentantLegalCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
-import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
-import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../models/courtiers/interlocuteurs/InterlocuteurEmail";
-import { Groupement } from "../models/courtiers/groupements/Groupement";
 import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
-import { AgenceCompagnie } from "../models/courtiers/agences/AgenceCompagnie";
+import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
+import { Groupement } from "../models/courtiers/groupements/Groupement";
+import { AjouterInterlocuteurCommand, EchangerRepresentantLegalCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../models/courtiers/interlocuteurs/InterlocuteurEmail";
+import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import { LienNote } from "../models/notes/LienNote";
+import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note";
+import { LienTache } from "../models/taches/LienTache";
+import { CreerTacheCommand, ModifierTacheCommand, Tache } from "../models/taches/Tache";
+import { store } from "../stores/Store";
 
 const sleep = (delay: number) => {
     return new Promise((resolve) => {
@@ -96,7 +96,7 @@ const request = {
 const Notes = {
     listerNotes: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
     filtrerNotes: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
-    recupererNote: (id: string) => request.get<Note>(`/Notes/${id}`),
+    recupererNote: (id: string) => request.get<LienNote>(`/Notes/${id}`),
     creerNote: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     modifierNote: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
     supprimerNote: (id: string) => request.del<Note>(`/Notes/${id}`),
@@ -107,7 +107,7 @@ const Notes = {
 const Taches = {
     listerTaches: (inclureSupprime: boolean) => request.get<LienTache[]>(`/Taches/filtrer-liens?InclureSupprime=${inclureSupprime}`),
     filtrerTaches: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
-    recupererTache: (id: string) => request.get<Tache>(`/Taches/${id}`),
+    recupererTache: (id: string) => request.get<LienTache>(`/Taches/${id}`),
     creerTache: (command: CreerTacheCommand) => request.post<Tache>('/Taches', command),
     modifierTache: (command: ModifierTacheCommand) => request.put<Tache>(`/Taches/${command.tache?.id}`, command),
     supprimerTache: (id: string) => request.del<Tache>(`/Taches/${id}`),

@@ -1,61 +1,62 @@
 /* eslint-disable react-refresh/only-export-components */
 import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button, Flex, Form, List, Space, Tag, Typography } from "antd";
+import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTelephone";
+import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../composants/TimerButton";
-import AjouterAgenceTelephone from "./AjouterAgenceTelephone";
-import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
+import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
+import TimerButton from "../composants/TimerButton";
+import AjouterAgenceTelephone from "./AjouterAgenceTelephone";
 
-interface IMyProps { agenceId: string, telephones: AgenceTelephone[], setTelephones }
+interface IMyProps {
+    agenceId: string,
+    telephones: AgenceTelephone[], setTelephones: (arg0: AgenceTelephone[]) => void
+}
 
 export default observer(function DetailAgenceTelephones(props: IMyProps) {
     const { agenceTelephoneStore } = useStore();
     const { filtrerAgenceTelephoneFeature, supprimerAgenceTelephoneFeature } = agenceTelephoneStore;
-    const [boutonAction, setBoutonAction] = useState(false);
+
+    const [localTelephone, setLocalTelephone] = useState(props.telephones[0]);
+    const [numeroTelephone, setNumeroTelephone] = useState <string|undefined>("");
+    const [libelle, setLibelle] = useState("");
+    const [fonction, setFonction] = useState<TelephoneFonctionEnum | string>("Supplementaire");
+
     const [toDelete, setToDelete] = useState(false);
     const [ajoutTelephone, setAjoutTelephone] = useState(false);
     const [changeTelephone, setChangeTelephone] = useState(false);
-    const [localTelephone, setLocalTelephone] = useState(undefined);
-
-    const [adresseTelephone, setAdresseTelephone] = useState("");
-    const [libelle, setLibelle] = useState("");
-    const [fonction, setFonction] = useState("Supplementaire");
-
-    function majRender(telephones: AgenceTelephone[]) {
-        props.setTelephones(telephones);
-    }
-
-    const handleCancel = () => {
-        setToDelete(false);
-        setAjoutTelephone(false);
-        setChangeTelephone(false);
-    };
-
-    const handleChangeClick = (telephone) => {
-        setLocalTelephone(telephone);
-        setAdresseTelephone(telephone?.numeroTelephone);
-        setLibelle(telephone?.libelle);
-        setFonction(telephone?.fonction);
-        setChangeTelephone(true);
-    };
 
     const handleAjoutClick = () => {
         setChangeTelephone(false);
         if (ajoutTelephone || changeTelephone) {
             setAjoutTelephone(false);
             setChangeTelephone(false);
-        } else {
+        }
+        else {
             const addedFonction = props.telephones?.length == 0 ? "Defaut" : "Supplementaire";
             setFonction(addedFonction);
-            setAdresseTelephone("");
+            setNumeroTelephone("");
             setLibelle("");
             setAjoutTelephone(true);
         }
+    };
+
+    const handleChangeClick = (telephone: AgenceTelephone) => {
+        setLocalTelephone(telephone);
+        setNumeroTelephone(telephone?.numeroTelephone);
+        setLibelle(telephone?.libelle);
+        setFonction(telephone?.fonction);
+        setChangeTelephone(true);
+    };
+
+    const handleCancel = () => {
+        setToDelete(false);
+        setAjoutTelephone(false);
+        setChangeTelephone(false);
     };
 
     return (
@@ -64,13 +65,21 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                 <Flex justify="space-between" align="baseline">
                     <div>
                         {ajoutTelephone || changeTelephone ?
-                            <AjouterAgenceTelephone majRender={majRender} agenceId={props.agenceId} ajout={ajoutTelephone} setAjout={setAjoutTelephone} change={changeTelephone} setChange={setChangeTelephone} telephone={localTelephone}
-                                fonction={fonction} setFonction={setFonction} numeroTelephone={adresseTelephone} setNumeroTelephone={setAdresseTelephone} libelle={libelle} setLibelle={setLibelle} telephoneDefaut={props.telephones?.length == 0} />
+                            <AjouterAgenceTelephone
+                                agenceId={props.agenceId}
+                                telephone={localTelephone}
+                                setTelephones={props.setTelephones}
+                                fonction={fonction} setFonction={setFonction}
+                                numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone}
+                                libelle={libelle} setLibelle={setLibelle}
+                                ajout={ajoutTelephone} setAjout={setAjoutTelephone}
+                                change={changeTelephone} setChange={setChangeTelephone}
+                                telephoneDefaut={props.telephones?.length == 0} />
                             : undefined
                         }
                     </div>
                     <div style={{ float: "right"/*position: "relative", justifyItems: "right" */ }}>
-                        <ActionButton content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} shape={"round"} size={undefined} />
+                        <ActionButton shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                     </div>
                 </Flex>
                 <List
@@ -79,34 +88,41 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                     dataSource={props.telephones}
                     style={{ width: document.getElementById("flexTelephone")?.clientWidth }}
                     renderItem={(telephone, index) => (
-                        <ItemListInvisibleActions key={index} 
+                        <ItemListInvisibleActions
+                            key={index} 
                             avatar={telephone.fonction != "Defaut" ?
                                 <Tag>
                                     {telephone.fonction == "Affichage" ? "Aff"
-                                        : telephone.fonction == "Supplementaire" ? "Sup"
-                                            : undefined}
+                                    : telephone.fonction == "Supplementaire" ? "Sup"
+                                    : undefined}
                                 </Tag>
-                                : undefined}
+                                : undefined
+                            }
                             titre={<InfoCopiable info={telephone.numeroTelephone} />}
                             description={<div style={{ fontStyle: "italic" }}>{telephone.libelle}</div>}
-                                action={    
+                            action={    
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                     <>
                                         <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={telephone.fonction == "Defaut"}
+                                        <TimerButton
+                                            timer={10}
+                                            whileWaiting={setToDelete}
+                                            disabled={telephone.fonction == "Defaut"}
                                             onClick={() =>
                                                 supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
-                                                .then(() => {
-                                                    filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                                                     .then(() => {
-                                                        majRender(agenceTelephoneStore.AgencesTelephones!);
-                                                        handleCancel();
+                                                        filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                            .then(() => {
+                                                                const tels = agenceTelephoneStore.AgencesTelephones;
+                                                                props.setTelephones(tels == undefined ? [] : tels);
+                                                                handleCancel();
+                                                            })
                                                     })
-                                                })
                                             }
                                         />
                                     </>
-                                    </Space>}
+                                </Space>
+                            }
                         />
                     )}
                 />

@@ -1,9 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Card, Col, Flex, Row, Typography } from "antd";
+import { Card, Col, Flex } from "antd";
 import { observer } from "mobx-react-lite";
+import { useState } from "react";
 import { Email } from "../../app/models/courtiers/common/Email";
 import { Telephone } from "../../app/models/courtiers/common/Telephone";
-import { useState } from "react";
 import DetailAgenceEmails from "./DetailAgenceEmails";
 import DetailAgenceTelephones from "./DetailAgenceTelephones";
 

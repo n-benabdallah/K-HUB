@@ -1,4 +1,4 @@
-export enum LienNoteCoucheMetier {
+export enum LienNoteCoucheMetierEnum {
     Dossier = 0,
     Contrat = 1,
     Sinistre = 2,

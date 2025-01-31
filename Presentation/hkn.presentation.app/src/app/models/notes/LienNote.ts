@@ -1,12 +1,12 @@
-import { LienNoteCoucheMetier } from "./LienNoteCoucheMetier";
-import { LienNoteModule } from "./LienNoteModule";
+import { LienNoteCoucheMetierEnum } from "./LienNoteCoucheMetierEnum";
+import { LienNoteModuleEnum } from "./LienNoteModuleEnum";
 import { Note } from "./Note";
 
 export interface LienNote {
     id: string;
     moduleId: string;
-    module: LienNoteModule;
-    coucheMetier: LienNoteCoucheMetier;
+    module: LienNoteModuleEnum | string;
+    coucheMetier: LienNoteCoucheMetierEnum | string;
     coucheMetierId: string;
     note: Note;
 

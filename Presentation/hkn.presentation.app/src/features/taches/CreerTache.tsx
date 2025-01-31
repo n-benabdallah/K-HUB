@@ -5,9 +5,9 @@ import { observer } from 'mobx-react-lite';
 import { SetStateAction, useState } from 'react';
 import { LienTache } from '../../app/models/taches/LienTache';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
-import { categorieItems } from '../../app/models/taches/TacheCategorie';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite';
-import { typeItems } from '../../app/models/taches/TacheType';
+import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
+import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 

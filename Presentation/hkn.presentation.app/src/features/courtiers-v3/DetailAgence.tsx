@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Card, Col, Flex, Row } from "antd";
+import { Card, Col, Flex } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
@@ -12,19 +12,23 @@ import AgenceInfos from "./AgenceInfos";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
 
 
-interface IMyProps { agence: Agence, setAgence, coordonneesPostales: AgenceCoordonneesPostales[], setCoordonneesPostales, representantLegal: Interlocuteur, setRepresentantLegal, interlocuteursNoms: string[], interlocuteurs: Interlocuteur[], email: AgenceEmail, telephone: AgenceTelephone }
+interface IMyProps {
+    agence: Agence | undefined, setAgence: (arg0: Agence) => void,
+    coordonneesPostales: AgenceCoordonneesPostales[] | undefined, setCoordonneesPostales: (arg0: AgenceCoordonneesPostales[]) => void,
+    representantLegal: Interlocuteur | undefined, setRepresentantLegal: (arg0: Interlocuteur | undefined) => void,
+    interlocuteurs: Interlocuteur[], 
+    interlocuteursNoms: { label: string; value: string; }[],
+    email: AgenceEmail,
+    telephone: AgenceTelephone
+}
 
 export default observer(function DetailAgence(props: IMyProps) {
-    const [change, setChange] = useState(false);
     const [statut, setStatut] = useState(props.agence?.statut);
     const [raisonSociale, setRaisonSociale] = useState(props.agence?.raisonSociale);
     const [nomCommercial, setNomCommercial] = useState(props.agence?.nomCommercial);
     const [capitalSocial, setCapitalSocial] = useState(props.agence?.capitalSocial);
     const [rcs, setRcs] = useState(props.agence?.rcs);
-
-    const majRender = (agence: Agence) => {
-        props.setAgence(agence);
-    }
+    const [change, setChange] = useState(false);
 
     return (
         <>
@@ -33,11 +37,30 @@ export default observer(function DetailAgence(props: IMyProps) {
                     <Card style={{ marginLeft: "10px", marginRight: "5px", border: "1px solid #0568b4", borderRadius: "0px" }}>
                         <div>
                             {change ?
-                                <ModifierAgenceInfos majRender={majRender} agenceId={props.agence?.id} change={change} setChange={setChange} agence={props.agence} interlocuteursNoms={props.interlocuteursNoms} representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal} statut={statut} setStatut={setStatut} raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale} nomCommercial={nomCommercial} setNomCommercial={setNomCommercial} capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial} rcs={rcs} setRcs={setRcs} coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} />
+                                <ModifierAgenceInfos
+                                    agenceId={props.agence?.id != undefined ? props.agence?.id : ""}
+                                    agence={props.agence} setAgence={props.setAgence}
+                                    statut={statut} setStatut={setStatut}
+                                    raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale}
+                                    nomCommercial={nomCommercial} setNomCommercial={setNomCommercial}
+                                    capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial}
+                                    rcs={rcs} setRcs={setRcs} 
+                                    interlocuteursNoms={props.interlocuteursNoms}
+                                    representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal}
+                                    coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} 
+                                    change={change} setChange={setChange}
+                                />
                                 : undefined
                             }
                         </div>
-                        <AgenceInfos agence={props.agence} coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")} representantLegal={props.representantLegal} change={change} setChange={setChange} email={props.email} telephone={props.telephone} />
+                        <AgenceInfos
+                            agence={props.agence}
+                            coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")}
+                            representantLegal={props.representantLegal}
+                            email={props.email}
+                            telephone={props.telephone}
+                            setChange={setChange}
+                        />
                     </Card>
                 </Col>
                 <Col span={12} >
@@ -46,26 +69,6 @@ export default observer(function DetailAgence(props: IMyProps) {
                     </Card>
                 </Col>
             </Flex>
-            {/*
-                <Row justify="center" style={{ alignItems: "center" }} >
-                    <Col span={8}>
-                        <Card style={{ margin: "10px" }}>
-                            <DetailAgenceEmails agenceId={props.agence?.id} emails={props.emails} setEmails={props.setEmails} />
-                        </Card>
-                    </Col>
-                    <Col span={8} >
-                        <Card>
-                            <DetailAgenceTelephones agenceId={props.agence?.id} telephones={props.telephones} setTelephones={props.setTelephones} />
-                        </Card>
-                    </Col>
-                    <Col span={8} >
-                        <Card style={{ margin: "10px" }}>
-                            <DetailAgenceCoordonneesBancaires coordonneesBancaires={props.coordonneesBancaires} setCoordonneesBancaires={props.setCoordonneesBancaires} agenceId={props.agence?.id} />
-                        </Card>
-                    </Col>
-                </Row>*/
-            }
-            
         </>
     );
 });

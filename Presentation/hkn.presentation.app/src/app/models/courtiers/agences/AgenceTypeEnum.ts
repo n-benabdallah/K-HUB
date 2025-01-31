@@ -1,4 +1,4 @@
-export enum AgenceType {
+export enum AgenceTypeEnum {
 	Courtier = 0,
 	Agent = 1
 }

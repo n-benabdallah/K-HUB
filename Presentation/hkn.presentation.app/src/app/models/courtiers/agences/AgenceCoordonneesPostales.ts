@@ -1,10 +1,10 @@
 import { CoordonneesPostales } from "../common/CoordonneesPostales";
-import { CoordonneesPostalesType } from "../common/CoordonneesPostalesType";
+import { CoordonneesPostalesTypeEnum } from "../common/CoordonneesPostalesTypeEnum";
  
 export class AgenceCoordonneesPostales extends CoordonneesPostales {
     id: string;
     agenceId: string;
-    type: CoordonneesPostalesType;
+    type: CoordonneesPostalesTypeEnum | string;
 
     creationDate: Date;
     modificationDate: Date;
@@ -33,18 +33,18 @@ export class AgenceCoordonneesPostales extends CoordonneesPostales {
 }
 
 export class AjouterAgenceCoordonneesPostalesCommand {
-    agenceId: string = ''
-    numeroVoie: number | null = null;
-    type: CoordonneesPostalesType = CoordonneesPostalesType.Defaut;
-    bis: string = '';
-    typeVoie: string = '';
-    libelleVoie: string = '';
-    complementAdresse: string = '';
-    codeCommune: string = '';
-    codePostal: string = '';
-    libelleCommune: string = '';
-    cedex: string = '';
-    codePaysEtranger: string = '';
+    agenceId: string = '';
+    numeroVoie: undefined | number ;
+    type: string | CoordonneesPostalesTypeEnum = CoordonneesPostalesTypeEnum.Defaut;
+    bis: undefined | string = '';
+    typeVoie: undefined | string = '';
+    libelleVoie: undefined | string = '';
+    complementAdresse: undefined | string = '';
+    codeCommune: undefined | string = '';
+    codePostal: undefined | string = '';
+    libelleCommune: undefined | string = '';
+    cedex: undefined | string = '';
+    codePaysEtranger: undefined | string = '';
     adresse: string = '';
     latitude: string = '';
     longitude: string = '';

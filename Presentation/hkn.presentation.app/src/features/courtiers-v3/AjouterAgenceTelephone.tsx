@@ -1,9 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
-import { SetStateAction } from "react";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
-import { telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonction";
+import { TelephoneFonctionEnum, telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
@@ -11,8 +10,15 @@ import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
-    majRender: (telephone: AgenceTelephone[]) => void, agenceId: string, ajout: boolean, setAjout, change: boolean, setChange, telephone: AgenceTelephone
-    fonction, setFonction, numeroTelephone, setNumeroTelephone, libelle, setLibelle, telephoneDefaut: boolean
+    agenceId: string,
+    telephone: AgenceTelephone
+    setTelephones: (arg0: AgenceTelephone[]) => void,
+    fonction: string | TelephoneFonctionEnum, setFonction: (arg0: string | TelephoneFonctionEnum) => void,
+    numeroTelephone: string | undefined, setNumeroTelephone: (arg0: string) => void,
+    libelle: string, setLibelle: (arg0: string) => void,
+    ajout: boolean, setAjout: (arg0: boolean) => void,
+    change: boolean, setChange: (arg0: boolean) => void,
+    telephoneDefaut: boolean
 }
 
 export default observer(function AjouterAgenceTelephone(props: IMyProps) {
@@ -20,7 +26,7 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
     const { ajouterAgenceTelephoneFeature, filtrerAgenceTelephoneFeature, modifierAgenceTelephoneFeature } = agenceTelephoneStore;
 
 
-    const handleFonctionMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleFonctionMenuClick = (e: string) => {
         props.setFonction(e);
         message.info('Vous avez selectionne le fonction ' + e);
     };
@@ -52,7 +58,8 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                     message.info('AgenceTelephone mise a jour');
                     filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                         .then(() => {
-                            props.majRender(agenceTelephoneStore.AgencesTelephones!);
+                            const tels = agenceTelephoneStore.AgencesTelephones;
+                            props.setTelephones(tels == undefined ? [] : tels);
                             props.setChange(false);
                             props.setAjout(false);
                         })
@@ -70,7 +77,8 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                     message.info('AgenceTelephone ajoutee');
                     filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                         .then(() => {
-                            props.majRender(agenceTelephoneStore.AgencesTelephones!);
+                            const tels = agenceTelephoneStore.AgencesTelephones;
+                            props.setTelephones(tels == undefined ? [] : tels);
                             props.setAjout(false);
                             props.setChange(false);
                         })
@@ -88,14 +96,20 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="defalut" size="large" content="Annuler" onClick={handleCancel} />
+                        <ActionButton shape="defalut" size="large" content="Valider" onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
                 <Form>
                     <Form.Item>
-                        <DropdownSelect element={props.fonction} value={props.fonction} items={telephoneFonctionItems} onclick={handleFonctionMenuClick} disabled={props.telephoneDefaut} />
+                        <DropdownSelect
+                            element={props.fonction}
+                            value={props.fonction}
+                            items={telephoneFonctionItems}
+                            onclick={handleFonctionMenuClick}
+                            disabled={props.telephoneDefaut}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />

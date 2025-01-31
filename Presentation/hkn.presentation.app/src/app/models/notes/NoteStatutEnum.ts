@@ -1,4 +1,4 @@
-export enum NoteStatut {
+export enum NoteStatutEnum {
 	Brouillon = 0,
 	Publie = 1  
 }

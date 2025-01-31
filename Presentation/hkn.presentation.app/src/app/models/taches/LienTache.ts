@@ -1,12 +1,12 @@
-import { LienTacheCoucheMetier } from "./LienTacheCoucheMetier";
-import { LienTacheModule } from "./LienTacheModule";
+import { LienTacheCoucheMetierEnum } from "./LienTacheCoucheMetierEnum";
+import { LienTacheModuleEnum } from "./LienTacheModuleEnum";
 import { Tache } from "./Tache";
 
 export interface LienTache {
     id: string;
     moduleId: string;
-    module: LienTacheModule;
-    coucheMetier: LienTacheCoucheMetier;
+    module: LienTacheModuleEnum | string;
+    coucheMetier: LienTacheCoucheMetierEnum | string;
     coucheMetierId: string;
     tache: Tache;
 

@@ -1,14 +1,14 @@
 export class CoordonneesPostales {
-    numeroVoie: number;
-    bis: string;
-    typeVoie: string;
-    libelleVoie: string;
-    complementAdresse: string;    
-    codeCommune: string;
-    codePostal: string;
-    libelleCommune: string;
-    cedex: string;
-    codePaysEtranger: string;
+    numeroVoie: number | undefined;
+    bis: string | undefined;
+    typeVoie: string | undefined;
+    libelleVoie: string | undefined;
+    complementAdresse: string | undefined;    
+    codeCommune: string | undefined;
+    codePostal: string | undefined;
+    libelleCommune: string | undefined;
+    cedex: string | undefined;
+    codePaysEtranger: string | undefined;
     adresse: string;
     latitude: string;
     longitude: string;

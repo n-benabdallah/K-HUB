@@ -7,7 +7,7 @@ export default function ItemListInvisibleActions({ key, avatar, titre, descripti
         <List.Item key={key} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
             <List.Item.Meta
                 avatar={avatar}
-                title={titre/*<Flex>{titre} {copiable && hover ? <div style={{cursor:"pointer"}} onClick={() => navigator.clipboard.writeText(titre)}><CopyOutlined /> </div> : undefined} </Flex>*/}
+                title={titre}
                 description={description}
                 style={style}
             />

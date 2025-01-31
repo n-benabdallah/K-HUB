@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { InterlocuteurTelephone, AjouterInterlocuteurTelephoneCommand, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
+import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../models/courtiers/interlocuteurs/InterlocuteurTelephone";
 
 export default class InterlocuteurTelephoneStore {
     InterlocuteurTelephone: InterlocuteurTelephone | undefined;

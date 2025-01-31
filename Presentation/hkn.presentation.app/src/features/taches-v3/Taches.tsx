@@ -3,7 +3,6 @@ import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
-import { LienTache } from '../../app/models/taches/LienTache';
 import { useStore } from '../../app/stores/Store';
 import ActionButton from '../composants/ActionButton';
 import CreerTache from './CreerTache';
@@ -12,18 +11,16 @@ import ListeTaches from './ListeTaches';
 import ModalTache from './ModalTache';
 import ModifierTache from './ModifierTache';
 
-interface IMyProps { coucheMetier : string, coucheMetierId : string|undefined }
+interface IMyProps {
+    coucheMetierId: string,
+    coucheMetier: string
+}
 
 export default observer(function Taches(props: IMyProps) {
     const { tacheStore } = useStore();
     const { filtrerTachesFeature } = tacheStore;
+
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
-    const [afficherSupprimes, setAfficherSupprimes] = useState(false);
-    const [openDetail, setOpenDetail] = useState(false);
-    const [creationTache, setCreationTache] = useState(false);
-    const [changeTache, setChangeTache] = useState(false);
-
-
     const [statut, setStatut] = useState(tacheStore.tache?.statut);
     const [categorie, setCategorie] = useState(tacheStore.tache?.categorie);
     const [type, setType] = useState(tacheStore.tache?.type);
@@ -32,17 +29,17 @@ export default observer(function Taches(props: IMyProps) {
     const [titre, setTitre] = useState(tacheStore.tache?.titre);
     const [personneAffecteeId, setPersonneAffecteeId] = useState(tacheStore.tache?.personneAffecteeId);
 
-    function majRender(liens: LienTache[]) {
-        setLocalLiensTaches(liens);
-    }
+    const [afficherSupprimes, setAfficherSupprimes] = useState(false);
+    const [openDetail, setOpenDetail] = useState(false);
+    const [creationTache, setCreationTache] = useState(false);
+    const [changeTache, setChangeTache] = useState(false);
 
     useEffect(() => {
         filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
-        .then(() => {
-            console.log(tacheStore.liensTaches);
-            setLocalLiensTaches(tacheStore.liensTaches);
-            majRender(tacheStore.liensTaches!);
-        })
+            .then(() => {
+                console.log(tacheStore.liensTaches);
+                setLocalLiensTaches(tacheStore.liensTaches);
+            })
     }, [filtrerTachesFeature])
 
 
@@ -70,26 +67,67 @@ export default observer(function Taches(props: IMyProps) {
 
     return (
         <>
-            <Space
-                direction="vertical"
-                size="middle"
-                style={{
-                    display: 'flex',
-                }}
-            >
-                <div style={{ position: "absolute", margin: "10px", right: "0px" /*float: "right"/*position: "relative", justifyItems: "right" */ }}>
-                    <ActionButton content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} shape={"round"} size={undefined} />
+            <Space direction="vertical" size="middle" style={{display: 'flex'}}>
+                <div style={{ position: "absolute", margin: "10px", right: "0px"}}>
+                    <ActionButton shape="round" size="medium" content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
                 </div>
-                <CreerTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} creationTache={creationTache} setCreationTache={setCreationTache} />
-                <FiltrerTaches majRender={majRender} setAfficherSupprimes={setAfficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
-                <ListeTaches majRender={majRender} localLiensTaches={localLiensTaches} handleDetailClick={handleDetailClick} handleChangeClick={handleChangeClick} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} />
+                <CreerTache
+                    setLiensTaches={setLocalLiensTaches}
+                    coucheMetier={props.coucheMetier}
+                    coucheMetierId={props.coucheMetierId}
+                    creationTache={creationTache} setCreationTache={setCreationTache}
+                    afficherSupprimes={afficherSupprimes}
+                />
+                <FiltrerTaches
+                    setLiensTaches={setLocalLiensTaches}
+                    coucheMetierId={props.coucheMetierId}
+                    coucheMetier={props.coucheMetier}
+                    setAfficherSupprimes={setAfficherSupprimes}
+                />
+                <ListeTaches
+                    liensTaches={localLiensTaches} setLiensTaches={setLocalLiensTaches}                    
+                    handleDetailClick={handleDetailClick}
+                    handleChangeClick={handleChangeClick}
+                    coucheMetierId={props.coucheMetierId}
+                    coucheMetier={props.coucheMetier}
+                    afficherSupprimes={afficherSupprimes}
+                    actionsDisabeled={false}
+                />
             </Space>
-            <ModalTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienTache={tacheStore.lienTache} openDetail={openDetail} setChangeTache={setChangeTache} setOpenDetail={setOpenDetail}
-                statut={statut} setStatut={setStatut} categorie={categorie} setCategorie={setCategorie} type={type} setType={setType} criticite={criticite} setCriticite={setCriticite} description={description} setDescription={setDescription}
-                titre={titre} setTitre={setTitre} personneAffecteeId={personneAffecteeId} setPersonneAffecteeId={setPersonneAffecteeId} handleChangeClick={handleChangeClick} />
-            <ModifierTache majRender={majRender} afficherSupprimes={afficherSupprimes} coucheMetier={props.coucheMetier} coucheMetierId={props.coucheMetierId} lienTache={tacheStore.lienTache} changeTache={changeTache} setChangeTache={setChangeTache} setOpenDetail={setOpenDetail}
-                statut={statut} setStatut={setStatut} categorie={categorie} setCategorie={setCategorie} type={type} setType={setType} criticite={criticite} setCriticite={setCriticite} description={description} setDescription={setDescription}
-                titre={titre} setTitre={setTitre} personneAffecteeId={personneAffecteeId} setPersonneAffecteeId={setPersonneAffecteeId} />
+
+            <ModalTache
+                lienTache={tacheStore.lienTache!}
+                setLiensTaches={setLocalLiensTaches}
+                coucheMetierId={props.coucheMetierId}
+                coucheMetier={props.coucheMetier}
+                statut={statut} setStatut={setStatut}
+                categorie={categorie} setCategorie={setCategorie}
+                type={type} setType={setType}
+                criticite={criticite} setCriticite={setCriticite}
+                titre={titre} setTitre={setTitre}
+                description={description} setDescription={setDescription}
+                personneAffecteeId={personneAffecteeId} setPersonneAffecteeId={setPersonneAffecteeId}
+                handleChangeClick={handleChangeClick}
+                openDetail={openDetail} setOpenDetail={setOpenDetail}
+                setChangeTache={setChangeTache}
+                afficherSupprimes={afficherSupprimes}
+            />
+            <ModifierTache
+                lienTache={tacheStore.lienTache!}
+                setLiensTaches={setLocalLiensTaches}
+                coucheMetierId={props.coucheMetierId}
+                coucheMetier={props.coucheMetier}
+                statut={statut} setStatut={setStatut}
+                categorie={categorie} setCategorie={setCategorie}
+                type={type} setType={setType}
+                criticite={criticite} setCriticite={setCriticite}
+                titre={titre} setTitre={setTitre}
+                description={description} setDescription={setDescription}
+                personneAffecteeId={personneAffecteeId} setPersonneAffecteeId={setPersonneAffecteeId}
+                changeTache={changeTache} setChangeTache={setChangeTache}
+                setOpenDetail={setOpenDetail}
+                afficherSupprimes={afficherSupprimes}
+            />
         </>
     );
 });

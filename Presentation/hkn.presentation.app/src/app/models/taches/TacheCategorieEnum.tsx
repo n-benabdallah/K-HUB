@@ -1,4 +1,4 @@
-export enum TacheCategorie {
+export enum TacheCategorieEnum {
     Production = 0,
     Comptabilite = 1,
     Gestion = 2,

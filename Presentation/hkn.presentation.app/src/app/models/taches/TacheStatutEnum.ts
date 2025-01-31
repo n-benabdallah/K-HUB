@@ -1,4 +1,4 @@
-export enum TacheStatut {
+export enum TacheStatutEnum {
 	Brouillon = 0,
     Publie = 1,
     EnCours = 2,

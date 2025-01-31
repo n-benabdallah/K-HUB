@@ -3,19 +3,28 @@ import { CaretDownOutlined, CaretUpOutlined } from "@ant-design/icons";
 import { Button, Drawer, Flex, Form, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { observer } from "mobx-react-lite";
-import { SetStateAction, useState } from "react";
+import { useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
-import { noteCriticiteItems } from '../../app/models/notes/NoteCriticite';
-import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibilite';
+import { NoteCriticiteEnum, noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
+import { NoteStatutEnum } from "../../app/models/notes/NoteStatutEnum";
+import { NoteVisibiliteEnum, noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
 
 interface IMyProps {
-    setLiensNotes, afficherSupprimes: boolean, coucheMetier: string, coucheMetierId: string | undefined, lienNote: LienNote | undefined, changeNote: boolean, setChangeNote,
-    visibilite, setVisibilite, criticite, setCriticite, statut, setStatut, commentaire, setCommentaire
+    lienNote: LienNote | undefined, 
+    setLiensNotes: (arg0: LienNote[] | undefined) => void,
+    coucheMetierId: string | undefined,
+    coucheMetier: string,
+    visibilite: string | NoteVisibiliteEnum | undefined, setVisibilite: (arg0: string | NoteVisibiliteEnum | undefined) => void,
+    criticite: string | NoteCriticiteEnum | undefined, setCriticite: (arg0: string | NoteCriticiteEnum | undefined) => void,
+    statut: string | NoteStatutEnum | undefined, setStatut: (arg0: string | NoteStatutEnum | undefined) => void,
+    commentaire: string | undefined, setCommentaire: (arg0: string | undefined) => void
+    afficherSupprimes: boolean,
+    changeNote: boolean, setChangeNote: (arg0: boolean) => void    
 }
 
 export default observer(function ModalNote(props: IMyProps) {
@@ -24,17 +33,17 @@ export default observer(function ModalNote(props: IMyProps) {
     const [toDelete, setToDelete] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);    
 
-    const handleStatutMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleStatutMenuClick = (e: string) => {
         props.setStatut(e);
         message.info('Vous avez selectionne le statut ' + e);
     };
     
-    const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleCriticiteMenuClick = (e: string) => {
         props.setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     }; 
 
-    const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleVisibiliteMenuClick = (e: string) => {
         props.setVisibilite(e);
         message.info('Vous avez selectionne le niveau de visibilite ' + e);
     }; 
@@ -60,18 +69,18 @@ export default observer(function ModalNote(props: IMyProps) {
         updatedNote.criticite = props.criticite;
         updatedNote.visibilite = props.visibilite;
         updatedNote.commentaire = props.commentaire;
+
         const command = new ModifierNoteCommand();
         command.note = updatedNote;
         modifierNoteFeature(command)
-        .then(() => {
-            message.info('Note mise a jour');
-            //props.setLocalLienNote(noteStore.lienNote);
-            filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
             .then(() => {
-                props.setLiensNotes(noteStore.liensNotes);
-                props.setChangeNote(false);
-            })
-        });
+                message.info('Note mise a jour');
+                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                    .then(() => {
+                        props.setLiensNotes(noteStore.liensNotes);
+                        props.setChangeNote(false);
+                    })
+            });
     };
 
     return (
@@ -85,19 +94,34 @@ export default observer(function ModalNote(props: IMyProps) {
                 width={600}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleChangeCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
                 <Form.Item>
-                    <DropdownSelect element={props.statut} value={props.statut} items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]} onclick={handleStatutMenuClick} />
+                    <DropdownSelect
+                        element={props.statut}
+                        value={props.statut}
+                        items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]}
+                        onclick={handleStatutMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
-                    <DropdownSelect element={props.visibilite} value={props.visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} />
+                    <DropdownSelect
+                        element={props.visibilite}
+                        value={props.visibilite}
+                        items={noteVisibiliteItems}
+                        onclick={handleVisibiliteMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
-                    <DropdownSelect element={props.criticite} value={props.criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} />
+                    <DropdownSelect
+                        element={props.criticite}
+                        value={props.criticite}
+                        items={noteCriticiteItems}
+                        onclick={handleCriticiteMenuClick}
+                    />
                 </Form.Item>
                 <Form.Item>
                     <TextArea showCount disabled={props.lienNote?.estSupprime || toDelete} maxLength={200} rows={4} onChange={handleCommentaireChange} value={props.commentaire} />
@@ -112,17 +136,16 @@ export default observer(function ModalNote(props: IMyProps) {
                             <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
                                 <p>ApplicationId : {props.lienNote?.note?.id}</p>
                                 <p>ModuleId : {props.lienNote?.note?.moduleId}</p>
-                                <p>Date de creation : {props.lienNote?.creationDate}</p>
-                                <p>Date de derniere modification : {props.lienNote?.modificationDate}</p>
-                                <p>Date de suppression : {props.lienNote?.suppressionDate}</p>
+                                <p>Date de creation : {props.lienNote?.creationDate.toString()}</p>
+                                <p>Date de derniere modification : {props.lienNote?.modificationDate.toString()}</p>
+                                <p>Date de suppression : {props.lienNote?.suppressionDate?.toString()}</p>
                                 <p>Creation user : {props.lienNote?.creationUserId}</p>
                                 <p>Suppression user : {props.lienNote?.suppressionUserId}</p>
                                 <p>Est supprime : {props.lienNote?.estSupprime}</p>
                                 <p>Suppression token : {props.lienNote?.suppressionToken}</p>
                             </div>
                         </Form.Item>
-                        :
-                        <></>
+                        : <></>
                     }
                 </>
             </Drawer>

@@ -1,9 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
-import { SetStateAction } from "react";
 import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
-import { emailFonctionItems } from "../../app/models/courtiers/common/EmailFonction";
+import { EmailFonctionEnum, emailFonctionItems } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
@@ -11,8 +10,15 @@ import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
-    majRender: (email: AgenceEmail[]) => void, agenceId: string, ajout: boolean, setAjout, change: boolean, setChange, email: AgenceEmail
-    fonction, setFonction, adresseMail, setAdresseMail, libelle, setLibelle, emailDefaut: boolean
+    agenceId: string,
+    email: AgenceEmail,
+    setEmails: (arg0: AgenceEmail[]) => void, 
+    fonction: EmailFonctionEnum | string, setFonction: (arg0: EmailFonctionEnum | string) => void,
+    adresseMail: string | undefined, setAdresseMail: (arg0: string) => void,
+    libelle: string, setLibelle: (arg0: string) => void,
+    ajout: boolean, setAjout: (arg0: boolean) => void,
+    change: boolean, setChange: (arg0: boolean) => void,
+    emailDefaut: boolean
 }
 
 export default observer(function AjouterAgenceEmail(props: IMyProps) {
@@ -20,7 +26,7 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
     const { ajouterAgenceEmailFeature, filtrerAgenceEmailFeature, modifierAgenceEmailFeature } = agenceEmailStore;
     
 
-    const handleFonctionMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleFonctionMenuClick = (e: string) => {
         props.setFonction(e);
         message.info('Vous avez selectionne le fonction ' + e);
     };
@@ -39,7 +45,6 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
     };
 
     const handleChangeValidate = () => {
-
         if (props.change) {
             const newEmail = new AgenceEmail(props.email);
             newEmail.adresseMail = props.adresseMail;
@@ -48,16 +53,18 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
             const command = new ModifierAgenceEmailCommand();
             command.email = newEmail;
             modifierAgenceEmailFeature(props.agenceId, command)
-            .then(() => {
-                message.info('AgenceEmail mise a jour');
-                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                 .then(() => {
-                    props.majRender(agenceEmailStore.AgencesEmails!);
-                    props.setChange(false);
-                    props.setAjout(false);
-                })
-            });
+                    message.info('AgenceEmail mise a jour');
+                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                        .then(() => {
+                            const mails = agenceEmailStore.AgencesEmails;
+                            props.setEmails(mails == undefined ? [] : mails);
+                            props.setChange(false);
+                            props.setAjout(false);
+                        })
+                });
         }
+
         if (props.ajout) {
             const command = new AjouterAgenceEmailCommand();
             command.agenceId = props.agenceId;
@@ -66,15 +73,16 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
             command.libelle = props.libelle;
 
             ajouterAgenceEmailFeature(props.agenceId, command)
-            .then(() => {
-                message.info('AgenceEmail ajoutee');
-                filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                 .then(() => {
-                    props.majRender(agenceEmailStore.AgencesEmails!);
-                    props.setAjout(false);
-                    props.setChange(false);
-                })
-            });
+                    message.info('AgenceEmail ajoutee');
+                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                        .then(() => {
+                            const mails = agenceEmailStore.AgencesEmails;
+                            props.setEmails(mails == undefined ? [] : mails);
+                            props.setAjout(false);
+                            props.setChange(false);
+                        })
+                });
         }
     };
 
@@ -88,14 +96,20 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
                 <Form>
                     <Form.Item>
-                        <DropdownSelect element={props.fonction} value={props.fonction} items={emailFonctionItems} onclick={handleFonctionMenuClick} disabled={props.emailDefaut} />
+                        <DropdownSelect
+                            element={props.fonction}
+                            value={props.fonction}
+                            items={emailFonctionItems}
+                            onclick={handleFonctionMenuClick}
+                            disabled={props.emailDefaut}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="AdresseMail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />

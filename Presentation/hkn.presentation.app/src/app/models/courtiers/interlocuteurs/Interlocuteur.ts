@@ -1,8 +1,8 @@
 import { Agence } from "../agences/Agence";
-import { InterlocuteurCivilite } from "./InterlocuteurCivilite";
+import { InterlocuteurCiviliteEnum } from "./InterlocuteurCiviliteEnum";
 import { InterlocuteurEmail } from "./InterlocuteurEmail";
-import { InterlocuteurRole } from "./InterlocuteurRole";
-import { InterlocuteurStatut } from "./InterlocuteurStatut";
+import { InterlocuteurRoleEnum } from "./InterlocuteurRoleEnum";
+import { InterlocuteurStatutEnum } from "./InterlocuteurStatutEnum";
 import { InterlocuteurTelephone } from "./InterlocuteurTelephone";
 
 export class Interlocuteur {
@@ -10,9 +10,9 @@ export class Interlocuteur {
     agenceId: string;
     nom: string;
     prenom: string;
-    civilite: InterlocuteurCivilite;
-    role: InterlocuteurRole;
-    statut: InterlocuteurStatut;
+    civilite: InterlocuteurCiviliteEnum | string;
+    role: InterlocuteurRoleEnum | string;
+    statut: InterlocuteurStatutEnum | string;
 
     agence: Agence;
     email: InterlocuteurEmail | undefined;
@@ -52,9 +52,9 @@ export class AjouterInterlocuteurCommand {
     agenceId: string = '';
     nom: string = '';
     prenom: string = '';
-    civilite: string = '';
-    role: string = '';
-    statut: string = '';
+    civilite: InterlocuteurCiviliteEnum | string = '';
+    role: InterlocuteurRoleEnum | string = '';
+    statut: InterlocuteurStatutEnum | string = '';
 
     constructor(command?: AjouterInterlocuteurCommand) {
         if (command) {

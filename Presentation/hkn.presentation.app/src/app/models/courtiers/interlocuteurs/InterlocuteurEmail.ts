@@ -1,10 +1,10 @@
 import { Email } from "../common/Email";
-import { EmailFonction } from "../common/EmailFonction";
+import { EmailFonctionEnum } from "../common/EmailFonctionEnum";
 
 export class InterlocuteurEmail extends Email {
     id: string;
     interlocuteurId: string;
-    fonction: EmailFonction;
+    fonction: EmailFonctionEnum | string;
 
     creationDate: Date;
     modificationDate: Date;
@@ -36,7 +36,7 @@ export class AjouterInterlocuteurEmailCommand {
     interlocuteurId: string = ''
     libelle: string = '';
     adresseMail: string = '';
-    fonction: EmailFonction = EmailFonction.Defaut;
+    fonction: EmailFonctionEnum = EmailFonctionEnum.Defaut;
 
     constructor(command?: AjouterInterlocuteurEmailCommand) {
         if (command) {

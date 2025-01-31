@@ -1,9 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Divider, Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
 import { observer } from "mobx-react-lite";
-import { SetStateAction } from "react";
-import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
-import { coordonneesBancairesTypeItems } from "../../app/models/courtiers/common/CoordonneesBancairesType";
+import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { CoordonneesBancairesTypeEnum, coordonneesBancairesTypeItems } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DangerButton from "../composants/DangerButton";
@@ -12,14 +11,22 @@ import NeutralButton from "../composants/NeutralButton";
 
 
 interface IMyProps {
-    setCoordonneesBancaires, agenceId: string, ajout: boolean, setAjout, change: boolean, setChange, coordonneesBancaires: AgenceCoordonneesBancaires
-    type, setType, iban, setIban, bic, setBic, titulaire, setTitulaire, domiciliation, setDomiciliation
+    agenceId: string,
+    coordonneesBancaires: AgenceCoordonneesBancaires, setCoordonneesBancaires: (arg0: AgenceCoordonneesBancaires[]) => void, 
+    type: CoordonneesBancairesTypeEnum | string, setType: (arg0: CoordonneesBancairesTypeEnum | string) => void,
+    iban: string, setIban: (arg0: string) => void,
+    bic: string, setBic: (arg0: string) => void,
+    titulaire: string, setTitulaire: (arg0: string) => void,
+    domiciliation: string, setDomiciliation: (arg0: string) => void,
+    ajout: boolean, setAjout: (arg0: boolean) => void,
+    change: boolean, setChange: (arg0: boolean) => void
 }
+
 export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyProps) {
     const { agenceCoordonneesBancairesStore } = useStore();
-    const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, modifierAgenceCoordonneesBancairesFeature, desactiverAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
+    const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, desactiverAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
 
-    const handleTypeMenuClick = (e: { key: SetStateAction<string>; }) => {
+    const handleTypeMenuClick = (e: string) => {
         props.setType(e);
         message.info('Vous avez selectionne le type ' + e);
     };
@@ -49,43 +56,27 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
         
         if (props.change) {
             desactiverAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires.id)
-            .then(() => {
-                message.info('AgenceCoordonneesBancaires desactivee'); 
-                const command = new AjouterAgenceCoordonneesBancairesCommand();
-                command.agenceId = props.agenceId;
-                command.type = props.type;
-                command.iban = props.iban;
-                command.bic = props.bic;
-                command.titulaire = props.titulaire;
-                command.domiciliation = props.domiciliation;
-
-                ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
                 .then(() => {
-                    message.info('AgenceCoordonneesBancaires ajoutee');
-                    filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                    .then(() => {
-                        props.setCoordonneesBancaires(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires);
-                        props.setChange(false);
-                    })
-                });
-            });
-            //const newCoordonnees = new AgenceCoordonneesBancaires(props.coordonneesBancaires);
-            //newCoordonnees.iban = props.iban;
-            //newCoordonnees.bic = props.bic;
-            //newCoordonnees.titulaire = props.titulaire;
-            //newCoordonnees.domiciliation = props.domiciliation;
+                    message.info('AgenceCoordonneesBancaires desactivee'); 
+                    const command = new AjouterAgenceCoordonneesBancairesCommand();
+                    command.agenceId = props.agenceId;
+                    command.type = props.type;
+                    command.iban = props.iban;
+                    command.bic = props.bic;
+                    command.titulaire = props.titulaire;
+                    command.domiciliation = props.domiciliation;
 
-            //const command = new ModifierAgenceCoordonneesBancairesCommand();
-            //command.coordonneesBancaires = newCoordonnees;
-            //modifierAgenceCoordonneesBancairesFeature(props.agenceId, command)
-            //.then(() => {
-            //    message.info('AgenceCoordonneesBancaires mise a jour');
-            //    filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-            //    .then(() => {
-            //        props.majRender(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires!);
-            //        props.setChange(false);
-            //    })
-            //});
+                    ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
+                        .then(() => {
+                            message.info('AgenceCoordonneesBancaires ajoutee');
+                            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                .then(() => {
+                                    const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
+                                    props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
+                                    props.setChange(false);
+                                })
+                        });
+                });
         }
         else if (props.ajout) {
             const command = new AjouterAgenceCoordonneesBancairesCommand();
@@ -97,14 +88,15 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
             command.domiciliation = props.domiciliation;
 
             ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
-            .then(() => {
-                message.info('AgenceCoordonneesBancaires ajoutee');
-                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                 .then(() => {
-                    props.setCoordonneesBancaires(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires);
-                    props.setAjout(false);
-                })
-            });
+                    message.info('AgenceCoordonneesBancaires ajoutee');
+                    filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                        .then(() => {
+                            const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
+                            props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
+                            props.setAjout(false);
+                        })
+                });
         }
     };
 
@@ -113,10 +105,11 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
             .then(() => {
                 message.info('AgenceCoordonneesBancaires desactivee');
                 filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                .then(() => {
-                    props.setCoordonneesBancaires(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires);
-                    props.setChange(false);
-            })
+                    .then(() => {
+                        const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
+                        props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
+                        props.setChange(false);
+                    })
         });
     }
 
@@ -130,8 +123,8 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                 closable={false}
                 footer={
                     <Flex justify="space-between">
-                        <NeutralButton content={"Annuler"} size="large" onClick={handleCancel} shape={undefined} disabled={undefined} />
-                        <ActionButton content={"Valider"} size="large" onClick={handleChangeValidate} shape={undefined} />
+                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                     </Flex>
                 }
             >
@@ -144,7 +137,7 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                                 okText="Oui"
                                 cancelText="Non"
                             >
-                                <DangerButton content={"Desactiver"} onClick={undefined} disabled={undefined} shape={undefined} size={undefined} />
+                                <DangerButton shape="default" size="large" content="Desactiver" onClick={undefined} />
                             </Popconfirm>
                             <Divider />
                             <p style={{color: "red"}}>Attention : le RIB actuel sera supprime</p>
@@ -152,7 +145,13 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                         : undefined
                     }
                     <Form.Item>
-                        <DropdownSelect element={props.type} value={props.type} items={coordonneesBancairesTypeItems} onclick={handleTypeMenuClick} allowclear={false} disabled={true} />
+                        <DropdownSelect
+                            element={props.type}
+                            value={props.type}
+                            items={coordonneesBancairesTypeItems}
+                            onclick={handleTypeMenuClick}
+                            disabled={true}
+                        />
                     </Form.Item>
                     <Form.Item>
                         <Input placeholder="Iban" showCount maxLength={27} onChange={handleIbanChange} value={props.iban} />

@@ -3,13 +3,18 @@
 import { Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
+import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/AgenceCoordonneesPostales";
 import { Email } from "../app/models/courtiers/common/Email";
 import { Telephone } from "../app/models/courtiers/common/Telephone";
 import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
-import Interlocuteurs from "../features/courtiers-v2/DetailInterlocuteurs";
+import DetailAgence from "../features/courtiers-v2/DetailAgence";
+import DetailAgenceCoordonnees from "../features/courtiers-v2/DetailAgenceCoordonnees";
+import DetailAgenceCoordonneesBancaires from "../features/courtiers-v2/DetailAgenceCoordonneesBancaires";
+import DetailInterlocuteurs from "../features/courtiers-v2/DetailInterlocuteurs";
 import ResumeAgence from "../features/courtiers-v2/ResumeAgence";
 import ResumeAgenceCoordonnees from "../features/courtiers-v2/ResumeAgenceCoordonnees";
 import ResumeAgenceCoordonneesBancaires from "../features/courtiers-v2/ResumeAgenceCoordonneesBancaires";
@@ -18,14 +23,6 @@ import ResumeNotes from "../features/courtiers-v2/ResumeNotes";
 import ResumeTaches from "../features/courtiers-v2/ResumeTaches";
 import Notes from "../features/notes/Notes";
 import Taches from "../features/taches/Taches";
-import AgenceCoordonnees from "../features/courtiers-v2/DetailAgenceCoordonnees";
-import Agence from "../features/courtiers-v2/DetailAgence";
-import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
-import DetailAgenceCoordonneesBancaires from "../features/courtiers-v2/DetailAgenceCoordonneesBancaires";
-import DetailAgence from "../features/courtiers-v2/DetailAgence";
-import DetailInterlocuteurs from "../features/courtiers-v2/DetailInterlocuteurs";
-import DetailAgenceCoordonnees from "../features/courtiers-v2/DetailAgenceCoordonnees";
-import { AgenceCoordonneesPostales } from "../app/models/courtiers/agences/AgenceCoordonneesPostales";
 
 interface IMyProps { agenceId: string, }
 

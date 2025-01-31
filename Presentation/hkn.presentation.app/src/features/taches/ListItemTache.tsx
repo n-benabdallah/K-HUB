@@ -5,9 +5,9 @@ import { CSS } from '@dnd-kit/utilities';
 import { Badge, Collapse } from 'antd';
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
+import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
 import { useStore } from "../../app/stores/Store";
-import { criticiteItems } from '../../app/models/taches/TacheCriticite'
-import { categorieItems } from '../../app/models/taches/TacheCategorie'
 
 interface IMyProps { key: string, idTache: string, isDeleted: boolean }
 

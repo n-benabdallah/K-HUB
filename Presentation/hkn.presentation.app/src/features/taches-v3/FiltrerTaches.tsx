@@ -1,19 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Flex, Select, Space, Switch } from 'antd';
+import { Flex, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
 import { Label } from 'semantic-ui-react';
 import { LienTache } from '../../app/models/taches/LienTache';
+import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
+import { statutItems } from '../../app/models/taches/TacheStatutEnum';
+import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
-import { criticiteItems } from '../../app/models/taches/TacheCriticite'
-import { categorieItems } from '../../app/models/taches/TacheCategorie'
-import { typeItems } from '../../app/models/taches/TacheType'
-import { statutItems } from '../../app/models/taches/TacheStatut'
 import DropdownSelect from '../composants/DropdownSelect';
 
-interface IMyProps { majRender: (liens: LienTache[]) => void, setAfficherSupprimes, coucheMetier, coucheMetierId }
+interface IMyProps {
+    setLiensTaches: (arg0: LienTache[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string,
+    setAfficherSupprimes: (arg0: boolean) => void
+}
 
 export default observer(function App(props: IMyProps) {
 
@@ -37,7 +42,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
     function handleTypeChange(event: string) {
@@ -47,7 +52,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
     function handleCategorieChange(event: string) {
@@ -57,7 +62,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
     function handleCriticiteChange(event: string) {
@@ -67,7 +72,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
     function handleTitreChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -79,7 +84,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
     async function handleInclureSupprimeChange(event: boolean) {
@@ -90,7 +95,7 @@ export default observer(function App(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
-                props.majRender(tacheStore.liensTaches!);
+                props.setLiensTaches(tacheStore.liensTaches);
             });
     }
 

@@ -11,7 +11,7 @@ export default class NoteStore {
     constructor() {
         makeAutoObservable(this)
     }
-    // TODO : remettre les noms en fr
+
     recupererNoteFeature = async (id: string) => {
         try {
             const note = await agent.Notes.recupererNote(id);

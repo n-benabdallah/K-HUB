@@ -1,6 +1,6 @@
 import { WarningOutlined } from "@ant-design/icons";
 
-export enum NoteCriticite {
+export enum NoteCriticiteEnum {
     Normal = 0,
     Alerte = 1,
     Important = 2,

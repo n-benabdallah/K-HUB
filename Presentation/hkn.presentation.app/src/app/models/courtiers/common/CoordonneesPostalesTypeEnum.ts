@@ -1,4 +1,4 @@
-export enum CoordonneesPostalesType {
+export enum CoordonneesPostalesTypeEnum {
 	Defaut = 0,
 	Facturation = 1,
 	Affichage = 2

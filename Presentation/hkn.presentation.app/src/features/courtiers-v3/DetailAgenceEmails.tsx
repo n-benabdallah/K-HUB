@@ -4,51 +4,40 @@ import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
+import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
+import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import TimerButton from "../composants/TimerButton";
 import AjouterAgenceEmail from "./AjouterAgenceEmail";
-import InfoCopiable from "../composants/InfoCopiable";
 
-interface IMyProps { agenceId: string, emails: AgenceEmail[], setEmails}
+interface IMyProps {
+    agenceId: string,
+    emails: AgenceEmail[], setEmails: (arg0: AgenceEmail[]) => void
+}
 
 export default observer(function DetailAgenceEmails(props: IMyProps) {
     const { agenceEmailStore } = useStore();
     const { filtrerAgenceEmailFeature, supprimerAgenceEmailFeature } = agenceEmailStore;
+
+    const [localEmail, setLocalEmail] = useState(props.emails[0]);
+    const [adresseEmail, setAdresseEmail] = useState<string|undefined>("");
+    const [libelle, setLibelle] = useState("");
+    const [fonction, setFonction] = useState<EmailFonctionEnum | string>("Supplementaire");
+
     const [toDelete, setToDelete] = useState(false);
     const [ajoutEmail, setAjoutEmail] = useState(false);
     const [changeEmail, setChangeEmail] = useState(false);
-    const [localEmail, setLocalEmail] = useState(undefined);
 
-    const [adresseEmail, setAdresseEmail] = useState("");
-    const [libelle, setLibelle] = useState("");
-    const [fonction, setFonction] = useState("Supplementaire");
-
-    function majRender(emails: AgenceEmail[]) {
-        props.setEmails(emails);
-    }
-
-    const handleCancel = () => {
-        setToDelete(false);
-        setAjoutEmail(false);
-        setChangeEmail(false);
-    };
-
-    const handleChangeClick = (email) => {
-        setLocalEmail(email);
-        setAdresseEmail(email?.adresseMail);
-        setLibelle(email?.libelle);
-        setFonction(email?.fonction);
-        setChangeEmail(true);
-    };
 
     const handleAjoutClick = () => {
         setChangeEmail(false);
         if (ajoutEmail || changeEmail) {
             setAjoutEmail(false);
             setChangeEmail(false);
-        } else {
+        }
+        else {
             const addedFonction = props.emails?.length == 0 ? "Defaut" : "Supplementaire";
             setFonction(addedFonction);
             setAdresseEmail("");
@@ -57,19 +46,42 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
         }
     };
 
+    const handleChangeClick = (email: AgenceEmail) => {
+        setLocalEmail(email);
+        setAdresseEmail(email?.adresseMail);
+        setLibelle(email?.libelle);
+        setFonction(email?.fonction);
+        setChangeEmail(true);
+    };
+
+    const handleCancel = () => {
+        setToDelete(false);
+        setAjoutEmail(false);
+        setChangeEmail(false);
+    };
+
     return (
         <Flex id="flexEmail" style={{ height: '100%' }}>
             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
                 <Flex justify="space-between" align="baseline">
                     <div>
                         {ajoutEmail || changeEmail ?
-                            <AjouterAgenceEmail majRender={majRender} agenceId={props.agenceId} ajout={ajoutEmail} setAjout={setAjoutEmail} change={changeEmail} setChange={setChangeEmail} email={localEmail}
-                                fonction={fonction} setFonction={setFonction} adresseMail={adresseEmail} setAdresseMail={setAdresseEmail} libelle={libelle} setLibelle={setLibelle} emailDefaut={props.emails?.length == 0} />
+                            <AjouterAgenceEmail
+                                agenceId={props.agenceId}
+                                email={localEmail}
+                                setEmails={props.setEmails}
+                                fonction={fonction} setFonction={setFonction}
+                                adresseMail={adresseEmail} setAdresseMail={setAdresseEmail}
+                                libelle={libelle} setLibelle={setLibelle}
+                                ajout={ajoutEmail} setAjout={setAjoutEmail}
+                                change={changeEmail} setChange={setChangeEmail}
+                                emailDefaut={props.emails?.length == 0}
+                            />
                             : undefined
                         }
                     </div>
-                    <div style={{ float: "right"/*position: "relative", justifyItems: "right" */}}>
-                        <ActionButton content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} shape={"round"} size={undefined} />
+                    <div style={{ float: "right" }}>
+                        <ActionButton shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                     </div>
                 </Flex>
                 <List
@@ -78,33 +90,39 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                     dataSource={props.emails}
                     style={{ width: document.getElementById("flexEmail")?.clientWidth }}
                     renderItem={(email, index) => (
-                        <ItemListInvisibleActions key={index} 
+                        <ItemListInvisibleActions
+                            key={index} 
                             avatar={email.fonction != "Defaut" ?
                                 <Tag>
-                                {email.fonction == "Affichage" ? "Aff"
-                                : email.fonction == "BordereauCommissions" ? "Com"
-                                : email.fonction == "Production" ? "Prd"
-                                : email.fonction == "Impaye" ? "Imp"
-                                : email.fonction == "Supplementaire" ? "Sup"
-                                : undefined}
+                                    {email.fonction == "Affichage" ? "Aff"
+                                    : email.fonction == "BordereauCommissions" ? "Com"
+                                    : email.fonction == "Production" ? "Prd"
+                                    : email.fonction == "Impaye" ? "Imp"
+                                    : email.fonction == "Supplementaire" ? "Sup"
+                                    : undefined}
                                 </Tag>
-                                : undefined}
-                            titre={<InfoCopiable info={email.adresseMail} />/* email.adresseMail*/}
+                                : undefined
+                            }
+                            titre={<InfoCopiable info={email.adresseMail} />}
                             description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div> }
                             action={    
                                 <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                     <>
-                                        <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(email)} shape={"circle"} size={undefined} />
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={email.fonction == "Defaut"}
+                                        <ActionButton shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
+                                        <TimerButton
+                                            timer={10}
+                                            whileWaiting={setToDelete}
+                                            disabled={email.fonction == "Defaut"}
                                             onClick={() =>
                                                 supprimerAgenceEmailFeature(props.agenceId, email.id)
-                                                .then(() => {
-                                                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                                                     .then(() => {
-                                                        majRender(agenceEmailStore.AgencesEmails!);
-                                                        handleCancel();
+                                                        filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                            .then(() => {
+                                                                const mails = agenceEmailStore.AgencesEmails;
+                                                                props.setEmails(mails == undefined ? [] : mails);
+                                                                handleCancel();
+                                                            })
                                                     })
-                                                })
                                             }
                                         />
                                     </>

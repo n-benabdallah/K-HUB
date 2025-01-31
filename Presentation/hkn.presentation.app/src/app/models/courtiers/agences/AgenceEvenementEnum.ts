@@ -1,4 +1,4 @@
-export enum AgenceEvenement {
+export enum AgenceEvenementEnum {
 	Inscription = 0,
 	Activation = 1,
 	VerificationOrias = 2,

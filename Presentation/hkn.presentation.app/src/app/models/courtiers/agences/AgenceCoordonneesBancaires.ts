@@ -1,5 +1,5 @@
 import { CoordonneesBancaires } from "../common/CoordonneesBancaires";
-import { CoordonneesBancairesType } from "../common/CoordonneesBancairesType";
+import { CoordonneesBancairesTypeEnum } from "../common/CoordonneesBancairesTypeEnum";
 
 export class AgenceCoordonneesBancaires extends CoordonneesBancaires {
     id: string;
@@ -32,10 +32,10 @@ export class AgenceCoordonneesBancaires extends CoordonneesBancaires {
 
 export class AjouterAgenceCoordonneesBancairesCommand {
     agenceId: string = ''
-    type: CoordonneesBancairesType = CoordonneesBancairesType.Defaut;
+    type: string | CoordonneesBancairesTypeEnum = CoordonneesBancairesTypeEnum.Defaut;
     titulaire: string = '';
     domiciliation: string = '';
-    iban: Date | null = null;
+    iban: string = '';
     bic: string = '';
 
     constructor(command?: AjouterAgenceCoordonneesBancairesCommand) {

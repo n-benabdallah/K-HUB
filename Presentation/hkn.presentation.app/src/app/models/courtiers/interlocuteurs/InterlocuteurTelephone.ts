@@ -1,10 +1,10 @@
 import { Telephone } from "../common/Telephone";
-import { TelephoneFonction } from "../common/TelephoneFonction";
+import { TelephoneFonctionEnum } from "../common/TelephoneFonctionEnum";
 
 export class InterlocuteurTelephone extends Telephone {
     id: string;
     interlocuteurId: string;
-    fonction: TelephoneFonction;
+    fonction: TelephoneFonctionEnum | string;
 
     creationDate: Date;
     modificationDate: Date;
@@ -36,7 +36,7 @@ export class AjouterInterlocuteurTelephoneCommand {
     interlocuteurId: string = ''
     libelle: string = '';
     numeroTelephone: string = '';
-    fonction: TelephoneFonction = TelephoneFonction.Defaut;
+    fonction: TelephoneFonctionEnum = TelephoneFonctionEnum.Defaut;
 
     constructor(command?: AjouterInterlocuteurTelephoneCommand) {
         if (command) {

@@ -1,6 +1,6 @@
 import { EyeOutlined } from "@ant-design/icons";
 
-export enum NoteVisibilite {
+export enum NoteVisibiliteEnum {
 	Manager = 0,
 	Interne = 1,
 	Assureur = 2,

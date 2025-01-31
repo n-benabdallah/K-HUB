@@ -4,10 +4,10 @@ import { Button, Col, Empty, Flex, Form, Row, Space, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../composants/TimerButton";
 import AjouterAgenceCoordonneesBancaires from "./AjouterAgenceCoordonneesBancaires";
-import { CoordonneesBancairesType } from "../../app/models/courtiers/common/CoordonneesBancairesType";
 
 interface IMyProps { coordonneesBancaires: AgenceCoordonneesBancaires[], setCoordonneesBancaires, agenceId: string }
 
@@ -21,7 +21,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     const [toDelete, setToDelete] = useState(false);
     const [localCoordonnees, setLocalCoordonnees] = useState<AgenceCoordonneesBancaires | undefined>(undefined);
 
-    const [type, setType] = useState<CoordonneesBancairesType>(CoordonneesBancairesType.Defaut);
+    const [type, setType] = useState<CoordonneesBancairesTypeEnum>(CoordonneesBancairesTypeEnum.Defaut);
     const [titulaire, setTitulaire] = useState("");
     const [domiciliation, setDomiciliation] = useState("");
     const [iban, setIban] = useState("");
@@ -53,7 +53,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
             setAjoutCoordonnees(false);
             setChangeCoordonnees(false);
         } else {
-            const addedType = props.coordonneesBancaires?.length == 0 ? CoordonneesBancairesType.Defaut : CoordonneesBancairesType.Remboursement;
+            const addedType = props.coordonneesBancaires?.length == 0 ? CoordonneesBancairesTypeEnum.Defaut : CoordonneesBancairesTypeEnum.Remboursement;
             setType(addedType);
             setIban("");
             setBic("");

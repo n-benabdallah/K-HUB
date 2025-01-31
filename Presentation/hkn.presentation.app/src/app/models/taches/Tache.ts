@@ -1,20 +1,20 @@
-import { TacheCategorie } from "./TacheCategorie";
-import { TacheCriticite } from "./TacheCriticite";
-import { TacheStatut } from "./TacheStatut";
-import { TacheType } from "./TacheType";
+import { TacheCategorieEnum } from "./TacheCategorieEnum";
+import { TacheCriticiteEnum } from "./TacheCriticiteEnum";
+import { TacheStatutEnum } from "./TacheStatutEnum";
+import { TacheTypeEnum } from "./TacheTypeEnum";
 
 export class Tache {
     id: string;
     moduleId: string;
     personneAffecteeId: string | undefined;
-    titre: string;
-    description: string;
-    statut: TacheStatut | TacheStatut.Brouillon;
-    criticite: TacheCriticite | TacheCriticite.Normal;
-    type: TacheType;
-    categorie: TacheCategorie;
+    titre: string | undefined;
+    description: string | undefined;
+    statut: TacheStatutEnum | string | undefined;
+    criticite: TacheCriticiteEnum | string | undefined;
+    type: TacheTypeEnum | string | undefined | undefined;
+    categorie: TacheCategorieEnum | string | undefined;
     publicationDate: Date;
-    affectationDate: Date;
+    affectationDate: Date | undefined;
     debutTraitementDate: Date;
     finTraitementDate: Date;
 

@@ -1,17 +1,17 @@
 import { AgenceCompagnie } from "./AgenceCompagnie";
-import { AgenceStatut } from "./AgenceStatut";
-import { AgenceType } from "./AgenceType";
+import { AgenceStatutEnum } from "./AgenceStatutEnum";
+import { AgenceTypeEnum } from "./AgenceTypeEnum";
 
 export class Agence {
     id: string;
-    type: AgenceType;
-    raisonSociale: string;
-    nomCommercial: string;
+    type: AgenceTypeEnum | string;
+    raisonSociale: string | undefined;
+    nomCommercial: string | undefined;
     orias: string;
     siren: string;
-    statut: AgenceStatut;
-    capitalSocial: number;
-    rcs: string;
+    statut: AgenceStatutEnum | string | undefined;
+    capitalSocial: number | undefined;
+    rcs: string | undefined;
     compagnieId: string;
     compagnie: AgenceCompagnie;
 
@@ -49,7 +49,7 @@ export class Agence {
 }
 
 export class AjouterAgenceCommand {
-    type: string = ''
+    type: AgenceTypeEnum | string = '';
     raisonSociale: string = '';
     nomCommercial: string = '';
     orias: string = '';
