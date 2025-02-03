@@ -6,7 +6,6 @@ namespace Hkn.Application.CoucheCourtiers.Models.Agences;
 public class AgenceCoordonneesBancairesFiltre : IAuditableFiltre, IAuditableUserFiltre, IBornableFiltre
 {
     public Guid? AgenceId { get; set; }
-    [BindNever]
     public CoordonneesBancairesType? Type { get; set; }
     [BindNever]
     public string? Titulaire { get; set; }

@@ -68,7 +68,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                     titulaire={titulaire} setTitulaire={setTitulaire}
                     domiciliation={domiciliation} setDomiciliation={setDomiciliation}
                     ajout={ajoutCoordonnees} setAjout={setAjoutCoordonnees}
-                    change={changeCoordonnees} setChange={setChangeCoordonnees} 
+                    change={changeCoordonnees} setChange={setChangeCoordonnees}
                 />     
 
                 <Row>
