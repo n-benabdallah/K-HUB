@@ -13,6 +13,7 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     lienTache: LienTache, 
@@ -116,77 +117,79 @@ export default observer(function ModifierTache(props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.changeTache ? "Modifier tache" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.changeTache}
-                closable={false}
-                width={600}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel}/>
-                        <ActionButton shape="default" size="large" content="Valider"onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.statut}
-                        value={props.statut}
-                        items={[
-                            { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
-                            { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
-                            { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
-                            { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
-                        ]}
-                        onclick={handleStatutMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.criticite}
-                        value={props.criticite}
-                        items={criticiteItems}
-                        onclick={handleCriticiteMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.categorie}
-                        value={props.categorie}
-                        items={categorieItems}
-                        onclick={handleCategorieMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.type}
-                        value={props.type}
-                        items={typeItems}
-                        onclick={handleTypeMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <Input disabled={props.lienTache?.estSupprime || toDelete} maxLength={100} onChange={handleTitreChange} value={props.titre} />
-                </Form.Item>
-                <Form.Item>
-                    <TextArea showCount disabled={props.lienTache?.estSupprime || toDelete} maxLength={200} rows={4} onChange={handleDescriptionChange} value={props.description} />
-                </Form.Item>
-                <Form.Item>
-                    <Space>
-                        <p>Affectation : </p>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.changeTache ? "Modifier tache" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    open={props.changeTache}
+                    closable={false}
+                    width={600}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
+                    }
+                >
+                    <Form.Item>
                         <DropdownSelect
-                            element={userIds.find(e => e.value == props.personneAffecteeId)?.label}
-                            value={props.personneAffecteeId}
-                            items={userIds}
-                            onclick={handleUserIdsMenuClick}
+                            element={props.statut}
+                            value={props.statut}
+                            items={[
+                                { value: 'Publie', label: 'Publie', key: 'Publie', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "EnCours" || props.lienTache?.tache?.statut == "EnAttente" },
+                                { value: 'EnCours', label: 'En Cours', key: 'EnCours', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" },
+                                { value: 'EnAttente', label: 'En Attente', key: 'EnAttente', disabled: props.lienTache?.tache?.statut == "Termine" || props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" },
+                                { value: 'Termine', label: 'Termine', key: 'Termine', disabled: props.lienTache?.tache?.statut == "Brouillon" || props.lienTache?.tache?.statut == "Publie" }
+                            ]}
+                            onclick={handleStatutMenuClick}
                         />
-                    </Space>
-                </Form.Item>
-            </Drawer>
-        </>
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.criticite}
+                            value={props.criticite}
+                            items={criticiteItems}
+                            onclick={handleCriticiteMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.categorie}
+                            value={props.categorie}
+                            items={categorieItems}
+                            onclick={handleCategorieMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.type}
+                            value={props.type}
+                            items={typeItems}
+                            onclick={handleTypeMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <Input disabled={props.lienTache?.estSupprime || toDelete} maxLength={100} onChange={handleTitreChange} value={props.titre} />
+                    </Form.Item>
+                    <Form.Item>
+                        <TextArea showCount disabled={props.lienTache?.estSupprime || toDelete} maxLength={200} rows={4} onChange={handleDescriptionChange} value={props.description} />
+                    </Form.Item>
+                    <Form.Item>
+                        <Space>
+                            <p>Affectation : </p>
+                            <DropdownSelect
+                                element={userIds.find(e => e.value == props.personneAffecteeId)?.label}
+                                value={props.personneAffecteeId}
+                                items={userIds}
+                                onclick={handleUserIdsMenuClick}
+                            />
+                        </Space>
+                    </Form.Item>
+                </Drawer>
+            }
+        />
     );
 });
 

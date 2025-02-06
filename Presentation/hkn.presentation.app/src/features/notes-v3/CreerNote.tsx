@@ -10,6 +10,7 @@ import { useStore } from '../../app/stores/Store';
 import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
 import NeutralButton from '../composants/NeutralButton';
+import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
 
@@ -82,48 +83,51 @@ export default observer(function CreerNote (props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.creationNote ? "Creer note" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.creationNote}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel}  />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={creerNote} />
-                    </Flex>
-                } 
-            >
-                <Form>
-                    <Form.Item>
-                        <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
-                            <Radio.Button value="brouillon">Brouillon</Radio.Button>
-                            <Radio.Button value="publie">Publier</Radio.Button>
-                        </Radio.Group>
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={criticite}
-                            value={criticite}
-                            items={noteCriticiteItems}
-                            onclick={handleCriticiteMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={visibilite}
-                            value={visibilite}
-                            items={noteVisibiliteItems}
-                            onclick={handleVisibiliteMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
-                    </Form.Item>
-                </Form>
-            </Drawer>
-        </>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.creationNote ? "Creer note" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    width={600}
+                    open={props.creationNote}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={creerNote} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Form.Item>
+                            <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
+                                <Radio.Button value="brouillon">Brouillon</Radio.Button>
+                                <Radio.Button value="publie">Publier</Radio.Button>
+                            </Radio.Group>
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={criticite}
+                                value={criticite}
+                                items={noteCriticiteItems}
+                                onclick={handleCriticiteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={visibilite}
+                                value={visibilite}
+                                items={noteVisibiliteItems}
+                                onclick={handleVisibiliteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

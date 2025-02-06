@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
@@ -9,8 +9,9 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import TimerButton from "../composants/TimerButton";
-import AjouterAgenceTelephone from "./AjouterAgenceTelephone";
+import PopupButton from "../composants/PopupButton";
+import ModifierAgenceTelephone from "./ModifierAgenceTelephone";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     agenceId: string,
@@ -60,73 +61,76 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
     };
 
     return (
-        <Flex id="flexTelephone" style={{ height: '100%' }}>
-            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                <Flex justify="space-between" align="baseline">
-                    <div>
-                        {ajoutTelephone || changeTelephone ?
-                            <AjouterAgenceTelephone
-                                agenceId={props.agenceId}
-                                telephone={localTelephone}
-                                setTelephones={props.setTelephones}
-                                fonction={fonction} setFonction={setFonction}
-                                numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone}
-                                libelle={libelle} setLibelle={setLibelle}
-                                ajout={ajoutTelephone} setAjout={setAjoutTelephone}
-                                change={changeTelephone} setChange={setChangeTelephone}
-                                telephoneDefaut={props.telephones?.length == 0} />
-                            : undefined
-                        }
-                    </div>
-                    <div style={{ float: "right"/*position: "relative", justifyItems: "right" */ }}>
-                        <ActionButton shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
-                    </div>
-                </Flex>
-                <List
-                    size="small"
-                    itemLayout="horizontal"
-                    dataSource={props.telephones}
-                    style={{ width: document.getElementById("flexTelephone")?.clientWidth }}
-                    renderItem={(telephone, index) => (
-                        <ItemListInvisibleActions
-                            key={index} 
-                            avatar={telephone.fonction != "Defaut" ?
-                                <Tag>
-                                    {telephone.fonction == "Affichage" ? "Aff"
-                                    : telephone.fonction == "Supplementaire" ? "Sup"
-                                    : undefined}
-                                </Tag>
+        <ReturnDiv
+            content={
+                <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+                    <Flex justify="space-between">
+                        <div>
+                            {ajoutTelephone || changeTelephone ?
+                                <ModifierAgenceTelephone
+                                    agenceId={props.agenceId}
+                                    telephone={localTelephone}
+                                    setTelephones={props.setTelephones}
+                                    fonction={fonction} setFonction={setFonction}
+                                    numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone}
+                                    libelle={libelle} setLibelle={setLibelle}
+                                    ajout={ajoutTelephone} setAjout={setAjoutTelephone}
+                                    change={changeTelephone} setChange={setChangeTelephone}
+                                    telephoneDefaut={props.telephones?.length == 0} />
                                 : undefined
                             }
-                            titre={<InfoCopiable info={telephone.numeroTelephone} />}
-                            description={<div style={{ fontStyle: "italic" }}>{telephone.libelle}</div>}
-                            action={    
-                                <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <>
-                                        <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
-                                        <TimerButton
-                                            timer={10}
-                                            whileWaiting={setToDelete}
-                                            disabled={telephone.fonction == "Defaut"}
-                                            onClick={() =>
-                                                supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
-                                                    .then(() => {
-                                                        filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                            .then(() => {
-                                                                const tels = agenceTelephoneStore.AgencesTelephones;
-                                                                props.setTelephones(tels == undefined ? [] : tels);
-                                                                handleCancel();
-                                                            })
-                                                    })
-                                            }
-                                        />
-                                    </>
-                                </Space>
-                            }
-                        />
-                    )}
-                />
-            </Typography.Title>
-        </Flex>
+                        </div>
+                        <div style={{ float: "right" }}>
+                            <ActionButton shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                        </div>
+                    </Flex>
+                    <List
+                        size="small"
+                        itemLayout="horizontal"
+                        dataSource={props.telephones}
+                        renderItem={(telephone, index) => (
+                            <ItemListInvisibleActions
+                                key={index}
+                                avatar={
+                                    <Tag>
+                                        {telephone.fonction == "Defaut" ? "Def"
+                                            : telephone.fonction == "Affichage" ? "Aff"
+                                                : telephone.fonction == "Supplementaire" ? "Sup"
+                                                    : undefined}
+                                    </Tag>
+                                }
+                                titre={<InfoCopiable info={telephone.numeroTelephone} />}
+                                description={<div style={{ fontStyle: "italic" }}>{telephone.libelle}</div>}
+                                action={
+                                    <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
+                                        <>
+                                            <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
+                                            <PopupButton
+                                                texte="Supprimer le telephone ?"
+                                                shape="circle"
+                                                size="medium"
+                                                content={<DeleteOutlined />}
+                                                disabled={telephone.fonction == "Defaut"}
+                                                onClick={() =>
+                                                    supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
+                                                        .then(() => {
+                                                            filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                .then(() => {
+                                                                    const tels = agenceTelephoneStore.AgencesTelephones;
+                                                                    props.setTelephones(tels == undefined ? [] : tels);
+                                                                    handleCancel();
+                                                                })
+                                                        })
+                                                }
+                                            />
+                                        </>
+                                    </Space>
+                                }
+                            />
+                        )}
+                    />
+                </Typography.Title>
+            }
+        />
     );
 });

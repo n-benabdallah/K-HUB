@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { ConfigProvider, Flex, Timeline } from "antd";
+import { ConfigProvider, Timeline } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { AgenceEvenementEnum } from "../../app/models/courtiers/agences/AgenceEvenementEnum";
 import { useStore } from "../../app/stores/Store";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     agence: Agence | undefined
@@ -27,24 +28,25 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
     }, [filtrerAgencesMomentsClesFeature, props.agence])
 
     return (
-        <Flex justify="left" align="center">
-            <ConfigProvider
-                theme={{
-                    components: {
-                        Timeline: {
-                            tailColor: "#0568b4",
-                            tailWidth: "1px"
+        <ReturnDiv
+            content={
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Timeline: {
+                                tailColor: "#0568b4",
+                                tailWidth: "1px"
+                            },
                         },
-                    },
-                }}
-            >
-                <Timeline
-
-                    mode={"left"}
-                    items={momentsCles}
-                    style={{ width: "300px", borderColor: "#0568b4" }}
-                />
-            </ConfigProvider>
-        </Flex>
+                    }}
+                >
+                    <Timeline
+                        mode={"left"}
+                        items={momentsCles}
+                        style={{ width: "300px", borderColor: "#0568b4" }}
+                    />
+                </ConfigProvider>
+            }
+        />
     );
 });

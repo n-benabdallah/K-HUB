@@ -12,6 +12,7 @@ import Pappers from '../../assets/pappers-logo.svg';
 import Societe from '../../assets/societe-logo.svg';
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     agence: Agence | undefined,
@@ -83,29 +84,31 @@ export default observer(function AgenceInfos(props: IMyProps) {
     }
 
     return (
-        <>
-            <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
-                {boutonAction ?
-                    <div style={{ float: "right" }}>
-                        <ActionButton shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
+        <ReturnDiv
+            content={
+                <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
+                    {boutonAction ?
+                        <div style={{ float: "right" }}>
+                            <ActionButton shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
+                        </div>
+
+                        : undefined
+                    }
+                    <div style={{ marginBottom: "2%" }}>
+                        {items.map(item => (
+                            <dl style={{ display: "flex", marginBottom: "-1%" }} >
+                                <dd style={{ minWidth: "100px" }}>
+                                    {item.label}
+                                </dd>
+                                <span style={{ borderRight: "solid 1px #0568b4", marginRight: "1%", marginBottom: "-1%", marginTop: "-1%" }} ></span>
+                                <dt>
+                                    <b>{item.children}</b>
+                                </dt>
+                            </dl>
+                        ))}
                     </div>
-                        
-                    : undefined
-                }
-                <div style={{ marginBottom: "8px" }}>
-                    {items.map(item => (
-                        <dl style={{ display: "flex", marginBottom: "-8px" }} >
-                            <dd style={{ width: "100px" }}>
-                                {item.label}
-                            </dd>
-                            <span style={{ borderRight: "solid 1px #0568b4", marginRight: "5px", marginBottom: "-5px", marginTop: "-5px" }} ></span>
-                            <dt>
-                                <b>{item.children}</b>
-                            </dt>
-                        </dl>
-                    ))}
                 </div>
-            </div>
-        </>
+            }
+        />
     );  
 });

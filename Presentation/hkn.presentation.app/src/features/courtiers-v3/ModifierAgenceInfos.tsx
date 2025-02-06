@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { EditOutlined, HomeOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Divider, Drawer, Flex, Form, Input, List, message, Popconfirm, Space } from "antd";
+import { DeleteOutlined, EditOutlined, HomeOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { Divider, Drawer, Flex, Form, Input, List, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
@@ -10,11 +10,11 @@ import { CoordonneesPostalesTypeEnum, coordonneesPostalesTypeItems } from "../..
 import { EchangerRepresentantLegalCommand, Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
-import DangerButton from "../composants/DangerButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import NeutralButton from "../composants/NeutralButton";
-import TimerButton from "../composants/TimerButton";
+import PopupButton from "../composants/PopupButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 
 interface IMyProps {
@@ -359,129 +359,127 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
 
 
     return (
-        <>
-            <Drawer
-                title={props.change ? "Modifier informations generales" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.change}
-                closable={false}
-                width={600}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form>
-                    <Flex gap="middle">
-                        {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit"
-                            ? <Popconfirm
-                                title="Suspendre l'agence ?"
-                                onConfirm={handleSuspendreValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="medium" content="Suspendre" onClick={undefined} />
-                            </Popconfirm>
-                            : undefined
-                        }
-                        {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu"
-                            ? <Popconfirm
-                                title="Fermer l'agence ?"
-                                onConfirm={handleFermerValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="medium" content="Fermer" onClick={undefined} />
-                            </Popconfirm>
-                            : undefined
-                        }
-                        {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
-                            ? <Popconfirm
-                                title="Radier l'agence ?"
-                                onConfirm={handleRadierValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="medium" content="Radier" onClick={undefined} />
-                            </Popconfirm>
-                            : undefined
-                        }
-                        {props.agence?.statut == "Inscrit"
-                            ? <Popconfirm
-                                title="Activer l'agence ?"
-                                onConfirm={handleActiverValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="medium" content="Activer" onClick={undefined} />
-                            </Popconfirm>
-                            : undefined
-                        }
-                        {props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
-                            ? <Popconfirm
-                                title="Reactiver l'agence ?"
-                                onConfirm={handleActiverValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="medium" content="Reactiver" onClick={undefined} />
-                            </Popconfirm>
-                            : undefined
-                        }
-                    </Flex>
-                    <Divider />
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.change ? "Modifier informations generales" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    open={props.change}
+                    closable={false}
+                    width={600}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Flex gap="middle">
+                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit"
+                                ? <PopupButton
+                                    texte="Suspendre l'agence ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Suspendre"
+                                    onClick={handleSuspendreValidate}
+                                />
+                                : undefined
+                            }
+                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu"
+                                ? <PopupButton
+                                    texte="Fermer l'agence ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Fermer"
+                                    onClick={handleFermerValidate}
+                                />
+                                : undefined
+                            }
+                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
+                                ? <PopupButton
+                                    texte="Radier l'agence ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Radier"
+                                    onClick={handleRadierValidate}
+                                />
+                                : undefined
+                            }
+                            {props.agence?.statut == "Inscrit"
+                                ? <PopupButton
+                                    texte="Activer l'agence ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Activer"
+                                    onClick={handleActiverValidate}
+                                />
+                                : undefined
+                            }
+                            {props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
+                                ? <PopupButton
+                                    texte="Reactiver l'agence ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Reactiver"
+                                    onClick={handleActiverValidate}
+                                />
+                                : undefined
+                            }
+                        </Flex>
+                        <Divider />
 
-                    <Form.Item>
-                        <DropdownSelect
-                            element={representantLegal}
-                            value={representantLegal.value}
-                            items={props.interlocuteursNoms}
-                            onclick={handleRepresentantLegalMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Raison Sociale" showCount maxLength={200} onChange={handleRaisonSocialeChange} value={props.raisonSociale} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Nom Commercial" showCount maxLength={200} onChange={handleNomCommercialChange} value={props.nomCommercial} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Capital" showCount maxLength={100} onChange={handleCapitalChange} value={props.capitalSocial} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
-                    </Form.Item>
-                    <Divider />
+                        <Form.Item>
+                            <DropdownSelect
+                                element={representantLegal}
+                                value={representantLegal.value}
+                                items={props.interlocuteursNoms}
+                                onclick={handleRepresentantLegalMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Raison Sociale" showCount maxLength={200} onChange={handleRaisonSocialeChange} value={props.raisonSociale} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Nom Commercial" showCount maxLength={200} onChange={handleNomCommercialChange} value={props.nomCommercial} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Capital" showCount maxLength={100} onChange={handleCapitalChange} value={props.capitalSocial} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="RCS" showCount maxLength={100} onChange={handleRcsChange} value={props.rcs} />
+                        </Form.Item>
+                        <Divider />
 
-                    <div style={{ float: "right" }}>
-                        <ActionButton shape="round" size="medium" content={ajouterAdresse? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse}  />
-                    </div>
-                    <br /><br />
+                        <div style={{ float: "right" }}>
+                            <ActionButton shape="round" size="medium" content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
+                        </div>
+                        <br /><br />
 
-                    <div>
-                        <List
-                            size="small"
-                            dataSource={props.coordonneesPostales}
-                            renderItem={(item: AgenceCoordonneesPostales) => (
-                                <ItemListInvisibleActions
-                                    key={item.id} 
-                                    avatar={undefined} 
-                                    titre={undefined} 
-                                    description={<p style={{ color: "black" }} >{item.type != "Defaut" ? item.adresse : <b>{item.adresse}</b>}</p>} 
-                                    action={
-                                        <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
+                        <div>
+                            <List
+                                size="small"
+                                dataSource={props.coordonneesPostales}
+                                renderItem={(item: AgenceCoordonneesPostales) => (
+                                    <ItemListInvisibleActions
+                                        key={item.id}
+                                        avatar={undefined}
+                                        titre={undefined}
+                                        description={<p style={{ color: "black" }} >{item.type != "Defaut" ? item.adresse : <b>{item.adresse}</b>}</p>}
+                                        action={
+                                            <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                                 <>
                                                     {item.type != "Defaut" ?
                                                         <NeutralButton shape="circle" size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
                                                         : undefined
                                                     }
                                                     <ActionButton shape="circle" size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
-                                                    <TimerButton
-                                                        timer={10}
-                                                        whileWaiting={setToDelete}
+                                                    <PopupButton
+                                                        texte="Supprimer l'adresse ?"
+                                                        shape="circle"
+                                                        size="medium"
+                                                        content={<DeleteOutlined />}
                                                         disabled={item.type == "Defaut"}
                                                         onClick={() =>
                                                             supprimerAgenceCoordonneesPostalesFeature(props.agenceId, item.id)
@@ -494,76 +492,77 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                                         }
                                                     />
                                                 </>
-                                        </Space>
-                                    }
-                                />
-                            )}
-                        />
-                    </div>
-
-                    <Drawer
-                        title={modifierAdresse ? "Modifier adresse" : ajouterAdresse ? "Ajouter nouvelle adresse" : undefined}
-                        placement="right"
-                        onClose={() => { setModifierAdresse(false); setAjouterAdresse(false) }}
-                        open={modifierAdresse || ajouterAdresse}
-                        closable={false}
-                        width={600}
-                        footer={
-                            <Flex justify="space-between">
-                                <NeutralButton shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false)}} />
-                                <ActionButton shape="default" size="large" content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
-                            </Flex>
-                        }
-                    >
-                        <Form.Item>
-                            <DropdownSelect
-                                element={adresseType}
-                                value={adresseType}
-                                items={coordonneesPostalesTypeItems}
-                                onclick={handleTypeAdresseClick}
+                                            </Space>
+                                        }
+                                    />
+                                )}
                             />
-                        </Form.Item>
+                        </div>
 
-                        <Flex justify="space-between">                            
+                        <Drawer
+                            title={modifierAdresse ? "Modifier adresse" : ajouterAdresse ? "Ajouter nouvelle adresse" : undefined}
+                            placement="right"
+                            onClose={() => { setModifierAdresse(false); setAjouterAdresse(false) }}
+                            open={modifierAdresse || ajouterAdresse}
+                            closable={false}
+                            width={600}
+                            footer={
+                                <Flex justify="space-between">
+                                    <NeutralButton shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
+                                    <ActionButton shape="default" size="large" content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
+                                </Flex>
+                            }
+                        >
                             <Form.Item>
-                                <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                                <DropdownSelect
+                                    element={adresseType}
+                                    value={adresseType}
+                                    items={coordonneesPostalesTypeItems}
+                                    onclick={handleTypeAdresseClick}
+                                />
                             </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
-                            </Form.Item>
-                        </Flex>
 
-                        <Form.Item>
-                            <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
-                        </Form.Item>
+                            <Flex justify="space-between">
+                                <Form.Item>
+                                    <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
+                                </Form.Item>
+                            </Flex>
 
-                        <Flex justify="space-between">
                             <Form.Item>
-                                <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                                <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
                             </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
-                            </Form.Item>
-                            <Form.Item>
-                                <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
-                            </Form.Item>
-                        </Flex>
 
-                        <Form.Item>
-                            <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
-                        </Form.Item>
-                    </Drawer>
-                </Form>
-            </Drawer>
-        </>
+                            <Flex justify="space-between">
+                                <Form.Item>
+                                    <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
+                                </Form.Item>
+                            </Flex>
+
+                            <Form.Item>
+                                <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
+                            </Form.Item>
+                        </Drawer>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

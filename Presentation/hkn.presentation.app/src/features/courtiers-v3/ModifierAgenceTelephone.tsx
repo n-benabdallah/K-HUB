@@ -7,6 +7,7 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 
 interface IMyProps {
@@ -87,38 +88,41 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.ajout ? "Ajouter telephone" : props.change ? "Modifier telephone" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.ajout || props.change}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="defalut" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="defalut" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={props.fonction}
-                            value={props.fonction}
-                            items={telephoneFonctionItems}
-                            onclick={handleFonctionMenuClick}
-                            disabled={props.telephoneDefaut}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
-                    </Form.Item>
-                </Form>
-            </Drawer>
-        </>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.ajout ? "Ajouter telephone" : props.change ? "Modifier telephone" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    width={600}
+                    open={props.ajout || props.change}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="defalut" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="defalut" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={props.fonction}
+                                value={props.fonction}
+                                items={telephoneFonctionItems}
+                                onclick={handleFonctionMenuClick}
+                                disabled={props.telephoneDefaut}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

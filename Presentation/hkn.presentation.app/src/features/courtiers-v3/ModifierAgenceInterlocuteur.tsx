@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Divider } from "@mui/material";
-import { Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
+import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
 import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
@@ -12,9 +12,10 @@ import { InterlocuteurStatutEnum } from "../../app/models/courtiers/interlocuteu
 import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
-import DangerButton from "../composants/DangerButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import PopupButton from "../composants/PopupButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 
 interface IMyProps {
@@ -33,7 +34,7 @@ interface IMyProps {
     representantLegal: boolean
 }
 
-export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
+export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
     const { interlocuteurStore, interlocuteurEmailStore, interlocuteurTelephoneStore } = useStore();
     const { ajouterInterlocuteurFeature, filtrerInterlocuteursFeature, modifierInterlocuteurFeature, desactiverInterlocuteurFeature } = interlocuteurStore;
     const { ajouterInterlocuteurEmailFeature, modifierInterlocuteurEmailFeature } = interlocuteurEmailStore;
@@ -202,69 +203,71 @@ export default observer(function AjouterAgenceInterlocuteur(props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.ajout ? "Ajouter interlocuteur" : props.change ? "Modifier interlocuteur" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.ajout || props.change}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form>
-                    {props.change ?
-                        <>
-                            <Popconfirm
-                                title="Desactiver l'interlocuteur ?"
-                                onConfirm={handleDesactivateInterlocuteur}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="defalut" size="medium" content="Desactiver" onClick={undefined} />
-                            </Popconfirm>
-                            <br />
-                            <br />
-                            <Divider />
-                            <br />
-                        </>
-                        : undefined
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.ajout ? "Ajouter interlocuteur" : props.change ? "Modifier interlocuteur" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    width={600}
+                    open={props.ajout || props.change}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
                     }
-                    <Form.Item>
-                        <DropdownSelect
-                            element={props.role}
-                            value={props.role}
-                            items={interlocuteurRoleItems}
-                            onclick={handleRoleMenuClick}
-                            disabled={props.representantLegal}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={props.civilite}
-                            value={props.civilite}
-                            items={interlocuteurCiviliteItems}
-                            onclick={handleCiviliteMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Nom" showCount maxLength={100} onChange={handleNomChange} value={props.nom} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Prenom" showCount maxLength={100} onChange={handlePrenomChange} value={props.prenom} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Adresse Mail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
-                    </Form.Item>
-                </Form>
-            </Drawer>
-        </>
+                >
+                    <Form>
+                        {props.change ?
+                            <>
+                                <PopupButton
+                                    texte="Desactiver l'interlocuteur ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Desactiver"
+                                    onClick={handleDesactivateInterlocuteur}
+                                />
+                                <br />
+                                <br />
+                                <Divider />
+                                <br />
+                            </>
+                            : undefined
+                        }
+                        <Form.Item>
+                            <DropdownSelect
+                                element={props.role}
+                                value={props.role}
+                                items={interlocuteurRoleItems}
+                                onclick={handleRoleMenuClick}
+                                disabled={props.representantLegal}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={props.civilite}
+                                value={props.civilite}
+                                items={interlocuteurCiviliteItems}
+                                onclick={handleCiviliteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Nom" showCount maxLength={100} onChange={handleNomChange} value={props.nom} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Prenom" showCount maxLength={100} onChange={handlePrenomChange} value={props.prenom} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Adresse Mail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

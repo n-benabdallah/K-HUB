@@ -1,6 +1,7 @@
 import { useDroppable } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext } from "@dnd-kit/sortable";
 import { LienTache } from "../../app/models/taches/LienTache";
+import ReturnDiv from "../composants/ReturnDiv";
 import ListItemTache from "./ListItemTache";
 
 
@@ -23,14 +24,18 @@ const Droppable = (props: IMyProps) => {
     };
 
     return (
-        <SortableContext id={props.id} items={props.taches} strategy={rectSortingStrategy}>
-            <div ref={setNodeRef} style={droppableStyle}>
-                {
-                    props.taches.map((tache: LienTache) => (
-                        <ListItemTache key={tache.id} idTache={tache.id} isDeleted={tache.estSupprime} />
-                ))}
-            </div>
-        </SortableContext>
+        <ReturnDiv
+            content={
+                <SortableContext id={props.id} items={props.taches} strategy={rectSortingStrategy}>
+                    <div ref={setNodeRef} style={droppableStyle}>
+                        {
+                            props.taches.map((tache: LienTache) => (
+                                <ListItemTache key={tache.id} idTache={tache.id} isDeleted={tache.estSupprime} />
+                            ))}
+                    </div>
+                </SortableContext>
+            }
+        />
     );
 };
 

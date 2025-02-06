@@ -13,6 +13,7 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     lienNote: LienNote | undefined, 
@@ -84,72 +85,74 @@ export default observer(function ModalNote(props: IMyProps) {
     };
 
     return (
-        <>  
-            <Drawer
-                title={props.changeNote ? "Modifier note" : undefined}
-                placement="right"
-                onClose={handleChangeCancel}
-                open={props.changeNote}
-                closable={false}
-                width={600}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.statut}
-                        value={props.statut}
-                        items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]}
-                        onclick={handleStatutMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.visibilite}
-                        value={props.visibilite}
-                        items={noteVisibiliteItems}
-                        onclick={handleVisibiliteMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <DropdownSelect
-                        element={props.criticite}
-                        value={props.criticite}
-                        items={noteCriticiteItems}
-                        onclick={handleCriticiteMenuClick}
-                    />
-                </Form.Item>
-                <Form.Item>
-                    <TextArea showCount disabled={props.lienNote?.estSupprime || toDelete} maxLength={200} rows={4} onChange={handleCommentaireChange} value={props.commentaire} />
-                </Form.Item>
-                <>
-                    {afficheDetails ?
-                        <Button type="text" onClick={() => setAfficheDetails(false)}><CaretUpOutlined /></Button>
-                        : <Button type="text" onClick={() => setAfficheDetails(true)}><CaretDownOutlined /></Button>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.changeNote ? "Modifier note" : undefined}
+                    placement="right"
+                    onClose={handleChangeCancel}
+                    open={props.changeNote}
+                    closable={false}
+                    width={600}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
                     }
-                    {afficheDetails ?
-                        <Form.Item>
-                            <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
-                                <p>ApplicationId : {props.lienNote?.note?.id}</p>
-                                <p>ModuleId : {props.lienNote?.note?.moduleId}</p>
-                                <p>Date de creation : {props.lienNote?.creationDate.toString()}</p>
-                                <p>Date de derniere modification : {props.lienNote?.modificationDate.toString()}</p>
-                                <p>Date de suppression : {props.lienNote?.suppressionDate?.toString()}</p>
-                                <p>Creation user : {props.lienNote?.creationUserId}</p>
-                                <p>Suppression user : {props.lienNote?.suppressionUserId}</p>
-                                <p>Est supprime : {props.lienNote?.estSupprime}</p>
-                                <p>Suppression token : {props.lienNote?.suppressionToken}</p>
-                            </div>
-                        </Form.Item>
-                        : <></>
-                    }
-                </>
-            </Drawer>
-        </>
+                >
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.statut}
+                            value={props.statut}
+                            items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]}
+                            onclick={handleStatutMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.visibilite}
+                            value={props.visibilite}
+                            items={noteVisibiliteItems}
+                            onclick={handleVisibiliteMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <DropdownSelect
+                            element={props.criticite}
+                            value={props.criticite}
+                            items={noteCriticiteItems}
+                            onclick={handleCriticiteMenuClick}
+                        />
+                    </Form.Item>
+                    <Form.Item>
+                        <TextArea showCount disabled={props.lienNote?.estSupprime || toDelete} maxLength={200} rows={4} onChange={handleCommentaireChange} value={props.commentaire} />
+                    </Form.Item>
+                    <>
+                        {afficheDetails ?
+                            <Button type="text" onClick={() => setAfficheDetails(false)}><CaretUpOutlined /></Button>
+                            : <Button type="text" onClick={() => setAfficheDetails(true)}><CaretDownOutlined /></Button>
+                        }
+                        {afficheDetails ?
+                            <Form.Item>
+                                <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
+                                    <p>ApplicationId : {props.lienNote?.note?.id}</p>
+                                    <p>ModuleId : {props.lienNote?.note?.moduleId}</p>
+                                    <p>Date de creation : {props.lienNote?.creationDate.toString()}</p>
+                                    <p>Date de derniere modification : {props.lienNote?.modificationDate.toString()}</p>
+                                    <p>Date de suppression : {props.lienNote?.suppressionDate?.toString()}</p>
+                                    <p>Creation user : {props.lienNote?.creationUserId}</p>
+                                    <p>Suppression user : {props.lienNote?.suppressionUserId}</p>
+                                    <p>Est supprime : {props.lienNote?.estSupprime}</p>
+                                    <p>Suppression token : {props.lienNote?.suppressionToken}</p>
+                                </div>
+                            </Form.Item>
+                            : <></>
+                        }
+                    </>
+                </Drawer>
+            }
+        />
     );
 });
 

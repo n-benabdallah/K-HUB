@@ -1,14 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Checkbox, CheckboxProps, Divider, Drawer, Flex, Form, Input, message, Popconfirm } from "antd";
+import { Checkbox, CheckboxProps, Divider, Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum, coordonneesBancairesTypeItems } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
-import DangerButton from "../composants/DangerButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import PopupButton from "../composants/PopupButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 
 interface IMyProps {
@@ -23,7 +24,7 @@ interface IMyProps {
     change: boolean, setChange: (arg0: boolean) => void
 }
 
-export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyProps) {
+export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyProps) {
     const { agenceCoordonneesBancairesStore } = useStore();
     const { ajouterAgenceCoordonneesBancairesFeature, filtrerAgenceCoordonneesBancairesFeature, desactiverAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
 
@@ -67,11 +68,11 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
         ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
             .then(() => {
                 message.info('AgenceCoordonneesBancaires ajoutee');
-                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
                     .then(() => {
                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
-                        props.setAjout(false);
+                        handleCancel();
                     })
             });
     }
@@ -91,11 +92,11 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
                 ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
                     .then(() => {
                         message.info('AgenceCoordonneesBancaires ajoutee');
-                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
                             .then(() => {
                                 const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                                 props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
-                                props.setChange(false);
+                                handleCancel();
                             })
                     });
             });
@@ -110,7 +111,7 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
         }
 
         if (remboursement) {
-            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&type=Remboursement&InclureNonActif=false")
+            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Remboursement&InclureNonActif=false")
                 .then(() => {
                     const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                     if (coorBanc != undefined && coorBanc.length > 0) {
@@ -127,7 +128,7 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
         desactiverAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires.id)
             .then(() => {
                 message.info('AgenceCoordonneesBancaires desactivee');
-                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
                     .then(() => {
                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
@@ -143,70 +144,72 @@ export default observer(function AjouterAgenceCoordonneesBancaires(props: IMyPro
     };
 
     return (
-        <>
-            <Drawer
-                title={props.ajout ? "Ajouter RIB" : props.change ? "Modifier RIB" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.ajout || props.change}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form>
-                    {props.change ?
-                        <>
-                            <Popconfirm
-                                title="Desactiver la coordonnee bancaire ?"
-                                onConfirm={handleDesactivateValidate}
-                                okText="Oui"
-                                cancelText="Non"
-                            >
-                                <DangerButton shape="default" size="large" content="Desactiver" onClick={undefined} />
-                            </Popconfirm>
-                            <Divider />
-                            <p style={{color: "red"}}>Attention : le RIB actuel sera supprime</p>
-                        </>                        
-                        : undefined
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.ajout ? "Ajouter RIB" : props.change ? "Modifier RIB" : undefined}
+                    width={600}
+                    placement="right"
+                    onClose={handleCancel}
+                    open={props.ajout || props.change}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
                     }
-                    <Form.Item>
-                        <DropdownSelect
-                            element={props.type}
-                            value={props.type}
-                            items={coordonneesBancairesTypeItems}
-                            onclick={handleTypeMenuClick}
-                            disabled={true}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Iban" showCount maxLength={27} onChange={handleIbanChange} value={props.iban} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Bic" showCount maxLength={8} onChange={handleBicChange} value={props.bic} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Titulaire" showCount maxLength={50} onChange={handleTitulaireChange} value={props.titulaire} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Domiciliation" showCount maxLength={200} onChange={handleDomiciliationChange} value={props.domiciliation} />
-                    </Form.Item> 
-                    {props.type == "Defaut" ?
+                >
+                    <Form>
+                        {props.change ?
+                            <>
+                                <PopupButton
+                                    texte="Desactiver la coordonnee bancaire ?"
+                                    shape="default"
+                                    size="large"
+                                    content="Desactiver"
+                                    onClick={handleDesactivateValidate}
+                                />
+                                <Divider />
+                                <p style={{ color: "red" }}>Attention : le RIB actuel sera supprime</p>
+                            </>
+                            : undefined
+                        }
                         <Form.Item>
-                            <Checkbox onChange={handleCheckboxChange} checked={remboursement}>Definir comme RIB de remboursement egalement</Checkbox>
-                            {remboursement ?
-                                <div style={{ color: "red" }}>Attention : le RIB de remboursement actuel sera remplace</div>
-                                : undefined
-                            }
-                        </Form.Item> 
-                        : undefined
-                    }
-                    
-                </Form>
-            </Drawer>
-        </>
+                            <DropdownSelect
+                                element={props.type}
+                                value={props.type}
+                                items={coordonneesBancairesTypeItems}
+                                onclick={handleTypeMenuClick}
+                                disabled={true}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Iban" showCount maxLength={27} onChange={handleIbanChange} value={props.iban} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Bic" showCount maxLength={8} onChange={handleBicChange} value={props.bic} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Titulaire" showCount maxLength={50} onChange={handleTitulaireChange} value={props.titulaire} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Domiciliation" showCount maxLength={200} onChange={handleDomiciliationChange} value={props.domiciliation} />
+                        </Form.Item>
+                        {props.type == "Defaut" ?
+                            <Form.Item>
+                                <Checkbox onChange={handleCheckboxChange} checked={remboursement}>Definir comme RIB de remboursement egalement</Checkbox>
+                                {remboursement ?
+                                    <div style={{ color: "red" }}>Attention : le RIB de remboursement actuel sera remplace</div>
+                                    : undefined
+                                }
+                            </Form.Item>
+                            : undefined
+                        }
+
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

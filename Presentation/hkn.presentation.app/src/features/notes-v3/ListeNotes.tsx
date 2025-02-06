@@ -5,6 +5,7 @@ import { LienNote } from "../../app/models/notes/LienNote";
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     liensNotes: LienNote[] | undefined, setLiensNotes: ((arg0: LienNote[] | undefined) => void),
@@ -29,65 +30,69 @@ export default function ListeNotes(props: IMyProps) {
     }
 
     return (
-        <List
-            itemLayout="horizontal"
-            dataSource={props.liensNotes}
-            renderItem={(item: LienNote) => (
-                <List.Item
-                    style={{ borderLeft: "2px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
-                    actions={[
-                        !props.actionsDisabeled || props.actionsDisabeled == undefined ?
-                            (item.estSupprime ?
-                                <MenuTroisPoints
-                                    actions={[
-                                        () => restaurerNoteFeature(item.id)
-                                            .then(() => {
-                                                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+        <ReturnDiv
+            content={
+                <List
+                    itemLayout="horizontal"
+                    dataSource={props.liensNotes}
+                    renderItem={(item: LienNote) => (
+                        <List.Item
+                            style={{ borderLeft: "2px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                            actions={[
+                                !props.actionsDisabeled || props.actionsDisabeled == undefined ?
+                                    (item.estSupprime ?
+                                        <MenuTroisPoints
+                                            actions={[
+                                                () => restaurerNoteFeature(item.id)
                                                     .then(() => {
-                                                        props.setLiensNotes(noteStore.liensNotes);
+                                                        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                                                            .then(() => {
+                                                                props.setLiensNotes(noteStore.liensNotes);
+                                                            })
                                                     })
-                                            })
-                                    ]}
-                                    items={['Restaurer']} />
-                                : <MenuTroisPoints
-                                    actions={[
-                                        () => handleDetailler(item.id),
-                                        () => supprimerNoteFeature(item.note.id)
-                                            .then(() => {
-                                                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                                            ]}
+                                            items={['Restaurer']} />
+                                        : <MenuTroisPoints
+                                            actions={[
+                                                () => handleDetailler(item.id),
+                                                () => supprimerNoteFeature(item.note.id)
                                                     .then(() => {
-                                                        props.setLiensNotes(noteStore.liensNotes);
+                                                        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                                                            .then(() => {
+                                                                props.setLiensNotes(noteStore.liensNotes);
+                                                            })
                                                     })
-                                            })
-                                    ]}
-                                    items={['Modifier', 'Supprimer']}
-                                />
-                            )
-                            : undefined
-                    ]}
-                >
-                    <List.Item.Meta
-                        avatar={
-                            <Space direction="vertical">
-                                <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == item.note.criticite)!["color"] }} />
-                            </Space>
-                        }
-                        title={
-                            <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>
-                                {item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}
-                            </a>
-                        }
-                    />
-                    <Divider type="vertical" />
-                    <div style={{ width: "15%" }}>{item.note.visibilite}</div>
-                    <Divider type="vertical" />
-                    <div style={{ width: "15%" }}>
-                        {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
-                        <br />
-                        {item.creationDate.toString().substr(0, 10)}
-                    </div>
-                </List.Item>
-            )}
+                                            ]}
+                                            items={['Modifier', 'Supprimer']}
+                                        />
+                                    )
+                                    : undefined
+                            ]}
+                        >
+                            <List.Item.Meta
+                                avatar={
+                                    <Space direction="vertical">
+                                        <WarningOutlined style={{ color: noteCriticiteItems.find(c => c.label == item.note.criticite)!["color"] }} />
+                                    </Space>
+                                }
+                                title={
+                                    <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>
+                                        {item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}
+                                    </a>
+                                }
+                            />
+                            <Divider type="vertical" />
+                            <div style={{ width: "15%" }}>{item.note.visibilite}</div>
+                            <Divider type="vertical" />
+                            <div style={{ width: "15%" }}>
+                                {users[item.creationUserId] != undefined ? users[item.creationUserId] : item.creationUserId}
+                                <br />
+                                {item.creationDate.toString().substr(0, 10)}
+                            </div>
+                        </List.Item>
+                    )}
+                />
+            }
         />
     );
 }

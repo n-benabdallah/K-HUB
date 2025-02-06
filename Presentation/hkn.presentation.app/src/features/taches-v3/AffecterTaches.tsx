@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
+import ReturnDiv from "../composants/ReturnDiv";
 import Droppable from "./Droppable";
 
 //type Items = {
@@ -183,27 +184,31 @@ function AffecterTaches() {
     };
 
     return (
-        <DndContext
-            sensors={sensors}
-            onDragEnd={handleDragEnd}
-            onDragOver={handleDragOver}
-        >
-            <Space>
-                <Droppable id={"group1"} taches={items["group1"]} key={"group1"} />
-                <Flex style={{ display: "flex",  }}>
-                    <Space wrap>
-                        {Object.keys(items).map((group) => (
-                            group != "group1" ?
-                                <Space wrap direction="vertical">
-                                    <span>{itemsPersonne[group][1]} :</span>
-                                    <Droppable id={group} taches={items[group]} />
-                                </Space>
-                                : <></>
-                        ))}
+        <ReturnDiv
+            content={
+                <DndContext
+                    sensors={sensors}
+                    onDragEnd={handleDragEnd}
+                    onDragOver={handleDragOver}
+                >
+                    <Space>
+                        <Droppable id={"group1"} taches={items["group1"]} key={"group1"} />
+                        <Flex style={{ display: "flex", }}>
+                            <Space wrap>
+                                {Object.keys(items).map((group) => (
+                                    group != "group1" ?
+                                        <Space wrap direction="vertical">
+                                            <span>{itemsPersonne[group][1]} :</span>
+                                            <Droppable id={group} taches={items[group]} />
+                                        </Space>
+                                        : <></>
+                                ))}
+                            </Space>
+                        </Flex>
                     </Space>
-                </Flex>
-            </Space>
-        </DndContext>
+                </DndContext>
+            }
+        />
     );
 }
 

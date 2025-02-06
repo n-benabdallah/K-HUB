@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Flex, List, Space, Tag, Typography } from "antd";
+import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { List, Space, Tag } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
@@ -11,8 +11,9 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import TimerButton from "../composants/TimerButton";
-import AjouterAgenceInterlocuteur from "./AjouterAgenceInterlocuteur";
+import PopupButton from "../composants/PopupButton";
+import ReturnDiv from "../composants/ReturnDiv";
+import ModifierAgenceInterlocuteur from "./ModifierAgenceInterlocuteur";
 
 interface IMyProps {
     agenceId: string,
@@ -63,82 +64,89 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     };
 
     return (
-        <Flex id="flexInterlocuteur" justify="center" align="center" style={{ height: '100%' }}>
-            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                <Flex justify="space-between" align="baseline">
-                    <div>
-                        {ajoutInterlocuteur || changeInterlocuteur ?
-                            <AjouterAgenceInterlocuteur
-                                interlocuteurs={props.interlocuteurs} setInterlocuteurs={props.setInterlocuteurs}
-                                agenceId={props.agenceId}
-                                ajout={ajoutInterlocuteur} setAjout={setAjoutInterlocuteur}
-                                change={changeInterlocuteur} setChange={setChangeInterlocuteur}
-                                interlocuteur={localInterlocuteur} setInterlocuteur={setLocalInterlocuteur}
-                                statut={statut} setStatut={setStatut}
-                                role={role} setRole={setRole}
-                                civilite={civilite} setCivilite={setCivilite}
-                                nom={nom} setNom={setNom}
-                                prenom={prenom} setPrenom={setPrenom}
-                                adresseMail={adresseMail} setAdresseMail={setAdresseMail}
-                                numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone}
-                                representantLegal={props.interlocuteurs?.length == 0}
-                            />
-                            : undefined
-                        }
-                    </div>
-                    <div style={{ float: "right" }}>
-                        <ActionButton shape="round" size="medium" content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
-                    </div>
-                </Flex>
-                <List
-                    itemLayout="horizontal"
-                    dataSource={props.interlocuteurs}
-                    style={{ width: document.getElementById("flexInterlocuteur")?.clientWidth }}
-                    renderItem={(interlocuteur, index) => (
-                        <ItemListInvisibleActions key={index}
-                            avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : undefined}
-                            titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom} />}
-                            description={<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>}
-                            action={
-                                <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
-                                    <>
-                                        <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
-                                        <TimerButton timer={10} whileWaiting={setToDelete} disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
-                                            onClick={() => {
-                                                supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
-                                                    .then(() => {
-                                                        filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
-                                                            .then(() => {
-                                                                (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                                                                    filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-                                                                        .then(() => {
-                                                                            if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
-                                                                                interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
-                                                                            }
-                                                                        })
-
-                                                                    filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
-                                                                        .then(() => {
-                                                                            if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
-                                                                                interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
-                                                                            }
-                                                                        })
-                                                                })
-                                                                const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
-                                                                props.setInterlocuteurs(int == undefined ? [] : int);
-                                                                setToDelete(false);
-                                                            })
-                                                    })
-                                            }}
-                                        />
-                                    </>
-                                </Space>
+        <ReturnDiv
+            content={
+                <>
+                    <Space direction="vertical" size="middle" style={{ display: 'flex' }}>
+                        <div>
+                            {ajoutInterlocuteur || changeInterlocuteur ?
+                                <ModifierAgenceInterlocuteur
+                                    interlocuteurs={props.interlocuteurs} setInterlocuteurs={props.setInterlocuteurs}
+                                    agenceId={props.agenceId}
+                                    ajout={ajoutInterlocuteur} setAjout={setAjoutInterlocuteur}
+                                    change={changeInterlocuteur} setChange={setChangeInterlocuteur}
+                                    interlocuteur={localInterlocuteur} setInterlocuteur={setLocalInterlocuteur}
+                                    statut={statut} setStatut={setStatut}
+                                    role={role} setRole={setRole}
+                                    civilite={civilite} setCivilite={setCivilite}
+                                    nom={nom} setNom={setNom}
+                                    prenom={prenom} setPrenom={setPrenom}
+                                    adresseMail={adresseMail} setAdresseMail={setAdresseMail}
+                                    numeroTelephone={numeroTelephone} setNumeroTelephone={setNumeroTelephone}
+                                    representantLegal={props.interlocuteurs?.length == 0}
+                                />
+                                : undefined
                             }
-                        />
-                    )}
-                />
-            </Typography.Title>
-        </Flex>
+                        </div>
+                        <div style={{ float: 'right' }}>
+                            <ActionButton shape="round" size="medium" content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                        </div>
+                    </Space>
+                    <List
+                        itemLayout="horizontal"
+                        dataSource={props.interlocuteurs}
+                        style={{ width: '100%' }}
+                        renderItem={(interlocuteur, index) => (
+                            <ItemListInvisibleActions key={index}
+                                avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : <Tag>Coll</Tag>}
+                                titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom} />}
+                                description={<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>}
+                                action={
+                                    <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
+                                        <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
+                                        <>
+                                            <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
+                                            <PopupButton
+                                                texte="Supprimer l'interlocuteur ?"
+                                                shape="circle"
+                                                size="medium"
+                                                content={<DeleteOutlined />}
+                                                disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
+                                                onClick={() => {
+                                                    supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
+                                                        .then(() => {
+                                                            filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                                                                .then(() => {
+                                                                    (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
+                                                                        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                                            .then(() => {
+                                                                                if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
+                                                                                    interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
+                                                                                }
+                                                                            })
+
+                                                                        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                                            .then(() => {
+                                                                                if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
+                                                                                    interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];
+                                                                                }
+                                                                            })
+                                                                    })
+                                                                    const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
+                                                                    props.setInterlocuteurs(int == undefined ? [] : int);
+                                                                    setToDelete(false);
+                                                                })
+                                                        })
+                                                }}
+                                            />
+                                        </>
+                                    </Space>
+                                }
+                            />
+                        )}
+                    />
+                </>
+            }
+        />        
     );
 });

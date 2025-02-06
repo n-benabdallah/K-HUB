@@ -7,6 +7,7 @@ public class AgenceCoordonneesBancairesFiltre : IAuditableFiltre, IAuditableUser
 {
     public Guid? AgenceId { get; set; }
     public CoordonneesBancairesType? Type { get; set; }
+    
     [BindNever]
     public string? Titulaire { get; set; }
     [BindNever]

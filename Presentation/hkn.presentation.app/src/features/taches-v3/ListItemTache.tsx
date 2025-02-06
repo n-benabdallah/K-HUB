@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
 import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
 import { useStore } from "../../app/stores/Store";
+import ReturnDiv from '../composants/ReturnDiv';
 
 interface IMyProps {
     idTache: string, 
@@ -79,10 +80,14 @@ export default observer(function ListItemTache(props: IMyProps) {
     }, [id, recupererTacheFeature])
 
     return (
-        <div style={itemStyle} ref={setNodeRef} {...attributes} {...listeners} onDoubleClick={() => { setActiveKey([props.idTache]); console.log(activeKey)}} onMouseLeave={() => setActiveKey([])}>
-            <Badge.Ribbon text={type} color={categorieItems.find(c => c.label == categorie) != undefined ? categorieItems.find(c => c.label == categorie)!["color"] : "black"}>
-                <Collapse items={items} activeKey={activeKey} style={{ width: "290px", borderColor: categorieItems.find(c => c.label == categorie) != undefined ? categorieItems.find(c => c.label == categorie)!["color"] : "black"}} />
-            </Badge.Ribbon>
-        </div>
+        <ReturnDiv
+            content={
+                <div style={itemStyle} ref={setNodeRef} {...attributes} {...listeners} onDoubleClick={() => { setActiveKey([props.idTache]); console.log(activeKey) }} onMouseLeave={() => setActiveKey([])}>
+                    <Badge.Ribbon text={type} color={categorieItems.find(c => c.label == categorie) != undefined ? categorieItems.find(c => c.label == categorie)!["color"] : "black"}>
+                        <Collapse items={items} activeKey={activeKey} style={{ width: "290px", borderColor: categorieItems.find(c => c.label == categorie) != undefined ? categorieItems.find(c => c.label == categorie)!["color"] : "black" }} />
+                    </Badge.Ribbon>
+                </div>
+            }
+        />
     );
 });

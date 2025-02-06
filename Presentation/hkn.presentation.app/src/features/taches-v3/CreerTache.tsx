@@ -11,6 +11,7 @@ import { useStore } from '../../app/stores/Store';
 import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
 import NeutralButton from '../composants/NeutralButton';
+import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
 
@@ -100,59 +101,62 @@ export default observer(function CreerTache(props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.creationTache ? "Creer tache" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.creationTache}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={creerTache} />
-                    </Flex>
-                }
-            >
-            <Form>
-                    <Form.Item>
-                        <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
-                            <Radio.Button value="brouillon">Brouillon</Radio.Button>
-                            <Radio.Button value="publie">Publier</Radio.Button>
-                        </Radio.Group>
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={criticite}
-                            value={criticite}
-                            items={criticiteItems}
-                            onclick={handleCriticiteMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={categorie}
-                            value={categorie}
-                            items={categorieItems}
-                            onclick={handleCategorieMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={type}
-                            value={type}
-                            items={typeItems}
-                            onclick={handleTypeMenuClick}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Titre" maxLength={100} onChange={handleTitreChange} value={titre} />
-                    </Form.Item>
-                    <Form.Item>
-                        <TextArea placeholder="Description" showCount maxLength={200} rows={2} onChange={handleDescriptionChange} value={description} />
-                    </Form.Item>
-                </Form>
-            </Drawer>
-        </>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.creationTache ? "Creer tache" : undefined}
+                    placement="right"
+                    width={600}
+                    onClose={handleCancel}
+                    open={props.creationTache}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={creerTache} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Form.Item>
+                            <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
+                                <Radio.Button value="brouillon">Brouillon</Radio.Button>
+                                <Radio.Button value="publie">Publier</Radio.Button>
+                            </Radio.Group>
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={criticite}
+                                value={criticite}
+                                items={criticiteItems}
+                                onclick={handleCriticiteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={categorie}
+                                value={categorie}
+                                items={categorieItems}
+                                onclick={handleCategorieMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={type}
+                                value={type}
+                                items={typeItems}
+                                onclick={handleTypeMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Titre" maxLength={100} onChange={handleTitreChange} value={titre} />
+                        </Form.Item>
+                        <Form.Item>
+                            <TextArea placeholder="Description" showCount maxLength={200} rows={2} onChange={handleDescriptionChange} value={description} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

@@ -12,6 +12,7 @@ import { statutItems } from '../../app/models/taches/TacheStatutEnum';
 import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
+import ReturnDiv from '../composants/ReturnDiv';
 
 interface IMyProps {
     setLiensTaches: (arg0: LienTache[] | undefined) => void,
@@ -144,50 +145,52 @@ export default observer(function App(props: IMyProps) {
     //}
 
     return (
-        <Flex vertical>
-            <Flex
-                align="center"
-                justify="space-between"
-                style={{ maxWidth: "70%" }}>
-                <Space direction="vertical">
-                    <Label>Criticite : </Label>
-                    <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Categorie : </Label>
-                    <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Type : </Label>
-                    <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Statut : </Label>
-                    <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Mot-cle : </Label>
-                    <Search
-                        placeholder=""
-                        allowClear
-                        onChange={handleTitreChange}
-                        onSearch={handleSearch}
-                        style={{ width: 300 }}
-                    />
-                </Space>
-                <Space direction="vertical">
-                    <Label><br /></Label>
-                    <Switch
-                        checkedChildren={<CheckOutlined />}
-                        unCheckedChildren={<CloseOutlined />}
-                        defaultChecked={false}
-                        onChange={(e) => {
-                            handleInclureSupprimeChange(e);
-                        }}
-                        title="Afficher les taches supprimees"
-                    />
-                </Space>
-            </Flex>
-        </Flex>
+        <ReturnDiv
+            content={
+                <Flex
+                    align="center"
+                    justify="space-between"
+                    style={{ maxWidth: "80%" }}>
+                    <Space direction="vertical">
+                        <Label>Criticite : </Label>
+                        <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
+                    </Space>
+                    <Space direction="vertical">
+                        <Label>Categorie : </Label>
+                        <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieChange} allowclear={true} />
+                    </Space>
+                    <Space direction="vertical">
+                        <Label>Type : </Label>
+                        <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeChange} allowclear={true} />
+                    </Space>
+                    <Space direction="vertical">
+                        <Label>Statut : </Label>
+                        <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
+                    </Space>
+                    <Space direction="vertical">
+                        <Label>Mot-cle : </Label>
+                        <Search
+                            placeholder=""
+                            allowClear
+                            onChange={handleTitreChange}
+                            onSearch={handleSearch}
+                            style={{ width: 300 }}
+                        />
+                    </Space>
+                    <Space direction="vertical">
+                        <Label><br /></Label>
+                        <Switch
+                            checkedChildren={<CheckOutlined />}
+                            unCheckedChildren={<CloseOutlined />}
+                            defaultChecked={false}
+                            onChange={(e) => {
+                                handleInclureSupprimeChange(e);
+                            }}
+                            title="Afficher les taches supprimees"
+                        />
+                    </Space>
+                </Flex>
+            }
+        />
     );
 });

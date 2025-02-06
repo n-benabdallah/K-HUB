@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
@@ -9,8 +9,9 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import TimerButton from "../composants/TimerButton";
-import AjouterAgenceEmail from "./AjouterAgenceEmail";
+import PopupButton from "../composants/PopupButton";
+import ModifierAgenceEmail from "./ModifierAgenceEmail";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     agenceId: string,
@@ -61,77 +62,80 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
     };
 
     return (
-        <Flex id="flexEmail" style={{ height: '100%' }}>
-            <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
-                <Flex justify="space-between" align="baseline">
-                    <div>
-                        {ajoutEmail || changeEmail ?
-                            <AjouterAgenceEmail
-                                agenceId={props.agenceId}
-                                email={localEmail}
-                                setEmails={props.setEmails}
-                                fonction={fonction} setFonction={setFonction}
-                                adresseMail={adresseEmail} setAdresseMail={setAdresseEmail}
-                                libelle={libelle} setLibelle={setLibelle}
-                                ajout={ajoutEmail} setAjout={setAjoutEmail}
-                                change={changeEmail} setChange={setChangeEmail}
-                                emailDefaut={props.emails?.length == 0}
-                            />
-                            : undefined
-                        }
-                    </div>
-                    <div style={{ float: "right" }}>
-                        <ActionButton shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
-                    </div>
-                </Flex>
-                <List
-                    size="small"
-                    itemLayout="horizontal"
-                    dataSource={props.emails}
-                    style={{ width: document.getElementById("flexEmail")?.clientWidth }}
-                    renderItem={(email, index) => (
-                        <ItemListInvisibleActions
-                            key={index} 
-                            avatar={email.fonction != "Defaut" ?
-                                <Tag>
-                                    {email.fonction == "Affichage" ? "Aff"
-                                    : email.fonction == "BordereauCommissions" ? "Com"
-                                    : email.fonction == "Production" ? "Prd"
-                                    : email.fonction == "Impaye" ? "Imp"
-                                    : email.fonction == "Supplementaire" ? "Sup"
-                                    : undefined}
-                                </Tag>
+        <ReturnDiv
+            content={
+                <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap' }}>
+                    <Flex justify="space-between">
+                        <div>
+                            {ajoutEmail || changeEmail ?
+                                <ModifierAgenceEmail
+                                    agenceId={props.agenceId}
+                                    email={localEmail}
+                                    setEmails={props.setEmails}
+                                    fonction={fonction} setFonction={setFonction}
+                                    adresseMail={adresseEmail} setAdresseMail={setAdresseEmail}
+                                    libelle={libelle} setLibelle={setLibelle}
+                                    ajout={ajoutEmail} setAjout={setAjoutEmail}
+                                    change={changeEmail} setChange={setChangeEmail}
+                                    emailDefaut={props.emails?.length == 0}
+                                />
                                 : undefined
                             }
-                            titre={<InfoCopiable info={email.adresseMail} />}
-                            description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div> }
-                            action={    
-                                <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
-                                    <>
-                                        <ActionButton shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
-                                        <TimerButton
-                                            timer={10}
-                                            whileWaiting={setToDelete}
-                                            disabled={email.fonction == "Defaut"}
-                                            onClick={() =>
-                                                supprimerAgenceEmailFeature(props.agenceId, email.id)
-                                                    .then(() => {
-                                                        filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
-                                                            .then(() => {
-                                                                const mails = agenceEmailStore.AgencesEmails;
-                                                                props.setEmails(mails == undefined ? [] : mails);
-                                                                handleCancel();
-                                                            })
-                                                    })
-                                            }
-                                        />
-                                    </>
-                                </Space>
-                            }
-                        />
-                    )}
-                />
-            </Typography.Title>
-        </Flex>
+                        </div>
+                        <div style={{ float: "right" }}>
+                            <ActionButton shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                        </div>
+                    </Flex>
+                    <List
+                        size="small"
+                        itemLayout="horizontal"
+                        dataSource={props.emails}
+                        renderItem={(email, index) => (
+                            <ItemListInvisibleActions
+                                key={index}
+                                avatar={
+                                    <Tag>
+                                        {email.fonction == "Defaut" ? "Def"
+                                            : email.fonction == "Affichage" ? "Aff"
+                                                : email.fonction == "BordereauCommissions" ? "Com"
+                                                    : email.fonction == "Production" ? "Prd"
+                                                        : email.fonction == "Impaye" ? "Imp"
+                                                            : email.fonction == "Supplementaire" ? "Sup"
+                                                                : undefined}
+                                    </Tag>
+                                }
+                                titre={<InfoCopiable info={email.adresseMail} />}
+                                description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div>}
+                                action={
+                                    <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
+                                        <>
+                                            <ActionButton shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
+                                            <PopupButton
+                                                texte="Supprimer l'email ?"
+                                                shape="circle"
+                                                size="medium"
+                                                content={<DeleteOutlined />}
+                                                disabled={email.fonction == "Defaut"}
+                                                onClick={() =>
+                                                    supprimerAgenceEmailFeature(props.agenceId, email.id)
+                                                        .then(() => {
+                                                            filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                .then(() => {
+                                                                    const mails = agenceEmailStore.AgencesEmails;
+                                                                    props.setEmails(mails == undefined ? [] : mails);
+                                                                    handleCancel();
+                                                                })
+                                                        })
+                                                }
+                                            />
+                                        </>
+                                    </Space>
+                                }
+                            />
+                        )}
+                    />
+                </Typography.Title>
+            }
+        />
     );
 });

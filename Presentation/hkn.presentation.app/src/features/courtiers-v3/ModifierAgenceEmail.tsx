@@ -7,6 +7,7 @@ import { useStore } from "../../app/stores/Store";
 import ActionButton from "../composants/ActionButton";
 import DropdownSelect from "../composants/DropdownSelect";
 import NeutralButton from "../composants/NeutralButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 
 interface IMyProps {
@@ -21,7 +22,7 @@ interface IMyProps {
     emailDefaut: boolean
 }
 
-export default observer(function AjouterAgenceEmail(props: IMyProps) {
+export default observer(function ModifierAgenceEmail(props: IMyProps) {
     const { agenceEmailStore } = useStore();
     const { ajouterAgenceEmailFeature, filtrerAgenceEmailFeature, modifierAgenceEmailFeature } = agenceEmailStore;
     
@@ -87,38 +88,41 @@ export default observer(function AjouterAgenceEmail(props: IMyProps) {
     };
 
     return (
-        <>
-            <Drawer
-                title={props.ajout ? "Ajouter email" : props.change ? "Modifier email" : undefined}
-                placement="right"
-                onClose={handleCancel}
-                open={props.ajout || props.change}
-                closable={false}
-                footer={
-                    <Flex justify="space-between">
-                        <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                        <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
-                    </Flex>
-                }
-            >
-                <Form>
-                    <Form.Item>
-                        <DropdownSelect
-                            element={props.fonction}
-                            value={props.fonction}
-                            items={emailFonctionItems}
-                            onclick={handleFonctionMenuClick}
-                            disabled={props.emailDefaut}
-                        />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="AdresseMail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
-                    </Form.Item>
-                    <Form.Item>
-                        <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
-                    </Form.Item>
-                </Form>
-            </Drawer>
-        </>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.ajout ? "Ajouter email" : props.change ? "Modifier email" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    width={600}
+                    open={props.ajout || props.change}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={props.fonction}
+                                value={props.fonction}
+                                items={emailFonctionItems}
+                                onclick={handleFonctionMenuClick}
+                                disabled={props.emailDefaut}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="AdresseMail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
+                        </Form.Item>
+                        <Form.Item>
+                            <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

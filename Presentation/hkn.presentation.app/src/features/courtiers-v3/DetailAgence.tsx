@@ -7,6 +7,7 @@ import { AgenceCoordonneesPostales } from "../../app/models/courtiers/agences/Ag
 import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
 import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
+import ReturnDiv from "../composants/ReturnDiv";
 import AgenceDatesCles from "./AgenceDatesCles";
 import AgenceInfos from "./AgenceInfos";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
@@ -31,44 +32,46 @@ export default observer(function DetailAgence(props: IMyProps) {
     const [change, setChange] = useState(false);
 
     return (
-        <>
-            <Flex justify="center" align="top" style={{ marginTop: "10px" }} >        
-                <Col span={12}>
-                    <Card style={{ marginLeft: "10px", marginRight: "5px", border: "1px solid #0568b4", borderRadius: "0px" }}>
-                        <div>
-                            {change ?
-                                <ModifierAgenceInfos
-                                    agenceId={props.agence?.id != undefined ? props.agence?.id : ""}
-                                    agence={props.agence} setAgence={props.setAgence}
-                                    statut={statut} setStatut={setStatut}
-                                    raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale}
-                                    nomCommercial={nomCommercial} setNomCommercial={setNomCommercial}
-                                    capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial}
-                                    rcs={rcs} setRcs={setRcs} 
-                                    interlocuteursNoms={props.interlocuteursNoms}
-                                    representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal}
-                                    coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales} 
-                                    change={change} setChange={setChange}
-                                />
-                                : undefined
-                            }
-                        </div>
-                        <AgenceInfos
-                            agence={props.agence}
-                            coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")}
-                            representantLegal={props.representantLegal}
-                            email={props.email}
-                            telephone={props.telephone}
-                            setChange={setChange}
-                        />
-                    </Card>
-                </Col>
-                <Col span={12} >
-                    <Card style={{ marginLeft: "5px", marginRight: "10px", border: "1px solid #0568b4", borderRadius: "0px" }}>
-                        <AgenceDatesCles agence={props.agence} />
-                    </Card>
-                </Col>
-            </Flex>
-        </>
+        <ReturnDiv 
+            content={
+                <Flex>
+                    <Col span={12}>
+                        <Card style={{ marginRight: "1%", border: "1px solid #0568b4", borderRadius: "0px" }}>
+                            <div>
+                                {change ?
+                                    <ModifierAgenceInfos
+                                        agenceId={props.agence?.id != undefined ? props.agence?.id : ""}
+                                        agence={props.agence} setAgence={props.setAgence}
+                                        statut={statut} setStatut={setStatut}
+                                        raisonSociale={raisonSociale} setRaisonSociale={setRaisonSociale}
+                                        nomCommercial={nomCommercial} setNomCommercial={setNomCommercial}
+                                        capitalSocial={capitalSocial} setCapitalSocial={setCapitalSocial}
+                                        rcs={rcs} setRcs={setRcs}
+                                        interlocuteursNoms={props.interlocuteursNoms}
+                                        representantLegal={props.representantLegal} setRepresentantLegal={props.setRepresentantLegal}
+                                        coordonneesPostales={props.coordonneesPostales} setCoordonneesPostales={props.setCoordonneesPostales}
+                                        change={change} setChange={setChange}
+                                    />
+                                    : undefined
+                                }
+                            </div>
+                            <AgenceInfos
+                                agence={props.agence}
+                                coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")}
+                                representantLegal={props.representantLegal}
+                                email={props.email}
+                                telephone={props.telephone}
+                                setChange={setChange}
+                            />
+                        </Card>
+                    </Col>
+                    <Col span={12} >
+                        <Card style={{ marginLeft: "1%", border: "1px solid #0568b4", borderRadius: "0px" }}>
+                            <AgenceDatesCles agence={props.agence} />
+                        </Card>
+                    </Col>
+                </Flex>
+            } 
+        />
     );
 });

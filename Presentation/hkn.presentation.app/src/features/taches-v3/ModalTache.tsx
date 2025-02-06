@@ -11,6 +11,7 @@ import { TacheTypeEnum } from "../../app/models/taches/TacheTypeEnum";
 import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import TimerButton from "../composants/TimerButton";
+import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
     lienTache: LienTache, 
@@ -79,145 +80,149 @@ export default observer(function ModalTache(props: IMyProps) {
     );
 
     return (
-        <>
-            <Modal
-                open={props.openDetail}
-                width="750px"
-                title={<>
-                    <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                        <Form.Item>
-                            <Space>
-                                <WarningOutlined style={{ color: criticiteItems.find(c => c.label == props.criticite) != undefined ? criticiteItems.find(c => c.label == props.criticite)!["color"] : "black" }} />
-                                <p style={{ padding: "5px" }}>{props.criticite}</p>
-                            </Space>
-                        </Form.Item>
-                        <Form.Item>
-                            <Divider type="vertical" />
-                        </Form.Item>
-                        <Form.Item>
-                            <Space align="center">
-                                <span style={{
-                                    height: "15px",
-                                    width: "15px",
-                                    backgroundColor: categorieItems.find(c => c.label == props.categorie) != undefined ? categorieItems.find(c => c.label == props.categorie)!["color"] : "black",
-                                    borderRadius: "50%",
-                                    display: "inline-block"
-                                }}/>
-                                <p style={{ padding: "5px" }}>{props.categorie}</p>
-                            </Space>
-                        </Form.Item>
-                        <Form.Item>
-                            <Divider type="vertical" />
-                        </Form.Item>
-                        <Form.Item>
-                            <p style={{ padding: "5px" }}>{props.type}</p>
-                        </Form.Item>
-                        <Form.Item>
-                            <Divider type="vertical" />
-                        </Form.Item>
-                        <Form.Item>
-                            <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
-                                <EditOutlined style={{ color: "darkorange" }} />
-                            </Button>
-                        </Form.Item>
-                        <Form.Item>
-                            <TimerButton
-                                timer={10}
-                                whileWaiting={setToDelete}
-                                onClick={
-                                    () => supprimerTacheFeature(props.lienTache?.tache?.id)
-                                        .then(() => {
-                                            filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
-                                                .then(() => {
-                                                    props.setLiensTaches(tacheStore.liensTaches);
-                                                    handleCancel();
-                                                });
-                                        })
-                                }
-                                disabled={undefined} />
-                        </Form.Item>
-                    </Space>
-                    <p>{props.titre}</p>
-                </>}
-                onCancel={handleCancel}
-                closable={false}
-                footer={[
-                    <>
-                        {afficheDetails ?
-                            <>
-                                <Button type="text" onClick={() => setAfficheDetails(false)}><CaretUpOutlined /></Button>
+        <ReturnDiv
+            content={
+                <Modal
+                    open={props.openDetail}
+                    width="750px"
+                    title={
+                        <>
+                            <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                                 <Form.Item>
-                                    <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
-                                        <p>ApplicationId : {props.lienTache?.tache?.id}</p>
-                                        <p>ModuleId : {props.lienTache?.tache?.moduleId}</p>
-                                        <p>Date de creation : {props.lienTache?.creationDate.toString()}</p>
-                                        <p>Date de derniere modification : {props.lienTache?.modificationDate.toString()}</p>
-                                        <p>Date de suppression : {props.lienTache?.suppressionDate?.toString()}</p>
-                                        <p>Creation user : {props.lienTache?.creationUserId}</p>
-                                        <p>Suppression user : {props.lienTache?.suppressionUserId}</p>
-                                        <p>Est supprime : {props.lienTache?.estSupprime}</p>
-                                        <p>Suppression token : {props.lienTache?.suppressionToken}</p>
-                                    </div>
+                                    <Space>
+                                        <WarningOutlined style={{ color: criticiteItems.find(c => c.label == props.criticite) != undefined ? criticiteItems.find(c => c.label == props.criticite)!["color"] : "black" }} />
+                                        <p style={{ padding: "5px" }}>{props.criticite}</p>
+                                    </Space>
                                 </Form.Item>
-                            </>
-                            : <Button type="text" onClick={() => setAfficheDetails(true)}><CaretDownOutlined /></Button>
-                        }
-                    </>
-                ]}
-            >
-                <Form.Item>
-                    {props.description}
-                </Form.Item>
-                <Form.Item style={{ color: "gray" }}>
-                    Affectee a : {props.lienTache?.tache?.id == undefined || props.personneAffecteeId == undefined ? "Personne" : users[props.personneAffecteeId]}
-                </Form.Item>
-                <Steps
-                    current={statutProgress()}
-                    progressDot={customDot}
-                    items={
-                        props.lienTache?.tache?.personneAffecteeId != undefined ?
-                            [
-                                {
-                                    title: 'Publie',
-                                    subTitle: props.lienTache?.tache?.publicationDate?.toString().substr(0, 10)
-                                },
-                                {
-                                    title: 'Affecte',
-                                    subTitle: props.lienTache?.tache?.affectationDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.affectationDate?.toString().substr(0, 10),
-                                },
-                                {
-                                    title: 'En Cours',
-                                    subTitle: props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10),
-                                },
-                                {
-                                    title: 'En Attente',
-                                },
-                                {
-                                    title: 'Termine',
-                                    description: props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10),
-                                }
-                            ]
-                            :[
-                                {
-                                    title: 'Publie',
-                                    subTitle: props.lienTache?.tache?.publicationDate?.toString().substr(0, 10)
-                                },
-                                {
-                                    title: 'En Cours',
-                                    subTitle: props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10),
-                                },
-                                {
-                                    title: 'En Attente',
-                                },
-                                {
-                                    title: 'Termine',
-                                    description: props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10),
-                                }
-                            ]
+                                <Form.Item>
+                                    <Divider type="vertical" />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Space align="center">
+                                        <span style={{
+                                            height: "15px",
+                                            width: "15px",
+                                            backgroundColor: categorieItems.find(c => c.label == props.categorie) != undefined ? categorieItems.find(c => c.label == props.categorie)!["color"] : "black",
+                                            borderRadius: "50%",
+                                            display: "inline-block"
+                                        }} />
+                                        <p style={{ padding: "5px" }}>{props.categorie}</p>
+                                    </Space>
+                                </Form.Item>
+                                <Form.Item>
+                                    <Divider type="vertical" />
+                                </Form.Item>
+                                <Form.Item>
+                                    <p style={{ padding: "5px" }}>{props.type}</p>
+                                </Form.Item>
+                                <Form.Item>
+                                    <Divider type="vertical" />
+                                </Form.Item>
+                                <Form.Item>
+                                    <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
+                                        <EditOutlined style={{ color: "darkorange" }} />
+                                    </Button>
+                                </Form.Item>
+                                <Form.Item>
+                                    <TimerButton
+                                        timer={10}
+                                        whileWaiting={setToDelete}
+                                        onClick={
+                                            () => supprimerTacheFeature(props.lienTache?.tache?.id)
+                                                .then(() => {
+                                                    filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                        .then(() => {
+                                                            props.setLiensTaches(tacheStore.liensTaches);
+                                                            handleCancel();
+                                                        });
+                                                })
+                                        }
+                                        disabled={undefined} />
+                                </Form.Item>
+                            </Space>
+                            <p>{props.titre}</p>
+                        </>
                     }
-                />
-            </Modal>
-        </>
+                    onCancel={handleCancel}
+                    closable={false}
+                    footer={[
+                        <>
+                            {afficheDetails ?
+                                <>
+                                    <Button type="text" onClick={() => setAfficheDetails(false)}><CaretUpOutlined /></Button>
+                                    <Form.Item>
+                                        <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
+                                            <p>ApplicationId : {props.lienTache?.tache?.id}</p>
+                                            <p>ModuleId : {props.lienTache?.tache?.moduleId}</p>
+                                            <p>Date de creation : {props.lienTache?.creationDate.toString()}</p>
+                                            <p>Date de derniere modification : {props.lienTache?.modificationDate.toString()}</p>
+                                            <p>Date de suppression : {props.lienTache?.suppressionDate?.toString()}</p>
+                                            <p>Creation user : {props.lienTache?.creationUserId}</p>
+                                            <p>Suppression user : {props.lienTache?.suppressionUserId}</p>
+                                            <p>Est supprime : {props.lienTache?.estSupprime}</p>
+                                            <p>Suppression token : {props.lienTache?.suppressionToken}</p>
+                                        </div>
+                                    </Form.Item>
+                                </>
+                                : <Button type="text" onClick={() => setAfficheDetails(true)}><CaretDownOutlined /></Button>
+                            }
+                        </>
+                    ]}
+                >
+                    <Form.Item>
+                        {props.description}
+                    </Form.Item>
+                    <Form.Item style={{ color: "gray" }}>
+                        Affectee a : {props.lienTache?.tache?.id == undefined || props.personneAffecteeId == undefined ? "Personne" : users[props.personneAffecteeId]}
+                    </Form.Item>
+                    <Steps
+                        current={statutProgress()}
+                        progressDot={customDot}
+                        items={
+                            props.lienTache?.tache?.personneAffecteeId != undefined ?
+                                [
+                                    {
+                                        title: 'Publie',
+                                        subTitle: props.lienTache?.tache?.publicationDate?.toString().substr(0, 10)
+                                    },
+                                    {
+                                        title: 'Affecte',
+                                        subTitle: props.lienTache?.tache?.affectationDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.affectationDate?.toString().substr(0, 10),
+                                    },
+                                    {
+                                        title: 'En Cours',
+                                        subTitle: props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10),
+                                    },
+                                    {
+                                        title: 'En Attente',
+                                    },
+                                    {
+                                        title: 'Termine',
+                                        description: props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10),
+                                    }
+                                ]
+                                : [
+                                    {
+                                        title: 'Publie',
+                                        subTitle: props.lienTache?.tache?.publicationDate?.toString().substr(0, 10)
+                                    },
+                                    {
+                                        title: 'En Cours',
+                                        subTitle: props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.debutTraitementDate?.toString().substr(0, 10),
+                                    },
+                                    {
+                                        title: 'En Attente',
+                                    },
+                                    {
+                                        title: 'Termine',
+                                        description: props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10) == null ? <br /> : props.lienTache?.tache?.finTraitementDate?.toString().substr(0, 10),
+                                    }
+                                ]
+                        }
+                    />
+                </Modal>
+            }
+        />
     );
 });
 
