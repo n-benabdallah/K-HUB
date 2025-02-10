@@ -7,7 +7,7 @@ export default function MenuTroisPoints({ actions, items  }) {
             placement="top"
             dropdownRender={
                 () => (
-                    <Space direction='vertical' style={{ background: "white", border: "solid lightgray 1px", padding: "10px", borderRadius: "10px" }}>
+                    <Space direction='vertical' style={{ background: "white", border: "solid lightgray 1px", padding: "15%" }}>
                         {actions.map((action, index) => (
                             <a style={{ color: "black" }} onMouseEnter={(e) => e.currentTarget.style.fontWeight = "bold"} onMouseLeave={(e) => e.currentTarget.style.fontWeight = "normal"} onClick={action}>
                                 {items[index]}

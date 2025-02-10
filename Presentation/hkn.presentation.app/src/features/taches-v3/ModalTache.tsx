@@ -84,14 +84,14 @@ export default observer(function ModalTache(props: IMyProps) {
             content={
                 <Modal
                     open={props.openDetail}
-                    width="750px"
+                    width="50%"
                     title={
                         <>
                             <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
                                 <Form.Item>
                                     <Space>
                                         <WarningOutlined style={{ color: criticiteItems.find(c => c.label == props.criticite) != undefined ? criticiteItems.find(c => c.label == props.criticite)!["color"] : "black" }} />
-                                        <p style={{ padding: "5px" }}>{props.criticite}</p>
+                                        <p>{props.criticite}</p>
                                     </Space>
                                 </Form.Item>
                                 <Form.Item>
@@ -106,14 +106,14 @@ export default observer(function ModalTache(props: IMyProps) {
                                             borderRadius: "50%",
                                             display: "inline-block"
                                         }} />
-                                        <p style={{ padding: "5px" }}>{props.categorie}</p>
+                                        <p>{props.categorie}</p>
                                     </Space>
                                 </Form.Item>
                                 <Form.Item>
                                     <Divider type="vertical" />
                                 </Form.Item>
                                 <Form.Item>
-                                    <p style={{ padding: "5px" }}>{props.type}</p>
+                                    <p>{props.type}</p>
                                 </Form.Item>
                                 <Form.Item>
                                     <Divider type="vertical" />
@@ -151,7 +151,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                 <>
                                     <Button type="text" onClick={() => setAfficheDetails(false)}><CaretUpOutlined /></Button>
                                     <Form.Item>
-                                        <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
+                                        <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "5%", border: "solid 0.5px gray" }}>
                                             <p>ApplicationId : {props.lienTache?.tache?.id}</p>
                                             <p>ModuleId : {props.lienTache?.tache?.moduleId}</p>
                                             <p>Date de creation : {props.lienTache?.creationDate.toString()}</p>

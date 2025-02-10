@@ -37,7 +37,7 @@ export default function ListeNotes(props: IMyProps) {
                     dataSource={props.liensNotes}
                     renderItem={(item: LienNote) => (
                         <List.Item
-                            style={{ borderLeft: "2px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                            style={{ borderLeft: "2px lightgray " + (item.estSupprime ? "dashed " : "solid "), padding: "1%", cursor: item.estSupprime ? "not-allowed" : "default " }}
                             actions={[
                                 !props.actionsDisabeled || props.actionsDisabeled == undefined ?
                                     (item.estSupprime ?

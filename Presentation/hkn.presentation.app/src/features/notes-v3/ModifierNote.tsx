@@ -135,7 +135,7 @@ export default observer(function ModalNote(props: IMyProps) {
                         }
                         {afficheDetails ?
                             <Form.Item>
-                                <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "10px", border: "solid 0.5px gray" }}>
+                                <div style={{ textAlign: "start", backgroundColor: "lightGray", padding: "5%", border: "solid 0.5px gray" }}>
                                     <p>ApplicationId : {props.lienNote?.note?.id}</p>
                                     <p>ModuleId : {props.lienNote?.note?.moduleId}</p>
                                     <p>Date de creation : {props.lienNote?.creationDate.toString()}</p>

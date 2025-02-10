@@ -24,7 +24,7 @@ export default observer(function ResumeTaches(props: IMyProps) {
                             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap', color: "black" }}>
                                 <div>{props.liensTaches != undefined ? props.liensTaches.length + " taches associees" : "0 taches associees"}</div>
                             </Typography.Title>
-                            <div style={{ paddingLeft: "10px", paddingRight: "10px" }}>
+                            <div>
                                 {props.liensTaches != undefined && props.liensTaches.length > 0 ?
                                     <ListeTaches
                                         liensTaches={props.liensTaches?.slice(-nbTachesAffichees)} setLiensTaches={props.setLiensTaches}

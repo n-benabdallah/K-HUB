@@ -4,11 +4,10 @@ import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
-import ListerAgences2 from '../../features/courtiers-v2/ListerAgences';
 import ListerAgences3 from '../../features/courtiers-v3/ListerAgences';
-import Notes from '../../features/notes/Notes';
-import AffecterTaches from '../../features/taches/AffecterTaches';
-import Taches from '../../features/taches/Taches';
+import Notes from '../../features/notes-v3/Notes';
+import AffecterTaches from '../../features/taches-v3/AffecterTaches';
+import Taches from '../../features/taches-v3/Taches';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -58,8 +57,8 @@ const App: React.FC = () => {
             </Sider>
             <Layout>
                 {/*<Header >Welcome to Reactivities</Header>*/}
-                <Content style={{ margin: '0 16px'}}>
-                    <Breadcrumb style={{ margin: '16px 0' }}>
+                <Content style={{ margin: '0 1%'}}>
+                    <Breadcrumb style={{ margin: '1% 0' }}>
                         <Breadcrumb.Item>User</Breadcrumb.Item>
                         <Breadcrumb.Item>Admin</Breadcrumb.Item>
                     </Breadcrumb>
@@ -79,8 +78,6 @@ const App: React.FC = () => {
                                 <AffecterTaches />
                                 : selectedItem == "CreerTache" ?
                                     <Taches />
-                                    : selectedItem == "ListerAgences2" ?
-                                        <ListerAgences2 />
                                     : selectedItem == "ListerAgences3" ?
                                         <ListerAgences3 />
                                     :

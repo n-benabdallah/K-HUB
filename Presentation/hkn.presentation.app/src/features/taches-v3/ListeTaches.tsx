@@ -48,7 +48,7 @@ export default observer(function ListeTaches(props: IMyProps) {
                     dataSource={props.liensTaches}
                     renderItem={(item: LienTache) => (
                         <List.Item
-                            style={{ borderLeft: "2px " + (item.estSupprime ? "dashed " : "solid ") + categorieItems.find(c => c.label == item.tache.categorie)!["color"], padding: "10px", cursor: item.estSupprime ? "not-allowed" : "default " }}
+                            style={{ borderLeft: "2px " + (item.estSupprime ? "dashed " : "solid ") + categorieItems.find(c => c.label == item.tache.categorie)!["color"], padding: "1%", cursor: item.estSupprime ? "not-allowed" : "default " }}
                             actions={[
                                 !props.actionsDisabeled || props.actionsDisabeled == undefined ?
                                     (item.estSupprime ?

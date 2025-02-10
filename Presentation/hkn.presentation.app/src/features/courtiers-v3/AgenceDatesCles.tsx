@@ -43,7 +43,7 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
                     <Timeline
                         mode={"left"}
                         items={momentsCles}
-                        style={{ width: "300px", borderColor: "#0568b4" }}
+                        style={{ width: "35%", borderColor: "#0568b4" }}
                     />
                 </ConfigProvider>
             }

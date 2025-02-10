@@ -50,7 +50,6 @@ export default observer(function ListItemTache(props: IMyProps) {
         userSelect: "none",
         cursor: "grab",
         boxSizing: "border-box",
-        width: "300px",
         position: "sticky",
         zIndex:"2"
     };

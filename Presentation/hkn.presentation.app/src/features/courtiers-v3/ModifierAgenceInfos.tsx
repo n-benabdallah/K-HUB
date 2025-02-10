@@ -505,7 +505,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             onClose={() => { setModifierAdresse(false); setAjouterAdresse(false) }}
                             open={modifierAdresse || ajouterAdresse}
                             closable={false}
-                            width={600}
+                            width={"30%"}
                             footer={
                                 <Flex justify="space-between">
                                     <NeutralButton shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
@@ -522,42 +522,42 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 />
                             </Form.Item>
 
-                            <Flex justify="space-between">
+                            <Space>
                                 <Form.Item>
-                                    <Input placeholder="Numero voie" style={{ width: "80px" }} maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
+                                    <Input placeholder="Numero voie" maxLength={10} onChange={handleNumeroVoieChange} value={numeroVoie} />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Input placeholder="Bis" style={{ width: "80px" }} showCount maxLength={3} onChange={handleBisChange} value={bis} />
+                                    <Input placeholder="Bis" showCount maxLength={3} onChange={handleBisChange} value={bis} />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Input placeholder="Type voie" style={{ width: "150px" }} maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
+                                    <Input placeholder="Type voie" maxLength={200} onChange={handleTypeVoieChange} value={typeVoie} />
                                 </Form.Item>
                                 <Form.Item>
                                     <Input placeholder="Libelle voie" showCount maxLength={200} onChange={handleLibelleVoieChange} value={libelleVoie} />
                                 </Form.Item>
-                            </Flex>
+                            </Space>
 
                             <Form.Item>
                                 <Input placeholder="Complement adresse" showCount maxLength={200} onChange={handleComplementAdresseChange} value={complementAdresse} />
                             </Form.Item>
 
-                            <Flex justify="space-between">
+                            <Space>
                                 <Form.Item>
-                                    <Input placeholder="Cedex" maxLength={200} style={{ width: "100px" }} onChange={handleCedexChange} value={cedex} />
+                                    <Input placeholder="Cedex" maxLength={200} onChange={handleCedexChange} value={cedex} />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Input placeholder="Code postal" maxLength={10} style={{ width: "150px" }} onChange={handleCodePostalChange} value={codePostal} />
+                                    <Input placeholder="Code postal" maxLength={10} onChange={handleCodePostalChange} value={codePostal} />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Input placeholder="Code commune" maxLength={10} style={{ width: "100px" }} onChange={handleCodeCommuneChange} value={codeCommune} />
+                                    <Input placeholder="Code commune" maxLength={10} onChange={handleCodeCommuneChange} value={codeCommune} />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Input placeholder="Libelle commune" maxLength={200} style={{ width: "150px" }} onChange={handleLibelleCommuneChange} value={libelleCommune} />
+                                    <Input placeholder="Libelle commune" maxLength={200} onChange={handleLibelleCommuneChange} value={libelleCommune} />
                                 </Form.Item>
-                            </Flex>
+                            </Space>
 
                             <Form.Item>
-                                <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "150px" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
+                                <Input placeholder="Code pays etranger" maxLength={10} style={{ width: "49%" }} onChange={handleCodePaysEtrangerChange} value={codePaysEtranger} />
                             </Form.Item>
                         </Drawer>
                     </Form>

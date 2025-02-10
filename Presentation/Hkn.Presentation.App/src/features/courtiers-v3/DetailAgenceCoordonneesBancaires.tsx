@@ -76,13 +76,13 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         />
 
                         <Row>
-                            <Col style={{ marginLeft: "10px", marginRight: "10px", paddingLeft: "10px", paddingRight: "10px", minWidth: "300px" }}>
+                            <Col span={12}  style={{  paddingLeft: "2%" }}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
                                     <ActionButton size="medium" shape="default" content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
                                     : <ActionButton size="medium" shape="default" content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
                                 }
                             </Col>
-                            <Col style={{ marginLeft: "10px", marginRight: "10px", paddingLeft: "10px", paddingRight: "10px", minWidth: "300px" }}>
+                            <Col span={12} style={{ paddingLeft: "2%"}}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
                                     <ActionButton size="medium" shape="default" content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
                                     : <ActionButton size="medium" shape="default" content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
@@ -91,7 +91,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         </Row>
 
                         <Row>
-                            <Col style={{ borderLeft: "solid 1px #0568b4", margin: "10px", padding: "10px", alignContent: "end", minHeight: "200px", minWidth: "300px" }}
+                            <Col style={{ borderLeft: "solid 1px #0568b4", padding: "2%", alignContent: "end", minWidth: "300px" }}
                                 onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
@@ -129,13 +129,13 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                 }
                             </Col>
 
-                            <Col style={{ borderLeft: "solid 1px #0568b4", margin: "10px", padding: "10px", alignContent: "end", minHeight: "200px", minWidth: "300px" }}
+                            <Col style={{ borderLeft: "solid 1px #0568b4", padding: "2%", alignContent: "end",  minWidth: "300px" }}
                                 onMouseOver={() => setBoutonActionRemboursement(true)} onMouseOut={() => setBoutonActionRemboursement(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
                                     <>
                                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'space-between' }}>
-                                            <Tag style={{ height: "22px", margin: "8px", display: "inline-flex" }}>Remboursement</Tag>
+                                            <Tag style={{ margin: "9%" }}>Remboursement</Tag>
                                             {boutonActionRemboursement ?
                                                 <PopupButton
                                                     texte="Supprimer le RIB de remboursement ?"

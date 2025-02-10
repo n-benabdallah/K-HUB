@@ -26,7 +26,7 @@ export default observer(function ResumeNotes(props: IMyProps) {
                                     {props.liensNotes != undefined ? props.liensNotes.length + " notes associees" : "0 notes associees"}
                                 </div>
                             </Typography.Title>
-                            <div style={{ paddingLeft: "10px", paddingRight: "10px" }}>
+                            <div>
                                 {props.liensNotes != undefined && props.liensNotes.length > 0 ?
                                     <ListeNotes
                                         liensNotes={props.liensNotes?.slice(-nbNotesAffichees)} setLiensNotes={props.setLiensNotes}
