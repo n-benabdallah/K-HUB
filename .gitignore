@@ -328,33 +328,3 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder
 .mfractor/
-/Core/Hkn.Application/Modules/Siren/Models/Finance.cs
-/Core/Hkn.Application/Modules/Siren/Models/FinanceParAnnee.cs
-/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Dirigeants.cs
-/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Etablissement.cs
-/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Siege.cs
-/Infrastructure/Hkn.Infrastructure.gouv/Siren/Models/Societe.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerCompagnieCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/RestaurerAgenceCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/SupprimerAgenceCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Models/Agence.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Services/CourtierService.Agence.Email.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/FiltrerEmailsQuery.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/DesactiverCoordonneesBancairesCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerCompagnieCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/ModifierAgenceCommand.cs
-/Presentation/Hkn.Presentation.WebApi/Controller/CourtiersController.Agence.cs
-/Core/Hkn.Application/CoucheCourtiers/Agences/Features/CreerAgenceCompagnieCommand.cs
-/Core/Hkn.Application/CoucheCourtiers/Features/Interlocuteurs/SupprimerInterlocuteurCascadeCommand.cs
-/Presentation/Hkn.Presentation.App/src/features/taches/AfficherTache.tsx
-/Presentation/Hkn.Presentation.App/src/features/taches/Taches.tsx
-/Presentation/Hkn.Presentation.App/src/features/taches/Draggable.tsx
-/Presentation/Hkn.Presentation.App/src/features/taches/Taches2.tsx
-/Presentation/hkn.presentation.app/src/features/courtiers-v3/DetailAgenceCoordonneesBancaires.tsx
-/Presentation/hkn.presentation.app/src/features/courtiers-v3/AjouterAgenceCoordonneesBancaires.tsx
-/Presentation/Hkn.Presentation.App/src/pages/Courtiers-v1.tsx
-/Presentation/Hkn.Presentation.App/src/pages/Courtiers-v3 - Copy.tsx
-/Presentation/Hkn.Presentation.App/src/pages/Courtiers-v1.tsx
-/Presentation/Hkn.Presentation.App/src/pages/Courtiers-v3 - Copy.tsx
