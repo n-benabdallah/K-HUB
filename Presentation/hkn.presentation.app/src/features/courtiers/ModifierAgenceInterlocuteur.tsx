@@ -11,10 +11,10 @@ import { InterlocuteurRoleEnum, interlocuteurRoleItems } from "../../app/models/
 import { InterlocuteurStatutEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurStatutEnum";
 import { AjouterInterlocuteurTelephoneCommand, InterlocuteurTelephone, ModifierInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
-import NeutralButton from "../composants/NeutralButton";
-import PopupButton from "../composants/PopupButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
+import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 
 
@@ -214,15 +214,15 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
                     <Form>
                         {props.change ?
                             <>
-                                <PopupButton
+                                <BoutonPopup
                                     texte="Desactiver l'interlocuteur ?"
                                     shape="default"
                                     size="large"

@@ -6,9 +6,9 @@ import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
-import PopupButton from "../composants/PopupButton";
+import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceCoordonneesBancaires from "./ModifierAgenceCoordonneesBancaires";
 
@@ -78,14 +78,14 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         <Row>
                             <Col span={12}  style={{  paddingLeft: "2%" }}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
-                                    <ActionButton size="medium" shape="default" content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
-                                    : <ActionButton size="medium" shape="default" content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
+                                    <BoutonAction size="medium" shape="default" content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
+                                    : <BoutonAction size="medium" shape="default" content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
                                 }
                             </Col>
                             <Col span={12} style={{ paddingLeft: "2%"}}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
-                                    <ActionButton size="medium" shape="default" content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
-                                    : <ActionButton size="medium" shape="default" content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
+                                    <BoutonAction size="medium" shape="default" content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
+                                    : <BoutonAction size="medium" shape="default" content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
                                 }
                             </Col>
                         </Row>
@@ -99,7 +99,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'space-between' }}>
                                             <div></div>
                                             {boutonAction ?
-                                                <PopupButton
+                                                <BoutonPopup
                                                     texte="Supprimer le RIB ?"
                                                     shape="circle"
                                                     size="medium"
@@ -137,7 +137,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'space-between' }}>
                                             <Tag style={{ margin: "9%" }}>Remboursement</Tag>
                                             {boutonActionRemboursement ?
-                                                <PopupButton
+                                                <BoutonPopup
                                                     texte="Supprimer le RIB de remboursement ?"
                                                     shape="circle"
                                                     size="medium"

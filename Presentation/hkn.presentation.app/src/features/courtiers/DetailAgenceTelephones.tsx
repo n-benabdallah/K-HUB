@@ -6,10 +6,10 @@ import { useState } from "react";
 import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import PopupButton from "../composants/PopupButton";
+import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceTelephone from "./ModifierAgenceTelephone";
 import ReturnDiv from "../composants/ReturnDiv";
 
@@ -81,7 +81,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -104,8 +104,8 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
-                                            <PopupButton
+                                            <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
+                                            <BoutonPopup
                                                 texte="Supprimer le telephone ?"
                                                 shape="circle"
                                                 size="medium"

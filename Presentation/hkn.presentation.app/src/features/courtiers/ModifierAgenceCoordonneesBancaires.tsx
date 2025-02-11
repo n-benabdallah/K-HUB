@@ -5,10 +5,10 @@ import { useState } from "react";
 import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum, coordonneesBancairesTypeItems } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
-import NeutralButton from "../composants/NeutralButton";
-import PopupButton from "../composants/PopupButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
+import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 
 
@@ -155,15 +155,15 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
                     <Form>
                         {props.change ?
                             <>
-                                <PopupButton
+                                <BoutonPopup
                                     texte="Desactiver la coordonnee bancaire ?"
                                     shape="default"
                                     size="large"

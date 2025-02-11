@@ -8,10 +8,10 @@ import { InterlocuteurCiviliteEnum } from "../../app/models/courtiers/interlocut
 import { InterlocuteurRoleEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRoleEnum";
 import { InterlocuteurStatutEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurStatutEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import PopupButton from "../composants/PopupButton";
+import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceInterlocuteur from "./ModifierAgenceInterlocuteur";
 
@@ -89,7 +89,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: 'right' }}>
-                            <ActionButton shape="round" size="medium" content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape="round" size="medium" content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Space>
                     <List
@@ -105,8 +105,8 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                     <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
                                         <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
                                         <>
-                                            <ActionButton content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
-                                            <PopupButton
+                                            <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
+                                            <BoutonPopup
                                                 texte="Supprimer l'interlocuteur ?"
                                                 shape="circle"
                                                 size="medium"

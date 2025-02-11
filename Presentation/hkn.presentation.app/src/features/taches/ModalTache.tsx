@@ -10,7 +10,7 @@ import { TacheStatutEnum } from "../../app/models/taches/TacheStatutEnum";
 import { TacheTypeEnum } from "../../app/models/taches/TacheTypeEnum";
 import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
-import TimerButton from "../composants/TimerButton";
+import BoutonTimer from "../composants/BoutonTimer";
 import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
@@ -124,7 +124,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                     </Button>
                                 </Form.Item>
                                 <Form.Item>
-                                    <TimerButton
+                                    <BoutonTimer
                                         timer={10}
                                         whileWaiting={setToDelete}
                                         onClick={

@@ -1,7 +1,7 @@
 import { Button } from "antd";
 import { useState } from "react";
 
-export default function DangerButton({ shape, size, disabled = false, content, onClick }) {
+export default function BoutonAction({ shape, size, disabled = false, content, onClick }) {
     const [hover, setHover] = useState(false);
 
     return (

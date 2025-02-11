@@ -7,7 +7,7 @@ import { NoteCriticiteEnum } from '../../app/models/notes/NoteCriticiteEnum';
 import { NoteStatutEnum } from '../../app/models/notes/NoteStatutEnum';
 import { NoteVisibiliteEnum } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
-import ActionButton from '../composants/ActionButton';
+import BoutonAction from '../composants/BoutonAction';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
@@ -56,7 +56,7 @@ export default observer(function Notes(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{ display: 'flex' }}>
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="round" size="medium" content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} />
+                            <BoutonAction shape="round" size="medium" content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} />
                         </div>
                         <CreerNote
                             setLiensNotes={setLocalLiensNotes}

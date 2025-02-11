@@ -10,7 +10,7 @@ import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTeleph
 import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import Pappers from '../../assets/pappers-logo.svg';
 import Societe from '../../assets/societe-logo.svg';
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
 
@@ -89,7 +89,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
                 <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                     {boutonAction ?
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
+                            <BoutonAction shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
                         </div>
 
                         : undefined

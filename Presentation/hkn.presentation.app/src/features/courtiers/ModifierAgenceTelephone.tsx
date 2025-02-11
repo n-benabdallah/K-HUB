@@ -4,9 +4,9 @@ import { observer } from "mobx-react-lite";
 import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { TelephoneFonctionEnum, telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
-import NeutralButton from "../composants/NeutralButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
 import ReturnDiv from "../composants/ReturnDiv";
 
 
@@ -99,8 +99,8 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="defalut" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="defalut" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="defalut" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="defalut" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >

@@ -8,9 +8,9 @@ import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
 import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
 import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
-import ActionButton from '../composants/ActionButton';
+import BoutonAction from '../composants/BoutonAction';
 import DropdownSelect from '../composants/DropdownSelect';
-import NeutralButton from '../composants/NeutralButton';
+import BoutonNeutre from '../composants/BoutonNeutre';
 import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
@@ -112,8 +112,8 @@ export default observer(function CreerTache(props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={creerTache} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={creerTache} />
                         </Flex>
                     }
                 >

@@ -7,9 +7,9 @@ import { CreerNoteCommand } from '../../app/models/notes/Note';
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
-import ActionButton from '../composants/ActionButton';
+import BoutonAction from '../composants/BoutonAction';
 import DropdownSelect from '../composants/DropdownSelect';
-import NeutralButton from '../composants/NeutralButton';
+import BoutonNeutre from '../composants/BoutonNeutre';
 import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
@@ -94,8 +94,8 @@ export default observer(function CreerNote (props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={creerNote} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={creerNote} />
                         </Flex>
                     }
                 >

@@ -2,9 +2,9 @@ import { DeleteOutlined } from '@ant-design/icons';
 import { Progress } from 'antd';
 import { useState } from 'react';
 import { useTimer } from 'react-timer-hook';
-import DangerButton from './DangerButton';
+import BoutonDanger from './BoutonDanger';
 
-export default function MyTimer({ timer, whileWaiting, disabled, onClick }) {
+export default function BoutonTimer({ timer, whileWaiting, disabled, onClick }) {
     const {
         totalSeconds,
         seconds,
@@ -22,7 +22,7 @@ export default function MyTimer({ timer, whileWaiting, disabled, onClick }) {
     const initial = timer;
 
     return (
-        <DangerButton
+        <BoutonDanger
             shape="circle"
             size="medium"
             disabled={disabled}

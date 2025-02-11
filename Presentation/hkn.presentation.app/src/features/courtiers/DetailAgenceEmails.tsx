@@ -6,10 +6,10 @@ import { useState } from "react";
 import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
 import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import PopupButton from "../composants/PopupButton";
+import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceEmail from "./ModifierAgenceEmail";
 import ReturnDiv from "../composants/ReturnDiv";
 
@@ -83,7 +83,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -109,8 +109,8 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <ActionButton shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
-                                            <PopupButton
+                                            <BoutonAction shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
+                                            <BoutonPopup
                                                 texte="Supprimer l'email ?"
                                                 shape="circle"
                                                 size="medium"

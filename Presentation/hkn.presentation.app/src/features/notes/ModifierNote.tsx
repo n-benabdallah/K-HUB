@@ -10,9 +10,9 @@ import { NoteCriticiteEnum, noteCriticiteItems } from '../../app/models/notes/No
 import { NoteStatutEnum } from "../../app/models/notes/NoteStatutEnum";
 import { NoteVisibiliteEnum, noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
-import NeutralButton from "../composants/NeutralButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
 import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
@@ -96,8 +96,8 @@ export default observer(function ModalNote(props: IMyProps) {
                     width={600}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >

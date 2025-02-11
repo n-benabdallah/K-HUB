@@ -4,7 +4,7 @@ import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { useStore } from '../../app/stores/Store';
-import ActionButton from '../composants/ActionButton';
+import BoutonAction from '../composants/BoutonAction';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
 import ListeTaches from './ListeTaches';
@@ -72,7 +72,7 @@ export default observer(function Taches(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{display: 'flex'}}>
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="round" size="medium" content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
+                            <BoutonAction shape="round" size="medium" content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
                         </div>
                         <CreerTache
                             setLiensTaches={setLocalLiensTaches}

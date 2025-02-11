@@ -9,11 +9,11 @@ import { AgenceStatutEnum } from "../../app/models/courtiers/agences/AgenceStatu
 import { CoordonneesPostalesTypeEnum, coordonneesPostalesTypeItems } from "../../app/models/courtiers/common/CoordonneesPostalesTypeEnum";
 import { EchangerRepresentantLegalCommand, Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
 import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
-import NeutralButton from "../composants/NeutralButton";
-import PopupButton from "../composants/PopupButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
+import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 
 
@@ -370,15 +370,15 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     width={600}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
                     <Form>
                         <Flex gap="middle">
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit"
-                                ? <PopupButton
+                                ? <BoutonPopup
                                     texte="Suspendre l'agence ?"
                                     shape="default"
                                     size="large"
@@ -388,7 +388,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 : undefined
                             }
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu"
-                                ? <PopupButton
+                                ? <BoutonPopup
                                     texte="Fermer l'agence ?"
                                     shape="default"
                                     size="large"
@@ -398,7 +398,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 : undefined
                             }
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
-                                ? <PopupButton
+                                ? <BoutonPopup
                                     texte="Radier l'agence ?"
                                     shape="default"
                                     size="large"
@@ -408,7 +408,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 : undefined
                             }
                             {props.agence?.statut == "Inscrit"
-                                ? <PopupButton
+                                ? <BoutonPopup
                                     texte="Activer l'agence ?"
                                     shape="default"
                                     size="large"
@@ -418,7 +418,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                 : undefined
                             }
                             {props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
-                                ? <PopupButton
+                                ? <BoutonPopup
                                     texte="Reactiver l'agence ?"
                                     shape="default"
                                     size="large"
@@ -453,7 +453,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                         <Divider />
 
                         <div style={{ float: "right" }}>
-                            <ActionButton shape="round" size="medium" content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
+                            <BoutonAction shape="round" size="medium" content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
                         </div>
                         <br /><br />
 
@@ -471,11 +471,11 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                             <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                                 <>
                                                     {item.type != "Defaut" ?
-                                                        <NeutralButton shape="circle" size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
+                                                        <BoutonNeutre shape="circle" size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
                                                         : undefined
                                                     }
-                                                    <ActionButton shape="circle" size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
-                                                    <PopupButton
+                                                    <BoutonAction shape="circle" size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
+                                                    <BoutonPopup
                                                         texte="Supprimer l'adresse ?"
                                                         shape="circle"
                                                         size="medium"
@@ -508,8 +508,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             width={"30%"}
                             footer={
                                 <Flex justify="space-between">
-                                    <NeutralButton shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
-                                    <ActionButton shape="default" size="large" content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
+                                    <BoutonNeutre shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
+                                    <BoutonAction shape="default" size="large" content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
                                 </Flex>
                             }
                         >

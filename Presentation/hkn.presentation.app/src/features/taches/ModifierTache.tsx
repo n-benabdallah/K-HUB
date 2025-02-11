@@ -10,9 +10,9 @@ import { criticiteItems, TacheCriticiteEnum } from '../../app/models/taches/Tach
 import { TacheStatutEnum } from "../../app/models/taches/TacheStatutEnum";
 import { TacheTypeEnum, typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from "../../app/stores/Store";
-import ActionButton from "../composants/ActionButton";
+import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
-import NeutralButton from "../composants/NeutralButton";
+import BoutonNeutre from "../composants/BoutonNeutre";
 import ReturnDiv from "../composants/ReturnDiv";
 
 interface IMyProps {
@@ -128,8 +128,8 @@ export default observer(function ModifierTache(props: IMyProps) {
                     width={600}
                     footer={
                         <Flex justify="space-between">
-                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <ActionButton shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
