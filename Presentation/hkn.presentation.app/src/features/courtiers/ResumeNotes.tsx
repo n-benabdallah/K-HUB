@@ -1,19 +1,19 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Typography } from "antd";
 import { observer } from "mobx-react-lite";
-import { LienTache } from "../../app/models/taches/LienTache";
+import { LienNote } from "../../app/models/notes/LienNote";
 import FooterDiv from "../composants/FooterDiv";
 import ReturnDiv from "../composants/ReturnDiv";
-import ListeTaches from "../taches-v3/ListeTaches";
+import ListeNotes from "../notes/ListeNotes";
 
 interface IMyProps {
-    liensTaches: LienTache[] | undefined, setLiensTaches: (arg0: LienTache[] | undefined) => void,
+    liensNotes: LienNote[] | undefined, setLiensNotes : ((arg0: LienNote[] | undefined) => void),
     setActiveKey: (arg0: string) => void,
     actionsDisabeled: boolean
 }
-const nbTachesAffichees = 2;
+const nbNotesAffichees = 3;
 
-export default observer(function ResumeTaches(props: IMyProps) {
+export default observer(function ResumeNotes(props: IMyProps) {
 
     return (
         <ReturnDiv 
@@ -22,28 +22,29 @@ export default observer(function ResumeTaches(props: IMyProps) {
                     content={
                         <>
                             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap', color: "black" }}>
-                                <div>{props.liensTaches != undefined ? props.liensTaches.length + " taches associees" : "0 taches associees"}</div>
+                                <div>
+                                    {props.liensNotes != undefined ? props.liensNotes.length + " notes associees" : "0 notes associees"}
+                                </div>
                             </Typography.Title>
                             <div>
-                                {props.liensTaches != undefined && props.liensTaches.length > 0 ?
-                                    <ListeTaches
-                                        liensTaches={props.liensTaches?.slice(-nbTachesAffichees)} setLiensTaches={props.setLiensTaches}
-                                        handleDetailClick={() => null}
-                                        handleChangeClick={() => null}
+                                {props.liensNotes != undefined && props.liensNotes.length > 0 ?
+                                    <ListeNotes
+                                        liensNotes={props.liensNotes?.slice(-nbNotesAffichees)} setLiensNotes={props.setLiensNotes}
                                         coucheMetierId={""}
                                         coucheMetier={""}
+                                        handleChangeClick={() => null}
                                         afficherSupprimes={false}
                                         actionsDisabeled={props.actionsDisabeled}
                                     />
-                                    : <div>Aucune tache associee</div>
+                                    : <div>Aucune note associee</div>
                                 }
                             </div>
                         </>
                     }
-                    footer={<a onClick={() => props.setActiveKey("7")}>voir plus</a>}
+                    footer={<a onClick={() => props.setActiveKey("6")} style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>voir plus</a>}
                     distance={"3%"}
                 />
             }
-        /> 
+        />
     );
 });

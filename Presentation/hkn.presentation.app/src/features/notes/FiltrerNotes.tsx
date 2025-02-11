@@ -11,8 +11,14 @@ import { noteStatutItems } from '../../app/models/notes/NoteStatutEnum';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
+import ReturnDiv from '../composants/ReturnDiv';
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, setAfficherSupprimes, coucheMetier : string, coucheMetierId : string | undefined }
+interface IMyProps {
+    setLiensNotes: (arg0: LienNote[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string, 
+    setAfficherSupprimes: (arg0: boolean) => void
+}
 
 export default observer(function FiltrerNotes(props: IMyProps) {
 
@@ -35,9 +41,10 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
+
     function handleVisibiliteChange(event: string) {
         setVisibilite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, event, commentaire, inclureSupprime.toString());
@@ -45,9 +52,10 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
+
     function handleCriticiteChange(event: string) {
         setCriticite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, event, visibilite, commentaire, inclureSupprime.toString());
@@ -55,30 +63,34 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
+
     function handleCommentaireChange(event: React.ChangeEvent<HTMLInputElement>) {
         setCommentaire(event.currentTarget.value);
     }
-    function handleSearch(event: string) {
+
+    function handleSearch() {
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, inclureSupprime.toString());
         filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
+
     async function handleInclureSupprimeChange(event: boolean) {
         setInclureSupprime(event);
         props.setAfficherSupprimes(event);
+
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, event.toString());
         filtrerNotesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(noteStore.liensNotes);
-                props.majRender(noteStore.liensNotes!);
+                props.setLiensNotes(noteStore.liensNotes);
             });
     }
 
@@ -123,46 +135,65 @@ export default observer(function FiltrerNotes(props: IMyProps) {
     //}
 
     return (
-        <Flex vertical>
-            <Flex
-                align="center"
-                justify="space-between"
-                style={{ maxWidth: "70%"}}>
-                <Space direction="vertical">
-                    <Label>Criticite : </Label>
-                    <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Visibilite : </Label>
-                    <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Statut : </Label>
-                    <DropdownSelect element={statut} value={statut} items={noteStatutItems} onclick={handleStatutChange} allowclear={true} />
-                </Space>
-                <Space direction="vertical">
-                    <Label>Mot-cle : </Label>
-                    <Search
-                        placeholder=""
-                        allowClear
-                        onChange={handleCommentaireChange}
-                        onSearch={handleSearch}
-                        style={{ width: 300 }}
-                    />
-                </Space>
-                <Space direction="vertical">
-                    <Label><br /></Label>
-                    <Switch
-                        checkedChildren={<CheckOutlined />}
-                        unCheckedChildren={<CloseOutlined />}
-                        defaultChecked={false}
-                        onChange={(e) => {
-                            handleInclureSupprimeChange(e);
-                        }}
-                        title="Afficher les notes supprimees"
-                    />
-                </Space>
-            </Flex>
-        </Flex>
+        <ReturnDiv
+            content={
+                <Flex align="center" justify="space-between" style={{ maxWidth: "80%" }}>
+                    <Space direction="vertical">
+                        <Label>Criticite : </Label>
+                        <DropdownSelect
+                            element={criticite}
+                            value={criticite}
+                            items={noteCriticiteItems}
+                            onclick={handleCriticiteChange}
+                            allowclear={true}
+                        />
+                    </Space>
+
+                    <Space direction="vertical">
+                        <Label>Visibilite : </Label>
+                        <DropdownSelect
+                            element={visibilite}
+                            value={visibilite}
+                            items={noteVisibiliteItems}
+                            onclick={handleVisibiliteChange}
+                            allowclear={true}
+                        />
+                    </Space>
+
+                    <Space direction="vertical">
+                        <Label>Statut : </Label>
+                        <DropdownSelect
+                            element={statut}
+                            value={statut}
+                            items={noteStatutItems}
+                            onclick={handleStatutChange}
+                            allowclear={true}
+                        />
+                    </Space>
+
+                    <Space direction="vertical">
+                        <Label>Mot-cle : </Label>
+                        <Search
+                            placeholder=""
+                            allowClear
+                            onChange={handleCommentaireChange}
+                            onSearch={handleSearch}
+                            style={{ width: 300 }}
+                        />
+                    </Space>
+
+                    <Space direction="vertical">
+                        <Label><br /></Label>
+                        <Switch
+                            checkedChildren={<CheckOutlined />}
+                            unCheckedChildren={<CloseOutlined />}
+                            defaultChecked={false}
+                            onChange={e => handleInclureSupprimeChange(e)}
+                            title="Afficher les notes supprimees"
+                        />
+                    </Space>
+                </Flex>
+            }
+        />
     );
 });

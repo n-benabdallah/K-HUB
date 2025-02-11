@@ -1,18 +1,26 @@
 /* eslint-disable react-refresh/only-export-components */
-import { CheckOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Button, Form, Input, message, Radio, Space } from 'antd';
+import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { SetStateAction, useState } from 'react';
+import { useState } from 'react';
 import { LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
+import ActionButton from '../composants/ActionButton';
 import DropdownSelect from '../composants/DropdownSelect';
+import NeutralButton from '../composants/NeutralButton';
+import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
 
-interface IMyProps { majRender: (liens: LienNote[]) => void, afficherSupprimes : boolean, coucheMetier : string, coucheMetierId : string | undefined }
+interface IMyProps {
+    setLiensNotes: (arg0: LienNote[] | undefined) => void,
+    coucheMetierId: string,
+    coucheMetier: string,
+    afficherSupprimes: boolean,
+    creationNote: boolean, setCreationNote: (arg0: boolean) => void
+}
 export default observer(function CreerNote (props: IMyProps) {
     const { noteStore } = useStore();
     const { creerNoteFeature, filtrerNotesFeature } = noteStore;
@@ -26,14 +34,12 @@ export default observer(function CreerNote (props: IMyProps) {
     const [module, setModule] = useState("ModuleNotes");
 
     
-    const handleCriticiteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        //setCriticite(e.key);
+    const handleCriticiteMenuClick = (e: string) => {
         setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
-    const handleVisibiliteMenuClick = (e: { key: SetStateAction<string>; }) => {
-        //setVisibilite(e.key);
+    const handleVisibiliteMenuClick = (e: string) => {
         setVisibilite(e);
         message.info('Vous avez selectionne le niveau de visibilite ' + e);
     };
@@ -56,11 +62,11 @@ export default observer(function CreerNote (props: IMyProps) {
         creerNoteFeature(command)
             .then(() => {
                 filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
-                .then(() => {
-                    props.majRender(noteStore.liensNotes!);
-                });
+                    .then(() => {
+                        props.setLiensNotes(noteStore.liensNotes);
+                    });
 
-                resetFormulaire();
+                handleCancel();
             });
     }
 
@@ -71,60 +77,57 @@ export default observer(function CreerNote (props: IMyProps) {
         setCommentaire("");
     }
 
+    const handleCancel = () => {
+        props.setCreationNote(false);
+        resetFormulaire();
+    };
+
     return (
-        <>
-            <Form
-                name="layout-multiple-horizontal"
-                layout="horizontal"
-                style={{
-                    maxWidth: 800,
-                    border: "1px solid lightGray",
-                    borderRadius: "10px",
-                    padding: "10px",
-                    marginBottom: "10px"
-                }}
-                labelCol={{
-                    span: 4,
-                }}
-                wrapperCol={{
-                    span: 24,
-                }}
-            >
-                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                    <Form.Item>
-                        <Radio.Group
-                            value={statut}
-                            onChange={(e) => setStatut(e.target.value)}
-                        >
-                            <Radio.Button value="brouillon">Brouillon</Radio.Button>
-                            <Radio.Button value="publie">Publier</Radio.Button>
-                        </Radio.Group>
-                    </Form.Item>
-                    <Form.Item>
-                        <Button type={statut == "brouillon" ? "dashed" : "default"} shape="circle" style={{ borderColor: statut == "brouillon" ? "lightgreen" : "green" }} onClick={creerNote}>
-                            <CheckOutlined style={{ color: statut == "brouillon" ? "lightgreen" : "green" }} />
-                        </Button>
-                    </Form.Item>
-                    <Form.Item>
-                        <Button danger shape="circle" onClick={resetFormulaire}>
-                            <Space> 
-                                <DeleteOutlined />
-                            </Space>
-                        </Button>
-                    </Form.Item>
-                </Space>
-                <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'right' }}>
-                    <Form.Item>
-                        <DropdownSelect element={criticite} value={criticite} items={noteCriticiteItems} onclick={handleCriticiteMenuClick} />
-                    </Form.Item>
-                    <Form.Item>
-                        <DropdownSelect element={visibilite} value={visibilite} items={noteVisibiliteItems} onclick={handleVisibiliteMenuClick} />
-                    </Form.Item>
-                </Space>
-                <Form.Item>
-                    <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
-                </Form.Item>
-            </Form>
-        </>
+        <ReturnDiv
+            content={
+                <Drawer
+                    title={props.creationNote ? "Creer note" : undefined}
+                    placement="right"
+                    onClose={handleCancel}
+                    width={600}
+                    open={props.creationNote}
+                    closable={false}
+                    footer={
+                        <Flex justify="space-between">
+                            <NeutralButton shape="default" size="large" content="Annuler" onClick={handleCancel} />
+                            <ActionButton shape="default" size="large" content="Valider" onClick={creerNote} />
+                        </Flex>
+                    }
+                >
+                    <Form>
+                        <Form.Item>
+                            <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
+                                <Radio.Button value="brouillon">Brouillon</Radio.Button>
+                                <Radio.Button value="publie">Publier</Radio.Button>
+                            </Radio.Group>
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={criticite}
+                                value={criticite}
+                                items={noteCriticiteItems}
+                                onclick={handleCriticiteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <DropdownSelect
+                                element={visibilite}
+                                value={visibilite}
+                                items={noteVisibiliteItems}
+                                onclick={handleVisibiliteMenuClick}
+                            />
+                        </Form.Item>
+                        <Form.Item>
+                            <TextArea placeholder="Commentaire" showCount maxLength={200} rows={4} onChange={handleCommentaireChange} value={commentaire} />
+                        </Form.Item>
+                    </Form>
+                </Drawer>
+            }
+        />
     );
 });

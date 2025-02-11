@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
-import ListerAgences3 from '../../features/courtiers-v3/ListerAgences';
-import Notes from '../../features/notes-v3/Notes';
-import AffecterTaches from '../../features/taches-v3/AffecterTaches';
-import Taches from '../../features/taches-v3/Taches';
+import Notes from '../../features/notes/Notes';
+import AffecterTaches from '../../features/taches/AffecterTaches';
+import Taches from '../../features/taches/Taches';
+import ListerAgences from '../../features/courtiers/ListerAgences';
 
 const { Content, Footer, Sider } = Layout;
 
@@ -28,9 +28,7 @@ function getItem(
 }
 
 const items: MenuItem[] = [
-    //getItem('Option 1', '1',),
-    getItem('Courtiers-v2', 'ListerAgences2',),
-    getItem('Courtiers-v3', 'ListerAgences3',),
+    getItem('Courtiers', 'ListerAgences',),
     getItem('Notes', 'Notes', '', [
         getItem('Ajouter', 'AjouterNotes'),
     ]),
@@ -38,7 +36,6 @@ const items: MenuItem[] = [
         getItem('Affecter', 'AffecterTaches'),
         getItem('Ajouter', 'CreerTache')
     ]),
-    //getItem('Files', '9',),
 ];
 
 
@@ -73,13 +70,13 @@ const App: React.FC = () => {
                         }}
                     >
                         {/*location.pathname === '/' ||*/ selectedItem == "AjouterNotes" ?
-                            <Notes />
+                            <Notes coucheMetierId={''} coucheMetier={''} />
                             : selectedItem == "AffecterTaches" ?
                                 <AffecterTaches />
                                 : selectedItem == "CreerTache" ?
-                                    <Taches />
-                                    : selectedItem == "ListerAgences3" ?
-                                        <ListerAgences3 />
+                                    <Taches coucheMetierId={''} coucheMetier={''} />
+                                    : selectedItem == "ListerAgences" ?
+                                        <ListerAgences />
                                     :
                                     <>
                                         <Container style={{ marginTop: '7em' }}>
