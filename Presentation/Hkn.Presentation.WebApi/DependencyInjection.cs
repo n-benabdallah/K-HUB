@@ -41,7 +41,7 @@ public static class DependencyInjection
                         .AllowAnyOrigin()
                         .AllowAnyHeader()
                         .AllowAnyMethod()
-                        .WithOrigins("http://localhost:5173");
+                        .WithOrigins("http://localhost:63701");
                 });
         });
 
