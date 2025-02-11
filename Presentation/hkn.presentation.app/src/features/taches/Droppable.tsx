@@ -20,7 +20,7 @@ const Droppable = ({ id, taches }) => {
         minWidth: "350px",
         overflowY: "scroll",
         overflowX: "hidden",
-        height: id == "group1" ? "860px" : "400px"
+        minHheight: id == "group1" ? "860px" : "400px"
     };
 
     return (
