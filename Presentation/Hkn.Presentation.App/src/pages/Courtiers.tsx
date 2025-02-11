@@ -11,19 +11,19 @@ import { Interlocuteur } from "../app/models/courtiers/interlocuteurs/Interlocut
 import { LienNote } from "../app/models/notes/LienNote";
 import { LienTache } from "../app/models/taches/LienTache";
 import { useStore } from "../app/stores/Store";
-import DetailAgence from "../features/courtiers2/DetailAgence";
-import DetailAgenceCoordonnees from "../features/courtiers2/DetailAgenceCoordonnees";
-import DetailAgenceCoordonneesBancaires from "../features/courtiers2/DetailAgenceCoordonneesBancaires";
-import DetailInterlocuteurs from "../features/courtiers2/DetailInterlocuteurs";
-import ResumeAgence from "../features/courtiers2/ResumeAgence";
-import ResumeAgenceCoordonnees from "../features/courtiers2/ResumeAgenceCoordonnees";
-import ResumeAgenceCoordonneesBancaires from "../features/courtiers2/ResumeAgenceCoordonneesBancaires";
-import ResumeAgenceInterlocuteurs from "../features/courtiers2/ResumeInterlocuteurs";
-import ResumeNotes from "../features/courtiers2/ResumeNotes";
-import ResumeTaches from "../features/courtiers2/ResumeTaches";
-import Notes from "../features/notes2/Notes";
-import Taches from "../features/taches2/Taches";
-import ReturnDiv from "../features/composants2/ReturnDiv";
+import DetailAgence from "../features/courtiers/DetailAgence";
+import DetailAgenceCoordonnees from "../features/courtiers/DetailAgenceCoordonnees";
+import DetailAgenceCoordonneesBancaires from "../features/courtiers/DetailAgenceCoordonneesBancaires";
+import DetailInterlocuteurs from "../features/courtiers/DetailInterlocuteurs";
+import ResumeAgence from "../features/courtiers/ResumeAgence";
+import ResumeAgenceCoordonnees from "../features/courtiers/ResumeAgenceCoordonnees";
+import ResumeAgenceCoordonneesBancaires from "../features/courtiers/ResumeAgenceCoordonneesBancaires";
+import ResumeAgenceInterlocuteurs from "../features/courtiers/ResumeInterlocuteurs";
+import ResumeNotes from "../features/courtiers/ResumeNotes";
+import ResumeTaches from "../features/courtiers/ResumeTaches";
+import Notes from "../features/notes/Notes";
+import Taches from "../features/taches/Taches";
+import ReturnDiv from "../features/composants/ReturnDiv";
 
 interface IMyProps {
     agenceId: string
