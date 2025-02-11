@@ -93,6 +93,9 @@ const request = {
     put: <T>(url: string, body: {}) => axios.put<T>(url, body).then(responseBody),
     del: <T>(url: string) => axios.delete<T>(url).then(responseBody),
 }
+
+// TODO : voir si on peut découper / regrouper le fichier par couche/module
+
 const Notes = {
     listerNotes: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
     filtrerNotes: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),

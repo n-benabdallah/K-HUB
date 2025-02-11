@@ -29,6 +29,8 @@ interface IMyProps {
     agenceId: string
 }
 
+// TODO : implementer avec les routes
+// Arborescence : pages/courtiers/{id} => recapCourtier
 
 export default observer(function Courtiers(props: IMyProps) {
     const { agenceStore } = useStore();

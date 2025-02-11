@@ -11,6 +11,8 @@ import InterlocuteurTelephoneStore from "./InterlocuteurTelephoneStore";
 import NoteStore from "./NoteStore";
 import TacheStore from "./TacheStore";
 
+// TODO : voir pour regrouper les stores via héritage ou autre solution
+
 interface Store {
     CommonStore: CommonStore;
     noteStore: NoteStore;
