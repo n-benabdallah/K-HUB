@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "semantic-ui-react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { useStore } from "../../app/stores/Store";
-import Courtiers from "../../pages2/Courtiers";
+import Courtiers from "../../pages/Courtiers";
 import ReturnDiv from "../composants2/ReturnDiv";
 
 export default observer(function ListerAgences() {
