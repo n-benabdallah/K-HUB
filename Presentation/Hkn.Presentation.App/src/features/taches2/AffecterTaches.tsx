@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
-import ReturnDiv from "../composants/ReturnDiv";
+import ReturnDiv from "../composants2/ReturnDiv";
 import Droppable from "./Droppable";
 
 //type Items = {
