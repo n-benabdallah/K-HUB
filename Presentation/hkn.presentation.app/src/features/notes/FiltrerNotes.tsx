@@ -178,7 +178,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                             allowClear
                             onChange={handleCommentaireChange}
                             onSearch={handleSearch}
-                            style={{ width: 300 }}
+                            style={{ width: "120%" }}
                         />
                     </Space>
 

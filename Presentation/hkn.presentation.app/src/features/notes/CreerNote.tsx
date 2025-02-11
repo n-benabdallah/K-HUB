@@ -89,7 +89,7 @@ export default observer(function CreerNote (props: IMyProps) {
                     title={props.creationNote ? "Creer note" : undefined}
                     placement="right"
                     onClose={handleCancel}
-                    width={600}
+                    width={"35%"}
                     open={props.creationNote}
                     closable={false}
                     footer={

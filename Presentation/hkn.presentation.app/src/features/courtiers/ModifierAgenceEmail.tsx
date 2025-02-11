@@ -94,7 +94,7 @@ export default observer(function ModifierAgenceEmail(props: IMyProps) {
                     title={props.ajout ? "Ajouter email" : props.change ? "Modifier email" : undefined}
                     placement="right"
                     onClose={handleCancel}
-                    width={600}
+                    width={"35%"}
                     open={props.ajout || props.change}
                     closable={false}
                     footer={

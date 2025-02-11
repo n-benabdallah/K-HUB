@@ -209,7 +209,7 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                     title={props.ajout ? "Ajouter interlocuteur" : props.change ? "Modifier interlocuteur" : undefined}
                     placement="right"
                     onClose={handleCancel}
-                    width={600}
+                    width={"35%"}
                     open={props.ajout || props.change}
                     closable={false}
                     footer={

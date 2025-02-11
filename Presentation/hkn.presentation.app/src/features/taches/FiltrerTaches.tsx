@@ -174,7 +174,7 @@ export default observer(function App(props: IMyProps) {
                             allowClear
                             onChange={handleTitreChange}
                             onSearch={handleSearch}
-                            style={{ width: 300 }}
+                            style={{ width: "120%" }}
                         />
                     </Space>
                     <Space direction="vertical">

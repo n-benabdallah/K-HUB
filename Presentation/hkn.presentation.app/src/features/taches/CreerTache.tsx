@@ -106,7 +106,7 @@ export default observer(function CreerTache(props: IMyProps) {
                 <Drawer
                     title={props.creationTache ? "Creer tache" : undefined}
                     placement="right"
-                    width={600}
+                    width={"35%"}
                     onClose={handleCancel}
                     open={props.creationTache}
                     closable={false}

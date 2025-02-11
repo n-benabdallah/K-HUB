@@ -93,7 +93,7 @@ export default observer(function ModalNote(props: IMyProps) {
                     onClose={handleChangeCancel}
                     open={props.changeNote}
                     closable={false}
-                    width={600}
+                    width={"35%"}
                     footer={
                         <Flex justify="space-between">
                             <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />

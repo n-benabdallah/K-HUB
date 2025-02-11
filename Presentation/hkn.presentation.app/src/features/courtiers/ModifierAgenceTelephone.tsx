@@ -94,7 +94,7 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                     title={props.ajout ? "Ajouter telephone" : props.change ? "Modifier telephone" : undefined}
                     placement="right"
                     onClose={handleCancel}
-                    width={600}
+                    width={"35%"}
                     open={props.ajout || props.change}
                     closable={false}
                     footer={

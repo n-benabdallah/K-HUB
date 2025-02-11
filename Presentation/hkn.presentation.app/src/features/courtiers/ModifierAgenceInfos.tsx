@@ -367,7 +367,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     onClose={handleCancel}
                     open={props.change}
                     closable={false}
-                    width={600}
+                    width={"35%"}
                     footer={
                         <Flex justify="space-between">
                             <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />

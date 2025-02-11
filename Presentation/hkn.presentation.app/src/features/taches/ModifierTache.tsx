@@ -125,7 +125,7 @@ export default observer(function ModifierTache(props: IMyProps) {
                     onClose={handleCancel}
                     open={props.changeTache}
                     closable={false}
-                    width={600}
+                    width={"35%"}
                     footer={
                         <Flex justify="space-between">
                             <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />

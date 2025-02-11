@@ -148,7 +148,7 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
             content={
                 <Drawer
                     title={props.ajout ? "Ajouter RIB" : props.change ? "Modifier RIB" : undefined}
-                    width={600}
+                    width={"35%"}
                     placement="right"
                     onClose={handleCancel}
                     open={props.ajout || props.change}
