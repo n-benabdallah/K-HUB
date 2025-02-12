@@ -11,6 +11,7 @@ import InfoCopiable from "../composants/InfoCopiable";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceCoordonneesBancaires from "./ModifierAgenceCoordonneesBancaires";
+import { BoutonSize, BoutonShape } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -78,14 +79,14 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         <Row>
                             <Col span={12}  style={{  paddingLeft: "2%" }}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
-                                    <BoutonAction size="medium" shape="default" content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
-                                    : <BoutonAction size="medium" shape="default" content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
+                                    <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
+                                    : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
                                 }
                             </Col>
                             <Col span={12} style={{ paddingLeft: "2%"}}>
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
-                                    <BoutonAction size="medium" shape="default" content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
-                                    : <BoutonAction size="medium" shape="default" content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
+                                    <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
+                                    : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
                                 }
                             </Col>
                         </Row>
@@ -101,8 +102,8 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             {boutonAction ?
                                                 <BoutonPopup
                                                     texte="Supprimer le RIB ?"
-                                                    shape="circle"
-                                                    size="medium"
+                                                    shape={BoutonShape.circle}
+                                                    size={BoutonSize.default}
                                                     content={<DeleteOutlined />}
                                                     disabled={true}
                                                     onClick={() =>
@@ -139,8 +140,8 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             {boutonActionRemboursement ?
                                                 <BoutonPopup
                                                     texte="Supprimer le RIB de remboursement ?"
-                                                    shape="circle"
-                                                    size="medium"
+                                                    shape={BoutonShape.circle}
+                                                    size={BoutonSize.default}
                                                     content={<DeleteOutlined />}
                                                     disabled={false}
                                                     onClick={() =>

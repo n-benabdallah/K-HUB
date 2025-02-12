@@ -15,6 +15,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 
 interface IMyProps {
@@ -370,8 +371,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     width={"35%"}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
@@ -380,8 +381,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit"
                                 ? <BoutonPopup
                                     texte="Suspendre l'agence ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Suspendre"
                                     onClick={handleSuspendreValidate}
                                 />
@@ -390,8 +391,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu"
                                 ? <BoutonPopup
                                     texte="Fermer l'agence ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Fermer"
                                     onClick={handleFermerValidate}
                                 />
@@ -400,8 +401,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
                                 ? <BoutonPopup
                                     texte="Radier l'agence ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Radier"
                                     onClick={handleRadierValidate}
                                 />
@@ -410,8 +411,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             {props.agence?.statut == "Inscrit"
                                 ? <BoutonPopup
                                     texte="Activer l'agence ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Activer"
                                     onClick={handleActiverValidate}
                                 />
@@ -420,8 +421,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             {props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
                                 ? <BoutonPopup
                                     texte="Reactiver l'agence ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Reactiver"
                                     onClick={handleActiverValidate}
                                 />
@@ -453,7 +454,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                         <Divider />
 
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="round" size="medium" content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
                         </div>
                         <br /><br />
 
@@ -471,14 +472,14 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                             <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                                 <>
                                                     {item.type != "Defaut" ?
-                                                        <BoutonNeutre shape="circle" size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
+                                                        <BoutonNeutre shape={BoutonShape.circle} size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
                                                         : undefined
                                                     }
-                                                    <BoutonAction shape="circle" size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
+                                                    <BoutonAction shape={BoutonShape.circle} size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
                                                     <BoutonPopup
                                                         texte="Supprimer l'adresse ?"
-                                                        shape="circle"
-                                                        size="medium"
+                                                        shape={BoutonShape.circle}
+                                                        size={BoutonSize.default}
                                                         content={<DeleteOutlined />}
                                                         disabled={item.type == "Defaut"}
                                                         onClick={() =>
@@ -508,8 +509,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             width={"30%"}
                             footer={
                                 <Flex justify="space-between">
-                                    <BoutonNeutre shape="default" size="large" content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
-                                    <BoutonAction shape="default" size="large" content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
+                                    <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
+                                    <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
                                 </Flex>
                             }
                         >

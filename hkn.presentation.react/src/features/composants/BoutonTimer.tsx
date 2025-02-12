@@ -23,7 +23,7 @@ export default function BoutonTimer({ timer, whileWaiting, disabled, onClick }) 
 
     return (
         <BoutonDanger
-            shape="circle"
+            shape={BoutonShape.circle}
             size="medium"
             disabled={disabled}
             onClick={() => {

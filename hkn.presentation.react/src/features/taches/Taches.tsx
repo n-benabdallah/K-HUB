@@ -11,6 +11,7 @@ import ListeTaches from './ListeTaches';
 import ModalTache from './ModalTache';
 import ModifierTache from './ModifierTache';
 import ReturnDiv from '../composants/ReturnDiv';
+import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
 
 interface IMyProps {
     coucheMetierId: string,
@@ -72,7 +73,7 @@ export default observer(function Taches(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{display: 'flex'}}>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="round" size="medium" content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
                         </div>
                         <CreerTache
                             setLiensTaches={setLocalLiensTaches}

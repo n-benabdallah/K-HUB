@@ -13,6 +13,7 @@ import Societe from '../../assets/societe-logo.svg';
 import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agence: Agence | undefined,
@@ -89,7 +90,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
                 <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                     {boutonAction ?
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="circle" size="medium" onClick={() => handleChangeClick()} content={<EditOutlined />} />
+                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} onClick={() => handleChangeClick()} content={<EditOutlined />} />
                         </div>
 
                         : undefined

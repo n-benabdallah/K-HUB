@@ -119,7 +119,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                     <Divider type="vertical" />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Button shape="circle" style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
+                                    <Button shape={BoutonShape.circle} style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
                                         <EditOutlined style={{ color: "darkorange" }} />
                                     </Button>
                                 </Form.Item>

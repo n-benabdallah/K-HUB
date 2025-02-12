@@ -14,6 +14,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceInterlocuteur from "./ModifierAgenceInterlocuteur";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -89,7 +90,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: 'right' }}>
-                            <BoutonAction shape="round" size="medium" content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Space>
                     <List
@@ -108,8 +109,8 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                             <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
                                             <BoutonPopup
                                                 texte="Supprimer l'interlocuteur ?"
-                                                shape="circle"
-                                                size="medium"
+                                                shape={BoutonShape.circle}
+                                                size={BoutonSize.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
                                                 onClick={() => {

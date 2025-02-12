@@ -13,6 +13,7 @@ import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
 import ModifierNote from './ModifierNote';
 import ReturnDiv from '../composants/ReturnDiv';
+import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
 
 interface IMyProps {
     coucheMetierId: string,
@@ -56,7 +57,7 @@ export default observer(function Notes(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{ display: 'flex' }}>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="round" size="medium" content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} />
                         </div>
                         <CreerNote
                             setLiensNotes={setLocalLiensNotes}

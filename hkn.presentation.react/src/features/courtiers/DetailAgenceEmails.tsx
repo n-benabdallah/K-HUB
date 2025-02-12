@@ -12,6 +12,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceEmail from "./ModifierAgenceEmail";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -83,7 +84,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="round" size="medium" content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -109,11 +110,11 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <BoutonAction shape="circle" size="medium" content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
+                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
                                             <BoutonPopup
                                                 texte="Supprimer l'email ?"
-                                                shape="circle"
-                                                size="medium"
+                                                shape={BoutonShape.circle}
+                                                size={BoutonSize.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={email.fonction == "Defaut"}
                                                 onClick={() =>

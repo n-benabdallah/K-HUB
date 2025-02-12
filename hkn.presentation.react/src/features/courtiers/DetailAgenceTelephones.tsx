@@ -12,6 +12,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceTelephone from "./ModifierAgenceTelephone";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -81,7 +82,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape="round" size="medium" content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -107,8 +108,8 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                                             <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
                                             <BoutonPopup
                                                 texte="Supprimer le telephone ?"
-                                                shape="circle"
-                                                size="medium"
+                                                shape={BoutonShape.circle}
+                                                size={BoutonSize.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={telephone.fonction == "Defaut"}
                                                 onClick={() =>

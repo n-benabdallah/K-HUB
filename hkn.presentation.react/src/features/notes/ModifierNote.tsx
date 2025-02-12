@@ -14,6 +14,7 @@ import BoutonAction from "../composants/BoutonAction";
 import DropdownSelect from "../composants/DropdownSelect";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 interface IMyProps {
     lienNote: LienNote | undefined, 
@@ -96,8 +97,8 @@ export default observer(function ModalNote(props: IMyProps) {
                     width={"35%"}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleChangeCancel} />
-                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleChangeCancel} />
+                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >

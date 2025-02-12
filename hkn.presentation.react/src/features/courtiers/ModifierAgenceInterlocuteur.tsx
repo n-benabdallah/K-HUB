@@ -16,6 +16,7 @@ import DropdownSelect from "../composants/DropdownSelect";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 
 
 interface IMyProps {
@@ -214,8 +215,8 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape="default" size="large" content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape="default" size="large" content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
@@ -224,8 +225,8 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                             <>
                                 <BoutonPopup
                                     texte="Desactiver l'interlocuteur ?"
-                                    shape="default"
-                                    size="large"
+                                    shape={BoutonShape.default}
+                                    size={BoutonSize.large}
                                     content="Desactiver"
                                     onClick={handleDesactivateInterlocuteur}
                                 />
