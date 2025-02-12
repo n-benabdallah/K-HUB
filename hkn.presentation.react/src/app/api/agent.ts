@@ -24,7 +24,7 @@ const sleep = (delay: number) => {
     })
 }
 
-axios.defaults.baseURL = 'https://localhost:52516/api';
+axios.defaults.baseURL = 'https://localhost:64729/api';
 
 axios.interceptors.request.use(config => {
     const token = store.CommonStore.token;
