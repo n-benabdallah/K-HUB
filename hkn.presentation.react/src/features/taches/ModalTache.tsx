@@ -12,6 +12,7 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import BoutonTimer from "../composants/BoutonTimer";
 import ReturnDiv from "../composants/ReturnDiv";
+import { BoutonShape } from "../composants/BoutonEnum";
 
 interface IMyProps {
     lienTache: LienTache, 

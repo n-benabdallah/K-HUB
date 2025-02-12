@@ -12,6 +12,7 @@ import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceCoordonneesBancaires from "./ModifierAgenceCoordonneesBancaires";
 import { BoutonSize, BoutonShape } from "../composants/BoutonEnum";
+import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agenceId: string,
@@ -92,7 +93,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         </Row>
 
                         <Row>
-                            <Col style={{ borderLeft: "solid 1px #0568b4", padding: "2%", alignContent: "end", minWidth: "300px" }}
+                            <Col style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
                                 onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
@@ -130,7 +131,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                 }
                             </Col>
 
-                            <Col style={{ borderLeft: "solid 1px #0568b4", padding: "2%", alignContent: "end",  minWidth: "300px" }}
+                            <Col style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end",  minWidth: "300px" }}
                                 onMouseOver={() => setBoutonActionRemboursement(true)} onMouseOut={() => setBoutonActionRemboursement(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?

@@ -24,6 +24,7 @@ import ResumeTaches from "../features/courtiers/ResumeTaches";
 import Notes from "../features/notes/Notes";
 import Taches from "../features/taches/Taches";
 import ReturnDiv from "../features/composants/ReturnDiv";
+import { colors } from "../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agenceId: string
@@ -179,8 +180,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                 cardBg: "white",
                                 itemSelectedColor: "white",
                                 itemColor: "gray",
-                                itemHoverColor: "#0568b4",
-                                colorBgContainer: "#0568b4"
+                                itemHoverColor: colors.PrincipalBlue,
+                                colorBgContainer: colors.PrincipalBlue
                             },
                         },
                     }}
@@ -200,7 +201,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
                                                     <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -212,7 +213,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginRight: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card hoverable={true} style={{ marginBottom: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <ResumeAgenceInterlocuteurs
                                                         interlocuteurs={localInterlocuteurs}
                                                         representantLegal={representantLegal}
@@ -221,7 +222,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                                 </Card>
                                             </Col>
                                             <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", marginRight: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <ResumeAgenceCoordonnees
                                                         email={localEmails.filter(e => e.fonction == "Defaut")[0]}
                                                         telephone={localTelephones?.filter(e => e.fonction == "Defaut")[0]}
@@ -230,7 +231,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                                 </Card>
                                             </Col>
                                             <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", height: "96%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", height: "96%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <ResumeAgenceCoordonneesBancaires
                                                         coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == "Defaut")[0]}
                                                         setActiveKey={setActiveKey}
@@ -240,7 +241,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={12}>
-                                                <Card hoverable={true} style={{ marginTop: "1%", marginRight: "1%", height: '100%', cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card hoverable={true} style={{ marginTop: "1%", marginRight: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <ResumeNotes
                                                         liensNotes={localLiensNotes} setLiensNotes={setLocalLiensNotes}
                                                         setActiveKey={setActiveKey}
@@ -249,7 +250,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                                 </Card>
                                             </Col>
                                             <Col span={12}>
-                                                <Card hoverable={true} style={{ marginTop: "1%", marginLeft: "1%", height: '100%', cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card hoverable={true} style={{ marginTop: "1%", marginLeft: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <ResumeTaches
                                                         liensTaches={localLiensTaches} setLiensTaches={setLocalLiensTaches}
                                                         setActiveKey={setActiveKey}
@@ -268,8 +269,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -302,8 +303,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -315,7 +316,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={24}>
-                                                <Card style={{ border: "1px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card style={{ border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <DetailInterlocuteurs
                                                         agenceId={localAgence == undefined ? "" : localAgence.id}
                                                         interlocuteurs={localInterlocuteurs} setInterlocuteurs={setLocalInterlocuteurs}
@@ -333,8 +334,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -363,8 +364,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -376,7 +377,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={24}>
-                                                <Card style={{ border: "1px solid #0568b4", borderRadius: "0px" }}>
+                                                <Card style={{ border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                     <DetailAgenceCoordonneesBancaires
                                                         agenceId={localAgence == undefined ? "" : localAgence.id}
                                                         coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires}
@@ -394,8 +395,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -407,7 +408,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={24}>
-                                                <Card style={{ border: "1px solid #0568b4", borderRadius: "0px", height: '100%' }}>
+                                                <Card style={{ border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px", height: '100%' }}>
                                                     <Notes
                                                         coucheMetierId={localAgence == undefined ? "" : localAgence.id}
                                                         coucheMetier={"Contrat"}
@@ -425,8 +426,8 @@ export default observer(function Courtiers(props: IMyProps) {
                                         <Row>
                                             <Col span={24}>
                                                 <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == "Suspendu" ? "orange" : localAgence?.statut == "Radie" ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid #0568b4", borderRadius: "0px" }}>
+                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == "Agent" ? " de " + localAgence?.compagnie?.libelle : "")} color={colors.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                                                             <ResumeAgence
                                                                 displayAgence={localAgence}
                                                                 setActiveKey={setActiveKey}
@@ -438,7 +439,7 @@ export default observer(function Courtiers(props: IMyProps) {
                                         </Row>
                                         <Row>
                                             <Col span={24} >
-                                                <Card style={{ border: "1px solid #0568b4", borderRadius: "0px", height: '100%' }}>
+                                                <Card style={{ border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px", height: '100%' }}>
                                                     <Taches
                                                         coucheMetierId={localAgence == undefined ? "" : localAgence.id}
                                                         coucheMetier={"Contrat"}

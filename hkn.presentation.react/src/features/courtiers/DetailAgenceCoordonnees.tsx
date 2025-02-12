@@ -6,6 +6,7 @@ import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTeleph
 import ReturnDiv from "../composants/ReturnDiv";
 import DetailAgenceEmails from "./DetailAgenceEmails";
 import DetailAgenceTelephones from "./DetailAgenceTelephones";
+import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agenceId: string,
@@ -20,12 +21,12 @@ export default observer(function DetailAgenceCoordonnees(props: IMyProps) {
             content={
                 <Flex>
                     <Col span={12}>
-                        <Card style={{ marginRight: "1%", border: "1px solid #0568b4", borderRadius: "0px" }}>
+                        <Card style={{ marginRight: "1%", border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
                             <DetailAgenceEmails agenceId={props.agenceId} emails={props.emails} setEmails={props.setEmails} />
                         </Card>
                     </Col>
                     <Col span={12} >
-                        <Card style={{ marginLeft: "1%", border: "1px solid #0568b4", borderRadius: "0px" }} >
+                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }} >
                             <DetailAgenceTelephones agenceId={props.agenceId} telephones={props.telephones} setTelephones={props.setTelephones} />
                         </Card>
                     </Col>

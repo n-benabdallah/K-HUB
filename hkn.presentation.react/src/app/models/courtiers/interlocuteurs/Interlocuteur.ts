@@ -13,6 +13,7 @@ export class Interlocuteur {
     civilite: InterlocuteurCiviliteEnum | string;
     role: InterlocuteurRoleEnum | string;
     statut: InterlocuteurStatutEnum | string;
+    nomPrenom: string;
 
     agence: Agence;
     email: InterlocuteurEmail | undefined;
@@ -36,6 +37,7 @@ export class Interlocuteur {
         this.civilite = init?.civilite!;
         this.role = init?.role!;
         this.statut = init?.statut!;
+        this.nomPrenom = init?.nomPrenom!;
         this.agence = init?.agence!;
         this.creationDate = init?.creationDate!;
         this.modificationDate = init?.modificationDate!;

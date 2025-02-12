@@ -1,9 +1,9 @@
-import { AgenceEvenementEnum } from "./AgenceEvenementEnum";
+import { EvenementEnum } from "./AgenceEvenementEnum";
 
 export class AgenceMomentCle {
     id: string;
     agenceId: string;
-    evenement: AgenceEvenementEnum | string;
+    evenement: EvenementEnum | string;
     evenementDate: Date;
 
     constructor(init?: AgenceMomentCle) {

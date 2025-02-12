@@ -472,10 +472,10 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                             <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                                 <>
                                                     {item.type != "Defaut" ?
-                                                        <BoutonNeutre shape={BoutonShape.circle} size="default" content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
+                                                        <BoutonNeutre shape={BoutonShape.circle} size={BoutonSize.default} content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
                                                         : undefined
                                                     }
-                                                    <BoutonAction shape={BoutonShape.circle} size="default" content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
+                                                    <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
                                                     <BoutonPopup
                                                         texte="Supprimer l'adresse ?"
                                                         shape={BoutonShape.circle}

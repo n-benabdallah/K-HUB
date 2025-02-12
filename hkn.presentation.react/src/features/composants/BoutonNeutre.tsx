@@ -1,5 +1,6 @@
 import { Button } from "antd";
 import { useState } from "react";
+import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 
 export default function BoutonNeutre({ shape, size, disabled = false, content, onClick }) {
     const [hover, setHover] = useState(false);
@@ -10,7 +11,7 @@ export default function BoutonNeutre({ shape, size, disabled = false, content, o
             disabled={disabled}
             onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
             onClick={onClick}
-            style={{ color: hover ? "lightgray" : "gray", border: hover ? "lightgray solid 1px" : "gray solid 1px" }}
+            style={{ color: hover ? colors.BoutonNeutreHover : colors.BoutonNeutre, border: "solid 1px", borderColor: hover ? colors.BoutonNeutreHover : colors.BoutonNeutre }}
         >
             {content}
         </Button>
