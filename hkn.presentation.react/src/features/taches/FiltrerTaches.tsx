@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Flex, Space, Switch } from 'antd';
+import { Flex, Space, Switch, Tag } from 'antd';
 import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
@@ -177,7 +177,7 @@ export default observer(function App(props: IMyProps) {
                         />
                     </Space>
                     <Space direction="vertical">
-                        <Label><br /></Label>
+                        <Tag><br /></Tag>
                         <Switch
                             checkedChildren={<CheckOutlined />}
                             unCheckedChildren={<CloseOutlined />}
