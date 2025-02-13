@@ -151,23 +151,23 @@ export default observer(function App(props: IMyProps) {
                     justify="space-between"
                     style={{ maxWidth: "80%" }}>
                     <Space direction="vertical">
-                        <Tag>Criticite : </Tag>
+                        <label>Criticite : </label>
                         <DropdownSelect element={criticite} value={criticite} items={criticiteItems} onclick={handleCriticiteChange} allowclear={true} />
                     </Space>
                     <Space direction="vertical">
-                        <Tag>Categorie : </Tag>
+                        <label>Categorie : </label>
                         <DropdownSelect element={categorie} value={categorie} items={categorieItems} onclick={handleCategorieChange} allowclear={true} />
                     </Space>
                     <Space direction="vertical">
-                        <Tag>Type : </Tag>
+                        <label>Type : </label>
                         <DropdownSelect element={type} value={type} items={typeItems} onclick={handleTypeChange} allowclear={true} />
                     </Space>
                     <Space direction="vertical">
-                        <Tag>Statut : </Tag>
+                        <label>Statut : </label>
                         <DropdownSelect element={statut} value={statut} items={statutItems} onclick={handleStatutChange} allowclear={true} />
                     </Space>
                     <Space direction="vertical">
-                        <Tag>Mot-cle : </Tag>
+                        <label>Mot-cle : </label>
                         <Search
                             placeholder=""
                             allowClear
@@ -177,7 +177,7 @@ export default observer(function App(props: IMyProps) {
                         />
                     </Space>
                     <Space direction="vertical">
-                        <Tag><br /></Tag>
+                        <label><br /></label>
                         <Switch
                             checkedChildren={<CheckOutlined />}
                             unCheckedChildren={<CloseOutlined />}
