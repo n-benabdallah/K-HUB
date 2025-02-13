@@ -10,7 +10,7 @@ import { noteStatutItems } from '../../app/models/notes/NoteStatutEnum';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
-import ReturnDiv from '../composants/ReturnDiv';
+import ReturnDiv from '../composants/ReturnDiv'; 
 
 interface IMyProps {
     setLiensNotes: (arg0: LienNote[] | undefined) => void,
@@ -138,7 +138,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
             content={
                 <Flex align="center" justify="space-between" style={{ maxWidth: "80%" }}>
                     <Space direction="vertical">
-                        <Tag>Criticite : </Tag>
+                        <label>Criticite : </label>
                         <DropdownSelect
                             element={criticite}
                             value={criticite}
@@ -149,7 +149,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                     </Space>
 
                     <Space direction="vertical">
-                        <Tag>Visibilite : </Tag>
+                        <label>Visibilite : </label>
                         <DropdownSelect
                             element={visibilite}
                             value={visibilite}
@@ -160,7 +160,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                     </Space>
 
                     <Space direction="vertical">
-                        <Tag>Statut : </Tag>
+                        <label>Statut : </label>
                         <DropdownSelect
                             element={statut}
                             value={statut}
@@ -171,7 +171,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                     </Space>
 
                     <Space direction="vertical">
-                        <Tag>Mot-cle : </Tag>
+                        <label>Mot-cle : </label>
                         <Search
                             placeholder=""
                             allowClear
@@ -182,7 +182,7 @@ export default observer(function FiltrerNotes(props: IMyProps) {
                     </Space>
 
                     <Space direction="vertical">
-                        <Tag><br /></Tag>
+                        <label><br /></label>
                         <Switch
                             checkedChildren={<CheckOutlined />}
                             unCheckedChildren={<CloseOutlined />}
