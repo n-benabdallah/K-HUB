@@ -5,7 +5,6 @@ import { InterlocuteurStatutEnum } from "./InterlocuteurStatutEnum";
 import { InterlocuteurTelephone } from "./InterlocuteurTelephone";
 
 export class InterlocuteurFiltre {
-    id: string;
     agenceId: string;
     nom: string;
     prenom: string;
@@ -27,7 +26,6 @@ export class InterlocuteurFiltre {
     suppressionUserId: string | undefined;
 
     constructor(init?: InterlocuteurFiltre) {
-        this.id = init?.id!;
         this.agenceId = init?.agenceId!;
         this.nom = init?.nom!;
         this.prenom = init?.prenom!;
