@@ -1,7 +1,7 @@
 export enum CoordonneesPostalesTypeEnum {
-	Defaut = 0,
-	Facturation = 1,
-	Affichage = 2
+	Defaut = "Defaut",
+    Facturation = "Facturation",
+    Affichage = "Affichage"
 }
 
 export const coordonneesPostalesTypeItems = [

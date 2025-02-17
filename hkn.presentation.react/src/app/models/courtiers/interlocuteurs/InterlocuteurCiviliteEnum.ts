@@ -1,6 +1,6 @@
 export enum InterlocuteurCiviliteEnum {
-	Mr = 0,
-	Mme = 1
+    Mr = "Mr",
+    Mme = "Mme"
 }
 
 export const interlocuteurCiviliteItems = [

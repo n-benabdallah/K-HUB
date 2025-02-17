@@ -1,6 +1,6 @@
 export enum InterlocuteurRoleEnum {
-	Collaborateur = 0,
-	RepresentantLegal = 1
+    Collaborateur = "Collaborateur",
+    RepresentantLegal = "RepresentantLegal"
 }
 
 export const interlocuteurRoleItems = [

@@ -52,7 +52,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
         {
             key: "4",
             label: "Dirigeant",
-            children: <InfoCopiable info={props.representantLegal?.civilite + " " + props.representantLegal?.nom} />
+            children: <InfoCopiable info={props.representantLegal?.nomPrenom} />
         },
         {
             key: "5",

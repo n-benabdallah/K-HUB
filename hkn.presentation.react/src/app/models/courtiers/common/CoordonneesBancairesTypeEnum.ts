@@ -1,6 +1,6 @@
 export enum CoordonneesBancairesTypeEnum {
-	Defaut = 0,
-	Remboursement = 1
+    Defaut = "Defaut",
+    Remboursement = "Remboursement"
 }
 
 export const coordonneesBancairesTypeItems = [

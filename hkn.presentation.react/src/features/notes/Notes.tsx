@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+import { Button, Popconfirm, Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { NoteCriticiteEnum } from '../../app/models/notes/NoteCriticiteEnum';

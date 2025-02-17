@@ -1,10 +1,10 @@
 export enum EmailFonctionEnum {
-	Defaut = 0,
-	Affichage = 1,
-	BordereauCommissions = 2,
-	Production = 3,
-	Impaye = 4,
-	Supplementaire = 5
+    Defaut = "Defaut",
+    Affichage = "Affichage",
+    BordereauCommissions = "BordereauCommissions",
+    Production = "Production",
+    Impaye = "Impaye",
+    Supplementaire = "Supplementaire"
 }
 
 export const emailFonctionItems = [

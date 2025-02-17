@@ -1,6 +1,6 @@
 export enum AgenceTypeEnum {
-	Courtier = 0,
-	Agent = 1
+    Courtier = "Courtier",
+    Agent = "Agent"
 }
 
 export const agenceTypeItems = [

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { DeleteOutlined } from "@ant-design/icons";
-import { Col, Flex, Row, Space, Tag, Typography } from "antd";
+import { Col, Row, Space, Tag } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -63,8 +63,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     return (
         <ReturnDiv
             content={
-                <Flex>
-                    <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap', color: "black" }}>
+                <div>
                         <ModifierAgenceCoordonneesBancaires
                             agenceId={props.agenceId}
                             coordonneesBancaires={localCoordonnees} setCoordonneesBancaires={props.setCoordonneesBancaires}
@@ -93,7 +92,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         </Row>
 
                         <Row>
-                            <Col style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
+                        <Col span={12} style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
                                 onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
@@ -131,7 +130,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                 }
                             </Col>
 
-                            <Col style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end",  minWidth: "300px" }}
+                        <Col span={12} style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end",  minWidth: "300px" }}
                                 onMouseOver={() => setBoutonActionRemboursement(true)} onMouseOut={() => setBoutonActionRemboursement(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
@@ -169,8 +168,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                 }
                             </Col>
                         </Row>
-                    </Typography.Title>
-                </Flex>
+                </div>
             }
         />
     );

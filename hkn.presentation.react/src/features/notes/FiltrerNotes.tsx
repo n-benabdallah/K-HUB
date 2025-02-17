@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { Flex, Space, Switch, Tag } from 'antd';
+import { Flex, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';

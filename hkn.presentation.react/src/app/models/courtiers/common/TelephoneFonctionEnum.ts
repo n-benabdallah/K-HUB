@@ -1,7 +1,7 @@
 export enum TelephoneFonctionEnum {
-	Defaut = 0,
-	Affichage = 1,
-	Supplementaire = 2
+    Defaut = "Defaut",
+    Affichage = "Affichage",
+    Supplementaire = "Supplementaire"
 }
 
 export const telephoneFonctionItems = [

@@ -328,3 +328,4 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder
 .mfractor/
+/hkn.presentation.react/src/app/models/courtiers/agences/AgenceEvenementEnum.ts

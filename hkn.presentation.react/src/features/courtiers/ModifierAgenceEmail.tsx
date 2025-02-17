@@ -51,6 +51,7 @@ export default observer(function ModifierAgenceEmail(props: IMyProps) {
             const newEmail = new AgenceEmail(props.email);
             newEmail.adresseMail = props.adresseMail;
             newEmail.libelle = props.libelle;
+            //newEmail.fonction = props.fonction;
 
             const command = new ModifierAgenceEmailCommand();
             command.email = newEmail;

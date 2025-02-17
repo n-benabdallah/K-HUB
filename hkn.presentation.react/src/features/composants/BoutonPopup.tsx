@@ -1,8 +1,6 @@
-import { Popconfirm } from "antd";
-import BoutonDanger from "./BoutonDanger";
+import { Button, Popconfirm } from "antd";
 
 export default function BoutonPopup({ texte, shape, size, disabled = false, content, onClick }) {
-
     return (
         <Popconfirm
             title={texte}
@@ -10,8 +8,16 @@ export default function BoutonPopup({ texte, shape, size, disabled = false, cont
             okText="Oui"
             cancelText="Non"
         >
-            <BoutonDanger shape={shape} size={size} content={content} onClick={undefined} disabled={disabled} />
+            <Button
+                variant="outlined"
+                color="orange"
+                shape={shape}
+                size={size}
+                disabled={disabled}
+                onClick={undefined}
+            >
+                {content}
+            </Button>
         </Popconfirm>
-
     );
 }

@@ -1,11 +1,11 @@
 export enum EvenementEnum {
-	Inscription = 0,
-	Activation = 1,
-	VerificationOrias = 2,
-	Suspension = 3,
-	Fermeture = 4,
-	Reactivation = 5,
-	Radiation = 6
+	Inscription = "Inscription",
+	Activation = "Activation",
+	VerificationOrias = "VerificationOrias",
+	Suspension = "Suspension",
+	Fermeture = "Fermeture",
+	Reactivation = "Reactivation",
+	Radiation = "Radiation"
 }
 
 

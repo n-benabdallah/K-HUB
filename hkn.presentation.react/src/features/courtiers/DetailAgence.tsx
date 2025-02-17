@@ -12,6 +12,7 @@ import AgenceDatesCles from "./AgenceDatesCles";
 import AgenceInfos from "./AgenceInfos";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
 import { colors } from "../../app/models/courtiers/common/GlobalTheme";
+import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 
 
 interface IMyProps {
@@ -58,7 +59,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                             </div>
                             <AgenceInfos
                                 agence={props.agence}
-                                coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == "Defaut")}
+                                coordonneesPostales={props.coordonneesPostales?.find(elem => elem.type == CoordonneesBancairesTypeEnum.Defaut)}
                                 representantLegal={props.representantLegal}
                                 email={props.email}
                                 telephone={props.telephone}
