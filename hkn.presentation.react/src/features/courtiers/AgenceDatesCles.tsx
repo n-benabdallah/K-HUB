@@ -1,12 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
-import { ConfigProvider, Timeline } from "antd";
+import { Timeline } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
-import { EvenementEnum, EvenementColor } from "../../app/models/courtiers/agences/AgenceEvenementEnum";
+import { EvenementColor, EvenementEnum } from "../../app/models/courtiers/agences/AgenceEvenementEnum";
+import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
 import ReturnDiv from "../composants/ReturnDiv";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agence: Agence | undefined

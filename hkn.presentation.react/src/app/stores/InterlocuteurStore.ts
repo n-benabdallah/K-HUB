@@ -14,6 +14,7 @@ export default class InterlocuteurStore {
         try {
             const Interlocuteur = await agent.Interlocuteurs.recupererInterlocuteur(agenceId, id);
             this.Interlocuteur = Interlocuteur;
+            this.Interlocuteur.nomPrenom = Interlocuteur.nom + " " + Interlocuteur.prenom;
         } catch (error) {
             console.log(error);
         }
@@ -88,6 +89,7 @@ export default class InterlocuteurStore {
         try {
             const Interlocuteurs = await agent.Interlocuteurs.filtrerInterlocuteurs(filtre);
             this.Interlocuteurs = Interlocuteurs;
+            this.Interlocuteurs.map(interlocuteur => interlocuteur.nomPrenom = interlocuteur.nom + " " + interlocuteur.prenom);
         } catch (error) {
             console.log(error);
         }

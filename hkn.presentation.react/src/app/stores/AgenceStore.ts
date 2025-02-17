@@ -148,6 +148,7 @@ export default class AgenceStore {
         try {
             const AgenceInterlocuteurs = await agent.Agences.filtrerAgenceInterlocuteurs(id, filtre);
             this.AgenceInterlocuteurs = AgenceInterlocuteurs;
+            this.AgenceInterlocuteurs.map(interlocuteur => interlocuteur.nomPrenom = interlocuteur.nom + " " + interlocuteur.prenom);
         } catch (error) {
             console.log(error);
         }

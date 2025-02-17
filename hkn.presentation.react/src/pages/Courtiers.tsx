@@ -120,15 +120,6 @@ export default observer(function Courtiers(props: IMyProps) {
                         })
                 })
             })
-            .then(() => {
-                const noms: { label: string; value: string; }[] = [];
-                const sortedIntList = agenceStore.AgenceInterlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
-                setLocalInterlocuteurs(sortedIntList != undefined ? sortedIntList : []);
-                sortedIntList?.map(e => (
-                    noms.push({ label: e.nom + " " + e.prenom, value: e.id })
-                ));
-                setInterlocuteursNoms(noms);
-            })
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
             .then(() => {
