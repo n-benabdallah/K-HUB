@@ -5,6 +5,12 @@ export default function ConfigProv({ content }) {
     return (
         <ConfigProvider
             theme={{
+                components: {
+                    Timeline: {
+                        tailColor: colors.PrincipalBlue,
+                        tailWidth: "1px"
+                    },
+                },
                 token: {
                     colorPrimary: colors.PrincipalBlue
                 },

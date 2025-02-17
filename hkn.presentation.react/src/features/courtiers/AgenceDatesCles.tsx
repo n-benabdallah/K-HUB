@@ -31,22 +31,11 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
     return (
         <ReturnDiv
             content={
-                <ConfigProvider
-                    theme={{
-                        components: {
-                            Timeline: {
-                                tailColor: colors.PrincipalBlue,
-                                tailWidth: "1px"
-                            },
-                        },
-                    }}
-                >
-                    <Timeline
-                        mode={"left"}
-                        items={momentsCles}
-                        style={{ width: "35%", borderColor: colors.PrincipalBlue }}
-                    />
-                </ConfigProvider>
+                <Timeline
+                    mode={"left"}
+                    items={momentsCles}
+                    style={{ width: "35%", borderColor: colors.PrincipalBlue }}
+                />
             }
         />
     );
