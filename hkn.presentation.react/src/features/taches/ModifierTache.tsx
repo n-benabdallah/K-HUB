@@ -3,7 +3,7 @@ import { Drawer, Flex, Form, Input, message, Space } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { LienTache } from "../../app/models/taches/LienTache";
+import { FiltrerLienTacheCommand, LienTache } from "../../app/models/taches/LienTache";
 import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { categorieItems, TacheCategorieEnum } from '../../app/models/taches/TacheCategorieEnum';
 import { criticiteItems, TacheCriticiteEnum } from '../../app/models/taches/TacheCriticiteEnum';
@@ -15,12 +15,13 @@ import DropdownSelect from "../composants/DropdownSelect";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import ReturnDiv from "../composants/ReturnDiv";
 import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { LienTacheCoucheMetierEnum } from "../../app/models/taches/LienTacheCoucheMetierEnum";
 
 interface IMyProps {
     lienTache: LienTache, 
     setLiensTaches: (arg0: LienTache[] | undefined) => void,
     coucheMetierId: string,
-    coucheMetier: string,  
+    coucheMetier: string | LienTacheCoucheMetierEnum,  
     statut: string | TacheStatutEnum | undefined, setStatut: (arg0: string | TacheStatutEnum | undefined) => void,
     categorie: string | TacheCategorieEnum | undefined, setCategorie: (arg0: string | TacheCategorieEnum | undefined) => void,
     type: string | TacheTypeEnum | undefined, setType: (arg0: string | TacheTypeEnum | undefined) => void,
@@ -35,7 +36,7 @@ interface IMyProps {
 
 export default observer(function ModifierTache(props: IMyProps) {
     const { tacheStore } = useStore();
-    const { modifierTacheFeature, filtrerTachesFeature } = tacheStore;
+    const { modifierTacheFeature, filtrerLiensTachesFeature } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
 
     const userIds = ([
@@ -52,22 +53,22 @@ export default observer(function ModifierTache(props: IMyProps) {
         props.setPersonneAffecteeId(e);
     };
 
-    const handleStatutMenuClick = (e: string) => {
+    const handleStatutMenuClick = (e: TacheStatutEnum) => {
         props.setStatut(e);
         message.info('Vous avez selectionne le statut ' + e);
     };
 
-    const handleTypeMenuClick = (e: string) => {
+    const handleTypeMenuClick = (e: TacheTypeEnum) => {
         props.setType(e);
         message.info('Vous avez selectionne le type ' + e);
     };
 
-    const handleCategorieMenuClick = (e: string) => {
+    const handleCategorieMenuClick = (e: TacheCategorieEnum) => {
         props.setCategorie(e);
         message.info('Vous avez selectionne la categorie ' + e);
     };
 
-    const handleCriticiteMenuClick = (e: string) => {
+    const handleCriticiteMenuClick = (e: TacheCriticiteEnum) => {
         props.setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
@@ -95,7 +96,12 @@ export default observer(function ModifierTache(props: IMyProps) {
         modifierTacheFeature(command)
             .then(() => {
                 message.info('Tache mise a jour');
-                filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+
+                const tacheFiltre = new FiltrerLienTacheCommand();
+                tacheFiltre.coucheMetierId = props.coucheMetierId;
+                tacheFiltre.coucheMetier = props.coucheMetier;
+                tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensTachesFeature(tacheFiltre)
                     .then(() => {
                         props.setLiensTaches(tacheStore.liensTaches);
                         props.setChangeTache(false);

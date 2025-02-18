@@ -12,18 +12,19 @@ import { typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 import ReturnDiv from '../composants/ReturnDiv';
+import { LienTacheCoucheMetierEnum } from '../../app/models/taches/LienTacheCoucheMetierEnum';
 
 interface IMyProps {
     setLiensTaches: (arg0: LienTache[] | undefined) => void,
     coucheMetierId: string,
-    coucheMetier: string,
+    coucheMetier: string | LienTacheCoucheMetierEnum,
     setAfficherSupprimes: (arg0: boolean) => void
 }
 
 export default observer(function App(props: IMyProps) {
 
     const { tacheStore } = useStore();
-    const { filtrerTachesFeature } = tacheStore;
+    const { filtrerLiensTachesFeature } = tacheStore;
 
     const [criticite, setCriticite] = useState("");
     const [statut, setStatut] = useState("");
@@ -38,7 +39,7 @@ export default observer(function App(props: IMyProps) {
     function handleStatutChange(event: string) {
         setStatut(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, event, criticite, type, categorie, titre, inclureSupprime.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -48,7 +49,7 @@ export default observer(function App(props: IMyProps) {
     function handleTypeChange(event: string) {
         setType(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, event, categorie, titre, inclureSupprime.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -58,7 +59,7 @@ export default observer(function App(props: IMyProps) {
     function handleCategorieChange(event: string) {
         setCategorie(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, event, titre, inclureSupprime.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -68,7 +69,7 @@ export default observer(function App(props: IMyProps) {
     function handleCriticiteChange(event: string) {
         setCriticite(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, event, type, categorie, titre, inclureSupprime.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -80,7 +81,7 @@ export default observer(function App(props: IMyProps) {
     }
     function handleSearch(event: string) {
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, categorie, event, inclureSupprime.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);
@@ -91,7 +92,7 @@ export default observer(function App(props: IMyProps) {
         setInclureSupprime(event);
         props.setAfficherSupprimes(event);
         const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, type, categorie, titre, event.toString());
-        filtrerTachesFeature(filtre)
+        filtrerLiensTachesFeature(filtre)
             .then(() => {
                 console.log(filtre);
                 console.log(tacheStore.liensTaches);

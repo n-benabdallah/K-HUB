@@ -1,19 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Popconfirm, Space } from 'antd';
+import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import { FiltrerLienNoteCommand } from '../../app/models/notes/LienNote';
 import { NoteCriticiteEnum } from '../../app/models/notes/NoteCriticiteEnum';
 import { NoteStatutEnum } from '../../app/models/notes/NoteStatutEnum';
 import { NoteVisibiliteEnum } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
+import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import ReturnDiv from '../composants/ReturnDiv';
 import CreerNote from './CreerNote';
 import FiltrerNotes from './FiltrerNotes';
 import ListeNotes from './ListeNotes';
 import ModifierNote from './ModifierNote';
-import ReturnDiv from '../composants/ReturnDiv';
-import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
 
 interface IMyProps {
     coucheMetierId: string,
@@ -22,7 +23,7 @@ interface IMyProps {
 
 export default observer(function Notes(props: IMyProps) {
     const { noteStore } = useStore();
-    const { filtrerNotesFeature } = noteStore;
+    const { filtrerLiensNotesFeature } = noteStore;
     const [localLiensNotes, setLocalLiensNotes] = useState(noteStore.liensNotes);
     const [afficherSupprimes, setAfficherSupprimes] = useState(false);
     const [creationNote, setCreationNote] = useState(false);
@@ -35,12 +36,16 @@ export default observer(function Notes(props: IMyProps) {
 
 
     useEffect(() => {
-        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
+        const noteFiltre = new FiltrerLienNoteCommand();
+        noteFiltre.coucheMetierId = props.coucheMetierId;
+        noteFiltre.coucheMetier = props.coucheMetier;
+        noteFiltre.inclureSupprime = false;
+        filtrerLiensNotesFeature(noteFiltre)
             .then(() => {
                 console.log(noteStore.liensNotes);
                 setLocalLiensNotes(noteStore.liensNotes!);
             })
-    }, [filtrerNotesFeature])
+    }, [filtrerLiensNotesFeature])
 
 
     const handleChangeClick = () => {

@@ -1,3 +1,4 @@
+import { LienNoteCoucheMetierEnum } from "./LienNoteCoucheMetierEnum";
 import { NoteCriticiteEnum } from "./NoteCriticiteEnum";
 import { NoteStatutEnum } from "./NoteStatutEnum";
 import { NoteVisibiliteEnum } from "./NoteVisibiliteEnum";
@@ -28,7 +29,7 @@ export class CreerNoteCommand {
     criticite: string = '';
     commentaire: string = '';
     publicationDate: Date | null = null;
-    coucheMetier: string = '';
+    coucheMetier: LienNoteCoucheMetierEnum | string = '';
     coucheMetierId: string = '';
     module: string = '';
 

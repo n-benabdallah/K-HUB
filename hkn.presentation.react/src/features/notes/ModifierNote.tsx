@@ -7,7 +7,7 @@ import { useState } from "react";
 import { LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { NoteCriticiteEnum, noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
-import { NoteStatutEnum } from "../../app/models/notes/NoteStatutEnum";
+import { NoteStatutEnum, noteStatutItems } from "../../app/models/notes/NoteStatutEnum";
 import { NoteVisibiliteEnum, noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -77,6 +77,7 @@ export default observer(function ModalNote(props: IMyProps) {
         modifierNoteFeature(command)
             .then(() => {
                 message.info('Note mise a jour');
+
                 filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
                     .then(() => {
                         props.setLiensNotes(noteStore.liensNotes);
@@ -106,7 +107,7 @@ export default observer(function ModalNote(props: IMyProps) {
                         <DropdownSelect
                             element={props.statut}
                             value={props.statut}
-                            items={[{ value: 'Publie', label: 'Publie', key: 'Publie' },]}
+                            items={noteStatutItems.filter(item => item.label == NoteStatutEnum.Publie)}
                             onclick={handleStatutMenuClick}
                         />
                     </Form.Item>

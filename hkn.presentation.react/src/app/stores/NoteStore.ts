@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { LienNote } from "../models/notes/LienNote";
+import { FiltrerLienNoteCommand, LienNote } from "../models/notes/LienNote";
 import { CreerNoteCommand, ModifierNoteCommand, Note } from "../models/notes/Note";
 
 export default class NoteStore {
@@ -31,9 +31,26 @@ export default class NoteStore {
         }
     }
 
-    filtrerNotesFeature = async (filtre: string) => {
+    filtrerLiensNotesFeature = async (command: FiltrerLienNoteCommand) => {
         try {
-            const liensNotes = await agent.Notes.filtrerNotes(filtre);
+            let filtre = "";
+            filtre += (command.statut != undefined ? ("Statut=" + command.statut + "&") : "");
+            filtre += (command.visibilite != undefined ? ("Visibilite=" + command.visibilite + "&") : "");
+            filtre += (command.criticite != undefined ? ("Criticite=" + command.criticite + "&") : "");
+            filtre += (command.commentaire != undefined ? ("Commentaire=" + command.commentaire + "&") : "");
+            filtre += (command.publicationDate != undefined ? ("PublicationDate=" + command.publicationDate + "&") : "");
+            filtre += (command.coucheMetier != undefined ? ("CoucheMetier=" + command.coucheMetier + "&") : "");
+            filtre += (command.coucheMetierId != undefined ? ("CoucheMetierId=" + command.coucheMetierId + "&") : "");
+            filtre += (command.module != undefined ? ("Module=" + command.module + "&") : "");
+            filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
+            filtre += (command.modificationDate != undefined ? ("ModificationDate=" + command.modificationDate + "&") : "");
+            filtre += (command.suppressionDate != undefined ? ("SuppressionDate=" + command.suppressionDate + "&") : "");
+            filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+            filtre += (command.suppressionToken != undefined ? ("SuppressionToken=" + command.suppressionToken + "&") : "");
+            filtre += (command.intervalleDateDebut != undefined ? ("IntervalleDateDebut=" + command.intervalleDateDebut + "&") : "");
+            filtre += (command.intervalleDateFin != undefined ? ("IntervalleDateFin=" + command.intervalleDateFin + "&") : "");
+
+            const liensNotes = await agent.Notes.filtrerLiensNotes(filtre);
             this.liensNotes = liensNotes;
         } catch (error) {
             console.log(error);

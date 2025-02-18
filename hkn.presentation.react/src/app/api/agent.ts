@@ -98,7 +98,7 @@ const request = {
 
 const Notes = {
     listerNotes: (inclureSupprime: boolean) => request.get<LienNote[]>(`/Notes/filtrer-liens?InclureSupprime=${inclureSupprime}`),
-    filtrerNotes: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
+    filtrerLiensNotes: (filtre: string) => request.get<LienNote[]>(`/Notes/filtrer-liens?${filtre}`),
     recupererNote: (id: string) => request.get<LienNote>(`/Notes/${id}`),
     creerNote: (command: CreerNoteCommand) => request.post<Note>('/Notes', command),
     modifierNote: (command: ModifierNoteCommand) => request.put<Note>(`/Notes/${command.note?.id}`, command),
@@ -109,7 +109,7 @@ const Notes = {
 
 const Taches = {
     listerTaches: (inclureSupprime: boolean) => request.get<LienTache[]>(`/Taches/filtrer-liens?InclureSupprime=${inclureSupprime}`),
-    filtrerTaches: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
+    filtrerLiensTaches: (filtre: string) => request.get<LienTache[]>(`/Taches/filtrer-liens?${filtre}`),
     recupererTache: (id: string) => request.get<LienTache>(`/Taches/${id}`),
     creerTache: (command: CreerTacheCommand) => request.post<Tache>('/Taches', command),
     modifierTache: (command: ModifierTacheCommand) => request.put<Tache>(`/Taches/${command.tache?.id}`, command),

@@ -3,24 +3,26 @@ import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import { LienTacheCoucheMetierEnum } from '../../app/models/taches/LienTacheCoucheMetierEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
+import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import ReturnDiv from '../composants/ReturnDiv';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
 import ListeTaches from './ListeTaches';
 import ModalTache from './ModalTache';
 import ModifierTache from './ModifierTache';
-import ReturnDiv from '../composants/ReturnDiv';
-import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import { FiltrerLienTacheCommand } from '../../app/models/taches/LienTache';
 
 interface IMyProps {
     coucheMetierId: string,
-    coucheMetier: string
+    coucheMetier: string | LienTacheCoucheMetierEnum
 }
 
 export default observer(function Taches(props: IMyProps) {
     const { tacheStore } = useStore();
-    const { filtrerTachesFeature } = tacheStore;
+    const { filtrerLiensTachesFeature } = tacheStore;
 
     const [localLiensTaches, setLocalLiensTaches] = useState(tacheStore.liensTaches);
     const [statut, setStatut] = useState(tacheStore.tache?.statut);
@@ -37,12 +39,16 @@ export default observer(function Taches(props: IMyProps) {
     const [changeTache, setChangeTache] = useState(false);
 
     useEffect(() => {
-        filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + false)
+        const tacheFiltre = new FiltrerLienTacheCommand();
+        tacheFiltre.coucheMetierId = props.coucheMetierId;
+        tacheFiltre.coucheMetier = props.coucheMetier;
+        tacheFiltre.inclureSupprime = false;
+        filtrerLiensTachesFeature(tacheFiltre)
             .then(() => {
                 console.log(tacheStore.liensTaches);
                 setLocalLiensTaches(tacheStore.liensTaches);
             })
-    }, [filtrerTachesFeature])
+    }, [filtrerLiensTachesFeature])
 
 
     const handleChangeClick = () => {

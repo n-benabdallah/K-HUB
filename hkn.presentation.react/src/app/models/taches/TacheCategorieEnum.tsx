@@ -1,11 +1,11 @@
 export enum TacheCategorieEnum {
-    Production = 0,
-    Comptabilite = 1,
-    Gestion = 2,
-    Avenant = 3,
-    Courtier = 4,
-    Nominative = 5,
-    Sinistre = 6
+    Production = "Production",
+    Comptabilite = "Comptabilite",
+    Gestion = "Gestion",
+    Avenant = "Avenant",
+    Courtier = "Courtier",
+    Nominative = "Nominative",
+    Sinistre = "Sinistre"
 }
 
 export const categorieItems = [

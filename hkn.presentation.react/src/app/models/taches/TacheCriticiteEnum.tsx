@@ -1,9 +1,9 @@
 import { WarningOutlined } from "@ant-design/icons";
 
 export enum TacheCriticiteEnum {
-    Normal = 0,
-    Important = 1,
-    Critique = 2
+    Normal = "Normal",
+    Important = "Important",
+    Critique = "Critique"
 }
 
 export const criticiteItems = [

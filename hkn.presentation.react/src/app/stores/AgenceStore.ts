@@ -1,10 +1,10 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { Agence, AjouterAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
+import { Agence, AjouterAgenceCommand, FiltrerAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
 import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
 import { AgenceTypeEnum } from "../models/courtiers/agences/AgenceTypeEnum";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
-import { Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { FiltrerInterlocuteurCommand, Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
 
 export default class AgenceStore {
     Agence: Agence | undefined;
@@ -37,8 +37,10 @@ export default class AgenceStore {
         }
     }
 
-    filtrerAgencesFeature = async (filtre: string) => {
+    filtrerAgencesFeature = async (command: FiltrerAgenceCommand) => {
         try {
+            let filtre = "";
+            filtre += command.agenceId != undefined ? ("AgenceId=" + command.agenceId) : "";
             const Agences = await agent.Agences.filtrerAgences(filtre);
             this.Agences = Agences;
         } catch (error) {
@@ -144,8 +146,25 @@ export default class AgenceStore {
         }
     }
 
-    filtrerAgenceInterlocuteursFeature = async (id: string, filtre: string) => {
+    filtrerAgenceInterlocuteursFeature = async (id: string, command: FiltrerInterlocuteurCommand) => {
         try {
+            let filtre = "AgenceId=" + command.agenceId;
+            filtre += (command.nom != undefined ? ("&Nom=" + command.nom) : "");
+            filtre += (command.prenom != undefined ? ("&Prenom=" + command.prenom) : "");
+            filtre += (command.civilite != undefined ? ("&Civilite=" + command.civilite) : "");
+            filtre += (command.role != undefined ? ("&Role=" + command.role) : "");
+            filtre += (command.statut != undefined ? ("&Statut=" + command.statut) : "");
+            filtre += (command.email != undefined ? ("&Email=" + command.email) : "");
+            filtre += (command.telephone != undefined ? ("&Telephone=" + command.telephone) : "");
+            filtre += (command.creationDate != undefined ? ("&CreationDate=" + command.creationDate) : "");
+            filtre += (command.modificationDate != undefined ? ("&ModificationDate=" + command.modificationDate) : "");
+            filtre += (command.suppressionDate != undefined ? ("&SuppressionDate=" + command.suppressionDate) : "");
+            filtre += (command.estSupprime != undefined ? ("&EstSupprime=" + command.estSupprime) : "");
+            filtre += (command.suppressionToken != undefined ? ("&SuppressionToken=" + command.suppressionToken) : "");
+            filtre += (command.creationUserId != undefined ? ("&CreationUserId=" + command.creationUserId) : "");
+            filtre += (command.modificationUserId != undefined ? ("&ModificationUserId=" + command.modificationUserId) : "");
+            filtre += (command.suppressionUserId != undefined ? ("&SuppressionUserId=" + command.suppressionUserId) : "");
+
             const AgenceInterlocuteurs = await agent.Agences.filtrerAgenceInterlocuteurs(id, filtre);
             this.AgenceInterlocuteurs = AgenceInterlocuteurs;
             this.AgenceInterlocuteurs.map(interlocuteur => interlocuteur.nomPrenom = interlocuteur.nom + " " + interlocuteur.prenom);

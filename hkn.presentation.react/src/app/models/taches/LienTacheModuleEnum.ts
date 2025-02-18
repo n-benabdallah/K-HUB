@@ -1,3 +1,3 @@
 export enum LienTacheModuleEnum {
-	ModuleTaches = 0
+	ModuleTaches = "ModuleTaches"
 }

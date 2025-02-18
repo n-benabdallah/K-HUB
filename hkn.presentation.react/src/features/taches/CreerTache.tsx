@@ -2,54 +2,57 @@
 import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
-import { LienTache } from '../../app/models/taches/LienTache';
+import { FiltrerLienTacheCommand, LienTache } from '../../app/models/taches/LienTache';
+import { LienTacheCoucheMetierEnum } from '../../app/models/taches/LienTacheCoucheMetierEnum';
+import { LienTacheModuleEnum } from '../../app/models/taches/LienTacheModuleEnum';
 import { CreerTacheCommand } from '../../app/models/taches/Tache';
-import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
-import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
-import { typeItems } from '../../app/models/taches/TacheTypeEnum';
+import { categorieItems, TacheCategorieEnum } from '../../app/models/taches/TacheCategorieEnum';
+import { criticiteItems, TacheCriticiteEnum } from '../../app/models/taches/TacheCriticiteEnum';
+import { TacheStatutEnum } from '../../app/models/taches/TacheStatutEnum';
+import { TacheTypeEnum, typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
-import DropdownSelect from '../composants/DropdownSelect';
-import BoutonNeutre from '../composants/BoutonNeutre';
-import ReturnDiv from '../composants/ReturnDiv';
 import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import BoutonNeutre from '../composants/BoutonNeutre';
+import DropdownSelect from '../composants/DropdownSelect';
+import ReturnDiv from '../composants/ReturnDiv';
 
 const { TextArea } = Input;
 
 interface IMyProps {
     setLiensTaches: (arg0: LienTache[] | undefined) => void,
     coucheMetierId: string,
-    coucheMetier: string,
+    coucheMetier: string | LienTacheCoucheMetierEnum,
     creationTache: boolean , setCreationTache: (arg0: boolean) => void
     afficherSupprimes: boolean,
 }
 export default observer(function CreerTache(props: IMyProps) {
 
     const { tacheStore } = useStore();
-    const { creerTacheFeature, filtrerTachesFeature } = tacheStore;
+    const { creerTacheFeature, filtrerLiensTachesFeature } = tacheStore;
 
-    const [statut, setStatut] = useState("brouillon");
-    const [categorie, setCategorie] = useState("production");
-    const [type, setType] = useState("etude");
-    const [criticite, setCriticite] = useState("normal");
+    const [statut, setStatut] = useState(TacheStatutEnum.Brouillon);
+    const [categorie, setCategorie] = useState(TacheCategorieEnum.Production);
+    const [type, setType] = useState(TacheTypeEnum.Etude);
+    const [criticite, setCriticite] = useState(TacheCriticiteEnum.Normal);
     const [description, setDescription] = useState("");
     const [titre, setTitre] = useState("");
     const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier); 
     const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
-    const [module, setModule] = useState("ModuleTaches");
+    const [module, setModule] = useState(LienTacheModuleEnum.ModuleTaches);
 
 
-    const handleTypeMenuClick = (e: string) => {
+    const handleTypeMenuClick = (e: TacheTypeEnum) => {
         setType(e);
         message.info('Vous avez selectionne le type ' + e);
     };
 
-    const handleCategorieMenuClick = (e: string) => {
+    const handleCategorieMenuClick = (e: TacheCategorieEnum) => {
         setCategorie(e);
         message.info('Vous avez selectionne la categorie ' + e);
     };
 
-    const handleCriticiteMenuClick = (e: string) => {
+    const handleCriticiteMenuClick = (e: TacheCriticiteEnum) => {
         setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
@@ -78,7 +81,11 @@ export default observer(function CreerTache(props: IMyProps) {
 
         creerTacheFeature(command)
             .then(() => {
-                filtrerTachesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                const tacheFiltre = new FiltrerLienTacheCommand();
+                tacheFiltre.coucheMetierId = props.coucheMetierId;
+                tacheFiltre.coucheMetier = props.coucheMetier;
+                tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensTachesFeature(tacheFiltre)
                     .then(() => {
                         props.setLiensTaches(tacheStore.liensTaches);
                     });
@@ -88,10 +95,10 @@ export default observer(function CreerTache(props: IMyProps) {
     }
 
     const resetFormulaire = () => {
-        setStatut("brouillon");
-        setCategorie("production");
-        setType("etude");
-        setCriticite("normal");
+        setStatut(TacheStatutEnum.Brouillon);
+        setCategorie(TacheCategorieEnum.Production);
+        setType(TacheTypeEnum.Etude);
+        setCriticite(TacheCriticiteEnum.Normal);
         setDescription("");
         setTitre("");
     }
@@ -121,8 +128,8 @@ export default observer(function CreerTache(props: IMyProps) {
                     <Form>
                         <Form.Item>
                             <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
-                                <Radio.Button value="brouillon">Brouillon</Radio.Button>
-                                <Radio.Button value="publie">Publier</Radio.Button>
+                                <Radio.Button value={TacheStatutEnum.Brouillon}>Brouillon</Radio.Button>
+                                <Radio.Button value={TacheStatutEnum.Publie}>Publier</Radio.Button>
                             </Radio.Group>
                         </Form.Item>
                         <Form.Item>

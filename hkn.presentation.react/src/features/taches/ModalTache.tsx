@@ -13,12 +13,13 @@ import { useStore } from "../../app/stores/Store";
 import BoutonTimer from "../composants/BoutonTimer";
 import ReturnDiv from "../composants/ReturnDiv";
 import { BoutonShape } from "../composants/BoutonEnum";
+import { LienTacheCoucheMetierEnum } from "../../app/models/taches/LienTacheCoucheMetierEnum";
 
 interface IMyProps {
     lienTache: LienTache, 
     setLiensTaches: (arg0: LienTache[] | undefined) => void,
     coucheMetierId: string, 
-    coucheMetier: string,
+    coucheMetier: string | LienTacheCoucheMetierEnum,
     statut: string | TacheStatutEnum | undefined, setStatut: (arg0: string | TacheStatutEnum | undefined) => void,
     categorie: string | TacheCategorieEnum | undefined, setCategorie: (arg0: string | TacheCategorieEnum | undefined) => void,
     type: string | TacheTypeEnum | undefined, setType: (arg0: string | TacheTypeEnum | undefined) => void,
@@ -34,7 +35,7 @@ interface IMyProps {
 
 export default observer(function ModalTache(props: IMyProps) {
     const { tacheStore } = useStore();
-    const { supprimerTacheFeature, filtrerTachesFeature } = tacheStore;
+    const { supprimerTacheFeature, filtrerLiensTachesFeature } = tacheStore;
     const [toDelete, setToDelete] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);
 
@@ -131,7 +132,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                         onClick={
                                             () => supprimerTacheFeature(props.lienTache?.tache?.id)
                                                 .then(() => {
-                                                    filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                    filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
                                                         .then(() => {
                                                             props.setLiensTaches(tacheStore.liensTaches);
                                                             handleCancel();

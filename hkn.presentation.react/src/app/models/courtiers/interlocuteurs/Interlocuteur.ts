@@ -79,6 +79,45 @@ export class ModifierInterlocuteurCommand {
         }
     }
 }
+
+export class FiltrerInterlocuteurCommand {
+    agenceId: string | undefined = undefined;
+    nom: string | undefined = undefined;
+    prenom: string | undefined = undefined;
+    civilite: InterlocuteurCiviliteEnum | string | undefined = undefined;
+    role: InterlocuteurRoleEnum | string | undefined = undefined;
+    statut: InterlocuteurStatutEnum | string | undefined = undefined;
+    email: string | undefined = undefined; //
+    telephone: string | undefined = undefined; //
+    creationDate: Date | undefined = undefined;
+    modificationDate: Date | undefined = undefined;
+    suppressionDate: Date | undefined = undefined;
+    estSupprime: boolean | undefined = undefined;
+    suppressionToken: string | undefined = undefined;
+    creationUserId: string | undefined = undefined;
+    modificationUserId: string | undefined = undefined;
+    suppressionUserId: string | undefined = undefined;
+
+    constructor(command?: FiltrerInterlocuteurCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.nom = command.nom;
+            this.prenom = command.prenom;
+            this.civilite = command.civilite;
+            this.role = command.role;
+            this.statut = command.statut;
+            this.creationDate = command.creationDate;
+            this.modificationDate = command.modificationDate;
+            this.suppressionDate = command.suppressionDate;
+            this.estSupprime = command.estSupprime;
+            this.suppressionToken = command.suppressionToken;
+            this.creationUserId = command.creationUserId;
+            this.modificationUserId = command.modificationUserId;
+            this.suppressionUserId = command.suppressionUserId;
+        }
+    }
+}
+
 export class EchangerRepresentantLegalCommand {
     ancienRepresentantLegalId?: string = undefined; 
     nouveauRepresentantLegalId?: string = undefined;

@@ -1,3 +1,4 @@
+import { LienTacheCoucheMetierEnum } from "./LienTacheCoucheMetierEnum";
 import { TacheCategorieEnum } from "./TacheCategorieEnum";
 import { TacheCriticiteEnum } from "./TacheCriticiteEnum";
 import { TacheStatutEnum } from "./TacheStatutEnum";
@@ -45,7 +46,7 @@ export class CreerTacheCommand {
     categorie: string = '';
     module: string = '';
     createurID: string = '';
-    coucheMetier: string = '';
+    coucheMetier: LienTacheCoucheMetierEnum | string = '';
     coucheMetierId: string = '';
 
     constructor(command?: CreerTacheCommand) {
@@ -73,3 +74,4 @@ export class ModifierTacheCommand {
         }
     }
 }
+

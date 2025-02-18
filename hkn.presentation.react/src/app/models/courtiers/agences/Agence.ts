@@ -83,3 +83,46 @@ export class ModifierAgenceCommand {
         }
     }
 }
+
+export class FiltrerAgenceCommand {
+    type: AgenceTypeEnum | string | undefined = undefined;
+    raisonSociale: string | undefined = undefined;
+    nomCommercial: string | undefined = undefined;
+    orias: string | undefined = undefined;
+    siren: Date | null | undefined = undefined;
+    compagnieId: string | undefined = undefined;
+    statut: string | undefined = undefined;
+    capitalSocial: string | undefined = undefined;
+    rcs: string | undefined = undefined;
+    creationDate: Date | undefined = undefined;
+    modificationDate: Date | undefined = undefined;
+    suppressionDate: Date | undefined = undefined;
+    estSupprime: boolean | undefined = undefined;
+    suppressionToken: string | undefined = undefined;
+    creationUserId: string | undefined = undefined;
+    modificationUserId: string | undefined = undefined;
+    suppressionUserId: string | undefined = undefined;
+
+    constructor(command: FiltrerAgenceCommand) {
+        if (command) {
+            this.type = command.type;
+            this.raisonSociale = command.raisonSociale;
+            this.nomCommercial = command.nomCommercial;
+            this.orias = command.orias;
+            this.siren = command.siren;
+            this.compagnieId = command.compagnieId;
+            this.statut = command.statut;
+            this.capitalSocial = command.capitalSocial;
+            this.rcs = command.rcs;
+            this.compagnieId = command.compagnieId;
+            this.creationDate = command.creationDate;
+            this.modificationDate = command.modificationDate;
+            this.suppressionDate = command.suppressionDate;
+            this.estSupprime = command.estSupprime;
+            this.suppressionToken = command.suppressionToken;
+            this.creationUserId = command.creationUserId;
+            this.modificationUserId = command.modificationUserId;
+            this.suppressionUserId = command.suppressionUserId;
+        }
+    }
+}

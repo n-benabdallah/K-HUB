@@ -57,3 +57,35 @@ export class ModifierInterlocuteurEmailCommand {
         }
     }
 }
+
+export class FiltrerInterlocuteurEmailCommand {
+    interlocuteurId: string | undefined = undefined;
+    libelle: string | undefined = undefined;
+    adresseMail: string | undefined = undefined;
+    fonction: EmailFonctionEnum | undefined = undefined;
+    creationDate: Date | undefined = undefined;
+    modificationDate: Date | undefined = undefined;
+    suppressionDate: Date | undefined = undefined;
+    estSupprime: boolean | undefined = undefined;
+    suppressionToken: string | undefined = undefined;
+    creationUserId: string | undefined = undefined;
+    modificationUserId: string | undefined = undefined;
+    suppressionUserId: string | undefined = undefined;
+
+    constructor(command?: FiltrerInterlocuteurEmailCommand) {
+        if (command) {
+            this.interlocuteurId = command.interlocuteurId;
+            this.libelle = command.libelle;
+            this.adresseMail = command.adresseMail;
+            this.fonction = command.fonction;
+            this.creationDate = command.creationDate;
+            this.modificationDate = command.modificationDate;
+            this.suppressionDate = command.suppressionDate;
+            this.estSupprime = command.estSupprime;
+            this.suppressionToken = command.suppressionToken;
+            this.creationUserId = command.creationUserId;
+            this.modificationUserId = command.modificationUserId;
+            this.suppressionUserId = command.suppressionUserId;
+        }
+    }
+}

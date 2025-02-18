@@ -9,20 +9,21 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";
 import ReturnDiv from "../composants/ReturnDiv";
+import { LienTacheCoucheMetierEnum } from "../../app/models/taches/LienTacheCoucheMetierEnum";
 
 interface IMyProps {
     liensTaches: LienTache[] | undefined, setLiensTaches: (arg0: LienTache[] | undefined) => void,
     handleDetailClick: () => void,
     handleChangeClick: () => void,
     coucheMetierId: string,
-    coucheMetier: string,
+    coucheMetier: string | LienTacheCoucheMetierEnum,
     afficherSupprimes: boolean,
     actionsDisabeled: boolean
 }
 
 export default observer(function ListeTaches(props: IMyProps) {
     const { tacheStore } = useStore();
-    const { recupererTacheFeature, supprimerTacheFeature, filtrerTachesFeature, restaurerTacheFeature } = tacheStore;
+    const { recupererTacheFeature, supprimerTacheFeature, filtrerLiensTachesFeature, restaurerTacheFeature } = tacheStore;
 
     function handleDetailler(id: string) {
         recupererTacheFeature(id)
@@ -56,7 +57,7 @@ export default observer(function ListeTaches(props: IMyProps) {
                                             actions={[
                                                 () => restaurerTacheFeature(item.id)
                                                     .then(() => {
-                                                        filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                        filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
                                                             .then(() => {
                                                                 props.setLiensTaches(tacheStore.liensTaches);
                                                             })
@@ -69,7 +70,7 @@ export default observer(function ListeTaches(props: IMyProps) {
                                                 () => handleModifier(item.id),
                                                 () => supprimerTacheFeature(item.tache.id)
                                                     .then(() => {
-                                                        filtrerTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                        filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
                                                             .then(() => {
                                                                 props.setLiensTaches(tacheStore.liensTaches);
                                                             })

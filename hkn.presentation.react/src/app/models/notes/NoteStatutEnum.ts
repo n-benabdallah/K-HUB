@@ -1,6 +1,6 @@
 export enum NoteStatutEnum {
-	Brouillon = 0,
-	Publie = 1  
+	Brouillon = "Brouillon",
+	Publie = "Publie"  
 }
 
 export const noteStatutItems = [
