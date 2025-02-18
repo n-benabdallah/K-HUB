@@ -120,6 +120,10 @@ export default observer(function Courtiers(props: IMyProps) {
                         })
                 })
             })
+            .then(() => {
+                const sortedIntList = agenceStore.AgenceInterlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
+                setLocalInterlocuteurs(sortedIntList != undefined ? sortedIntList : []);
+            })
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
             .then(() => {
