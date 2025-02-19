@@ -11,7 +11,7 @@ import ReturnDiv from "../composants/ReturnDiv";
 import AgenceDatesCles from "./AgenceDatesCles";
 import AgenceInfos from "./AgenceInfos";
 import ModifierAgenceInfos from "./ModifierAgenceInfos";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 
 
@@ -38,7 +38,7 @@ export default observer(function DetailAgence(props: IMyProps) {
             content={
                 <Flex>
                     <Col span={12}>
-                        <Card style={{ marginRight: "1%", border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
+                        <Card style={{ marginRight: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue, borderRadius: "0px" }}>
                             <div>
                                 {change ?
                                     <ModifierAgenceInfos
@@ -68,7 +68,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                         </Card>
                     </Col>
                     <Col span={12} >
-                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colors.PrincipalBlue, borderRadius: "0px" }}>
+                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue, borderRadius: "0px" }}>
                             <AgenceDatesCles agence={props.agence} />
                         </Card>
                     </Col>

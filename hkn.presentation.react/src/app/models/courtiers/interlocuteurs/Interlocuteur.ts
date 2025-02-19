@@ -1,9 +1,9 @@
 import { Agence } from "../agences/Agence";
 import { InterlocuteurCiviliteEnum } from "./InterlocuteurCiviliteEnum";
-import { InterlocuteurEmail } from "./InterlocuteurEmail";
+import { FiltrerInterlocuteurEmailCommand, InterlocuteurEmail } from "./InterlocuteurEmail";
 import { InterlocuteurRoleEnum } from "./InterlocuteurRoleEnum";
 import { InterlocuteurStatutEnum } from "./InterlocuteurStatutEnum";
-import { InterlocuteurTelephone } from "./InterlocuteurTelephone";
+import { FiltrerInterlocuteurTelephoneCommand, InterlocuteurTelephone } from "./InterlocuteurTelephone";
 
 export class Interlocuteur {
     id: string;
@@ -81,39 +81,31 @@ export class ModifierInterlocuteurCommand {
 }
 
 export class FiltrerInterlocuteurCommand {
+    id: string | undefined = undefined;
     agenceId: string | undefined = undefined;
     nom: string | undefined = undefined;
     prenom: string | undefined = undefined;
     civilite: InterlocuteurCiviliteEnum | string | undefined = undefined;
     role: InterlocuteurRoleEnum | string | undefined = undefined;
     statut: InterlocuteurStatutEnum | string | undefined = undefined;
-    email: string | undefined = undefined; //
-    telephone: string | undefined = undefined; //
+    emailFiltre: FiltrerInterlocuteurEmailCommand | undefined = undefined; 
+    telephoneFiltre: FiltrerInterlocuteurTelephoneCommand | undefined = undefined; 
     creationDate: Date | undefined = undefined;
-    modificationDate: Date | undefined = undefined;
-    suppressionDate: Date | undefined = undefined;
-    estSupprime: boolean | undefined = undefined;
-    suppressionToken: string | undefined = undefined;
-    creationUserId: string | undefined = undefined;
-    modificationUserId: string | undefined = undefined;
-    suppressionUserId: string | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
 
     constructor(command?: FiltrerInterlocuteurCommand) {
         if (command) {
+            this.id = command.id;
             this.agenceId = command.agenceId;
             this.nom = command.nom;
             this.prenom = command.prenom;
             this.civilite = command.civilite;
             this.role = command.role;
             this.statut = command.statut;
+            this.emailFiltre = command.emailFiltre;
+            this.telephoneFiltre = command.telephoneFiltre;
             this.creationDate = command.creationDate;
-            this.modificationDate = command.modificationDate;
-            this.suppressionDate = command.suppressionDate;
-            this.estSupprime = command.estSupprime;
-            this.suppressionToken = command.suppressionToken;
-            this.creationUserId = command.creationUserId;
-            this.modificationUserId = command.modificationUserId;
-            this.suppressionUserId = command.suppressionUserId;
+            this.inclureSupprime = command.inclureSupprime;
         }
     }
 }

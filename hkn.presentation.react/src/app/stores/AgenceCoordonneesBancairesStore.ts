@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, FiltrerAgenceCoordonneesBancairesCommand, ModifierAgenceCoordonneesBancairesCommand } from "../models/courtiers/agences/AgenceCoordonneesBancaires";
 
 export default class AgenceCoordonneesBancairesStore {
     AgenceCoordonneesBancaires: AgenceCoordonneesBancaires | undefined;
@@ -28,8 +28,9 @@ export default class AgenceCoordonneesBancairesStore {
         }
     }
 
-    filtrerAgenceCoordonneesBancairesFeature = async (agenceId: string, filtre: string) => {
+    filtrerAgenceCoordonneesBancairesFeature = async (agenceId: string, command: FiltrerAgenceCoordonneesBancairesCommand) => {
         try {
+            const filtre = AgenceCoordonneesBancairesStore.filtreAgenceCoordonneesBancairesToString(command);
             const AgencesCoordonneesBancaires = await agent.AgencesCoordonneesBancaires.filtrerAgenceCoordonneesBancaires(agenceId, filtre);
             this.AgencesCoordonneesBancaires = AgencesCoordonneesBancaires;
         } catch (error) {
@@ -83,12 +84,26 @@ export default class AgenceCoordonneesBancairesStore {
         }
     }
 
-    filtrerAgencesCoordonneesBancairesFeature = async (filtre: string) => {
+    filtrerAgencesCoordonneesBancairesFeature = async (command: FiltrerAgenceCoordonneesBancairesCommand) => {
         try {
+            const filtre = AgenceCoordonneesBancairesStore.filtreAgenceCoordonneesBancairesToString(command);
             const AgencesCoordonneesBancaires = await agent.AgencesCoordonneesBancaires.filtrerAgencesCoordonneesBancaires(filtre);
             this.AgencesCoordonneesBancaires = AgencesCoordonneesBancaires;
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreAgenceCoordonneesBancairesToString = (command: FiltrerAgenceCoordonneesBancairesCommand) => {
+        let filtre = "";
+        filtre += (command.agenceId != undefined ? ("AgenceId=" + command.agenceId + "&") : "");
+        filtre += (command.type != undefined ? ("Type=" + command.type + "&") : "");
+        filtre += (command.iban != undefined ? ("Iban=" + command.iban + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+        filtre += (command.inclureNonActif != undefined ? ("InclureNonActif=" + command.inclureNonActif + "&") : "");
+        filtre += (command.debutDate != undefined ? ("DebutDate=" + command.debutDate + "&") : "");
+        filtre += (command.finDate != undefined ? ("FinDate=" + command.finDate + "&") : "");
+
+        return filtre;
     }
 }

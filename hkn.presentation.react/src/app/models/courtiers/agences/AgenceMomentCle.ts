@@ -13,3 +13,19 @@ export class AgenceMomentCle {
         this.evenementDate = init?.evenementDate!;
     }
 }
+
+export class FiltrerAgenceMomentCleCommand {
+    agenceId: string | undefined = undefined;
+    moment: EvenementEnum | string | undefined = undefined;
+    debutDate: Date | undefined = undefined;
+    finDate: Date | undefined = undefined;
+
+    constructor(command?: FiltrerAgenceMomentCleCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.moment = command.moment;
+            this.debutDate = command.debutDate;
+            this.finDate = command.finDate;
+        }
+    }
+}

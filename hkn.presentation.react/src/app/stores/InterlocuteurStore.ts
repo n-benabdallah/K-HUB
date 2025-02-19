@@ -1,6 +1,8 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { AjouterInterlocuteurCommand, EchangerRepresentantLegalCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import { AjouterInterlocuteurCommand, EchangerRepresentantLegalCommand, FiltrerInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import InterlocuteurEmailStore from "./InterlocuteurEmailStore";
+import InterlocuteurTelephoneStore from "./InterlocuteurTelephoneStore";
 
 export default class InterlocuteurStore {
     Interlocuteur: Interlocuteur | undefined;
@@ -85,13 +87,31 @@ export default class InterlocuteurStore {
         }
     }
 
-    filtrerInterlocuteursFeature = async (filtre: string) => {
+    filtrerInterlocuteursFeature = async (command: FiltrerInterlocuteurCommand) => {
         try {
+            const filtre = InterlocuteurStore.filtreInterlocuteurToString(command);
             const Interlocuteurs = await agent.Interlocuteurs.filtrerInterlocuteurs(filtre);
             this.Interlocuteurs = Interlocuteurs;
             this.Interlocuteurs.map(interlocuteur => interlocuteur.nomPrenom = interlocuteur.nom + " " + interlocuteur.prenom);
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreInterlocuteurToString = (command: FiltrerInterlocuteurCommand) => {
+        let filtre = "";
+        filtre += (command.id != undefined ? ("Id=" + command.id + "&") : "");
+        filtre += (command.agenceId != undefined ? ("AgenceId=" + command.agenceId + "&") : "");
+        filtre += (command.nom != undefined ? ("Nom=" + command.nom + "&") : "");
+        filtre += (command.prenom != undefined ? ("Prenom=" + command.prenom + "&") : "");
+        filtre += (command.civilite != undefined ? ("Civilite=" + command.civilite + "&") : "");
+        filtre += (command.role != undefined ? ("Role=" + command.role + "&") : "");
+        filtre += (command.statut != undefined ? ("Statut=" + command.statut + "&") : "");
+        filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+        filtre += (command.emailFiltre != undefined ? InterlocuteurEmailStore.filtreInterlocuteurEmailToString(command.emailFiltre) : "");
+        filtre += (command.telephoneFiltre != undefined ? InterlocuteurTelephoneStore.filtreInterlocuteurTelephoneToString(command.telephoneFiltre) : "");
+
+        return filtre;
     }
 }

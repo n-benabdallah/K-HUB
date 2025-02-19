@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../models/courtiers/agences/AgenceEmail";
+import { AgenceEmail, AjouterAgenceEmailCommand, FiltrerAgenceEmailCommand, ModifierAgenceEmailCommand } from "../models/courtiers/agences/AgenceEmail";
 
 export default class AgenceEmailStore {
     AgenceEmail: AgenceEmail | undefined;
@@ -28,8 +28,9 @@ export default class AgenceEmailStore {
         }
     }
 
-    filtrerAgenceEmailFeature = async (agenceId: string, filtre: string) => {
+    filtrerAgenceEmailFeature = async (agenceId: string, command: FiltrerAgenceEmailCommand) => {
         try {
+            const filtre = AgenceEmailStore.filtreAgenceEmailToString(command);
             const AgencesEmails = await agent.AgencesEmail.filtrerAgenceEmail(agenceId, filtre);
             this.AgencesEmails = AgencesEmails;
         } catch (error) {
@@ -74,12 +75,22 @@ export default class AgenceEmailStore {
         }
     }
 
-    filtrerAgencesEmailsFeature = async (filtre: string) => {
+    filtrerAgencesEmailsFeature = async (command: FiltrerAgenceEmailCommand) => {
         try {
+            const filtre = AgenceEmailStore.filtreAgenceEmailToString(command);
             const AgencesEmails = await agent.AgencesEmail.filtrerAgencesEmails(filtre);
             this.AgencesEmails = AgencesEmails;
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreAgenceEmailToString = (command: FiltrerAgenceEmailCommand) => {
+        let filtre = "";
+        filtre += (command.agenceId != undefined ? ("AgenceId=" + command.agenceId + "&") : "");
+        filtre += (command.adresseMail != undefined ? ("AdresseMail=" + command.adresseMail + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+
+        return filtre;
     }
 }

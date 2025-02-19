@@ -4,7 +4,7 @@ import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { EvenementColor, EvenementEnum } from "../../app/models/courtiers/agences/AgenceEvenementEnum";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
 import ReturnDiv from "../composants/ReturnDiv";
 
@@ -34,7 +34,7 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
                 <Timeline
                     mode={"left"}
                     items={momentsCles}
-                    style={{ width: "35%", borderColor: colors.PrincipalBlue }}
+                    style={{ width: "35%" }}
                 />
             }
         />

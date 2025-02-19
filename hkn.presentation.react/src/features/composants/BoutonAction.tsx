@@ -9,7 +9,6 @@ export default function BoutonAction({ shape, size, disabled = false, content, o
             size={size}
             disabled={disabled}
             onClick={onClick}
-
         >
             {content}
         </Button>

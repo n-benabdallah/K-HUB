@@ -59,3 +59,25 @@ export class ModifierAgenceCoordonneesBancairesCommand {
         }
     }
 }
+
+export class FiltrerAgenceCoordonneesBancairesCommand {
+    agenceId: string | undefined = undefined;
+    type: string | CoordonneesBancairesTypeEnum | undefined = undefined;
+    iban: string | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
+    inclureNonActif: boolean | undefined = undefined;
+    debutDate: Date | undefined = undefined;
+    finDate: Date | undefined = undefined;
+
+    constructor(command?: FiltrerAgenceCoordonneesBancairesCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.type = command.type;
+            this.iban = command.iban;
+            this.inclureSupprime = command.inclureSupprime;
+            this.inclureNonActif = command.inclureNonActif;
+            this.debutDate = command.debutDate;
+            this.finDate = command.finDate;
+        }
+    }
+}

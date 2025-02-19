@@ -34,17 +34,17 @@ export class AgenceCoordonneesPostales extends CoordonneesPostales {
 
 export class AjouterAgenceCoordonneesPostalesCommand {
     agenceId: string = '';
-    numeroVoie: undefined | number ;
+    numeroVoie: number = 0;
     type: string | CoordonneesPostalesTypeEnum = CoordonneesPostalesTypeEnum.Defaut;
-    bis: undefined | string = '';
-    typeVoie: undefined | string = '';
-    libelleVoie: undefined | string = '';
-    complementAdresse: undefined | string = '';
-    codeCommune: undefined | string = '';
-    codePostal: undefined | string = '';
-    libelleCommune: undefined | string = '';
-    cedex: undefined | string = '';
-    codePaysEtranger: undefined | string = '';
+    bis: string = '';
+    typeVoie: string = '';
+    libelleVoie: string = '';
+    complementAdresse: string = '';
+    codeCommune: string = '';
+    codePostal: string = '';
+    libelleCommune: string = '';
+    cedex: string = '';
+    codePaysEtranger: string = '';
     adresse: string = '';
     latitude: string = '';
     longitude: string = '';
@@ -76,6 +76,52 @@ export class ModifierAgenceCoordonneesPostalesCommand {
     constructor(coordonneesPostales?: ModifierAgenceCoordonneesPostalesCommand) {
         if (coordonneesPostales) {
             this.coordonneesPostales = coordonneesPostales.coordonneesPostales;
+        }
+    }
+}
+
+export class FiltrerAgenceCoordonneesPostalesCommand {
+    agenceId: string | undefined = undefined;
+    numeroVoie: number | undefined = undefined;
+    type: string | CoordonneesPostalesTypeEnum | undefined = undefined;
+    bis: string | undefined = undefined;
+    typeVoie: string | undefined = undefined;
+    libelleVoie: string | undefined = undefined;
+    complementAdresse: string | undefined = undefined;
+    codeCommune: string | undefined = undefined;
+    codePostal: string | undefined = undefined;
+    libelleCommune: string | undefined = undefined;
+    cedex: string | undefined = undefined;
+    codePaysEtranger: string | undefined = undefined;
+    adresse: string | undefined = undefined;
+    latitude: string | undefined = undefined;
+    longitude: string | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
+    inclureNonActif: boolean | undefined = undefined;
+    debutDate: Date | undefined = undefined;
+    finDate: Date | undefined = undefined;
+
+    constructor(command?: FiltrerAgenceCoordonneesPostalesCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.numeroVoie = command.numeroVoie;
+            this.type = command.type;
+            this.bis = command.bis;
+            this.typeVoie = command.typeVoie;
+            this.libelleVoie = command.libelleVoie;
+            this.complementAdresse = command.complementAdresse;
+            this.codeCommune = command.codeCommune;
+            this.codePostal = command.codePostal;
+            this.libelleCommune = command.libelleCommune;
+            this.cedex = command.cedex;
+            this.codePaysEtranger = command.codePaysEtranger;
+            this.adresse = command.adresse;
+            this.latitude = command.latitude;
+            this.longitude = command.longitude;
+            this.inclureSupprime = command.inclureSupprime;
+            this.inclureNonActif = command.inclureNonActif;
+            this.debutDate = command.debutDate;
+            this.finDate = command.finDate;
         }
     }
 }

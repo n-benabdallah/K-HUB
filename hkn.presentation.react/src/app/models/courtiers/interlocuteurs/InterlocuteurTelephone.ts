@@ -60,32 +60,16 @@ export class ModifierInterlocuteurTelephoneCommand {
 
 export class FiltrerInterlocuteurTelephoneCommand {
     interlocuteurId: string | undefined = undefined;
-    libelle: string | undefined = undefined;
     numeroTelephone: string | undefined = undefined;
-    fonction: TelephoneFonctionEnum | undefined = undefined;
     creationDate: Date | undefined = undefined;
-    modificationDate: Date | undefined = undefined;
-    suppressionDate: Date | undefined = undefined;
-    estSupprime: boolean | undefined = undefined;
-    suppressionToken: string | undefined = undefined;
-    creationUserId: string | undefined = undefined;
-    modificationUserId: string | undefined = undefined;
-    suppressionUserId: string | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
 
     constructor(command?: FiltrerInterlocuteurTelephoneCommand) {
         if (command) {
             this.interlocuteurId = command.interlocuteurId;
-            this.libelle = command.libelle;
             this.numeroTelephone = command.numeroTelephone;
-            this.fonction = command.fonction;
             this.creationDate = command.creationDate;
-            this.modificationDate = command.modificationDate;
-            this.suppressionDate = command.suppressionDate;
-            this.estSupprime = command.estSupprime;
-            this.suppressionToken = command.suppressionToken;
-            this.creationUserId = command.creationUserId;
-            this.modificationUserId = command.modificationUserId;
-            this.suppressionUserId = command.suppressionUserId;
+            this.inclureSupprime = command.inclureSupprime;
         }
     }
 }

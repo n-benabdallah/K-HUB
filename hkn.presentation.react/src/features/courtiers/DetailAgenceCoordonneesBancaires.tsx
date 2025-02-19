@@ -5,14 +5,14 @@ import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
-import InfoCopiable from "../composants/InfoCopiable";
+import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
 import BoutonPopup from "../composants/BoutonPopup";
+import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceCoordonneesBancaires from "./ModifierAgenceCoordonneesBancaires";
-import { BoutonSize, BoutonShape } from "../composants/BoutonEnum";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agenceId: string,
@@ -24,7 +24,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     const { filtrerAgenceCoordonneesBancairesFeature, supprimerAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
 
     const [localCoordonnees, setLocalCoordonnees] = useState<AgenceCoordonneesBancaires>(props.coordonneesBancaires[0]);
-    const [type, setType] = useState<CoordonneesBancairesTypeEnum | string>("Defaut");
+    const [type, setType] = useState<CoordonneesBancairesTypeEnum | string>(CoordonneesBancairesTypeEnum.Defaut);
     const [titulaire, setTitulaire] = useState("");
     const [domiciliation, setDomiciliation] = useState("");
     const [iban, setIban] = useState("");
@@ -77,25 +77,27 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         />
 
                         <Row>
-                            <Col span={12}  style={{  paddingLeft: "2%" }}>
-                                {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
-                                    <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0])} />
-                                    : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB" onClick={() => handleAjoutClick("Defaut")} />
+                        <Col span={12} style={{ paddingLeft: "2%" }}>
+                            {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut).length != 0 ?
+                                <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0])} />
+                                : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Defaut)} />
                                 }
                             </Col>
                             <Col span={12} style={{ paddingLeft: "2%"}}>
-                                {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
-                                    <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0])} />
-                                    : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick("Remboursement")} />
+                            {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement).length != 0 ?
+                                <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)[0])} />
+                                : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Remboursement)} />
                                 }
                             </Col>
                         </Row>
 
                         <Row>
-                        <Col span={12} style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
-                                onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
-                            >
-                                {props.coordonneesBancaires?.filter(e => e.type == "Defaut").length != 0 ?
+                        <Col
+                            span={12}
+                            style={{ borderLeft: "solid 1px", borderColor: colorsEnum.Primary, padding: "2%", alignContent: "end", minWidth: "300px" }}
+                            onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
+                        >
+                                {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut).length != 0 ?
                                     <>
                                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'space-between' }}>
                                             <div></div>
@@ -107,7 +109,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                     content={<DeleteOutlined />}
                                                     disabled={true}
                                                     onClick={() =>
-                                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == "Defaut")[0].id)
+                                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0].id)
                                                             .then(() => {
                                                                 filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                                                                     .then(() => {
@@ -121,19 +123,21 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                 : undefined
                                             }
                                         </Space>
-                                        <p>{props.coordonneesBancaires?.find(e => e.type == "Defaut")?.titulaire}</p>
-                                        <p><b><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == "Defaut")?.iban.match(/.{1,4}/g)?.join(' ')} /></b></p>
-                                        <p><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == "Defaut")?.bic} /></p>
-                                        <p style={{ fontSize: "80%" }}>{props.coordonneesBancaires?.find(e => e.type == "Defaut")?.domiciliation}</p>
+                                        <p>{props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Defaut)?.titulaire}</p>
+                                        <p><b><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Defaut)?.iban.match(/.{1,4}/g)?.join(' ')} /></b></p>
+                                        <p><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Defaut)?.bic} /></p>
+                                        <p style={{ fontSize: "80%" }}>{props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Defaut)?.domiciliation}</p>
                                     </>
                                     : undefined
                                 }
                             </Col>
 
-                        <Col span={12} style={{ borderLeft: "solid 1px", borderColor: colors.PrincipalBlue, padding: "2%", alignContent: "end",  minWidth: "300px" }}
+                            <Col
+                                span={12}
+                                style={{ borderLeft: "solid 1px", borderColor: colorsEnum.Primary, padding: "2%", alignContent: "end", minWidth: "300px" }}
                                 onMouseOver={() => setBoutonActionRemboursement(true)} onMouseOut={() => setBoutonActionRemboursement(false)}
                             >
-                                {props.coordonneesBancaires?.filter(e => e.type == "Remboursement").length != 0 ?
+                                {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement).length != 0 ?
                                     <>
                                         <Space wrap direction="horizontal" style={{ width: '100%', justifyContent: 'space-between' }}>
                                             <Tag style={{ margin: "9%" }}>Remboursement</Tag>
@@ -145,7 +149,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                     content={<DeleteOutlined />}
                                                     disabled={false}
                                                     onClick={() =>
-                                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == "Remboursement")[0].id)
+                                                        supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)[0].id)
                                                             .then(() => {
                                                                 filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
                                                                     .then(() => {
@@ -159,10 +163,10 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                 : undefined
                                             }
                                         </Space>
-                                        <p>{props.coordonneesBancaires?.find(e => e.type == "Remboursement")?.titulaire}</p>
-                                        <p><b><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == "Remboursement")?.iban.match(/.{1,4}/g)?.join(' ')} /></b></p>
-                                        <p><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == "Remboursement")?.bic} /></p>
-                                        <p style={{ fontSize: "80%" }}>{props.coordonneesBancaires?.find(e => e.type == "Remboursement")?.domiciliation}</p>
+                                        <p>{props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)?.titulaire}</p>
+                                        <p><b><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)?.iban.match(/.{1,4}/g)?.join(' ')} /></b></p>
+                                        <p><InfoCopiable info={props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)?.bic} /></p>
+                                        <p style={{ fontSize: "80%" }}>{props.coordonneesBancaires?.find(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)?.domiciliation}</p>
                                     </>
                                     : undefined
                                 }

@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
-import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
+import { AgenceTelephone, AjouterAgenceTelephoneCommand, FiltrerAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../models/courtiers/agences/AgenceTelephone";
 
 export default class AgenceTelephoneStore {
     AgenceTelephone: AgenceTelephone | undefined;
@@ -28,8 +28,9 @@ export default class AgenceTelephoneStore {
         }
     }
 
-    filtrerAgenceTelephoneFeature = async (agenceId: string, filtre: string) => {
+    filtrerAgenceTelephoneFeature = async (agenceId: string, command: FiltrerAgenceTelephoneCommand) => {
         try {
+            const filtre = AgenceTelephoneStore.filtreAgenceTelephoneToString(command);
             const AgencesTelephones = await agent.AgencesTelephone.filtrerAgenceTelephone(agenceId, filtre);
             this.AgencesTelephones = AgencesTelephones;
         } catch (error) {
@@ -74,12 +75,23 @@ export default class AgenceTelephoneStore {
         }
     }
 
-    filtrerAgencesTelephonesFeature = async (filtre: string) => {
+    filtrerAgencesTelephonesFeature = async (command: FiltrerAgenceTelephoneCommand) => {
         try {
+            const filtre = AgenceTelephoneStore.filtreAgenceTelephoneToString(command);
             const AgencesTelephones = await agent.AgencesTelephone.filtrerAgencesTelephones(filtre);
             this.AgencesTelephones = AgencesTelephones;
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreAgenceTelephoneToString = (command: FiltrerAgenceTelephoneCommand) => {
+        let filtre = "";
+        filtre += (command.agenceId != undefined ? ("AgenceId=" + command.agenceId + "&") : "");
+        filtre += (command.numeroTelephone != undefined ? ("NumeroTelephone=" + command.numeroTelephone + "&") : "");
+        filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+
+        return filtre;
     }
 }

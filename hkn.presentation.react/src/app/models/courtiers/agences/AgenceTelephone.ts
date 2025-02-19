@@ -50,3 +50,19 @@ export class ModifierAgenceTelephoneCommand {
         }
     }
 }
+
+export class FiltrerAgenceTelephoneCommand {
+    agenceId: string | undefined = undefined;
+    numeroTelephone: string | undefined = undefined;
+    creationDate: Date | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
+
+    constructor(command?: FiltrerAgenceTelephoneCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.numeroTelephone = command.numeroTelephone;
+            this.creationDate = command.creationDate;
+            this.inclureSupprime = command.inclureSupprime;
+        }
+    }
+}

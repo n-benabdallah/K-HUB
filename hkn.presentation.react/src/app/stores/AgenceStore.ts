@@ -1,10 +1,15 @@
 import { makeAutoObservable } from "mobx";
 import agent from "../api/agent";
 import { Agence, AjouterAgenceCommand, FiltrerAgenceCommand, ModifierAgenceCommand } from "../models/courtiers/agences/Agence";
-import { AgenceMomentCle } from "../models/courtiers/agences/AgenceMomentCle";
+import { AgenceMomentCle, FiltrerAgenceMomentCleCommand } from "../models/courtiers/agences/AgenceMomentCle";
 import { AgenceTypeEnum } from "../models/courtiers/agences/AgenceTypeEnum";
 import { Groupement } from "../models/courtiers/groupements/Groupement";
 import { FiltrerInterlocuteurCommand, Interlocuteur } from "../models/courtiers/interlocuteurs/Interlocuteur";
+import AgenceCoordonneesBancairesStore from "./AgenceCoordonneesBancairesStore";
+import AgenceCoordonneesPostalesStore from "./AgenceCoordonneesPostalesStore";
+import AgenceEmailStore from "./AgenceEmailStore";
+import AgenceTelephoneStore from "./AgenceTelephoneStore";
+import InterlocuteurStore from "./InterlocuteurStore";
 
 export default class AgenceStore {
     Agence: Agence | undefined;
@@ -39,8 +44,7 @@ export default class AgenceStore {
 
     filtrerAgencesFeature = async (command: FiltrerAgenceCommand) => {
         try {
-            let filtre = "";
-            filtre += command.agenceId != undefined ? ("AgenceId=" + command.agenceId) : "";
+            const filtre = this.filtreAgenceToString(command);
             const Agences = await agent.Agences.filtrerAgences(filtre);
             this.Agences = Agences;
         } catch (error) {
@@ -86,6 +90,7 @@ export default class AgenceStore {
             console.log(error);
         }
     }
+
     suspendreAgenceFeature = async (id: string) => {
         try {
             const Agence = await agent.Agences.suspendreAgence(id);
@@ -103,6 +108,7 @@ export default class AgenceStore {
             console.log(error);
         }
     }
+
     radierAgenceFeature = async (id: string) => {
         try {
             const Agence = await agent.Agences.radierAgence(id);
@@ -111,6 +117,7 @@ export default class AgenceStore {
             console.log(error);
         }
     }
+
     activerAgenceFeature = async (id: string) => {
         try {
             const Agence = await agent.Agences.activerAgence(id);
@@ -119,6 +126,7 @@ export default class AgenceStore {
             console.log(error);
         }
     }
+
     ajouterGroupementsAgenceFeature = async (id: string, groupementsIds: string[]) => {
         try {
             const Agence = await agent.Agences.ajouterGroupementsAgence(id, groupementsIds);
@@ -148,23 +156,7 @@ export default class AgenceStore {
 
     filtrerAgenceInterlocuteursFeature = async (id: string, command: FiltrerInterlocuteurCommand) => {
         try {
-            let filtre = "AgenceId=" + command.agenceId;
-            filtre += (command.nom != undefined ? ("&Nom=" + command.nom) : "");
-            filtre += (command.prenom != undefined ? ("&Prenom=" + command.prenom) : "");
-            filtre += (command.civilite != undefined ? ("&Civilite=" + command.civilite) : "");
-            filtre += (command.role != undefined ? ("&Role=" + command.role) : "");
-            filtre += (command.statut != undefined ? ("&Statut=" + command.statut) : "");
-            filtre += (command.email != undefined ? ("&Email=" + command.email) : "");
-            filtre += (command.telephone != undefined ? ("&Telephone=" + command.telephone) : "");
-            filtre += (command.creationDate != undefined ? ("&CreationDate=" + command.creationDate) : "");
-            filtre += (command.modificationDate != undefined ? ("&ModificationDate=" + command.modificationDate) : "");
-            filtre += (command.suppressionDate != undefined ? ("&SuppressionDate=" + command.suppressionDate) : "");
-            filtre += (command.estSupprime != undefined ? ("&EstSupprime=" + command.estSupprime) : "");
-            filtre += (command.suppressionToken != undefined ? ("&SuppressionToken=" + command.suppressionToken) : "");
-            filtre += (command.creationUserId != undefined ? ("&CreationUserId=" + command.creationUserId) : "");
-            filtre += (command.modificationUserId != undefined ? ("&ModificationUserId=" + command.modificationUserId) : "");
-            filtre += (command.suppressionUserId != undefined ? ("&SuppressionUserId=" + command.suppressionUserId) : "");
-
+            const filtre = InterlocuteurStore.filtreInterlocuteurToString(command);
             const AgenceInterlocuteurs = await agent.Agences.filtrerAgenceInterlocuteurs(id, filtre);
             this.AgenceInterlocuteurs = AgenceInterlocuteurs;
             this.AgenceInterlocuteurs.map(interlocuteur => interlocuteur.nomPrenom = interlocuteur.nom + " " + interlocuteur.prenom);
@@ -192,8 +184,9 @@ export default class AgenceStore {
         }
     }
 
-    filtrerAgencesMomentsClesFeature = async (filtre: string) => {
+    filtrerAgencesMomentsClesFeature = async (command: FiltrerAgenceMomentCleCommand) => {
         try {
+            const filtre = this.filtreAgenceMomentCleToString(command);
             const AgencesMomentsCles = await agent.AgencesMomentCle.filtrerAgencesMomentsCles(filtre);
             this.AgenceMomentsCles = AgencesMomentsCles;
         } catch (error) {
@@ -208,5 +201,38 @@ export default class AgenceStore {
         } catch (error) {
             console.log(error);
         }
+    }
+
+    filtreAgenceToString = (command: FiltrerAgenceCommand) => {
+        let filtre = "";
+        filtre += (command.groupementId != undefined ? ("GroupementId=" + command.groupementId + "&") : "");
+        filtre += (command.type != undefined ? ("Type=" + command.type + "&") : "");
+        filtre += (command.nomCommercial != undefined ? ("NomCommercial=" + command.nomCommercial + "&") : "");
+        filtre += (command.orias != undefined ? ("Orias=" + command.orias + "&") : "");
+        filtre += (command.siren != undefined ? ("Siren=" + command.siren + "&") : "");
+        filtre += (command.compagnieId != undefined ? ("CompagnieId=" + command.compagnieId + "&") : "");
+        filtre += (command.statut != undefined ? ("Statut=" + command.statut + "&") : "");
+        filtre += (command.capitalSocial != undefined ? ("CapitalSocial=" + command.capitalSocial + "&") : "");
+        filtre += (command.rcs != undefined ? ("Rcs=" + command.rcs + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+        // filtre compagnie
+        filtre += (command.emailFiltre != undefined ? AgenceEmailStore.filtreAgenceEmailToString(command.emailFiltre) : "");
+        filtre += (command.telephoneFiltre != undefined ? AgenceTelephoneStore.filtreAgenceTelephoneToString(command.telephoneFiltre) : "");
+        filtre += (command.coordonneesBancairesFiltre != undefined ? AgenceCoordonneesBancairesStore.filtreAgenceCoordonneesBancairesToString(command.coordonneesBancairesFiltre) : "");
+        filtre += (command.coordonneesPostalesFiltre != undefined ? AgenceCoordonneesPostalesStore.filtreAgenceCoordonneesPostalesToString(command.coordonneesPostalesFiltre) : "");
+        filtre += (command.momentCleFiltre != undefined ? this.filtreAgenceMomentCleToString(command.momentCleFiltre) : "");
+        filtre += (command.interlocuteurFiltre != undefined ? InterlocuteurStore.filtreInterlocuteurToString(command.interlocuteurFiltre) : "");
+
+        return filtre;
+    }
+
+    filtreAgenceMomentCleToString = (command: FiltrerAgenceMomentCleCommand) => {
+        let filtre = "";
+        filtre += (command.agenceId != undefined ? ("AgenceId=" + command.agenceId + "&") : "");
+        filtre += (command.moment != undefined ? ("Moment=" + command.moment + "&") : "");
+        filtre += (command.debutDate != undefined ? ("DebutDate=" + command.debutDate + "&") : "");
+        filtre += (command.finDate != undefined ? ("FinDate=" + command.finDate + "&") : "");
+
+        return filtre;
     }
 }

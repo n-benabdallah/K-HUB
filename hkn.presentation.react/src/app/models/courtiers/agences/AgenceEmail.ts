@@ -50,3 +50,17 @@ export class ModifierAgenceEmailCommand {
         }
     }
 }
+
+export class FiltrerAgenceEmailCommand {
+    agenceId: string | undefined = undefined;
+    adresseMail: string | undefined = undefined;
+    inclureSupprime: boolean | undefined = undefined;
+
+    constructor(command?: FiltrerAgenceEmailCommand) {
+        if (command) {
+            this.agenceId = command.agenceId;
+            this.adresseMail = command.adresseMail;
+            this.inclureSupprime = command.inclureSupprime;
+        }
+    }
+}

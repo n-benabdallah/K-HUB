@@ -30,20 +30,7 @@ export default class InterlocuteurEmailStore {
 
     filtrerInterlocuteurEmailFeature = async (agenceId: string, interlocuteurId: string, command: FiltrerInterlocuteurEmailCommand) => {
         try { 
-            let filtre = "";
-            filtre += (command.interlocuteurId != undefined ? ("InterlocuteurId=" + command.interlocuteurId + "&") : "");
-            filtre += (command.libelle != undefined ? ("Libelle=" + command.libelle + "&") : "");
-            filtre += (command.adresseMail != undefined ? ("AdresseMail=" + command.adresseMail + "&") : "");
-            filtre += (command.fonction != undefined ? ("Fonction=" + command.fonction + "&") : "");
-            filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
-            filtre += (command.modificationDate != undefined ? ("ModificationDate=" + command.modificationDate + "&") : "");
-            filtre += (command.suppressionDate != undefined ? ("SuppressionDate=" + command.suppressionDate + "&") : "");
-            filtre += (command.estSupprime != undefined ? ("EstSupprime=" + command.estSupprime + "&") : "");
-            filtre += (command.suppressionToken != undefined ? ("SuppressionToken=" + command.suppressionToken + "&") : "");
-            filtre += (command.creationUserId != undefined ? ("CreationUserId=" + command.creationUserId + "&") : "");
-            filtre += (command.modificationUserId != undefined ? ("ModificationUserId=" + command.modificationUserId + "&") : "");
-            filtre += (command.suppressionUserId != undefined ? ("SuppressionUserId=" + command.suppressionUserId + "&") : "");
-
+            const filtre = InterlocuteurEmailStore.filtreInterlocuteurEmailToString(command);
             const InterlocuteursEmail = await agent.InterlocuteursEmail.filtrerInterlocuteurEmail(agenceId, interlocuteurId, filtre);
             this.InterlocuteursEmail = InterlocuteursEmail;
         } catch (error) {
@@ -81,24 +68,20 @@ export default class InterlocuteurEmailStore {
 
     filtrerInterlocuteursEmailFeature = async (command: FiltrerInterlocuteurEmailCommand) => {
         try {
-            let filtre = "";
-            filtre += (command.interlocuteurId != undefined ? ("InterlocuteurId=" + command.interlocuteurId + "&") : "");
-            filtre += (command.libelle != undefined ? ("Libelle=" + command.libelle + "&") : "");
-            filtre += (command.adresseMail != undefined ? ("AdresseMail=" + command.adresseMail + "&") : "");
-            filtre += (command.fonction != undefined ? ("Fonction=" + command.fonction + "&") : "");
-            filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
-            filtre += (command.modificationDate != undefined ? ("ModificationDate=" + command.modificationDate + "&") : "");
-            filtre += (command.suppressionDate != undefined ? ("SuppressionDate=" + command.suppressionDate + "&") : "");
-            filtre += (command.estSupprime != undefined ? ("EstSupprime=" + command.estSupprime + "&") : "");
-            filtre += (command.suppressionToken != undefined ? ("SuppressionToken=" + command.suppressionToken + "&") : "");
-            filtre += (command.creationUserId != undefined ? ("CreationUserId=" + command.creationUserId + "&") : "");
-            filtre += (command.modificationUserId != undefined ? ("ModificationUserId=" + command.modificationUserId + "&") : "");
-            filtre += (command.suppressionUserId != undefined ? ("SuppressionUserId=" + command.suppressionUserId + "&") : "");
-
+            const filtre = InterlocuteurEmailStore.filtreInterlocuteurEmailToString(command);
             const InterlocuteursEmail = await agent.InterlocuteursEmail.filtrerInterlocuteursEmail(filtre);
             this.InterlocuteursEmail = InterlocuteursEmail;
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreInterlocuteurEmailToString = (command: FiltrerInterlocuteurEmailCommand) => {
+        let filtre = "";
+        filtre += (command.interlocuteurId != undefined ? ("InterlocuteurId=" + command.interlocuteurId + "&") : "");
+        filtre += (command.adresseMail != undefined ? ("AdresseMail=" + command.adresseMail + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+
+        return filtre;
     }
 }

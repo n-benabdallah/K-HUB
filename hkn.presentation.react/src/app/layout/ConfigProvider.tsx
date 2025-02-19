@@ -1,5 +1,5 @@
 import { ConfigProvider } from "antd";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 
 export default function ConfigProv({ content }) {
     return (
@@ -7,12 +7,12 @@ export default function ConfigProv({ content }) {
             theme={{
                 components: {
                     Timeline: {
-                        tailColor: colors.PrincipalBlue,
+                        tailColor: colorsEnum.PrincipalBlue,
                         tailWidth: "1px"
                     },
                 },
                 token: {
-                    colorPrimary: colors.PrincipalBlue
+                    colorPrimary: colorsEnum.PrincipalBlue
                 },
             }}
         >

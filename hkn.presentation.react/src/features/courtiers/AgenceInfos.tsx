@@ -14,7 +14,7 @@ import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
 import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
-import { colors } from "../../app/models/courtiers/common/GlobalTheme";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
     agence: Agence | undefined,
@@ -102,7 +102,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
                                 <dd style={{ minWidth: "100px" }}>
                                     {item.label}
                                 </dd>
-                                <span style={{ borderRight: "solid 1px", borderColor: colors.PrincipalBlue, marginRight: "1%", marginBottom: "-1%", marginTop: "-1%" }} ></span>
+                                <span style={{ borderRight: "solid 1px", borderColor: colorsEnum.PrincipalBlue, marginRight: "1%", marginBottom: "-1%", marginTop: "-1%" }} ></span>
                                 <dt>
                                     <b>{item.children}</b>
                                 </dt>
