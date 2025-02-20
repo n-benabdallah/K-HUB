@@ -4,9 +4,9 @@ import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { EvenementColor, EvenementEnum } from "../../app/models/courtiers/agences/AgenceEvenementEnum";
-import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
 import ReturnDiv from "../composants/ReturnDiv";
+import { FiltrerAgenceMomentCleCommand } from "../../app/models/courtiers/agences/AgenceMomentCle";
 
 interface IMyProps {
     agence: Agence | undefined
@@ -18,7 +18,9 @@ export default observer(function AgenceDatesCles (props: IMyProps) {
     const [momentsCles, setMomentsCles] = useState<{ label: string; children: EvenementEnum | string; color: string; }[]>();
 
     useEffect(() => {
-        filtrerAgencesMomentsClesFeature("AgenceId=" + props.agence?.id)
+        const momentCleFiltre = new FiltrerAgenceMomentCleCommand();
+        momentCleFiltre.agenceId = props.agence?.id;
+        filtrerAgencesMomentsClesFeature(momentCleFiltre)
             .then(() => {
                 const items: { label: string; children: EvenementEnum | string; color: string; }[] = [];
                 agenceStore.AgenceMomentsCles?.map(moment => (

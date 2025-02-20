@@ -7,5 +7,6 @@ export enum colorsEnum {
     BoutonDangerHover = "#f5b362",
     BoutonNeutre = "gray",
     BoutonNeutreHover = "lightgray",
-    Default = "default"
+    Default = "default",
+    Danger = "danger",    
 }

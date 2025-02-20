@@ -3,7 +3,7 @@ import { DeleteOutlined } from "@ant-design/icons";
 import { Col, Row, Space, Tag } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { AgenceCoordonneesBancaires } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesBancaires, FiltrerAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
@@ -111,7 +111,10 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                     onClick={() =>
                                                         supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0].id)
                                                             .then(() => {
-                                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+                                                                coordonneesFiltre.agenceId = props.agenceId;
+                                                                coordonneesFiltre.inclureNonActif = false;
+                                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                                                                     .then(() => {
                                                                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                                                                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
@@ -151,7 +154,10 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                                     onClick={() =>
                                                         supprimerAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)[0].id)
                                                             .then(() => {
-                                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                                const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+                                                                coordonneesFiltre.agenceId = props.agenceId;
+                                                                coordonneesFiltre.inclureNonActif = false;
+                                                                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                                                                     .then(() => {
                                                                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                                                                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);

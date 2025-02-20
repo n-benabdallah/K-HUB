@@ -102,7 +102,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
                                 <dd style={{ minWidth: "100px" }}>
                                     {item.label}
                                 </dd>
-                                <span style={{ borderRight: "solid 1px", borderColor: colorsEnum.PrincipalBlue, marginRight: "1%", marginBottom: "-1%", marginTop: "-1%" }} ></span>
+                                <span style={{ borderRight: "solid 1px", borderColor: colorsEnum.Primary, marginRight: "1%", marginBottom: "-1%", marginTop: "-1%" }} ></span>
                                 <dt>
                                     <b>{item.children}</b>
                                 </dt>

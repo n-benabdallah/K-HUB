@@ -21,12 +21,12 @@ export default observer(function DetailAgenceCoordonnees(props: IMyProps) {
             content={
                 <Flex>
                     <Col span={12}>
-                        <Card style={{ marginRight: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue, borderRadius: "0px" }}>
+                        <Card style={{ marginRight: "1%", border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
                             <DetailAgenceEmails agenceId={props.agenceId} emails={props.emails} setEmails={props.setEmails} />
                         </Card>
                     </Col>
                     <Col span={12} >
-                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue, borderRadius: "0px" }} >
+                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }} >
                             <DetailAgenceTelephones agenceId={props.agenceId} telephones={props.telephones} setTelephones={props.setTelephones} />
                         </Card>
                     </Col>

@@ -1,4 +1,5 @@
 import { Button } from "antd";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 
 export default function BoutonDanger({ shape, size, disabled = false, content, onClick }) {
     return (
@@ -7,7 +8,7 @@ export default function BoutonDanger({ shape, size, disabled = false, content, o
             size={size}
             disabled={disabled}
             onClick={onClick}
-            color="danger"
+            color={colorsEnum.Danger}
             variant="outlined"
         >
             {content}

@@ -3,7 +3,7 @@ import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-
 import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { AgenceEmail } from "../../app/models/courtiers/agences/AgenceEmail";
+import { AgenceEmail, FiltrerAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
 import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -26,7 +26,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
     const [localEmail, setLocalEmail] = useState(props.emails[0]);
     const [adresseEmail, setAdresseEmail] = useState<string|undefined>("");
     const [libelle, setLibelle] = useState("");
-    const [fonction, setFonction] = useState<EmailFonctionEnum | string>("Supplementaire");
+    const [fonction, setFonction] = useState<EmailFonctionEnum | string>(EmailFonctionEnum.Supplementaire);
 
     const [toDelete, setToDelete] = useState(false);
     const [ajoutEmail, setAjoutEmail] = useState(false);
@@ -40,7 +40,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
             setChangeEmail(false);
         }
         else {
-            const addedFonction = props.emails?.length == 0 ? "Defaut" : "Supplementaire";
+            const addedFonction = props.emails?.length == 0 ? EmailFonctionEnum.Defaut : EmailFonctionEnum.Supplementaire;
             setFonction(addedFonction);
             setAdresseEmail("");
             setLibelle("");
@@ -120,7 +120,10 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                                                 onClick={() =>
                                                     supprimerAgenceEmailFeature(props.agenceId, email.id)
                                                         .then(() => {
-                                                            filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                            const emailFiltre = new FiltrerAgenceEmailCommand();
+                                                            emailFiltre.agenceId = props.agenceId;
+                                                            emailFiltre.inclureSupprime = false;
+                                                            filtrerAgenceEmailFeature(props.agenceId, emailFiltre)
                                                                 .then(() => {
                                                                     const mails = agenceEmailStore.AgencesEmails;
                                                                     props.setEmails(mails == undefined ? [] : mails);

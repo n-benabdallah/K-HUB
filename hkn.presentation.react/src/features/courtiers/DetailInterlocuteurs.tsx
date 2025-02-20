@@ -28,9 +28,9 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     const { filtrerInterlocuteursFeature, supprimerInterlocuteurFeature } = interlocuteurStore;
 
     const [localInterlocuteur, setLocalInterlocuteur] = useState<Interlocuteur>(props.interlocuteurs[0]);
-    const [statut, setStatut] = useState<InterlocuteurStatutEnum | string>("Actif");
-    const [role, setRole] = useState<InterlocuteurRoleEnum | string>("Collaborateur");
-    const [civilite, setCivilite] = useState<InterlocuteurCiviliteEnum | string>("Mme");
+    const [statut, setStatut] = useState<InterlocuteurStatutEnum | string>(InterlocuteurStatutEnum.Actif);
+    const [role, setRole] = useState<InterlocuteurRoleEnum | string>(InterlocuteurRoleEnum.Collaborateur);
+    const [civilite, setCivilite] = useState<InterlocuteurCiviliteEnum | string>(InterlocuteurCiviliteEnum.Mme);
     const [nom, setNom] = useState("");
     const [prenom, setPrenom] = useState("");
     const [adresseMail, setAdresseMail] = useState<string | undefined>(undefined);
@@ -41,7 +41,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     const [changeInterlocuteur, setChangeInterlocuteur] = useState(false);
 
     const handleAjoutClick = () => {
-        const addedRole = props.interlocuteurs?.length == 0 ? "RepresentantLegal" : "Collaborateur";
+        const addedRole = props.interlocuteurs?.length == 0 ? InterlocuteurRoleEnum.RepresentantLegal : InterlocuteurRoleEnum.Collaborateur;
         setStatut("Actif");
         setRole(addedRole);
         setCivilite("Mme");
@@ -99,20 +99,20 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                         style={{ width: '100%' }}
                         renderItem={(interlocuteur, index) => (
                             <ItemListInvisibleActions key={index}
-                                avatar={interlocuteur.role == "RepresentantLegal" ? <Tag>Repr</Tag> : <Tag>Coll</Tag>}
-                                titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nom.toUpperCase() + " " + interlocuteur.prenom} />}
+                                avatar={interlocuteur.role == InterlocuteurRoleEnum.RepresentantLegal ? <Tag>Repr</Tag> : <Tag>Coll</Tag>}
+                                titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nomPrenom} />}
                                 description={<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>}
                                 action={
                                     <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
                                         <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
                                         <>
-                                            <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} shape={"circle"} size={undefined} />
+                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} />
                                             <BoutonPopup
                                                 texte="Supprimer l'interlocuteur ?"
                                                 shape={BoutonShape.circle}
                                                 size={BoutonSize.default}
                                                 content={<DeleteOutlined />}
-                                                disabled={interlocuteur.role == "RepresentantLegal" && props.interlocuteurs?.length <= 1}
+                                                disabled={interlocuteur.role == InterlocuteurRoleEnum.RepresentantLegal && props.interlocuteurs?.length <= 1}
                                                 onClick={() => {
                                                     supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
                                                         .then(() => {
@@ -133,7 +133,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                                                                 }
                                                                             })
                                                                     })
-                                                                    const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
+                                                                    const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == InterlocuteurRoleEnum.RepresentantLegal ? -1 : 1);
                                                                     props.setInterlocuteurs(int == undefined ? [] : int);
                                                                     setToDelete(false);
                                                                 })

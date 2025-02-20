@@ -3,7 +3,7 @@ import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-
 import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { AgenceTelephone } from "../../app/models/courtiers/agences/AgenceTelephone";
+import { AgenceTelephone, FiltrerAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -26,7 +26,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
     const [localTelephone, setLocalTelephone] = useState(props.telephones[0]);
     const [numeroTelephone, setNumeroTelephone] = useState <string|undefined>("");
     const [libelle, setLibelle] = useState("");
-    const [fonction, setFonction] = useState<TelephoneFonctionEnum | string>("Supplementaire");
+    const [fonction, setFonction] = useState<TelephoneFonctionEnum | string>(TelephoneFonctionEnum.Supplementaire);
 
     const [toDelete, setToDelete] = useState(false);
     const [ajoutTelephone, setAjoutTelephone] = useState(false);
@@ -39,7 +39,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
             setChangeTelephone(false);
         }
         else {
-            const addedFonction = props.telephones?.length == 0 ? "Defaut" : "Supplementaire";
+            const addedFonction = props.telephones?.length == 0 ? TelephoneFonctionEnum.Defaut : TelephoneFonctionEnum.Supplementaire;
             setFonction(addedFonction);
             setNumeroTelephone("");
             setLibelle("");
@@ -105,7 +105,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <BoutonAction content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} shape={"circle"} size={undefined} />
+                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} />
                                             <BoutonPopup
                                                 texte="Supprimer le telephone ?"
                                                 shape={BoutonShape.circle}
@@ -115,7 +115,10 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                                                 onClick={() =>
                                                     supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
                                                         .then(() => {
-                                                            filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+                                                            const telephoneFiltre = new FiltrerAgenceTelephoneCommand();
+                                                            telephoneFiltre.agenceId = props.agenceId;
+                                                            telephoneFiltre.inclureSupprime = false;
+                                                            filtrerAgenceTelephoneFeature(props.agenceId, telephoneFiltre)
                                                                 .then(() => {
                                                                     const tels = agenceTelephoneStore.AgencesTelephones;
                                                                     props.setTelephones(tels == undefined ? [] : tels);

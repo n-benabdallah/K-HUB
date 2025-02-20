@@ -1,4 +1,5 @@
 import { Button, Popconfirm } from "antd";
+import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 
 export default function BoutonPopup({ texte, shape, size, disabled = false, content, onClick }) {
     return (
@@ -10,7 +11,7 @@ export default function BoutonPopup({ texte, shape, size, disabled = false, cont
         >
             <Button
                 variant="outlined"
-                color="orange"
+                color={colorsEnum.Danger}
                 shape={shape}
                 size={size}
                 disabled={disabled}
