@@ -3,7 +3,7 @@ import { DeleteOutlined, EditOutlined, MinusOutlined, PlusOutlined } from "@ant-
 import { List, Space, Tag } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
+import { FiltrerInterlocuteurCommand, Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { InterlocuteurCiviliteEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCiviliteEnum";
 import { InterlocuteurRoleEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRoleEnum";
 import { InterlocuteurStatutEnum } from "../../app/models/courtiers/interlocuteurs/InterlocuteurStatutEnum";
@@ -15,6 +15,8 @@ import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceInterlocuteur from "./ModifierAgenceInterlocuteur";
 import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { FiltrerInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
+import { FiltrerInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 
 interface IMyProps {
     agenceId: string,
@@ -42,9 +44,9 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
 
     const handleAjoutClick = () => {
         const addedRole = props.interlocuteurs?.length == 0 ? InterlocuteurRoleEnum.RepresentantLegal : InterlocuteurRoleEnum.Collaborateur;
-        setStatut("Actif");
+        setStatut(InterlocuteurStatutEnum.Actif);
         setRole(addedRole);
-        setCivilite("Mme");
+        setCivilite(InterlocuteurCiviliteEnum.Mme);
         setNom("");
         setPrenom("");
         setAdresseMail("");
@@ -104,7 +106,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                 description={<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>}
                                 action={
                                     <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
-                                        <div>{interlocuteur.statut != "Actif" ? interlocuteur.statut : undefined}</div>
+                                        <div>{interlocuteur.statut != InterlocuteurStatutEnum.Actif ? interlocuteur.statut : undefined}</div>
                                         <>
                                             <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} />
                                             <BoutonPopup
@@ -116,17 +118,24 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                                 onClick={() => {
                                                     supprimerInterlocuteurFeature(props.agenceId, interlocuteur.id)
                                                         .then(() => {
-                                                            filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                                                            const interlocuteurFiltre = new FiltrerInterlocuteurCommand();
+                                                            interlocuteurFiltre.agenceId = props.agenceId;
+                                                            interlocuteurFiltre.statut = InterlocuteurStatutEnum.Actif;
+                                                            filtrerInterlocuteursFeature(interlocuteurFiltre)
                                                                 .then(() => {
                                                                     (interlocuteurStore.Interlocuteurs)?.map(interlocuteur => {
-                                                                        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                                        const interlocuteurEmailFiltre = new FiltrerInterlocuteurEmailCommand();
+                                                                        interlocuteurEmailFiltre.interlocuteurId = interlocuteur.id;
+                                                                        filtrerInterlocuteurEmailFeature(props.agenceId, interlocuteur.id, interlocuteurEmailFiltre)
                                                                             .then(() => {
                                                                                 if (interlocuteurEmailStore.InterlocuteursEmail != undefined && interlocuteurEmailStore.InterlocuteursEmail.length > 0) {
                                                                                     interlocuteur.email = interlocuteurEmailStore.InterlocuteursEmail[0];
                                                                                 }
                                                                             })
 
-                                                                        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, "InterlocuteurId=" + interlocuteur.id)
+                                                                        const interlocuteurTelephoneFiltre = new FiltrerInterlocuteurTelephoneCommand();
+                                                                        interlocuteurTelephoneFiltre.interlocuteurId = interlocuteur.id;
+                                                                        filtrerInterlocuteurTelephoneFeature(props.agenceId, interlocuteur.id, interlocuteurTelephoneFiltre)
                                                                             .then(() => {
                                                                                 if (interlocuteurTelephoneStore.InterlocuteursTelephone != undefined && interlocuteurTelephoneStore.InterlocuteursTelephone.length > 0) {
                                                                                     interlocuteur.telephone = interlocuteurTelephoneStore.InterlocuteursTelephone[0];

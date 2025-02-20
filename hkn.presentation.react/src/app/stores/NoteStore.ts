@@ -33,23 +33,7 @@ export default class NoteStore {
 
     filtrerLiensNotesFeature = async (command: FiltrerLienNoteCommand) => {
         try {
-            let filtre = "";
-            filtre += (command.statut != undefined ? ("Statut=" + command.statut + "&") : "");
-            filtre += (command.visibilite != undefined ? ("Visibilite=" + command.visibilite + "&") : "");
-            filtre += (command.criticite != undefined ? ("Criticite=" + command.criticite + "&") : "");
-            filtre += (command.commentaire != undefined ? ("Commentaire=" + command.commentaire + "&") : "");
-            filtre += (command.publicationDate != undefined ? ("PublicationDate=" + command.publicationDate + "&") : "");
-            filtre += (command.coucheMetier != undefined ? ("CoucheMetier=" + command.coucheMetier + "&") : "");
-            filtre += (command.coucheMetierId != undefined ? ("CoucheMetierId=" + command.coucheMetierId + "&") : "");
-            filtre += (command.module != undefined ? ("Module=" + command.module + "&") : "");
-            filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
-            filtre += (command.modificationDate != undefined ? ("ModificationDate=" + command.modificationDate + "&") : "");
-            filtre += (command.suppressionDate != undefined ? ("SuppressionDate=" + command.suppressionDate + "&") : "");
-            filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
-            filtre += (command.suppressionToken != undefined ? ("SuppressionToken=" + command.suppressionToken + "&") : "");
-            filtre += (command.intervalleDateDebut != undefined ? ("IntervalleDateDebut=" + command.intervalleDateDebut + "&") : "");
-            filtre += (command.intervalleDateFin != undefined ? ("IntervalleDateFin=" + command.intervalleDateFin + "&") : "");
-
+            const filtre = NoteStore.filtreLienNoteToString(command);
             const liensNotes = await agent.Notes.filtrerLiensNotes(filtre);
             this.liensNotes = liensNotes;
         } catch (error) {
@@ -103,5 +87,26 @@ export default class NoteStore {
         } catch (error) {
             console.log(error);
         }
+    }
+
+    static filtreLienNoteToString = (command: FiltrerLienNoteCommand) => {
+        let filtre = "";
+        filtre += (command.statut != undefined ? ("Statut=" + command.statut + "&") : "");
+        filtre += (command.visibilite != undefined ? ("Visibilite=" + command.visibilite + "&") : "");
+        filtre += (command.criticite != undefined ? ("Criticite=" + command.criticite + "&") : "");
+        filtre += (command.commentaire != undefined ? ("Commentaire=" + command.commentaire + "&") : "");
+        filtre += (command.publicationDate != undefined ? ("PublicationDate=" + command.publicationDate + "&") : "");
+        filtre += (command.coucheMetier != undefined ? ("CoucheMetier=" + command.coucheMetier + "&") : "");
+        filtre += (command.coucheMetierId != undefined ? ("CoucheMetierId=" + command.coucheMetierId + "&") : "");
+        filtre += (command.module != undefined ? ("Module=" + command.module + "&") : "");
+        filtre += (command.creationDate != undefined ? ("CreationDate=" + command.creationDate + "&") : "");
+        filtre += (command.modificationDate != undefined ? ("ModificationDate=" + command.modificationDate + "&") : "");
+        filtre += (command.suppressionDate != undefined ? ("SuppressionDate=" + command.suppressionDate + "&") : "");
+        filtre += (command.inclureSupprime != undefined ? ("InclureSupprime=" + command.inclureSupprime + "&") : "");
+        filtre += (command.suppressionToken != undefined ? ("SuppressionToken=" + command.suppressionToken + "&") : "");
+        filtre += (command.intervalleDateDebut != undefined ? ("IntervalleDateDebut=" + command.intervalleDateDebut + "&") : "");
+        filtre += (command.intervalleDateFin != undefined ? ("IntervalleDateFin=" + command.intervalleDateFin + "&") : "");
+
+        return filtre;
     }
 }

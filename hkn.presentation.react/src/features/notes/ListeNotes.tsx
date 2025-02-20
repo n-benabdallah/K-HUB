@@ -1,11 +1,12 @@
 import { WarningOutlined } from "@ant-design/icons";
 import { Divider, List, Space } from "antd";
 import { users } from '../../app/models/Users';
-import { LienNote } from "../../app/models/notes/LienNote";
+import { FiltrerLienNoteCommand, LienNote } from "../../app/models/notes/LienNote";
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from '../composants/MenuTroisPoints';
 import ReturnDiv from "../composants/ReturnDiv";
+import { NoteStatutEnum } from "../../app/models/notes/NoteStatutEnum";
 
 interface IMyProps {
     liensNotes: LienNote[] | undefined, setLiensNotes: ((arg0: LienNote[] | undefined) => void),
@@ -18,7 +19,7 @@ interface IMyProps {
 
 export default function ListeNotes(props: IMyProps) {
     const { noteStore } = useStore();
-    const { recupererNoteFeature, supprimerNoteFeature, filtrerNotesFeature, restaurerNoteFeature } = noteStore;
+    const { recupererNoteFeature, supprimerNoteFeature, filtrerLiensNotesFeature, restaurerNoteFeature } = noteStore;
 
     function handleDetailler(id : string) {
         recupererNoteFeature(id)
@@ -45,7 +46,11 @@ export default function ListeNotes(props: IMyProps) {
                                             actions={[
                                                 () => restaurerNoteFeature(item.id)
                                                     .then(() => {
-                                                        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                                                        const LienNoteFiltre = new FiltrerLienNoteCommand();
+                                                        LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                                                        LienNoteFiltre.coucheMetier = props.coucheMetier;
+                                                        LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
+                                                        filtrerLiensNotesFeature(LienNoteFiltre)
                                                             .then(() => {
                                                                 props.setLiensNotes(noteStore.liensNotes);
                                                             })
@@ -57,7 +62,11 @@ export default function ListeNotes(props: IMyProps) {
                                                 () => handleDetailler(item.id),
                                                 () => supprimerNoteFeature(item.note.id)
                                                     .then(() => {
-                                                        filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                                                        const LienNoteFiltre = new FiltrerLienNoteCommand();
+                                                        LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                                                        LienNoteFiltre.coucheMetier = props.coucheMetier;
+                                                        LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
+                                                        filtrerLiensNotesFeature(LienNoteFiltre)
                                                             .then(() => {
                                                                 props.setLiensNotes(noteStore.liensNotes);
                                                             })
@@ -77,7 +86,7 @@ export default function ListeNotes(props: IMyProps) {
                                 }
                                 title={
                                     <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>
-                                        {item.note.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}
+                                        {item.note.statut == NoteStatutEnum.Brouillon ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}
                                     </a>
                                 }
                             />

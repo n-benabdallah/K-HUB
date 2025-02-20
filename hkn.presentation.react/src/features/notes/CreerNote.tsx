@@ -2,16 +2,18 @@
 import { Drawer, Flex, Form, Input, message, Radio } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
-import { LienNote } from '../../app/models/notes/LienNote';
+import { FiltrerLienNoteCommand, LienNote } from '../../app/models/notes/LienNote';
 import { CreerNoteCommand } from '../../app/models/notes/Note';
-import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
-import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
+import { NoteCriticiteEnum, noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
+import { NoteVisibiliteEnum, noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
 import DropdownSelect from '../composants/DropdownSelect';
 import BoutonNeutre from '../composants/BoutonNeutre';
 import ReturnDiv from '../composants/ReturnDiv';
 import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import { NoteStatutEnum } from '../../app/models/notes/NoteStatutEnum';
+import { LienNoteModuleEnum } from '../../app/models/notes/LienNoteModuleEnum';
 
 const { TextArea } = Input;
 
@@ -24,23 +26,23 @@ interface IMyProps {
 }
 export default observer(function CreerNote (props: IMyProps) {
     const { noteStore } = useStore();
-    const { creerNoteFeature, filtrerNotesFeature } = noteStore;
+    const { creerNoteFeature, filtrerLiensNotesFeature } = noteStore;
 
-    const [statut, setStatut] = useState("brouillon");
-    const [visibilite, setVisibilite] = useState("Interne");
-    const [criticite, setCriticite] = useState("Normal");
+    const [statut, setStatut] = useState(NoteStatutEnum.Brouillon);
+    const [visibilite, setVisibilite] = useState(NoteVisibiliteEnum.Interne);
+    const [criticite, setCriticite] = useState(NoteCriticiteEnum.Normal);
     const [commentaire, setCommentaire] = useState("");
     const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier); // TODO : Passer par useParams? ou par les propriétés? ou par noteStore? 
     const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
-    const [module, setModule] = useState("ModuleNotes");
+    const [module, setModule] = useState(LienNoteModuleEnum.ModuleNotes);
 
     
-    const handleCriticiteMenuClick = (e: string) => {
+    const handleCriticiteMenuClick = (e: NoteCriticiteEnum) => {
         setCriticite(e);
         message.info('Vous avez selectionne le niveau de criticite ' + e);
     };
 
-    const handleVisibiliteMenuClick = (e: string) => {
+    const handleVisibiliteMenuClick = (e: NoteVisibiliteEnum) => {
         setVisibilite(e);
         message.info('Vous avez selectionne le niveau de visibilite ' + e);
     };
@@ -62,7 +64,11 @@ export default observer(function CreerNote (props: IMyProps) {
 
         creerNoteFeature(command)
             .then(() => {
-                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                const LienNoteFiltre = new FiltrerLienNoteCommand();
+                LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                LienNoteFiltre.coucheMetier = props.coucheMetier;
+                LienNoteFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensNotesFeature(LienNoteFiltre)
                     .then(() => {
                         props.setLiensNotes(noteStore.liensNotes);
                     });
@@ -72,9 +78,9 @@ export default observer(function CreerNote (props: IMyProps) {
     }
 
     const resetFormulaire = () => {
-        setStatut("brouillon");
-        setVisibilite("Interne");
-        setCriticite("Normal");
+        setStatut(NoteStatutEnum.Brouillon);
+        setVisibilite(NoteVisibiliteEnum.Interne);
+        setCriticite(NoteCriticiteEnum.Normal);
         setCommentaire("");
     }
 
@@ -103,8 +109,8 @@ export default observer(function CreerNote (props: IMyProps) {
                     <Form>
                         <Form.Item>
                             <Radio.Group value={statut} onChange={(e) => setStatut(e.target.value)}>
-                                <Radio.Button value="brouillon">Brouillon</Radio.Button>
-                                <Radio.Button value="publie">Publier</Radio.Button>
+                                <Radio.Button value={NoteStatutEnum.Brouillon}>Brouillon</Radio.Button>
+                                <Radio.Button value={NoteStatutEnum.Publie}>Publier</Radio.Button>
                             </Radio.Group>
                         </Form.Item>
                         <Form.Item>

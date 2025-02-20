@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
-import { AgenceEmail, AjouterAgenceEmailCommand, ModifierAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
+import { AgenceEmail, AjouterAgenceEmailCommand, FiltrerAgenceEmailCommand, ModifierAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
 import { EmailFonctionEnum, emailFonctionItems } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -58,7 +58,11 @@ export default observer(function ModifierAgenceEmail(props: IMyProps) {
             modifierAgenceEmailFeature(props.agenceId, command)
                 .then(() => {
                     message.info('AgenceEmail mise a jour');
-                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                    const emailFiltre = new FiltrerAgenceEmailCommand();
+                    emailFiltre.agenceId = props.agenceId;
+                    emailFiltre.inclureSupprime = false;
+                    filtrerAgenceEmailFeature(props.agenceId, emailFiltre)
                         .then(() => {
                             const mails = agenceEmailStore.AgencesEmails;
                             props.setEmails(mails == undefined ? [] : mails);
@@ -78,7 +82,11 @@ export default observer(function ModifierAgenceEmail(props: IMyProps) {
             ajouterAgenceEmailFeature(props.agenceId, command)
                 .then(() => {
                     message.info('AgenceEmail ajoutee');
-                    filtrerAgenceEmailFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                    const emailFiltre = new FiltrerAgenceEmailCommand();
+                    emailFiltre.agenceId = props.agenceId;
+                    emailFiltre.inclureSupprime = false;
+                    filtrerAgenceEmailFeature(props.agenceId, emailFiltre)
                         .then(() => {
                             const mails = agenceEmailStore.AgencesEmails;
                             props.setEmails(mails == undefined ? [] : mails);

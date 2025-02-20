@@ -1,4 +1,5 @@
 import { LienNoteCoucheMetierEnum } from "./LienNoteCoucheMetierEnum";
+import { LienNoteModuleEnum } from "./LienNoteModuleEnum";
 import { NoteCriticiteEnum } from "./NoteCriticiteEnum";
 import { NoteStatutEnum } from "./NoteStatutEnum";
 import { NoteVisibiliteEnum } from "./NoteVisibiliteEnum";
@@ -24,14 +25,14 @@ export class Note {
 }
 
 export class CreerNoteCommand {
-    statut: string = ''
-    visibilite: string = '';
-    criticite: string = '';
+    statut: NoteStatutEnum | string = ''
+    visibilite: NoteVisibiliteEnum | string = '';
+    criticite: NoteCriticiteEnum | string = '';
     commentaire: string = '';
     publicationDate: Date | null = null;
     coucheMetier: LienNoteCoucheMetierEnum | string = '';
     coucheMetierId: string = '';
-    module: string = '';
+    module: LienNoteModuleEnum | string = '';
 
     constructor(command?: CreerNoteCommand) {
         if (command) {

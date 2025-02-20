@@ -4,7 +4,7 @@ import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
 import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
-import { AjouterInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
+import { AjouterInterlocuteurCommand, FiltrerInterlocuteurCommand, Interlocuteur, ModifierInterlocuteurCommand } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
 import { InterlocuteurCiviliteEnum, interlocuteurCiviliteItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurCiviliteEnum";
 import { AjouterInterlocuteurEmailCommand, InterlocuteurEmail, ModifierInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { InterlocuteurRoleEnum, interlocuteurRoleItems } from "../../app/models/courtiers/interlocuteurs/InterlocuteurRoleEnum";
@@ -104,7 +104,10 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                 message.info('AgenceInterlocuteur ajoutee');
                 props.setInterlocuteur(interlocuteurStore.Interlocuteur!);
 
-                filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+                const interlocuteurFiltre = new FiltrerInterlocuteurCommand();
+                interlocuteurFiltre.agenceId = props.agenceId;
+                interlocuteurFiltre.statut = InterlocuteurStatutEnum.Actif;
+                filtrerInterlocuteursFeature(interlocuteurFiltre)
                     .then(() => {
                         console.log(interlocuteurStore.Interlocuteurs);
 
@@ -193,9 +196,13 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
         desactiverInterlocuteurFeature(props.agenceId, props.interlocuteur.id)
             .then(() => {
                 message.info('Interlocuteur mis a jour');
-                return filtrerInterlocuteursFeature("AgenceId=" + props.agenceId + "&Statut=Actif")
+
+                const interlocuteurFiltre = new FiltrerInterlocuteurCommand();
+                interlocuteurFiltre.agenceId = props.agenceId;
+                interlocuteurFiltre.statut = InterlocuteurStatutEnum.Actif;
+                return filtrerInterlocuteursFeature(interlocuteurFiltre)
                     .then(() => {
-                        const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == "RepresentantLegal" ? -1 : 1);
+                        const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == InterlocuteurRoleEnum.RepresentantLegal ? -1 : 1);
                         props.setInterlocuteurs(int == undefined ? [] : int);
                         props.setChange(false);
                         props.setAjout(false);

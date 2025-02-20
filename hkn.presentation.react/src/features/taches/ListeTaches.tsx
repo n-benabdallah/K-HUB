@@ -2,7 +2,7 @@
 import { CheckOutlined, ClockCircleOutlined, LockOutlined, WarningOutlined } from "@ant-design/icons";
 import { Divider, List, Space } from "antd";
 import { observer } from "mobx-react-lite";
-import { LienTache } from "../../app/models/taches/LienTache";
+import { FiltrerLienTacheCommand, LienTache } from "../../app/models/taches/LienTache";
 import { categorieItems } from '../../app/models/taches/TacheCategorieEnum';
 import { criticiteItems } from '../../app/models/taches/TacheCriticiteEnum';
 import { users } from '../../app/models/Users';
@@ -57,7 +57,11 @@ export default observer(function ListeTaches(props: IMyProps) {
                                             actions={[
                                                 () => restaurerTacheFeature(item.id)
                                                     .then(() => {
-                                                        filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                        const tacheFiltre = new FiltrerLienTacheCommand();
+                                                        tacheFiltre.coucheMetierId = props.coucheMetierId;
+                                                        tacheFiltre.coucheMetier = props.coucheMetier;
+                                                        tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                                                        filtrerLiensTachesFeature(tacheFiltre)
                                                             .then(() => {
                                                                 props.setLiensTaches(tacheStore.liensTaches);
                                                             })
@@ -70,7 +74,11 @@ export default observer(function ListeTaches(props: IMyProps) {
                                                 () => handleModifier(item.id),
                                                 () => supprimerTacheFeature(item.tache.id)
                                                     .then(() => {
-                                                        filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                        const tacheFiltre = new FiltrerLienTacheCommand();
+                                                        tacheFiltre.coucheMetierId = props.coucheMetierId;
+                                                        tacheFiltre.coucheMetier = props.coucheMetier;
+                                                        tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                                                        filtrerLiensTachesFeature(tacheFiltre)
                                                             .then(() => {
                                                                 props.setLiensTaches(tacheStore.liensTaches);
                                                             })

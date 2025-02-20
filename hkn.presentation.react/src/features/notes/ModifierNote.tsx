@@ -4,7 +4,7 @@ import { Button, Drawer, Flex, Form, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { LienNote } from "../../app/models/notes/LienNote";
+import { FiltrerLienNoteCommand, LienNote } from "../../app/models/notes/LienNote";
 import { ModifierNoteCommand, Note } from "../../app/models/notes/Note";
 import { NoteCriticiteEnum, noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { NoteStatutEnum, noteStatutItems } from "../../app/models/notes/NoteStatutEnum";
@@ -31,7 +31,7 @@ interface IMyProps {
 
 export default observer(function ModalNote(props: IMyProps) {
     const { noteStore } = useStore();
-    const { modifierNoteFeature, filtrerNotesFeature } = noteStore;
+    const { modifierNoteFeature, filtrerLiensNotesFeature } = noteStore;
     const [toDelete, setToDelete] = useState(false);
     const [afficheDetails, setAfficheDetails] = useState(false);    
 
@@ -78,7 +78,11 @@ export default observer(function ModalNote(props: IMyProps) {
             .then(() => {
                 message.info('Note mise a jour');
 
-                filtrerNotesFeature("coucheMetierId=" + props.coucheMetierId + "&coucheMetier=" + props.coucheMetier + "&InclureSupprime=" + (props.afficherSupprimes == undefined ? false : props.afficherSupprimes))
+                const LienNoteFiltre = new FiltrerLienNoteCommand();
+                LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                LienNoteFiltre.coucheMetier = props.coucheMetier;
+                LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
+                filtrerLiensNotesFeature(LienNoteFiltre)
                     .then(() => {
                         props.setLiensNotes(noteStore.liensNotes);
                         props.setChangeNote(false);

@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
-import { AgenceTelephone, AjouterAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
+import { AgenceTelephone, AjouterAgenceTelephoneCommand, FiltrerAgenceTelephoneCommand, ModifierAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
 import { TelephoneFonctionEnum, telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -58,7 +58,11 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
             modifierAgenceTelephoneFeature(props.agenceId, command)
                 .then(() => {
                     message.info('AgenceTelephone mise a jour');
-                    filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                    const telephoneFiltre = new FiltrerAgenceTelephoneCommand();
+                    telephoneFiltre.agenceId = props.agenceId;
+                    telephoneFiltre.inclureSupprime = false;
+                    filtrerAgenceTelephoneFeature(props.agenceId, telephoneFiltre)
                         .then(() => {
                             const tels = agenceTelephoneStore.AgencesTelephones;
                             props.setTelephones(tels == undefined ? [] : tels);
@@ -77,7 +81,11 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
             ajouterAgenceTelephoneFeature(props.agenceId, command)
                 .then(() => {
                     message.info('AgenceTelephone ajoutee');
-                    filtrerAgenceTelephoneFeature(props.agenceId, "agenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                    const telephoneFiltre = new FiltrerAgenceTelephoneCommand();
+                    telephoneFiltre.agenceId = props.agenceId;
+                    telephoneFiltre.inclureSupprime = false;
+                    filtrerAgenceTelephoneFeature(props.agenceId, telephoneFiltre)
                         .then(() => {
                             const tels = agenceTelephoneStore.AgencesTelephones;
                             props.setTelephones(tels == undefined ? [] : tels);

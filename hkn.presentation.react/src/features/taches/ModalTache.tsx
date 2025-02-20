@@ -3,7 +3,7 @@ import { CaretDownOutlined, CaretUpOutlined, EditOutlined, WarningOutlined } fro
 import { Button, Divider, Form, Modal, Popover, Space, Steps, StepsProps } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { LienTache } from "../../app/models/taches/LienTache";
+import { FiltrerLienTacheCommand, LienTache } from "../../app/models/taches/LienTache";
 import { categorieItems, TacheCategorieEnum } from '../../app/models/taches/TacheCategorieEnum';
 import { criticiteItems, TacheCriticiteEnum } from '../../app/models/taches/TacheCriticiteEnum';
 import { TacheStatutEnum } from "../../app/models/taches/TacheStatutEnum";
@@ -55,21 +55,21 @@ export default observer(function ModalTache(props: IMyProps) {
     };
 
     function statutProgress() {
-        if (props.personneAffecteeId == undefined && props.statut == "Publie")
+        if (props.personneAffecteeId == undefined && props.statut == TacheStatutEnum.Publie)
             return 0;
-        else if (props.personneAffecteeId != undefined && props.statut == "Publie")
+        else if (props.personneAffecteeId != undefined && props.statut == TacheStatutEnum.Publie)
             return 1;
-        else if (props.personneAffecteeId == undefined && props.statut == "EnCours")
+        else if (props.personneAffecteeId == undefined && props.statut == TacheStatutEnum.EnCours)
             return 1;
-        else if (props.personneAffecteeId != undefined && props.statut == "EnCours")
+        else if (props.personneAffecteeId != undefined && props.statut == TacheStatutEnum.EnCours)
             return 2;
-        else if (props.personneAffecteeId == undefined && props.statut == "EnAttente")
+        else if (props.personneAffecteeId == undefined && props.statut == TacheStatutEnum.EnAttente)
             return 2;
-        else if (props.personneAffecteeId != undefined && props.statut == "EnAttente")
+        else if (props.personneAffecteeId != undefined && props.statut == TacheStatutEnum.EnAttente)
             return 3;
-        else if (props.personneAffecteeId == undefined && props.statut == "Termine")
+        else if (props.personneAffecteeId == undefined && props.statut == TacheStatutEnum.Termine)
             return 3;
-        else if (props.personneAffecteeId != undefined && props.statut == "Termine")
+        else if (props.personneAffecteeId != undefined && props.statut == TacheStatutEnum.Termine)
             return 4;
         else
             return -1;
@@ -132,7 +132,11 @@ export default observer(function ModalTache(props: IMyProps) {
                                         onClick={
                                             () => supprimerTacheFeature(props.lienTache?.tache?.id)
                                                 .then(() => {
-                                                    filtrerLiensTachesFeature("CoucheMetierId=" + props.coucheMetierId + "&CoucheMetier=" + props.coucheMetier + "&InclureSupprime=" + props.afficherSupprimes)
+                                                    const tacheFiltre = new FiltrerLienTacheCommand();
+                                                    tacheFiltre.coucheMetierId = props.coucheMetierId;
+                                                    tacheFiltre.coucheMetier = props.coucheMetier;
+                                                    tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                                                    filtrerLiensTachesFeature(tacheFiltre)
                                                         .then(() => {
                                                             props.setLiensTaches(tacheStore.liensTaches);
                                                             handleCancel();

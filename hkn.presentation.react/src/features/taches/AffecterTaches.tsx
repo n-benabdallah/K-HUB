@@ -7,6 +7,7 @@ import { ModifierTacheCommand, Tache } from "../../app/models/taches/Tache";
 import { useStore } from "../../app/stores/Store";
 import ReturnDiv from "../composants/ReturnDiv";
 import Droppable from "./Droppable";
+import { TacheStatutEnum } from "../../app/models/taches/TacheStatutEnum";
 
 //type Items = {
 //    group1: LienTache[] | undefined,
@@ -47,13 +48,13 @@ function AffecterTaches() {
             .then(() => {
                 console.log(tacheStore.liensTaches);
                 setItems({
-                    group1: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group1"]),
-                    group2: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group2"][0]),
-                    group3: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group3"][0]),
-                    group4: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group4"][0]),
-                    group5: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group5"][0]),
-                    group6: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group6"][0]),
-                    group7: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != "Brouillon" && lienTache.tache.personneAffecteeId == itemsPersonne["group7"][0]),
+                    group1: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group1"]),
+                    group2: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group2"][0]),
+                    group3: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group3"][0]),
+                    group4: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group4"][0]),
+                    group5: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group5"][0]),
+                    group6: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group6"][0]),
+                    group7: tacheStore.liensTaches?.filter(lienTache => lienTache.tache.statut?.toString() != TacheStatutEnum.Brouillon && lienTache.tache.personneAffecteeId == itemsPersonne["group7"][0]),
                 });
             })
     }, [listerTachesFeature])

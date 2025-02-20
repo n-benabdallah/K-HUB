@@ -2,7 +2,7 @@
 import { Checkbox, CheckboxProps, Divider, Drawer, Flex, Form, Input, message } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
-import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
+import { AgenceCoordonneesBancaires, AjouterAgenceCoordonneesBancairesCommand, FiltrerAgenceCoordonneesBancairesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { CoordonneesBancairesTypeEnum, coordonneesBancairesTypeItems } from "../../app/models/courtiers/common/CoordonneesBancairesTypeEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
@@ -60,7 +60,7 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
     const ajouteCoordonnees = (copieRemb: boolean) => {
         const command = new AjouterAgenceCoordonneesBancairesCommand();
         command.agenceId = props.agenceId;
-        command.type = copieRemb ? "Remboursement" : props.type;
+        command.type = copieRemb ? CoordonneesBancairesTypeEnum.Remboursement : props.type;
         command.iban = props.iban;
         command.bic = props.bic;
         command.titulaire = props.titulaire;
@@ -69,7 +69,11 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
         ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
             .then(() => {
                 message.info('AgenceCoordonneesBancaires ajoutee');
-                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+                coordonneesFiltre.agenceId = props.agenceId;
+                coordonneesFiltre.inclureNonActif = false;
+                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                     .then(() => {
                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
@@ -84,7 +88,7 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                 message.info('AgenceCoordonneesBancaires desactivee');
                 const command = new AjouterAgenceCoordonneesBancairesCommand();
                 command.agenceId = props.agenceId;
-                command.type = copieRemb ? "Remboursement" : props.type;
+                command.type = copieRemb ? CoordonneesBancairesTypeEnum.Remboursement : props.type;
                 command.iban = props.iban;
                 command.bic = props.bic;
                 command.titulaire = props.titulaire;
@@ -93,7 +97,11 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                 ajouterAgenceCoordonneesBancairesFeature(props.agenceId, command)
                     .then(() => {
                         message.info('AgenceCoordonneesBancaires ajoutee');
-                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
+
+                        const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+                        coordonneesFiltre.agenceId = props.agenceId;
+                        coordonneesFiltre.inclureNonActif = false;
+                        filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                             .then(() => {
                                 const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                                 props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
@@ -112,7 +120,11 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
         }
 
         if (remboursement) {
-            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&Type=Remboursement&InclureNonActif=false")
+            const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+            coordonneesFiltre.agenceId = props.agenceId;
+            coordonneesFiltre.type = CoordonneesBancairesTypeEnum.Remboursement;
+            coordonneesFiltre.inclureNonActif = false;
+            filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                 .then(() => {
                     const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                     if (coorBanc != undefined && coorBanc.length > 0) {
@@ -129,7 +141,10 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
         desactiverAgenceCoordonneesBancairesFeature(props.agenceId, props.coordonneesBancaires.id)
             .then(() => {
                 message.info('AgenceCoordonneesBancaires desactivee');
-                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureNonActif=false")
+                const coordonneesFiltre = new FiltrerAgenceCoordonneesBancairesCommand();
+                coordonneesFiltre.agenceId = props.agenceId;
+                coordonneesFiltre.inclureNonActif = false;
+                filtrerAgenceCoordonneesBancairesFeature(props.agenceId, coordonneesFiltre)
                     .then(() => {
                         const coorBanc = agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires;
                         props.setCoordonneesBancaires(coorBanc == undefined ? [] : coorBanc);
@@ -197,7 +212,7 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                         <Form.Item>
                             <Input placeholder="Domiciliation" showCount maxLength={200} onChange={handleDomiciliationChange} value={props.domiciliation} />
                         </Form.Item>
-                        {props.type == "Defaut" ?
+                        {props.type == CoordonneesBancairesTypeEnum.Defaut ?
                             <Form.Item>
                                 <Checkbox onChange={handleCheckboxChange} checked={remboursement}>Definir comme RIB de remboursement egalement</Checkbox>
                                 {remboursement ?
