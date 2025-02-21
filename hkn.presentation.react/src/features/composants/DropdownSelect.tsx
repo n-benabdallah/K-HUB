@@ -7,9 +7,7 @@ export default function DropdownSelect({ element, value, items, onclick, allowcl
             title={element}
             value={value}
             onChange={onclick}
-            style={{
-                width: width,
-            }}
+            style={{ width: width }}
             allowClear={allowclear}
             options={items}
             disabled={disabled}

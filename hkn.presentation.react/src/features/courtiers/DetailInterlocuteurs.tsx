@@ -14,7 +14,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
 import ModifierAgenceInterlocuteur from "./ModifierAgenceInterlocuteur";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 import { FiltrerInterlocuteurEmailCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurEmail";
 import { FiltrerInterlocuteurTelephoneCommand } from "../../app/models/courtiers/interlocuteurs/InterlocuteurTelephone";
 
@@ -38,7 +38,6 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
     const [adresseMail, setAdresseMail] = useState<string | undefined>(undefined);
     const [numeroTelephone, setNumeroTelephone] = useState<string | undefined>(undefined);
 
-    const [toDelete, setToDelete] = useState(false);
     const [ajoutInterlocuteur, setAjoutInterlocuteur] = useState(false);
     const [changeInterlocuteur, setChangeInterlocuteur] = useState(false);
 
@@ -92,7 +91,7 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: 'right' }}>
-                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={ajoutInterlocuteur || changeInterlocuteur ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Space>
                     <List
@@ -108,11 +107,11 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                     <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
                                         <div>{interlocuteur.statut != InterlocuteurStatutEnum.Actif ? interlocuteur.statut : undefined}</div>
                                         <>
-                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} />
+                                            <BoutonAction shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} content={<EditOutlined />} onClick={() => handleChangeClick(interlocuteur)} />
                                             <BoutonPopup
                                                 texte="Supprimer l'interlocuteur ?"
-                                                shape={BoutonShape.circle}
-                                                size={BoutonSize.default}
+                                                shape={BoutonShapeEnum.circle}
+                                                size={BoutonSizeEnum.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={interlocuteur.role == InterlocuteurRoleEnum.RepresentantLegal && props.interlocuteurs?.length <= 1}
                                                 onClick={() => {
@@ -144,7 +143,6 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                                                     })
                                                                     const int = interlocuteurStore.Interlocuteurs?.sort((a) => a.role == InterlocuteurRoleEnum.RepresentantLegal ? -1 : 1);
                                                                     props.setInterlocuteurs(int == undefined ? [] : int);
-                                                                    setToDelete(false);
                                                                 })
                                                         })
                                                 }}

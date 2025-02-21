@@ -1,10 +1,10 @@
-export enum BoutonSize {
+export enum BoutonSizeEnum {
     default = "default",
     small = "small",
     large = "large"
 }
 
-export enum BoutonShape{
+export enum BoutonShapeEnum{
     default = "default",
     circle = "circle",
     round = "round"

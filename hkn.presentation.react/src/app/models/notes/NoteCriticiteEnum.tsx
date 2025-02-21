@@ -1,10 +1,10 @@
 import { WarningOutlined } from "@ant-design/icons";
 
 export enum NoteCriticiteEnum {
-    Normal = 0,
-    Alerte = 1,
-    Important = 2,
-    Critique = 3
+    Normal = "Normal",
+    Alerte = "Alerte",
+    Important = "Important",
+    Critique = "Critique"
 }
 
 // TODO affichage textuel de l'enum

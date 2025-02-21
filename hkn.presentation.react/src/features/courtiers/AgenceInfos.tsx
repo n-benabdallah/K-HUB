@@ -13,7 +13,7 @@ import Societe from '../../assets/societe-logo.svg';
 import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 
 interface IMyProps {
@@ -64,16 +64,6 @@ export default observer(function AgenceInfos(props: IMyProps) {
             label: "RCS",
             children: <InfoCopiable info={props.agence?.rcs} />
         },
-        //{
-        //    key: "7",
-        //    label: "Email",
-        //    children: <InfoCopiable info={props.email?.adresseMail} />
-        //},
-        //{
-        //    key: "8",
-        //    label: "Telephone",
-        //    children: <InfoCopiable info={props.telephone?.numeroTelephone} />
-        //},
         {
             key: "7",
             label: "Adresse",
@@ -91,7 +81,7 @@ export default observer(function AgenceInfos(props: IMyProps) {
                 <div onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}>
                     {boutonAction ?
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} onClick={() => handleChangeClick()} content={<EditOutlined />} />
+                            <BoutonAction shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} onClick={() => handleChangeClick()} content={<EditOutlined />} />
                         </div>
 
                         : undefined

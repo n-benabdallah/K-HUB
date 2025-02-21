@@ -11,7 +11,7 @@ import BoutonAction from '../composants/BoutonAction';
 import DropdownSelect from '../composants/DropdownSelect';
 import BoutonNeutre from '../composants/BoutonNeutre';
 import ReturnDiv from '../composants/ReturnDiv';
-import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import { BoutonShapeEnum, BoutonSizeEnum } from '../composants/BoutonEnum';
 import { NoteStatutEnum } from '../../app/models/notes/NoteStatutEnum';
 import { LienNoteModuleEnum } from '../../app/models/notes/LienNoteModuleEnum';
 
@@ -101,8 +101,8 @@ export default observer(function CreerNote (props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={creerNote} />
+                            <BoutonNeutre shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Valider" onClick={creerNote} />
                         </Flex>
                     }
                 >

@@ -6,7 +6,7 @@ import { Agence } from "../../app/models/courtiers/agences/Agence";
 import { useStore } from "../../app/stores/Store";
 import Courtiers from "../../pages/Courtiers";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonSize } from "../composants/BoutonEnum";
+import { BoutonSizeEnum } from "../composants/BoutonEnum";
 
 export default observer(function ListerAgences() {
     const { agenceStore } = useStore();
@@ -36,7 +36,7 @@ export default observer(function ListerAgences() {
                         <ul>
                             {localAgences?.map((agence: Agence) => (
                                 <li>
-                                    <Button onClick={() => { setSelectAgence(true); setSelectedAgenceId(agence.id) }} size={BoutonSize.small}>{agence.nomCommercial}</Button>
+                                    <Button onClick={() => { setSelectAgence(true); setSelectedAgenceId(agence.id) }} size={BoutonSizeEnum.small}>{agence.nomCommercial}</Button>
                                 </li>
                             ))}
                         </ul>

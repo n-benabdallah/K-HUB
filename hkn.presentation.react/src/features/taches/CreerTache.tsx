@@ -12,7 +12,7 @@ import { TacheStatutEnum } from '../../app/models/taches/TacheStatutEnum';
 import { TacheTypeEnum, typeItems } from '../../app/models/taches/TacheTypeEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
-import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import { BoutonShapeEnum, BoutonSizeEnum } from '../composants/BoutonEnum';
 import BoutonNeutre from '../composants/BoutonNeutre';
 import DropdownSelect from '../composants/DropdownSelect';
 import ReturnDiv from '../composants/ReturnDiv';
@@ -120,8 +120,8 @@ export default observer(function CreerTache(props: IMyProps) {
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={creerTache} />
+                            <BoutonNeutre shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Valider" onClick={creerTache} />
                         </Flex>
                     }
                 >

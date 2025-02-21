@@ -8,7 +8,7 @@ import { CoordonneesBancairesTypeEnum } from "../../app/models/courtiers/common/
 import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 import BoutonPopup from "../composants/BoutonPopup";
 import InfoCopiable from "../composants/InfoCopiable";
 import ReturnDiv from "../composants/ReturnDiv";
@@ -31,7 +31,6 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     const [bic, setBic] = useState("");
     const [changeCoordonnees, setChangeCoordonnees] = useState(false);
     const [ajoutCoordonnees, setAjoutCoordonnees] = useState(false);
-    const [toDelete, setToDelete] = useState(false);
     const [boutonAction, setBoutonAction] = useState(false);
     const [boutonActionRemboursement, setBoutonActionRemboursement] = useState(false);
 
@@ -55,7 +54,6 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
     };
 
     const handleCancel = () => {
-        setToDelete(false);
         setAjoutCoordonnees(false);
         setChangeCoordonnees(false);
     };
@@ -77,16 +75,16 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         />
 
                         <Row>
-                        <Col span={12} style={{ paddingLeft: "2%" }}>
-                            {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut).length != 0 ?
-                                <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0])} />
-                                : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Defaut)} />
+                            <Col span={12} style={{ paddingLeft: "2%" }}>
+                                {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut).length != 0 ?
+                                    <BoutonAction size={BoutonSizeEnum.default} shape={BoutonShapeEnum.default} content="Remplacer RIB" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0])} />
+                                    : <BoutonAction size={BoutonSizeEnum.default} shape={BoutonShapeEnum.default} content="Ajouter RIB" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Defaut)} />
                                 }
                             </Col>
                             <Col span={12} style={{ paddingLeft: "2%"}}>
-                            {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement).length != 0 ?
-                                <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)[0])} />
-                                : <BoutonAction size={BoutonSize.default} shape={BoutonShape.default} content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Remboursement)} />
+                                {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement).length != 0 ?
+                                    <BoutonAction size={BoutonSizeEnum.default} shape={BoutonShapeEnum.default} content="Remplacer RIB de remboursement" onClick={() => handleChangeClick(props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement)[0])} />
+                                    : <BoutonAction size={BoutonSizeEnum.default} shape={BoutonShapeEnum.default} content="Ajouter RIB de remboursement" onClick={() => handleAjoutClick(CoordonneesBancairesTypeEnum.Remboursement)} />
                                 }
                             </Col>
                         </Row>
@@ -94,7 +92,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                         <Row>
                         <Col
                             span={12}
-                            style={{ borderLeft: "solid 1px", borderColor: colorsEnum.Primary, padding: "2%", alignContent: "end", minWidth: "300px" }}
+                            style={{ borderLeft: "solid 1px", borderColor: colorsEnum.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
                             onMouseOver={() => setBoutonAction(true)} onMouseOut={() => setBoutonAction(false)}
                         >
                                 {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut).length != 0 ?
@@ -104,8 +102,8 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             {boutonAction ?
                                                 <BoutonPopup
                                                     texte="Supprimer le RIB ?"
-                                                    shape={BoutonShape.circle}
-                                                    size={BoutonSize.default}
+                                                    shape={BoutonShapeEnum.circle}
+                                                    size={BoutonSizeEnum.default}
                                                     content={<DeleteOutlined />}
                                                     disabled={true}
                                                     onClick={() =>
@@ -137,7 +135,7 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
 
                             <Col
                                 span={12}
-                                style={{ borderLeft: "solid 1px", borderColor: colorsEnum.Primary, padding: "2%", alignContent: "end", minWidth: "300px" }}
+                                style={{ borderLeft: "solid 1px", borderColor: colorsEnum.PrincipalBlue, padding: "2%", alignContent: "end", minWidth: "300px" }}
                                 onMouseOver={() => setBoutonActionRemboursement(true)} onMouseOut={() => setBoutonActionRemboursement(false)}
                             >
                                 {props.coordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Remboursement).length != 0 ?
@@ -147,8 +145,8 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                                             {boutonActionRemboursement ?
                                                 <BoutonPopup
                                                     texte="Supprimer le RIB de remboursement ?"
-                                                    shape={BoutonShape.circle}
-                                                    size={BoutonSize.default}
+                                                    shape={BoutonShapeEnum.circle}
+                                                    size={BoutonSizeEnum.default}
                                                     content={<DeleteOutlined />}
                                                     disabled={false}
                                                     onClick={() =>

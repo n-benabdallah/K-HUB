@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { LienTacheCoucheMetierEnum } from '../../app/models/taches/LienTacheCoucheMetierEnum';
 import { useStore } from '../../app/stores/Store';
 import BoutonAction from '../composants/BoutonAction';
-import { BoutonShape, BoutonSize } from '../composants/BoutonEnum';
+import { BoutonShapeEnum, BoutonSizeEnum } from '../composants/BoutonEnum';
 import ReturnDiv from '../composants/ReturnDiv';
 import CreerTache from './CreerTache';
 import FiltrerTaches from './FiltrerTaches';
@@ -79,7 +79,7 @@ export default observer(function Taches(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{display: 'flex'}}>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={creationTache ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationTache(creationTache ? false : true)} />
                         </div>
                         <CreerTache
                             setLiensTaches={setLocalLiensTaches}

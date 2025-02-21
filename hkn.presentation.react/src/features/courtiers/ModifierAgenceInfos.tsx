@@ -4,7 +4,7 @@ import { Divider, Drawer, Flex, Form, Input, List, message, Space } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { Agence, ModifierAgenceCommand } from "../../app/models/courtiers/agences/Agence";
-import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
+import { AgenceCoordonneesPostales, AjouterAgenceCoordonneesPostalesCommand, FiltrerAgenceCoordonneesPostalesCommand, ModifierAgenceCoordonneesPostalesCommand } from "../../app/models/courtiers/agences/AgenceCoordonneesPostales";
 import { AgenceStatutEnum } from "../../app/models/courtiers/agences/AgenceStatutEnum";
 import { CoordonneesPostalesTypeEnum, coordonneesPostalesTypeItems } from "../../app/models/courtiers/common/CoordonneesPostalesTypeEnum";
 import { EchangerRepresentantLegalCommand, Interlocuteur } from "../../app/models/courtiers/interlocuteurs/Interlocuteur";
@@ -15,7 +15,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 
 
 interface IMyProps {
@@ -38,21 +38,20 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
     const { modifierAgenceCoordonneesPostalesFeature, ajouterAgenceCoordonneesPostalesFeature, filtrerAgenceCoordonneesPostalesFeature, supprimerAgenceCoordonneesPostalesFeature } = agenceCoordonneesPostalesStore;
     const { echangerRepresentantLegalFeature } = interlocuteurStore;
 
-    const [selectedCoordonneesPostales, setSelectedCoordonneesPostales] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut"));
-    const [adresseType, setAdresseType] = useState < CoordonneesPostalesTypeEnum|string>("Defaut");
-    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.numeroVoie);
-    const [bis, setBis] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.bis);
-    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.typeVoie);
-    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.libelleVoie);
-    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.complementAdresse);
-    const [cedex, setCedex] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.cedex);
-    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codePostal);
-    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codeCommune);
-    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.libelleCommune);
-    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.find(elem => elem.type == "Defaut")?.codePaysEtranger);
-    const [representantLegal, setRepresentantLegal] = useState({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });
+    const [selectedCoordonneesPostales, setSelectedCoordonneesPostales] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut));
+    const [adresseType, setAdresseType] = useState<CoordonneesPostalesTypeEnum | string>(CoordonneesPostalesTypeEnum.Defaut);
+    const [numeroVoie, setNumeroVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.numeroVoie);
+    const [bis, setBis] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.bis);
+    const [typeVoie, setTypeVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.typeVoie);
+    const [libelleVoie, setLibelleVoie] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.libelleVoie);
+    const [complementAdresse, setComplementAdresse] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.complementAdresse);
+    const [cedex, setCedex] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.cedex);
+    const [codePostal, setCodePostal] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.codePostal);
+    const [codeCommune, setCodeCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.codeCommune);
+    const [libelleCommune, setLibelleCommune] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.libelleCommune);
+    const [codePaysEtranger, setCodePaysEtranger] = useState(props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut)?.codePaysEtranger);
+    const [representantLegal, setRepresentantLegal] = useState({ label: props.representantLegal?.nomPrenom, value: props.representantLegal?.id });
 
-    const [toDelete, setToDelete] = useState(false);
     const [modifierAdresse, setModifierAdresse] = useState(false);
     const [ajouterAdresse, setAjouterAdresse] = useState(false);
 
@@ -182,7 +181,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         props.setNomCommercial(props.agence?.nomCommercial);
         props.setCapitalSocial(props.agence?.capitalSocial);
         props.setRcs(props.agence?.rcs);
-        setRepresentantLegal({ label: props.representantLegal?.nom + " " + props.representantLegal?.prenom, value: props.representantLegal?.id });
+        setRepresentantLegal({ label: props.representantLegal?.nomPrenom, value: props.representantLegal?.id });
     };
 
     const handleSuspendreValidate = () => {
@@ -247,7 +246,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         setCodeCommune(undefined);
         setLibelleCommune(undefined);
         setCodePaysEtranger(undefined);
-        setAdresseType("Affichage");
+        setAdresseType(CoordonneesPostalesTypeEnum.Affichage);
         setAjouterAdresse(true);
     }
 
@@ -270,7 +269,12 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         const newCoordonneesPostales = ajouterAgenceCoordonneesPostalesFeature(props.agenceId, command)
             .then(() => {
                 message.info('Coordonnees Postales ajoutees');
-                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
+
+                const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                coordonneesFiltre.agenceId = props.agenceId;
+                coordonneesFiltre.inclureSupprime = false;
+                coordonneesFiltre.inclureNonActif = false;
+                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
                     .then(() => {
                         props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
                         setAjouterAdresse(false);
@@ -315,7 +319,12 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         const coordonnees = modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
             .then(() => {
                 message.info('Coordonnees Postales mise a jour');
-                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
+
+                const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                coordonneesFiltre.agenceId = props.agenceId;
+                coordonneesFiltre.inclureSupprime = false;
+                coordonneesFiltre.inclureNonActif = false;
+                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
                     .then(() => {
                         props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
                         setModifierAdresse(false);
@@ -326,7 +335,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
     }
 
     const handleDefinirAdresseParDefaut = (item: AgenceCoordonneesPostales) => {
-        const ancienneAdresse = props.coordonneesPostales?.find(elem => elem.type == "Defaut");
+        const ancienneAdresse = props.coordonneesPostales?.find(elem => elem.type == CoordonneesPostalesTypeEnum.Defaut);
         if (ancienneAdresse != undefined) {
             ancienneAdresse.type = CoordonneesPostalesTypeEnum.Affichage;
             const command = new ModifierAgenceCoordonneesPostalesCommand();
@@ -334,7 +343,12 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
             modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
                 .then(() => {
                     message.info('Coordonnees Postales mise a jour');
-                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
+
+                    const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                    coordonneesFiltre.agenceId = props.agenceId;
+                    coordonneesFiltre.inclureSupprime = false;
+                    coordonneesFiltre.inclureNonActif = false;
+                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
                         .then(() => {
                             props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
                             setModifierAdresse(false);
@@ -349,7 +363,12 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
             modifierAgenceCoordonneesPostalesFeature(props.agenceId, command)
                 .then(() => {
                     message.info('Coordonnees Postales mise a jour');
-                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
+
+                    const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                    coordonneesFiltre.agenceId = props.agenceId;
+                    coordonneesFiltre.inclureSupprime = false;
+                    coordonneesFiltre.inclureNonActif = false;
+                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
                         .then(() => {
                             props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
                             setModifierAdresse(false);
@@ -371,58 +390,58 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                     width={"35%"}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
                     <Form>
                         <Flex gap="middle">
-                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit"
+                            {props.agence?.statut == AgenceStatutEnum.Actif || props.agence?.statut == AgenceStatutEnum.Inscrit
                                 ? <BoutonPopup
                                     texte="Suspendre l'agence ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Suspendre"
                                     onClick={handleSuspendreValidate}
                                 />
                                 : undefined
                             }
-                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu"
+                            {props.agence?.statut == AgenceStatutEnum.Actif || props.agence?.statut == AgenceStatutEnum.Inscrit || props.agence?.statut == AgenceStatutEnum.Suspendu
                                 ? <BoutonPopup
                                     texte="Fermer l'agence ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Fermer"
                                     onClick={handleFermerValidate}
                                 />
                                 : undefined
                             }
-                            {props.agence?.statut == "Actif" || props.agence?.statut == "Inscrit" || props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
+                            {props.agence?.statut == AgenceStatutEnum.Actif || props.agence?.statut == AgenceStatutEnum.Inscrit || props.agence?.statut == AgenceStatutEnum.Suspendu || props.agence?.statut == AgenceStatutEnum.Ferme
                                 ? <BoutonPopup
                                     texte="Radier l'agence ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Radier"
                                     onClick={handleRadierValidate}
                                 />
                                 : undefined
                             }
-                            {props.agence?.statut == "Inscrit"
+                            {props.agence?.statut == AgenceStatutEnum.Inscrit
                                 ? <BoutonPopup
                                     texte="Activer l'agence ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Activer"
                                     onClick={handleActiverValidate}
                                 />
                                 : undefined
                             }
-                            {props.agence?.statut == "Suspendu" || props.agence?.statut == "Ferme"
+                            {props.agence?.statut == AgenceStatutEnum.Suspendu || props.agence?.statut == AgenceStatutEnum.Ferme
                                 ? <BoutonPopup
                                     texte="Reactiver l'agence ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Reactiver"
                                     onClick={handleActiverValidate}
                                 />
@@ -454,7 +473,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                         <Divider />
 
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={ajouterAdresse ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjouterAdresse} />
                         </div>
                         <br /><br />
 
@@ -467,25 +486,29 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                         key={item.id}
                                         avatar={undefined}
                                         titre={undefined}
-                                        description={<p style={{ color: "black" }} >{item.type != "Defaut" ? item.adresse : <b>{item.adresse}</b>}</p>}
+                                        description={<p style={{ color: "black" }} >{item.type != CoordonneesPostalesTypeEnum.Defaut ? item.adresse : <b>{item.adresse}</b>}</p>}
                                         action={
                                             <Space direction="horizontal" style={{ justifyContent: 'space-between', alignItems: "baseline" }}>
                                                 <>
-                                                    {item.type != "Defaut" ?
-                                                        <BoutonNeutre shape={BoutonShape.circle} size={BoutonSize.default} content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
+                                                    {item.type != CoordonneesPostalesTypeEnum.Defaut ?
+                                                        <BoutonNeutre shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} content={<HomeOutlined />} onClick={() => handleDefinirAdresseParDefaut(item)} />
                                                         : undefined
                                                     }
-                                                    <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
+                                                    <BoutonAction shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} content={<EditOutlined />} onClick={() => handleModifierAdresse(item)} />
                                                     <BoutonPopup
                                                         texte="Supprimer l'adresse ?"
-                                                        shape={BoutonShape.circle}
-                                                        size={BoutonSize.default}
+                                                        shape={BoutonShapeEnum.circle}
+                                                        size={BoutonSizeEnum.default}
                                                         content={<DeleteOutlined />}
-                                                        disabled={item.type == "Defaut"}
+                                                        disabled={item.type == CoordonneesPostalesTypeEnum.Defaut}
                                                         onClick={() =>
                                                             supprimerAgenceCoordonneesPostalesFeature(props.agenceId, item.id)
                                                                 .then(() => {
-                                                                    filtrerAgenceCoordonneesPostalesFeature(props.agenceId, "AgenceId=" + props.agenceId + "&InclureSupprime=false&InclureNonActif=false")
+                                                                    const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                                                                    coordonneesFiltre.agenceId = props.agenceId;
+                                                                    coordonneesFiltre.inclureSupprime = false;
+                                                                    coordonneesFiltre.inclureNonActif = false;
+                                                                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
                                                                         .then(() => {
                                                                             props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
                                                                         })
@@ -509,8 +532,8 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                             width={"30%"}
                             footer={
                                 <Flex justify="space-between">
-                                    <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
-                                    <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
+                                    <BoutonNeutre shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Annuler" onClick={() => { setModifierAdresse(false); setAjouterAdresse(false) }} />
+                                    <BoutonAction shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Valider" onClick={() => modifierAdresse ? handleModifierCoordonneesPostales() : ajouterAdresse ? handleAjouterCoordonneesPostales() : undefined} />
                                 </Flex>
                             }
                         >

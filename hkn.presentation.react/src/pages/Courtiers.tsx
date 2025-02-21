@@ -191,288 +191,271 @@ export default observer(function Courtiers(props: IMyProps) {
     return (
         <ReturnDiv
             content={
-                <ConfigProvider
-                    theme={{
-                        token: {
-                            borderRadiusLG: 0
-                        },
-                        components: {
-                            Tabs: {
-                                cardBg: "white",
-                                itemSelectedColor: "white",
-                                itemColor: "gray",
-                                itemHoverColor: colorsEnum.Primary,
-                                colorBgContainer: colorsEnum.Primary
-                            },
-                        },
-                    }}
-                >
-                    <Tabs
-                        size="large"
-                        onChange={onChange}
-                        activeKey={activeKey}
-                        type="card"
-                        items={[
-                            {
-                                label: "COURTIER",
-                                key: "1",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color="#0568b4" style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                <Tabs
+                    size="large"
+                    onChange={onChange}
+                    activeKey={activeKey}
+                    type="card"
+                    items={[
+                        {
+                            label: "COURTIER",
+                            key: "1",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <ResumeAgenceInterlocuteurs
-                                                        interlocuteurs={localInterlocuteurs}
-                                                        representantLegal={representantLegal}
-                                                        setActiveKey={setActiveKey}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                            <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <ResumeAgenceCoordonnees
-                                                        email={localEmails.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
-                                                        telephone={localTelephones?.filter(e => e.fonction == TelephoneFonctionEnum.Defaut)[0]}
-                                                        setActiveKey={setActiveKey}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                            <Col span={8}>
-                                                <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", height: "96%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <ResumeAgenceCoordonneesBancaires
-                                                        coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0]}
-                                                        setActiveKey={setActiveKey}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={12}>
-                                                <Card hoverable={true} style={{ marginTop: "1%", marginRight: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <ResumeNotes
-                                                        liensNotes={localLiensNotes} setLiensNotes={setLocalLiensNotes}
-                                                        setActiveKey={setActiveKey}
-                                                        actionsDisabeled={true}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                            <Col span={12}>
-                                                <Card hoverable={true} style={{ marginTop: "1%", marginLeft: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <ResumeTaches
-                                                        liensTaches={localLiensTaches} setLiensTaches={setLocalLiensTaches}
-                                                        setActiveKey={setActiveKey}
-                                                        actionsDisabeled={true}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "INFORMATIONS",
-                                key: "2",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
-                                                </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24}>
-                                                <DetailAgence
-                                                    agence={localAgence} setAgence={setLocalAgence}
-                                                    coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales}
-                                                    representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal}
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={8}>
+                                            <Card hoverable={true} style={{ marginBottom: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <ResumeAgenceInterlocuteurs
                                                     interlocuteurs={localInterlocuteurs}
-                                                    interlocuteursNoms={interlocuteursNoms}
-                                                    email={localEmails?.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
-                                                    telephone={localTelephones?.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
+                                                    representantLegal={representantLegal}
+                                                    setActiveKey={setActiveKey}
                                                 />
-                                            </Col>
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "INTERLOCUTEURS (" + (localInterlocuteurs != undefined ? localInterlocuteurs?.length : "0") + ")",
-                                key: "3",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                                            </Card>
+                                        </Col>
+                                        <Col span={8}>
+                                            <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", marginRight: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <ResumeAgenceCoordonnees
+                                                    email={localEmails.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
+                                                    telephone={localTelephones?.filter(e => e.fonction == TelephoneFonctionEnum.Defaut)[0]}
+                                                    setActiveKey={setActiveKey}
+                                                />
+                                            </Card>
+                                        </Col>
+                                        <Col span={8}>
+                                            <Card hoverable={true} style={{ marginBottom: "1%", marginLeft: "1%", height: "96%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <ResumeAgenceCoordonneesBancaires
+                                                    coordonneesBancaires={localCoordonneesBancaires?.filter(e => e.type == CoordonneesBancairesTypeEnum.Defaut)[0]}
+                                                    setActiveKey={setActiveKey}
+                                                />
+                                            </Card>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={12}>
+                                            <Card hoverable={true} style={{ marginTop: "1%", marginRight: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <ResumeNotes
+                                                    liensNotes={localLiensNotes} setLiensNotes={setLocalLiensNotes}
+                                                    setActiveKey={setActiveKey}
+                                                    actionsDisabeled={true}
+                                                />
+                                            </Card>
+                                        </Col>
+                                        <Col span={12}>
+                                            <Card hoverable={true} style={{ marginTop: "1%", marginLeft: "1%", height: '100%', cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <ResumeTaches
+                                                    liensTaches={localLiensTaches} setLiensTaches={setLocalLiensTaches}
+                                                    setActiveKey={setActiveKey}
+                                                    actionsDisabeled={true}
+                                                />
+                                            </Card>
+                                        </Col>
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "INFORMATIONS",
+                            key: "2",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Card style={{ border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <DetailInterlocuteurs
-                                                        agenceId={localAgence == undefined ? "" : localAgence.id}
-                                                        interlocuteurs={localInterlocuteurs} setInterlocuteurs={setLocalInterlocuteurs}
-                                                    />
-                                                </Card>
-                                            </Col >
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "CONTACT",
-                                key: "4",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24}>
+                                            <DetailAgence
+                                                agence={localAgence} setAgence={setLocalAgence}
+                                                coordonneesPostales={localCoordonneesPostales} setCoordonneesPostales={setLocalCoordonneesPostales}
+                                                representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal}
+                                                interlocuteurs={localInterlocuteurs}
+                                                interlocuteursNoms={interlocuteursNoms}
+                                                email={localEmails?.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
+                                                telephone={localTelephones?.filter(e => e.fonction == EmailFonctionEnum.Defaut)[0]}
+                                            />
+                                        </Col>
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "INTERLOCUTEURS (" + (localInterlocuteurs != undefined ? localInterlocuteurs?.length : "0") + ")",
+                            key: "3",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24}>
-                                                <DetailAgenceCoordonnees
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <DetailInterlocuteurs
                                                     agenceId={localAgence == undefined ? "" : localAgence.id}
-                                                    emails={localEmails} setEmails={setLocalEmails}
-                                                    telephones={localTelephones} setTelephones={setLocalTelephones}
+                                                    interlocuteurs={localInterlocuteurs} setInterlocuteurs={setLocalInterlocuteurs}
                                                 />
-                                            </Col>
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "COORDONNEES BANCAIRES (" + (localCoordonneesBancaires != undefined ? localCoordonneesBancaires?.length : "0") + ")",
-                                key: "5",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                                            </Card>
+                                        </Col >
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "CONTACT",
+                            key: "4",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Card style={{ border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                    <DetailAgenceCoordonneesBancaires
-                                                        agenceId={localAgence == undefined ? "" : localAgence.id}
-                                                        coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires}
-                                                    />
-                                                </Card>
-                                            </Col>
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "NOTES (" + (localLiensNotes != undefined ? localLiensNotes?.length : "0") + ")",
-                                key: "6",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24}>
+                                            <DetailAgenceCoordonnees
+                                                agenceId={localAgence == undefined ? "" : localAgence.id}
+                                                emails={localEmails} setEmails={setLocalEmails}
+                                                telephones={localTelephones} setTelephones={setLocalTelephones}
+                                            />
+                                        </Col>
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "COORDONNEES BANCAIRES (" + (localCoordonneesBancaires != undefined ? localCoordonneesBancaires?.length : "0") + ")",
+                            key: "5",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Card style={{ border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px", height: '100%' }}>
-                                                    <Notes
-                                                        coucheMetierId={localAgence == undefined ? "" : localAgence.id}
-                                                        coucheMetier={"Contrat"}
-                                                    />
-                                                </Card>
-                                            </Col >
-                                        </Row>
-                                    </div>
-                            },
-                            {
-                                label: "TACHES (" + (localLiensTaches != undefined ? localLiensTaches?.length : "0") + ")",
-                                key: "7",
-                                children:
-                                    <div>
-                                        <Row>
-                                            <Col span={24}>
-                                                <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
-                                                    <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.Primary} style={{ transform: "translate(0px,40px)" }}>
-                                                        <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.Primary, borderRadius: "0px" }}>
-                                                            <ResumeAgence
-                                                                displayAgence={localAgence}
-                                                                setActiveKey={setActiveKey}
-                                                            />
-                                                        </Card>
-                                                    </Badge.Ribbon>
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                <DetailAgenceCoordonneesBancaires
+                                                    agenceId={localAgence == undefined ? "" : localAgence.id}
+                                                    coordonneesBancaires={localCoordonneesBancaires} setCoordonneesBancaires={setLocalCoordonneesBancaires}
+                                                />
+                                            </Card>
+                                        </Col>
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "NOTES (" + (localLiensNotes != undefined ? localLiensNotes?.length : "0") + ")",
+                            key: "6",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
                                                 </Badge.Ribbon>
-                                            </Col>
-                                        </Row>
-                                        <Row>
-                                            <Col span={24} >
-                                                <Card style={{ border: "1px solid", borderColor: colorsEnum.Primary, borderRadius: "0px", height: '100%' }}>
-                                                    <Taches
-                                                        coucheMetierId={localAgence == undefined ? "" : localAgence.id}
-                                                        coucheMetier={LienTacheCoucheMetierEnum.Contrat}
-                                                    />
-                                                </Card>
-                                            </Col >
-                                        </Row>
-                                    </div>
-                            },
-                        ]}
-                    />
-                </ConfigProvider>
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue, height: '100%' }}>
+                                                <Notes
+                                                    coucheMetierId={localAgence == undefined ? "" : localAgence.id}
+                                                    coucheMetier={LienNoteCoucheMetierEnum.Contrat}
+                                                />
+                                            </Card>
+                                        </Col >
+                                    </Row>
+                                </div>
+                        },
+                        {
+                            label: "TACHES (" + (localLiensTaches != undefined ? localLiensTaches?.length : "0") + ")",
+                            key: "7",
+                            children:
+                                <div>
+                                    <Row>
+                                        <Col span={24}>
+                                            <Badge.Ribbon text={localAgence?.statut} color={localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                                <Badge.Ribbon text={localAgence?.type + (localAgence?.type == AgenceTypeEnum.Agent ? " de " + localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                                        <ResumeAgence
+                                                            displayAgence={localAgence}
+                                                            setActiveKey={setActiveKey}
+                                                        />
+                                                    </Card>
+                                                </Badge.Ribbon>
+                                            </Badge.Ribbon>
+                                        </Col>
+                                    </Row>
+                                    <Row>
+                                        <Col span={24} >
+                                            <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue, height: '100%' }}>
+                                                <Taches
+                                                    coucheMetierId={localAgence == undefined ? "" : localAgence.id}
+                                                    coucheMetier={LienTacheCoucheMetierEnum.Contrat}
+                                                />
+                                            </Card>
+                                        </Col >
+                                    </Row>
+                                </div>
+                        },
+                    ]}
+                />
             }
         />
     );

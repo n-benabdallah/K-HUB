@@ -4,13 +4,14 @@ import { Flex, Space, Switch } from 'antd';
 import Search from 'antd/es/input/Search';
 import { observer } from "mobx-react-lite";
 import { useState } from 'react';
-import { LienNote } from '../../app/models/notes/LienNote';
+import { FiltrerLienNoteCommand, LienNote } from '../../app/models/notes/LienNote';
 import { noteCriticiteItems } from '../../app/models/notes/NoteCriticiteEnum';
 import { noteStatutItems } from '../../app/models/notes/NoteStatutEnum';
 import { noteVisibiliteItems } from '../../app/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../app/stores/Store';
 import DropdownSelect from '../composants/DropdownSelect';
 import ReturnDiv from '../composants/ReturnDiv'; 
+import { LienNoteModuleEnum } from '../../app/models/notes/LienNoteModuleEnum';
 
 interface IMyProps {
     setLiensNotes: (arg0: LienNote[] | undefined) => void,
@@ -22,7 +23,7 @@ interface IMyProps {
 export default observer(function FiltrerNotes(props: IMyProps) {
 
     const { noteStore } = useStore();
-    const { filtrerNotesFeature } = noteStore;
+    const { filtrerLiensNotesFeature } = noteStore;
 
     const [visibilite, setVisibilite] = useState("");
     const [criticite, setCriticite] = useState("");
@@ -30,15 +31,22 @@ export default observer(function FiltrerNotes(props: IMyProps) {
     const [commentaire, setCommentaire] = useState("");
     const [coucheMetier, setCoucheMetier] = useState(props.coucheMetier);
     const [coucheMetierId, setCoucheMetierId] = useState(props.coucheMetierId);
-    const [module, setModule] = useState("ModuleNotes");
+    const [module, setModule] = useState(LienNoteModuleEnum.ModuleNotes);
     const [inclureSupprime, setInclureSupprime] = useState(false);
 
     function handleStatutChange(event: string) {
         setStatut(event);
-        const filtre = resetFiltre(coucheMetierId, coucheMetier, event, criticite, visibilite, commentaire, inclureSupprime.toString());
-        filtrerNotesFeature(filtre)
+
+        const LienNoteFiltre = new FiltrerLienNoteCommand();
+        LienNoteFiltre.coucheMetierId = coucheMetierId;
+        LienNoteFiltre.coucheMetier = coucheMetier;
+        LienNoteFiltre.statut = event;
+        LienNoteFiltre.criticite = criticite;
+        LienNoteFiltre.visibilite = visibilite;
+        LienNoteFiltre.commentaire = commentaire;
+        LienNoteFiltre.inclureSupprime = inclureSupprime;
+        filtrerLiensNotesFeature(LienNoteFiltre)
             .then(() => {
-                console.log(filtre);
                 console.log(noteStore.liensNotes);
                 props.setLiensNotes(noteStore.liensNotes);
             });
@@ -46,10 +54,17 @@ export default observer(function FiltrerNotes(props: IMyProps) {
 
     function handleVisibiliteChange(event: string) {
         setVisibilite(event);
-        const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, event, commentaire, inclureSupprime.toString());
-        filtrerNotesFeature(filtre)
+
+        const LienNoteFiltre = new FiltrerLienNoteCommand();
+        LienNoteFiltre.coucheMetierId = coucheMetierId;
+        LienNoteFiltre.coucheMetier = coucheMetier;
+        LienNoteFiltre.statut = statut;
+        LienNoteFiltre.criticite = criticite;
+        LienNoteFiltre.visibilite = event;
+        LienNoteFiltre.commentaire = commentaire;
+        LienNoteFiltre.inclureSupprime = inclureSupprime;
+        filtrerLiensNotesFeature(LienNoteFiltre)
             .then(() => {
-                console.log(filtre);
                 console.log(noteStore.liensNotes);
                 props.setLiensNotes(noteStore.liensNotes);
             });
@@ -57,10 +72,17 @@ export default observer(function FiltrerNotes(props: IMyProps) {
 
     function handleCriticiteChange(event: string) {
         setCriticite(event);
-        const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, event, visibilite, commentaire, inclureSupprime.toString());
-        filtrerNotesFeature(filtre)
+
+        const LienNoteFiltre = new FiltrerLienNoteCommand();
+        LienNoteFiltre.coucheMetierId = coucheMetierId;
+        LienNoteFiltre.coucheMetier = coucheMetier;
+        LienNoteFiltre.statut = statut;
+        LienNoteFiltre.criticite = event;
+        LienNoteFiltre.visibilite = visibilite;
+        LienNoteFiltre.commentaire = commentaire;
+        LienNoteFiltre.inclureSupprime = inclureSupprime;
+        filtrerLiensNotesFeature(LienNoteFiltre)
             .then(() => {
-                console.log(filtre);
                 console.log(noteStore.liensNotes);
                 props.setLiensNotes(noteStore.liensNotes);
             });
@@ -71,10 +93,16 @@ export default observer(function FiltrerNotes(props: IMyProps) {
     }
 
     function handleSearch() {
-        const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, inclureSupprime.toString());
-        filtrerNotesFeature(filtre)
+        const LienNoteFiltre = new FiltrerLienNoteCommand();
+        LienNoteFiltre.coucheMetierId = coucheMetierId;
+        LienNoteFiltre.coucheMetier = coucheMetier;
+        LienNoteFiltre.statut = statut;
+        LienNoteFiltre.criticite = criticite;
+        LienNoteFiltre.visibilite = visibilite;
+        LienNoteFiltre.commentaire = commentaire;
+        LienNoteFiltre.inclureSupprime = inclureSupprime;
+        filtrerLiensNotesFeature(LienNoteFiltre)
             .then(() => {
-                console.log(filtre);
                 console.log(noteStore.liensNotes);
                 props.setLiensNotes(noteStore.liensNotes);
             });
@@ -84,43 +112,19 @@ export default observer(function FiltrerNotes(props: IMyProps) {
         setInclureSupprime(event);
         props.setAfficherSupprimes(event);
 
-        const filtre = resetFiltre(coucheMetierId, coucheMetier, statut, criticite, visibilite, commentaire, event.toString());
-        filtrerNotesFeature(filtre)
+        const LienNoteFiltre = new FiltrerLienNoteCommand();
+        LienNoteFiltre.coucheMetierId = coucheMetierId;
+        LienNoteFiltre.coucheMetier = coucheMetier;
+        LienNoteFiltre.statut = statut;
+        LienNoteFiltre.criticite = criticite;
+        LienNoteFiltre.visibilite = visibilite;
+        LienNoteFiltre.commentaire = commentaire;
+        LienNoteFiltre.inclureSupprime = event;
+        filtrerLiensNotesFeature(LienNoteFiltre)
             .then(() => {
-                console.log(filtre);
                 console.log(noteStore.liensNotes);
                 props.setLiensNotes(noteStore.liensNotes);
             });
-    }
-
-    const resetFiltre = function (localCoucheMetierId: string, localCoucheMetier: string, localStatut: string, localCriticite: string, localVisibilite: string, localCommentaire: string, localInclureSupprime: string): string {
-        let filtre = "";
-        if (localCoucheMetierId != '' && localCoucheMetierId != undefined) {
-            filtre = filtre + `coucheMetierId=${localCoucheMetierId}&`;
-        }
-
-        if (localCoucheMetier != '' && localCoucheMetier != undefined) {
-            filtre = filtre + `coucheMetier=${localCoucheMetier}&`;
-        }
-
-        if (localStatut != '' && localStatut != undefined) {
-            filtre = filtre + `Statut=${localStatut}&`;
-        }
-
-        if (localCriticite != '' && localCriticite != undefined) {
-            filtre = filtre + `Criticite=${localCriticite}&`;
-        }
-
-        if (localVisibilite != '' && localVisibilite != undefined) {
-            filtre = filtre + `Visibilite=${localVisibilite}&`;
-        }
-
-        if (localCommentaire != '' && localCommentaire != undefined) {
-            filtre = filtre + `Commentaire=${localCommentaire}&`;
-        }
-
-        filtre = filtre + `InclureSupprime=${localInclureSupprime}`;
-        return filtre;
     }
 
     //function handleCoucheMetierChange(event: React.ChangeEvent<HTMLSelectElement>) {

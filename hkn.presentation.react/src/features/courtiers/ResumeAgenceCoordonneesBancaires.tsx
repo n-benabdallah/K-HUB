@@ -20,7 +20,14 @@ export default observer(function ResumeAgenceCoordonneesBancaires(props: IMyProp
                     content={
                         <>
                             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap', color: "black" }}>
-                                <div>{props.coordonneesBancaires?.iban != undefined ? <>{(props.coordonneesBancaires?.iban.match(/.{1,4}/g))?.join(' ')} <CopyOutlined onClick={() => navigator.clipboard.writeText(props.coordonneesBancaires?.iban)} /></> : "Non renseigne"}</div>
+                                <div>
+                                    {props.coordonneesBancaires?.iban != undefined ?
+                                        <>
+                                            {(props.coordonneesBancaires?.iban.match(/.{1,4}/g))?.join(' ')}
+                                            <CopyOutlined onClick={() => navigator.clipboard.writeText(props.coordonneesBancaires?.iban)} />
+                                        </>
+                                        : "Non renseigne"}
+                                </div>
                             </Typography.Title>
                         </>
                     }

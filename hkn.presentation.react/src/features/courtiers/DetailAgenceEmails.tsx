@@ -4,7 +4,7 @@ import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceEmail, FiltrerAgenceEmailCommand } from "../../app/models/courtiers/agences/AgenceEmail";
-import { EmailFonctionEnum } from "../../app/models/courtiers/common/EmailFonctionEnum";
+import { EmailFonctionEnum, emailFonctionItems } from "../../app/models/courtiers/common/EmailFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
@@ -12,7 +12,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceEmail from "./ModifierAgenceEmail";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -28,7 +28,6 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
     const [libelle, setLibelle] = useState("");
     const [fonction, setFonction] = useState<EmailFonctionEnum | string>(EmailFonctionEnum.Supplementaire);
 
-    const [toDelete, setToDelete] = useState(false);
     const [ajoutEmail, setAjoutEmail] = useState(false);
     const [changeEmail, setChangeEmail] = useState(false);
 
@@ -57,7 +56,6 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
     };
 
     const handleCancel = () => {
-        setToDelete(false);
         setAjoutEmail(false);
         setChangeEmail(false);
     };
@@ -84,7 +82,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={ajoutEmail || changeEmail ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -94,29 +92,19 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                         renderItem={(email, index) => (
                             <ItemListInvisibleActions
                                 key={index}
-                                avatar={
-                                    <Tag>
-                                        {email.fonction == "Defaut" ? "Def"
-                                            : email.fonction == "Affichage" ? "Aff"
-                                                : email.fonction == "BordereauCommissions" ? "Com"
-                                                    : email.fonction == "Production" ? "Prd"
-                                                        : email.fonction == "Impaye" ? "Imp"
-                                                            : email.fonction == "Supplementaire" ? "Sup"
-                                                                : undefined}
-                                    </Tag>
-                                }
+                                avatar={<Tag>{emailFonctionItems.find(e => e.label == email.fonction)?.tag}</Tag>}
                                 titre={<InfoCopiable info={email.adresseMail} />}
                                 description={<div style={{ fontStyle: "italic" }}>{email.libelle}</div>}
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
+                                            <BoutonAction shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} content={<EditOutlined />} onClick={() => handleChangeClick(email)} />
                                             <BoutonPopup
                                                 texte="Supprimer l'email ?"
-                                                shape={BoutonShape.circle}
-                                                size={BoutonSize.default}
+                                                shape={BoutonShapeEnum.circle}
+                                                size={BoutonSizeEnum.default}
                                                 content={<DeleteOutlined />}
-                                                disabled={email.fonction == "Defaut"}
+                                                disabled={email.fonction == EmailFonctionEnum.Defaut}
                                                 onClick={() =>
                                                     supprimerAgenceEmailFeature(props.agenceId, email.id)
                                                         .then(() => {

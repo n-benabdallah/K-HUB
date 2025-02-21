@@ -1,3 +1,3 @@
 export enum LienNoteModuleEnum {
-	ModuleNotes = 0
+	ModuleNotes = "ModuleNotes"
 }

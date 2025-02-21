@@ -3,7 +3,7 @@ import { Progress } from 'antd';
 import { useState } from 'react';
 import { useTimer } from 'react-timer-hook';
 import BoutonDanger from './BoutonDanger';
-import { BoutonShape, BoutonSize } from './BoutonEnum';
+import { BoutonShapeEnum, BoutonSizeEnum } from './BoutonEnum';
 
 export default function BoutonTimer({ timer, whileWaiting, disabled, onClick }) {
     const {
@@ -24,8 +24,8 @@ export default function BoutonTimer({ timer, whileWaiting, disabled, onClick }) 
 
     return (
         <BoutonDanger
-            shape={BoutonShape.circle}
-            size={BoutonSize.default}
+            shape={BoutonShapeEnum.circle}
+            size={BoutonSizeEnum.default}
             disabled={disabled}
             onClick={() => {
                 if (toDelete) {

@@ -4,7 +4,7 @@ import { Flex, List, Space, Tag, Typography } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import { AgenceTelephone, FiltrerAgenceTelephoneCommand } from "../../app/models/courtiers/agences/AgenceTelephone";
-import { TelephoneFonctionEnum } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
+import { TelephoneFonctionEnum, telephoneFonctionItems } from "../../app/models/courtiers/common/TelephoneFonctionEnum";
 import { useStore } from "../../app/stores/Store";
 import BoutonAction from "../composants/BoutonAction";
 import InfoCopiable from "../composants/InfoCopiable";
@@ -12,7 +12,7 @@ import ItemListInvisibleActions from "../composants/ItemListInvisibleActions";
 import BoutonPopup from "../composants/BoutonPopup";
 import ModifierAgenceTelephone from "./ModifierAgenceTelephone";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 
 interface IMyProps {
     agenceId: string,
@@ -28,7 +28,6 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
     const [libelle, setLibelle] = useState("");
     const [fonction, setFonction] = useState<TelephoneFonctionEnum | string>(TelephoneFonctionEnum.Supplementaire);
 
-    const [toDelete, setToDelete] = useState(false);
     const [ajoutTelephone, setAjoutTelephone] = useState(false);
     const [changeTelephone, setChangeTelephone] = useState(false);
 
@@ -56,7 +55,6 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
     };
 
     const handleCancel = () => {
-        setToDelete(false);
         setAjoutTelephone(false);
         setChangeTelephone(false);
     };
@@ -82,7 +80,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                             }
                         </div>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShape.round} size={BoutonSize.default} content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={ajoutTelephone || changeTelephone ? <MinusOutlined /> : <PlusOutlined />} onClick={handleAjoutClick} />
                         </div>
                     </Flex>
                     <List
@@ -92,26 +90,19 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                         renderItem={(telephone, index) => (
                             <ItemListInvisibleActions
                                 key={index}
-                                avatar={
-                                    <Tag>
-                                        {telephone.fonction == "Defaut" ? "Def"
-                                            : telephone.fonction == "Affichage" ? "Aff"
-                                                : telephone.fonction == "Supplementaire" ? "Sup"
-                                                    : undefined}
-                                    </Tag>
-                                }
+                                avatar={<Tag>{telephoneFonctionItems.find(e => e.label == telephone.fonction)?.tag}</Tag>}
                                 titre={<InfoCopiable info={telephone.numeroTelephone} />}
                                 description={<div style={{ fontStyle: "italic" }}>{telephone.libelle}</div>}
                                 action={
                                     <Space direction="horizontal" style={{ width: '100%', justifyContent: 'right', alignItems: "baseline" }}>
                                         <>
-                                            <BoutonAction shape={BoutonShape.circle} size={BoutonSize.default} content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} />
+                                            <BoutonAction shape={BoutonShapeEnum.circle} size={BoutonSizeEnum.default} content={<EditOutlined />} onClick={() => handleChangeClick(telephone)} />
                                             <BoutonPopup
                                                 texte="Supprimer le telephone ?"
-                                                shape={BoutonShape.circle}
-                                                size={BoutonSize.default}
+                                                shape={BoutonShapeEnum.circle}
+                                                size={BoutonSizeEnum.default}
                                                 content={<DeleteOutlined />}
-                                                disabled={telephone.fonction == "Defaut"}
+                                                disabled={telephone.fonction == TelephoneFonctionEnum.Defaut}
                                                 onClick={() =>
                                                     supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
                                                         .then(() => {

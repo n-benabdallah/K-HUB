@@ -12,7 +12,7 @@ import { users } from '../../app/models/Users';
 import { useStore } from "../../app/stores/Store";
 import BoutonTimer from "../composants/BoutonTimer";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape } from "../composants/BoutonEnum";
+import { BoutonShapeEnum } from "../composants/BoutonEnum";
 import { LienTacheCoucheMetierEnum } from "../../app/models/taches/LienTacheCoucheMetierEnum";
 
 interface IMyProps {
@@ -121,7 +121,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                     <Divider type="vertical" />
                                 </Form.Item>
                                 <Form.Item>
-                                    <Button shape={BoutonShape.circle} style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
+                                    <Button shape={BoutonShapeEnum.circle} style={{ borderColor: "darkorange" }} onClick={props.handleChangeClick}>
                                         <EditOutlined style={{ color: "darkorange" }} />
                                     </Button>
                                 </Form.Item>

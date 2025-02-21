@@ -10,7 +10,7 @@ import DropdownSelect from "../composants/DropdownSelect";
 import BoutonNeutre from "../composants/BoutonNeutre";
 import BoutonPopup from "../composants/BoutonPopup";
 import ReturnDiv from "../composants/ReturnDiv";
-import { BoutonShape, BoutonSize } from "../composants/BoutonEnum";
+import { BoutonShapeEnum, BoutonSizeEnum } from "../composants/BoutonEnum";
 
 
 interface IMyProps {
@@ -171,8 +171,8 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                     closable={false}
                     footer={
                         <Flex justify="space-between">
-                            <BoutonNeutre shape={BoutonShape.default} size={BoutonSize.large} content="Annuler" onClick={handleCancel} />
-                            <BoutonAction shape={BoutonShape.default} size={BoutonSize.large} content="Valider" onClick={handleChangeValidate} />
+                            <BoutonNeutre shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Annuler" onClick={handleCancel} />
+                            <BoutonAction shape={BoutonShapeEnum.default} size={BoutonSizeEnum.large} content="Valider" onClick={handleChangeValidate} />
                         </Flex>
                     }
                 >
@@ -181,8 +181,8 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                             <>
                                 <BoutonPopup
                                     texte="Desactiver la coordonnee bancaire ?"
-                                    shape={BoutonShape.default}
-                                    size={BoutonSize.large}
+                                    shape={BoutonShapeEnum.default}
+                                    size={BoutonSizeEnum.large}
                                     content="Desactiver"
                                     onClick={handleDesactivateValidate}
                                 />

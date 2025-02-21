@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
-import { Breadcrumb, Button, Flex, Layout, Menu, Popconfirm, theme } from 'antd';
+import { Breadcrumb, Layout, Menu, theme } from 'antd';
+import ListerAgences from '../../features/courtiers/ListerAgences';
 import Notes from '../../features/notes/Notes';
 import AffecterTaches from '../../features/taches/AffecterTaches';
 import Taches from '../../features/taches/Taches';
-import ListerAgences from '../../features/courtiers/ListerAgences';
 import ConfigProvider from './ConfigProvider';
 
 const { Content, Footer, Sider } = Layout;
@@ -82,8 +82,6 @@ const App: React.FC = () => {
                                             <ListerAgences />
                                             :
                                             <>
-                                                <Flex style={{ marginTop: '7em' }}>
-                                                </Flex>
                                             </>
                             }
                         </div>

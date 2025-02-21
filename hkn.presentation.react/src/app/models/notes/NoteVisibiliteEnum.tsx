@@ -1,12 +1,12 @@
 import { EyeOutlined } from "@ant-design/icons";
 
 export enum NoteVisibiliteEnum {
-	Manager = 0,
-	Interne = 1,
-	Assureur = 2,
-	Courtier = 3,
-	Client = 4,
-	General = 5
+    Manager = "Manager",
+    Interne = "Interne",
+    Assureur = "Assureur",
+    Courtier = "Courtier",
+    Client = "Client",
+    General = "General"
 }
 
 export const noteVisibiliteItems = [
