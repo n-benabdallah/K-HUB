@@ -10,6 +10,8 @@ import { useStore } from "../../app/stores/Store";
 import MenuTroisPoints from "../composants/MenuTroisPoints";
 import ReturnDiv from "../composants/ReturnDiv";
 import { LienTacheCoucheMetierEnum } from "../../app/models/taches/LienTacheCoucheMetierEnum";
+import { noteStatutItems } from "../../app/models/notes/NoteStatutEnum";
+import { TacheStatutEnum, tacheStatutItems } from "../../app/models/taches/TacheStatutEnum";
 
 interface IMyProps {
     liensTaches: LienTache[] | undefined, setLiensTaches: (arg0: LienTache[] | undefined) => void,
@@ -41,6 +43,34 @@ export default observer(function ListeTaches(props: IMyProps) {
             })
     }
 
+    const handleRestaurer = (id: string) => {
+        restaurerTacheFeature(id)
+            .then(() => {
+                const tacheFiltre = new FiltrerLienTacheCommand();
+                tacheFiltre.coucheMetierId = props.coucheMetierId;
+                tacheFiltre.coucheMetier = props.coucheMetier;
+                tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensTachesFeature(tacheFiltre)
+                    .then(() => {
+                        props.setLiensTaches(tacheStore.liensTaches);
+                    })
+            })
+    }
+
+    const handleSupprimer = (id: string) => {
+        supprimerTacheFeature(id)
+            .then(() => {
+                const tacheFiltre = new FiltrerLienTacheCommand();
+                tacheFiltre.coucheMetierId = props.coucheMetierId;
+                tacheFiltre.coucheMetier = props.coucheMetier;
+                tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensTachesFeature(tacheFiltre)
+                    .then(() => {
+                        props.setLiensTaches(tacheStore.liensTaches);
+                    })
+            })
+    }
+
     return (
         <ReturnDiv
             content={
@@ -55,34 +85,15 @@ export default observer(function ListeTaches(props: IMyProps) {
                                     (item.estSupprime ?
                                         <MenuTroisPoints
                                             actions={[
-                                                () => restaurerTacheFeature(item.id)
-                                                    .then(() => {
-                                                        const tacheFiltre = new FiltrerLienTacheCommand();
-                                                        tacheFiltre.coucheMetierId = props.coucheMetierId;
-                                                        tacheFiltre.coucheMetier = props.coucheMetier;
-                                                        tacheFiltre.inclureSupprime = props.afficherSupprimes;
-                                                        filtrerLiensTachesFeature(tacheFiltre)
-                                                            .then(() => {
-                                                                props.setLiensTaches(tacheStore.liensTaches);
-                                                            })
-                                                    })]}
+                                                () => handleRestaurer(item.id)
+                                            ]}
                                             items={['Restaurer']}
                                         />
                                         : <MenuTroisPoints
                                             actions={[
                                                 () => handleDetailler(item.id),
                                                 () => handleModifier(item.id),
-                                                () => supprimerTacheFeature(item.tache.id)
-                                                    .then(() => {
-                                                        const tacheFiltre = new FiltrerLienTacheCommand();
-                                                        tacheFiltre.coucheMetierId = props.coucheMetierId;
-                                                        tacheFiltre.coucheMetier = props.coucheMetier;
-                                                        tacheFiltre.inclureSupprime = props.afficherSupprimes;
-                                                        filtrerLiensTachesFeature(tacheFiltre)
-                                                            .then(() => {
-                                                                props.setLiensTaches(tacheStore.liensTaches);
-                                                            })
-                                                    })
+                                                () => handleSupprimer(item.tache.id)
                                             ]}
                                             items={['Detailler', 'Modifier', 'Supprimer']}
                                         />)
@@ -93,16 +104,27 @@ export default observer(function ListeTaches(props: IMyProps) {
                                 avatar={
                                     <Space direction="vertical">
                                         <WarningOutlined style={{ color: criticiteItems.find(c => c.label == item.tache.criticite)!["color"] }} />
-                                        {item.tache.statut == "EnCours" ?
-                                            <LockOutlined style={{ color: "red" }} />
-                                            : item.tache.statut == "EnAttente" ?
-                                                < ClockCircleOutlined style={{ color: "darkOrange" }} />
-                                                : item.tache.statut == "Termine" ?
-                                                    <CheckOutlined style={{ color: "green" }} />
-                                                    : <></>}
+                                        {tacheStatutItems.find(e => e.label == item.tache.statut)?.logo}
                                     </Space>}
-                                title={<a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <><em style={{ color: "gray" }}>{item.tache.titre}</em></> : item.tache.titre}</a>}
-                                description={<p onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}>{item.tache.statut == "Brouillon" ? <em>{item.tache.description}</em> : item.tache.description}</p>}
+                                title={
+                                    <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)}
+                                        style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}
+                                    >
+                                        {item.tache.statut == TacheStatutEnum.Brouillon ?
+                                            <><em style={{ color: "gray" }}>{item.tache.titre}</em></>
+                                            : item.tache.titre
+                                        }
+                                    </a>
+                                }
+                                description={
+                                    <p onClick={() => item.estSupprime ? null : handleDetailler(item.id)}
+                                        style={{ cursor: item.estSupprime ? "not-allowed" : "pointer" }}
+                                    >
+                                        {item.tache.statut == TacheStatutEnum.Brouillon ?
+                                            <em>{item.tache.description}</em>
+                                            : item.tache.description}
+                                    </p>
+                                }
                             />
                             <Divider type="vertical" />
                             <div style={{ width: "15%" }}>{item.tache.type}</div>

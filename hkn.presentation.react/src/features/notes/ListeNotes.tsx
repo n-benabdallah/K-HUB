@@ -30,6 +30,34 @@ export default function ListeNotes(props: IMyProps) {
             })
     }
 
+    const handleRestaurer = (id: string) => {
+        restaurerNoteFeature(id)
+            .then(() => {
+                const LienNoteFiltre = new FiltrerLienNoteCommand();
+                LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                LienNoteFiltre.coucheMetier = props.coucheMetier;
+                LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
+                filtrerLiensNotesFeature(LienNoteFiltre)
+                    .then(() => {
+                        props.setLiensNotes(noteStore.liensNotes);
+                    })
+            })
+    }
+
+    const handleSupprimer = (id: string) => {
+        supprimerNoteFeature(id)
+            .then(() => {
+                const LienNoteFiltre = new FiltrerLienNoteCommand();
+                LienNoteFiltre.coucheMetierId = props.coucheMetierId;
+                LienNoteFiltre.coucheMetier = props.coucheMetier;
+                LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
+                filtrerLiensNotesFeature(LienNoteFiltre)
+                    .then(() => {
+                        props.setLiensNotes(noteStore.liensNotes);
+                    })
+            })
+    }
+
     return (
         <ReturnDiv
             content={
@@ -44,33 +72,13 @@ export default function ListeNotes(props: IMyProps) {
                                     (item.estSupprime ?
                                         <MenuTroisPoints
                                             actions={[
-                                                () => restaurerNoteFeature(item.id)
-                                                    .then(() => {
-                                                        const LienNoteFiltre = new FiltrerLienNoteCommand();
-                                                        LienNoteFiltre.coucheMetierId = props.coucheMetierId;
-                                                        LienNoteFiltre.coucheMetier = props.coucheMetier;
-                                                        LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
-                                                        filtrerLiensNotesFeature(LienNoteFiltre)
-                                                            .then(() => {
-                                                                props.setLiensNotes(noteStore.liensNotes);
-                                                            })
-                                                    })
+                                                () => handleRestaurer(item.id)
                                             ]}
                                             items={['Restaurer']} />
                                         : <MenuTroisPoints
                                             actions={[
                                                 () => handleDetailler(item.id),
-                                                () => supprimerNoteFeature(item.note.id)
-                                                    .then(() => {
-                                                        const LienNoteFiltre = new FiltrerLienNoteCommand();
-                                                        LienNoteFiltre.coucheMetierId = props.coucheMetierId;
-                                                        LienNoteFiltre.coucheMetier = props.coucheMetier;
-                                                        LienNoteFiltre.inclureSupprime = props.afficherSupprimes == undefined ? false : props.afficherSupprimes;
-                                                        filtrerLiensNotesFeature(LienNoteFiltre)
-                                                            .then(() => {
-                                                                props.setLiensNotes(noteStore.liensNotes);
-                                                            })
-                                                    })
+                                                () => handleSupprimer(item.note.id)
                                             ]}
                                             items={['Modifier', 'Supprimer']}
                                         />
@@ -85,8 +93,13 @@ export default function ListeNotes(props: IMyProps) {
                                     </Space>
                                 }
                                 title={
-                                    <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)} style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}>
-                                        {item.note.statut == NoteStatutEnum.Brouillon ? <><em style={{ color: "gray" }}>{item.note.commentaire}</em></> : item.note.commentaire}
+                                    <a onClick={() => item.estSupprime ? null : handleDetailler(item.id)}
+                                        style={{ cursor: item.estSupprime ? "not-allowed" : "pointer", fontWeight: "normal" }}
+                                    >
+                                        {item.note.statut == NoteStatutEnum.Brouillon ?
+                                            <><em style={{ color: "gray" }}>{item.note.commentaire}</em></>
+                                            : item.note.commentaire
+                                        }
                                     </a>
                                 }
                             />

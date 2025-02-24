@@ -68,7 +68,7 @@ export default observer(function DetailAgence(props: IMyProps) {
                         </Card>
                     </Col>
                     <Col span={12} >
-                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue, borderRadius: "0px" }}>
+                        <Card style={{ marginLeft: "1%", border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
                             <AgenceDatesCles agence={props.agence} />
                         </Card>
                     </Col>

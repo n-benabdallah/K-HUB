@@ -60,6 +60,21 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
         setChangeEmail(false);
     };
 
+    const handleSupprimerEmail = (email: AgenceEmail) => {
+        supprimerAgenceEmailFeature(props.agenceId, email.id)
+            .then(() => {
+                const emailFiltre = new FiltrerAgenceEmailCommand();
+                emailFiltre.agenceId = props.agenceId;
+                emailFiltre.inclureSupprime = false;
+                filtrerAgenceEmailFeature(props.agenceId, emailFiltre)
+                    .then(() => {
+                        const mails = agenceEmailStore.AgencesEmails;
+                        props.setEmails(mails == undefined ? [] : mails);
+                        handleCancel();
+                    })
+            })
+    }
+
     return (
         <ReturnDiv
             content={
@@ -105,20 +120,7 @@ export default observer(function DetailAgenceEmails(props: IMyProps) {
                                                 size={BoutonSizeEnum.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={email.fonction == EmailFonctionEnum.Defaut}
-                                                onClick={() =>
-                                                    supprimerAgenceEmailFeature(props.agenceId, email.id)
-                                                        .then(() => {
-                                                            const emailFiltre = new FiltrerAgenceEmailCommand();
-                                                            emailFiltre.agenceId = props.agenceId;
-                                                            emailFiltre.inclureSupprime = false;
-                                                            filtrerAgenceEmailFeature(props.agenceId, emailFiltre)
-                                                                .then(() => {
-                                                                    const mails = agenceEmailStore.AgencesEmails;
-                                                                    props.setEmails(mails == undefined ? [] : mails);
-                                                                    handleCancel();
-                                                                })
-                                                        })
-                                                }
+                                                onClick={() => handleSupprimerEmail(email)}
                                             />
                                         </>
                                     </Space>

@@ -59,6 +59,21 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
         setChangeTelephone(false);
     };
 
+    const handleSupprimerTelephone = (telephone: AgenceTelephone) => {
+        supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
+            .then(() => {
+                const telephoneFiltre = new FiltrerAgenceTelephoneCommand();
+                telephoneFiltre.agenceId = props.agenceId;
+                telephoneFiltre.inclureSupprime = false;
+                filtrerAgenceTelephoneFeature(props.agenceId, telephoneFiltre)
+                    .then(() => {
+                        const tels = agenceTelephoneStore.AgencesTelephones;
+                        props.setTelephones(tels == undefined ? [] : tels);
+                        handleCancel();
+                    })
+            })
+    }
+
     return (
         <ReturnDiv
             content={
@@ -103,20 +118,7 @@ export default observer(function DetailAgenceTelephones(props: IMyProps) {
                                                 size={BoutonSizeEnum.default}
                                                 content={<DeleteOutlined />}
                                                 disabled={telephone.fonction == TelephoneFonctionEnum.Defaut}
-                                                onClick={() =>
-                                                    supprimerAgenceTelephoneFeature(props.agenceId, telephone.id)
-                                                        .then(() => {
-                                                            const telephoneFiltre = new FiltrerAgenceTelephoneCommand();
-                                                            telephoneFiltre.agenceId = props.agenceId;
-                                                            telephoneFiltre.inclureSupprime = false;
-                                                            filtrerAgenceTelephoneFeature(props.agenceId, telephoneFiltre)
-                                                                .then(() => {
-                                                                    const tels = agenceTelephoneStore.AgencesTelephones;
-                                                                    props.setTelephones(tels == undefined ? [] : tels);
-                                                                    handleCancel();
-                                                                })
-                                                        })
-                                                }
+                                                onClick={() => handleSupprimerTelephone(telephone)}
                                             />
                                         </>
                                     </Space>

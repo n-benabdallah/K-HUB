@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { Badge, Card, Col, ConfigProvider, Row, Tabs } from "antd";
+import { Badge, Card, Col, Row, Tabs } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import { AgenceCoordonneesBancaires } from "../app/models/courtiers/agences/AgenceCoordonneesBancaires";
@@ -141,8 +141,13 @@ export default observer(function Courtiers(props: IMyProps) {
                 })
             })
             .then(() => {
+                const noms: { label: string; value: string; }[] = [];
                 const sortedIntList = agenceStore.AgenceInterlocuteurs?.sort((a) => a.role == InterlocuteurRoleEnum.RepresentantLegal ? -1 : 1);
                 setLocalInterlocuteurs(sortedIntList != undefined ? sortedIntList : []);
+                sortedIntList?.map(e => (
+                    noms.push({ label: e.nom + " " + e.prenom, value: e.id })
+                ));
+                setInterlocuteursNoms(noms);
             })
 
         listerAgenceCoordonneesBancairesFeature(props.agenceId)

@@ -62,7 +62,7 @@ export default observer(function Notes(props: IMyProps) {
                 <>
                     <Space direction="vertical" style={{ display: 'flex' }}>
                         <div style={{ float: "right" }}>
-                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(creationNote ? false : true)} />
+                            <BoutonAction shape={BoutonShapeEnum.round} size={BoutonSizeEnum.default} content={creationNote ? <MinusOutlined /> : <PlusOutlined />} onClick={() => setCreationNote(!creationNote)} />
                         </div>
                         <CreerNote
                             setLiensNotes={setLocalLiensNotes}

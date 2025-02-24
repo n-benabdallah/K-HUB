@@ -81,6 +81,21 @@ export default observer(function ModalTache(props: IMyProps) {
         </Popover>
     );
 
+    const handleSupprimerTache = () => {
+        supprimerTacheFeature(props.lienTache?.tache?.id)
+            .then(() => {
+                const tacheFiltre = new FiltrerLienTacheCommand();
+                tacheFiltre.coucheMetierId = props.coucheMetierId;
+                tacheFiltre.coucheMetier = props.coucheMetier;
+                tacheFiltre.inclureSupprime = props.afficherSupprimes;
+                filtrerLiensTachesFeature(tacheFiltre)
+                    .then(() => {
+                        props.setLiensTaches(tacheStore.liensTaches);
+                        handleCancel();
+                    });
+            })
+    }
+
     return (
         <ReturnDiv
             content={
@@ -129,20 +144,7 @@ export default observer(function ModalTache(props: IMyProps) {
                                     <BoutonTimer
                                         timer={10}
                                         whileWaiting={setToDelete}
-                                        onClick={
-                                            () => supprimerTacheFeature(props.lienTache?.tache?.id)
-                                                .then(() => {
-                                                    const tacheFiltre = new FiltrerLienTacheCommand();
-                                                    tacheFiltre.coucheMetierId = props.coucheMetierId;
-                                                    tacheFiltre.coucheMetier = props.coucheMetier;
-                                                    tacheFiltre.inclureSupprime = props.afficherSupprimes;
-                                                    filtrerLiensTachesFeature(tacheFiltre)
-                                                        .then(() => {
-                                                            props.setLiensTaches(tacheStore.liensTaches);
-                                                            handleCancel();
-                                                        });
-                                                })
-                                        }
+                                        onClick={handleSupprimerTache}
                                         disabled={undefined} />
                                 </Form.Item>
                             </Space>

@@ -34,17 +34,17 @@ export class AgenceCoordonneesPostales extends CoordonneesPostales {
 
 export class AjouterAgenceCoordonneesPostalesCommand {
     agenceId: string = '';
-    numeroVoie: number = 0;
+    numeroVoie: undefined | number = 0;
     type: string | CoordonneesPostalesTypeEnum = CoordonneesPostalesTypeEnum.Defaut;
-    bis: string = '';
-    typeVoie: string = '';
-    libelleVoie: string = '';
-    complementAdresse: string = '';
-    codeCommune: string = '';
-    codePostal: string = '';
-    libelleCommune: string = '';
-    cedex: string = '';
-    codePaysEtranger: string = '';
+    bis: undefined | string = '';
+    typeVoie: undefined | string = '';
+    libelleVoie: undefined | string = '';
+    complementAdresse: undefined | string = '';
+    codeCommune: undefined | string = '';
+    codePostal: undefined | string = '';
+    libelleCommune: undefined | string = '';
+    cedex: undefined | string = '';
+    codePaysEtranger: undefined | string = '';
     adresse: string = '';
     latitude: string = '';
     longitude: string = '';

@@ -376,7 +376,20 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                 });
         }
     }
-
+    
+    const handleSupprimerCoordonneesPostales = (corrdonnees: AgenceCoordonneesPostales) => {
+        supprimerAgenceCoordonneesPostalesFeature(props.agenceId, corrdonnees.id)
+            .then(() => {
+                const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
+                coordonneesFiltre.agenceId = props.agenceId;
+                coordonneesFiltre.inclureSupprime = false;
+                coordonneesFiltre.inclureNonActif = false;
+                return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
+                    .then(() => {
+                        props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
+                    })
+            })
+    }
 
     return (
         <ReturnDiv
@@ -501,19 +514,7 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
                                                         size={BoutonSizeEnum.default}
                                                         content={<DeleteOutlined />}
                                                         disabled={item.type == CoordonneesPostalesTypeEnum.Defaut}
-                                                        onClick={() =>
-                                                            supprimerAgenceCoordonneesPostalesFeature(props.agenceId, item.id)
-                                                                .then(() => {
-                                                                    const coordonneesFiltre = new FiltrerAgenceCoordonneesPostalesCommand();
-                                                                    coordonneesFiltre.agenceId = props.agenceId;
-                                                                    coordonneesFiltre.inclureSupprime = false;
-                                                                    coordonneesFiltre.inclureNonActif = false;
-                                                                    return filtrerAgenceCoordonneesPostalesFeature(props.agenceId, coordonneesFiltre)
-                                                                        .then(() => {
-                                                                            props.setCoordonneesPostales(agenceCoordonneesPostalesStore.AgencesCoordonneesPostales!);
-                                                                        })
-                                                                })
-                                                        }
+                                                        onClick={() => handleSupprimerCoordonneesPostales(item)}
                                                     />
                                                 </>
                                             </Space>

@@ -10,7 +10,7 @@ export default function BoutonNeutre({ shape, size, disabled = false, content, o
             onClick={onClick}
             color={colorsEnum.Default}
             variant="outlined"
-            style={{ borderColor: colorsEnum.Default }}
+            style={{ borderColor: "black" }}
         >
             {content}
         </Button>

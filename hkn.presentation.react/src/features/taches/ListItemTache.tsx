@@ -57,7 +57,12 @@ export default observer(function ListItemTache(props: IMyProps) {
     const items = [
         {
             key: props.idTache,
-            label: <><WarningOutlined style={{ color: criticiteItems.find(c => c.label == criticite) != undefined ? criticiteItems.find(c => c.label == criticite)!["color"] : "black" }} /> {localTache?.publicationDate.toString().substr(0,10)} < br /> { titre }</>,
+            label: <>
+                <WarningOutlined style={{ color: criticiteItems.find(c => c.label == criticite) != undefined ? criticiteItems.find(c => c.label == criticite)!["color"] : "black" }} />
+                {localTache?.publicationDate.toString().substr(0, 10)}
+                < br />
+                {titre}
+            </>,
             children: <p>{description}</p>,
             showArrow: false,
         },
