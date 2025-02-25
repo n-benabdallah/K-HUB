@@ -8,7 +8,7 @@ export enum TacheStatutEnum {
     Termine = "Termine"
 }
 
-export const tacheStatutItems = [
+export const statutItems = [
     {
         label: 'Brouillon',
         value: 'Brouillon',

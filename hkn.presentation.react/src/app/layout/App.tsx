@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
-import ListerAgences from '../../features/courtiers/ListerAgences';
-import Notes from '../../features/notes/Notes';
-import AffecterTaches from '../../features/taches/AffecterTaches';
-import Taches from '../../features/taches/Taches';
+import AffecterTaches from '../../composants/taches/AffecterTaches';
+import ListerAgences from '../../pages/courtiers/ListerAgences';
+import Notes from '../../pages/Notes';
+import Taches from '../../pages/Taches';
 import ConfigProvider from './ConfigProvider';
 
 const { Content, Footer, Sider } = Layout;

@@ -1,6 +1,6 @@
 import { RouteObject, createBrowserRouter } from "react-router-dom";
 //import Taches from "../../features/taches/Taches";
-import Courtiers from "../../pages/Courtiers";
+import Courtiers from "../../pages/courtiers/Courtiers";
 import App from "../layout/App";
 
 export const routes: RouteObject[] = [
