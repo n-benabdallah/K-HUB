@@ -1,8 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { StoreContext, store } from './app/stores/Store.ts'
 import { RouterProvider } from 'react-router-dom'
-import { router } from './app/router/Routes.tsx'
+import { router } from './services/router/Routes'
+import { StoreContext, store } from './services/stores/Store'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

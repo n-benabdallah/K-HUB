@@ -1,5 +1,5 @@
 import { Button, Popconfirm } from "antd";
-import { colorsEnum } from "../../app/models/courtiers/common/GlobalTheme";
+import { colorsEnum } from "../../services/models/courtiers/common/GlobalTheme";
 
 export default function BoutonPopup({ texte, shape, size, disabled = false, content, onClick }) {
     return (
