@@ -36,12 +36,12 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
         message.info('Vous avez selectionne le type ' + e);
     };
 
-    const handleIbanChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        props.setIban(event.currentTarget.value);
+    const handleIbanChange = (event) => {
+        props.setIban(event.data.replaceAll(" ", ""));
     }
 
-    const handleBicChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        props.setBic(event.currentTarget.value);
+    const handleBicChange = (event) => {
+        props.setBic(event.data.replaceAll(" ", ""));
     }
 
     const handleTitulaireChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -201,10 +201,10 @@ export default observer(function ModifierAgenceCoordonneesBancaires(props: IMyPr
                             />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="Iban" showCount maxLength={27} onChange={handleIbanChange} value={props.iban} />
+                            <Input placeholder="Iban" showCount maxLength={27} onBeforeInput={handleIbanChange} value={props.iban} />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="Bic" showCount maxLength={8} onChange={handleBicChange} value={props.bic} />
+                            <Input placeholder="Bic" showCount maxLength={8} onBeforeInput={handleBicChange} value={props.bic} />
                         </Form.Item>
                         <Form.Item>
                             <Input placeholder="Titulaire" showCount maxLength={50} onChange={handleTitulaireChange} value={props.titulaire} />

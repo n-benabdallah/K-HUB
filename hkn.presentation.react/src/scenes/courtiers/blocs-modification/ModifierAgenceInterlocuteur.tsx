@@ -61,8 +61,8 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
         props.setAdresseMail(event.currentTarget.value);
     }
 
-    const handleTelephoneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        props.setNumeroTelephone(event.currentTarget.value);
+    const handleTelephoneChange = (event) => {
+        props.setNumeroTelephone(event.data.replaceAll(" ", ""));
     }
 
     const handleCancel = () => {
@@ -270,7 +270,7 @@ export default observer(function ModifierAgenceInterlocuteur(props: IMyProps) {
                             <Input placeholder="Adresse Mail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="Telephone" showCount maxLength={10} onChange={handleTelephoneChange} value={props.numeroTelephone} />
+                            <Input placeholder="Telephone" showCount maxLength={10} onBeforeInput={handleTelephoneChange} value={props.numeroTelephone} />
                         </Form.Item>
                     </Form>
                 </Drawer>

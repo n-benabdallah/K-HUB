@@ -32,8 +32,8 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
         message.info('Vous avez selectionne le fonction ' + e);
     };
 
-    const handleNumeroTelephoneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        props.setNumeroTelephone(event.currentTarget.value);
+    const handleNumeroTelephoneChange = (event) => {
+        props.setNumeroTelephone(event.data.replaceAll(" ", ""));
     }
 
     const handleLibelleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -123,7 +123,7 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                             />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
+                            <Input placeholder="NumeroTelephone" showCount maxLength={15} onBeforeInput={handleNumeroTelephoneChange} value={props.numeroTelephone} />
                         </Form.Item>
                         <Form.Item>
                             <Input placeholder="Libelle" showCount maxLength={100} onChange={handleLibelleChange} value={props.libelle} />
