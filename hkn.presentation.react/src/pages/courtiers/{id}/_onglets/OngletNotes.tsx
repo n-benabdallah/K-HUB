@@ -8,10 +8,11 @@ import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
 import { LienNoteCoucheMetierEnum } from "../../../../services/models/notes/LienNoteCoucheMetierEnum";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
 
 interface IMyProps {
-    setActiveKey,
-    localAgence, setLocalAgence
+    localAgence: Agence | undefined, setLocalAgence: (arg0: Agence | undefined) => void,
+    setActiveKey: (arg0: string) => void,
 }
 
 // TODO : implementer avec les routes

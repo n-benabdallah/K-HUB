@@ -128,7 +128,7 @@ export default observer(function ModifierAgenceEmail(props: IMyProps) {
                             <Input placeholder="AdresseMail" showCount maxLength={100} onChange={handleAdresseMailChange} value={props.adresseMail} />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
+                            <Input placeholder="Libelle" showCount maxLength={100} onChange={handleLibelleChange} value={props.libelle} />
                         </Form.Item>
                     </Form>
                 </Drawer>

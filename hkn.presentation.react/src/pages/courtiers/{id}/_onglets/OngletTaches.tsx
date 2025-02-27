@@ -9,10 +9,11 @@ import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
 import { LienTacheCoucheMetierEnum } from "../../../../services/models/taches/LienTacheCoucheMetierEnum";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
 
 interface IMyProps {
-    setActiveKey,
-    localAgence, setLocalAgence
+    localAgence: Agence | undefined, setLocalAgence: (arg0: Agence | undefined) => void,
+    setActiveKey: (arg0: string) => void,
 }
 
 export default observer(function OngletTaches(props: IMyProps) {

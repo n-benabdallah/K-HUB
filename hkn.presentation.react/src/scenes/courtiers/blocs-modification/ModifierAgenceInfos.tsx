@@ -263,7 +263,14 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         command.codeCommune = codeCommune;
         command.libelleCommune = libelleCommune;
         command.codePaysEtranger = codePaysEtranger;
-        command.adresse = numeroVoie + " " + (bis != undefined ? bis : "") + " " + typeVoie + " " + libelleVoie + ", " + (complementAdresse != undefined && complementAdresse != "" ? complementAdresse + "," : "") + " " + (cedex != undefined ? cedex : "") + " " + codePostal;
+        command.adresse = numeroVoie + " "
+                        + (bis != undefined ? bis : "") + " "
+                        + typeVoie + " "
+                        + libelleVoie + ", "
+                        + (complementAdresse != undefined && complementAdresse != "" ? complementAdresse + "," : "")
+                        + " " + (cedex != undefined ? cedex : "")
+                        + " " + codePostal
+                        + " " + codeCommune;
 
         const newCoordonneesPostales = ajouterAgenceCoordonneesPostalesFeature(props.agenceId, command)
             .then(() => {
@@ -311,7 +318,14 @@ export default observer(function ModifierAgenceInfos(props: IMyProps) {
         newCoordonneesPostales.codeCommune = codeCommune;
         newCoordonneesPostales.libelleCommune = libelleCommune;
         newCoordonneesPostales.codePaysEtranger = codePaysEtranger;
-        newCoordonneesPostales.adresse = numeroVoie + " " + (bis != undefined ? bis : "") + " " + typeVoie + " " + libelleVoie + ", " + (complementAdresse != undefined && complementAdresse != "" ? complementAdresse + "," : "") + " " + (cedex != undefined ? cedex + ", " : "") + " " + codePostal;
+        newCoordonneesPostales.adresse = numeroVoie + " "
+                                        + (bis != undefined ? bis : "") + " "
+                                        + typeVoie + " "
+                                        + libelleVoie + ", "
+                                        + (complementAdresse != undefined && complementAdresse != "" ? complementAdresse + "," : "")
+                                        + " " + (cedex != undefined ? cedex : "")
+                                        + " " + codePostal
+                                        + " " + codeCommune;
         const command = new ModifierAgenceCoordonneesPostalesCommand();
         command.coordonneesPostales = newCoordonneesPostales;
 

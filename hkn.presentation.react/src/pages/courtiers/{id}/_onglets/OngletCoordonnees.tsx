@@ -2,51 +2,28 @@
 
 import { Badge, Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
-import { useEffect, useState } from "react";
 import ReturnDiv from "../../../../composants/commun/ReturnDiv";
+import DetailAgenceCoordonnees from "../../../../scenes/courtiers/blocs-detail/DetailAgenceCoordonnees";
 import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
 import { AgenceEmail } from "../../../../services/models/courtiers/agences/AgenceEmail";
 import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/AgenceStatutEnum";
 import { AgenceTelephone } from "../../../../services/models/courtiers/agences/AgenceTelephone";
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
-import { useStore } from "../../../../services/stores/Store";
-import DetailAgenceCoordonnees from "../../../../scenes/courtiers/blocs-detail/DetailAgenceCoordonnees";
 
 interface IMyProps {
     agenceId: string,
-    setActiveKey: any,
-    localAgence, setLocalAgence
+    localAgence: Agence | undefined, setLocalAgence: (arg0: Agence) => void,
+    localEmails: AgenceEmail[], setLocalEmails: (arg0: AgenceEmail[]) => void,
+    localTelephones: AgenceTelephone[], setLocalTelephones: (arg0: AgenceTelephone[]) => void,
+    setActiveKey: (arg0: string) => void,
 }
 
 // TODO : implementer avec les routes
 // Arborescence : pages/courtiers/{id} => recapCourtier
 
 export default observer(function Courtiers(props: IMyProps) {
-    const { agenceEmailStore, agenceTelephoneStore } = useStore();
-    const { listerAgenceEmailsFeature } = agenceEmailStore;
-    const { listerAgenceTelephonesFeature } = agenceTelephoneStore;
-    const [localEmails, setLocalEmails] = useState<AgenceEmail[]>([]);
-    const [localTelephones, setLocalTelephones] = useState<AgenceTelephone[]>([]);
-
-
-    useEffect(() => {
-        listerAgenceEmailsFeature(props.agenceId)
-            .then(() => {
-                console.log(agenceEmailStore.AgencesEmails);
-                const mails = agenceEmailStore.AgencesEmails?.filter((e:AgenceEmail ) => !e.estSupprime);
-                setLocalEmails(mails != undefined ? mails : []);
-            })
-
-        listerAgenceTelephonesFeature(props.agenceId)
-            .then(() => {
-                console.log(agenceTelephoneStore.AgencesTelephones);
-                const tels = agenceTelephoneStore.AgencesTelephones?.filter((e: AgenceTelephone) => !e.estSupprime);
-                setLocalTelephones(tels != undefined ? tels : []);
-            })
-
-    }, [listerAgenceEmailsFeature, listerAgenceTelephonesFeature])
-
     return (
         <ReturnDiv
             content={
@@ -69,8 +46,8 @@ export default observer(function Courtiers(props: IMyProps) {
                         <Col span={24}>
                             <DetailAgenceCoordonnees
                                 agenceId={props.localAgence == undefined ? "" : props.localAgence.id}
-                                emails={localEmails} setEmails={setLocalEmails}
-                                telephones={localTelephones} setTelephones={setLocalTelephones}
+                                emails={props.localEmails} setEmails={props.setLocalEmails}
+                                telephones={props.localTelephones} setTelephones={props.setLocalTelephones}
                             />
                         </Col>
                     </Row>

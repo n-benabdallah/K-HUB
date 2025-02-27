@@ -3,18 +3,18 @@
 import { Badge, Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import ReturnDiv from "../../../../composants/commun/ReturnDiv";
+import DetailInterlocuteurs from "../../../../scenes/courtiers/blocs-detail/DetailInterlocuteurs";
+import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
 import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/AgenceStatutEnum";
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
-import DetailAgenceCoordonneesBancaires from "../../../../scenes/courtiers/blocs-detail/DetailAgenceCoordonneesBancaires";
-import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
-
-
+import { Interlocuteur } from "../../../../services/models/courtiers/interlocuteurs/Interlocuteur";
 interface IMyProps {
-    agenceId: string,
-    setActiveKey,
-    localAgence,
-    localCoordonneesBancaires, setLocalCoordonneesBancaires
+    localAgence: Agence | undefined,
+    localInterlocuteurs: Interlocuteur[], setLocalInterlocuteurs: (arg0: Interlocuteur[]) => void,
+    setActiveKey: (arg0: string) => void,
+    
 }
 
 // TODO : implementer avec les routes
@@ -42,12 +42,12 @@ export default observer(function Courtiers(props: IMyProps) {
                     <Row>
                         <Col span={24}>
                             <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
-                                <DetailAgenceCoordonneesBancaires
+                                <DetailInterlocuteurs
                                     agenceId={props.localAgence == undefined ? "" : props.localAgence.id}
-                                    coordonneesBancaires={props.localCoordonneesBancaires} setCoordonneesBancaires={props.setLocalCoordonneesBancaires}
+                                    interlocuteurs={props.localInterlocuteurs} setInterlocuteurs={props.setLocalInterlocuteurs}
                                 />
                             </Card>
-                        </Col>
+                        </Col >
                     </Row>
                 </div>
             }

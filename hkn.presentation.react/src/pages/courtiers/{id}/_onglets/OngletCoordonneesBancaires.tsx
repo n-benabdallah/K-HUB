@@ -3,16 +3,20 @@
 import { Badge, Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import ReturnDiv from "../../../../composants/commun/ReturnDiv";
-import DetailInterlocuteurs from "../../../../scenes/courtiers/blocs-detail/DetailInterlocuteurs";
+import DetailAgenceCoordonneesBancaires from "../../../../scenes/courtiers/blocs-detail/DetailAgenceCoordonneesBancaires";
 import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
+import { AgenceCoordonneesBancaires } from "../../../../services/models/courtiers/agences/AgenceCoordonneesBancaires";
 import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/AgenceStatutEnum";
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
+
+
 interface IMyProps {
-    localAgence,
-    setActiveKey,
-    localInterlocuteurs, setLocalInterlocuteurs
-    
+    agenceId: string,
+    localAgence: Agence | undefined,
+    localCoordonneesBancaires: AgenceCoordonneesBancaires[], setLocalCoordonneesBancaires: (arg0: AgenceCoordonneesBancaires[]) => void,
+    setActiveKey: (arg0: string) => void,
 }
 
 // TODO : implementer avec les routes
@@ -40,12 +44,12 @@ export default observer(function Courtiers(props: IMyProps) {
                     <Row>
                         <Col span={24}>
                             <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
-                                <DetailInterlocuteurs
+                                <DetailAgenceCoordonneesBancaires
                                     agenceId={props.localAgence == undefined ? "" : props.localAgence.id}
-                                    interlocuteurs={props.localInterlocuteurs} setInterlocuteurs={props.setLocalInterlocuteurs}
+                                    coordonneesBancaires={props.localCoordonneesBancaires} setCoordonneesBancaires={props.setLocalCoordonneesBancaires}
                                 />
                             </Card>
-                        </Col >
+                        </Col>
                     </Row>
                 </div>
             }

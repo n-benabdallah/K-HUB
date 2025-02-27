@@ -6,7 +6,7 @@ import { BoutonSizeEnum } from "../../composants/commun/BoutonEnum";
 import ReturnDiv from "../../composants/commun/ReturnDiv";
 import { Agence } from "../../services/models/courtiers/agences/Agence";
 import { useStore } from "../../services/stores/Store";
-import Courtiers from "./_id/Courtiers";
+import Courtiers from "./{id}/Courtiers";
 
 export default observer(function ListerAgences() {
     const { agenceStore } = useStore();

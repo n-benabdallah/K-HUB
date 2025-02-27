@@ -4,21 +4,23 @@ import { Badge, Card, Col, Row } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import ReturnDiv from "../../../../composants/commun/ReturnDiv";
+import DetailAgence from "../../../../scenes/courtiers/blocs-detail/DetailAgence";
 import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
+import { Agence } from "../../../../services/models/courtiers/agences/Agence";
 import { AgenceCoordonneesPostales } from "../../../../services/models/courtiers/agences/AgenceCoordonneesPostales";
 import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/AgenceStatutEnum";
 import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
 import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
 import { useStore } from "../../../../services/stores/Store";
-import DetailAgence from "../../../../scenes/courtiers/blocs-detail/DetailAgence";
+import { Interlocuteur } from "../../../../services/models/courtiers/interlocuteurs/Interlocuteur";
 
 interface IMyProps {
     agenceId: string,
-    setActiveKey,
-    representantLegal, setRepresentantLegal
-    localAgence, setLocalAgence,
-    localInterlocuteurs,
-    interlocuteursNoms
+    localAgence: Agence | undefined, setLocalAgence: (arg0: Agence) => void,
+    localInterlocuteurs: Interlocuteur[],
+    representantLegal: Interlocuteur | undefined, setRepresentantLegal: (arg0: Interlocuteur | undefined) => void
+    interlocuteursNoms: { label: string; value: string; }[],
+    setActiveKey: (arg0: string) => void,
 }
 
 // TODO : implementer avec les routes

@@ -22,6 +22,8 @@ import OngletCourtier from "./_onglets/OngletCourtier";
 import OngletInterlocuteurs from "./_onglets/OngletInterlocuteurs";
 import OngletNotes from "./_onglets/OngletNotes";
 import OngletTaches from "./_onglets/OngletTaches";
+import { AgenceEmail } from "../../../services/models/courtiers/agences/AgenceEmail";
+import { AgenceTelephone } from "../../../services/models/courtiers/agences/AgenceTelephone";
 
 interface IMyProps {
     agenceId: string
@@ -47,6 +49,11 @@ export default observer(function Courtiers(props: IMyProps) {
     const { filtrerInterlocuteurTelephoneFeature } = interlocuteurTelephoneStore;
     const [interlocuteursNoms, setInterlocuteursNoms] = useState<{ label: string; value: string; }[]>([]);
 
+    const { agenceEmailStore, agenceTelephoneStore } = useStore();
+    const { listerAgenceEmailsFeature } = agenceEmailStore;
+    const { listerAgenceTelephonesFeature } = agenceTelephoneStore;
+    const [localEmails, setLocalEmails] = useState<AgenceEmail[]>([]);
+    const [localTelephones, setLocalTelephones] = useState<AgenceTelephone[]>([]);
 
     const { agenceCoordonneesBancairesStore } = useStore();
     const { listerAgenceCoordonneesBancairesFeature } = agenceCoordonneesBancairesStore;
@@ -111,6 +118,20 @@ export default observer(function Courtiers(props: IMyProps) {
                 setInterlocuteursNoms(noms);
             })
 
+        listerAgenceEmailsFeature(props.agenceId)
+            .then(() => {
+                console.log(agenceEmailStore.AgencesEmails);
+                const mails = agenceEmailStore.AgencesEmails?.filter((e: AgenceEmail) => !e.estSupprime);
+                setLocalEmails(mails != undefined ? mails : []);
+            })
+
+        listerAgenceTelephonesFeature(props.agenceId)
+            .then(() => {
+                console.log(agenceTelephoneStore.AgencesTelephones);
+                const tels = agenceTelephoneStore.AgencesTelephones?.filter((e: AgenceTelephone) => !e.estSupprime);
+                setLocalTelephones(tels != undefined ? tels : []);
+            })
+
         listerAgenceCoordonneesBancairesFeature(props.agenceId)
             .then(() => {
                 console.log(agenceCoordonneesBancairesStore.AgencesCoordonneesBancaires);
@@ -141,7 +162,8 @@ export default observer(function Courtiers(props: IMyProps) {
                 console.log(tacheStore.liensTaches);
                 setLocalLiensTaches(tacheStore.liensTaches);
             })
-    }, [recupererAgenceFeature, filtrerAgenceInterlocuteursFeature, listerAgenceCoordonneesBancairesFeature, filtrerLiensNotesFeature, filtrerLiensTachesFeature, filtrerInterlocuteurEmailFeature, filtrerInterlocuteurTelephoneFeature])
+
+    }, [recupererAgenceFeature, filtrerAgenceInterlocuteursFeature, listerAgenceCoordonneesBancairesFeature, filtrerLiensNotesFeature, filtrerLiensTachesFeature, filtrerInterlocuteurEmailFeature, filtrerInterlocuteurTelephoneFeature, listerAgenceEmailsFeature, listerAgenceTelephonesFeature])
 
     const onChange = (key: string) => {
         setActiveKey(key);
@@ -160,43 +182,82 @@ export default observer(function Courtiers(props: IMyProps) {
                             label: "COURTIER",
                             key: "1",
                             children:
-                                <OngletCourtier agenceId={props.agenceId} setActiveKey={setActiveKey} localAgence={undefined} localInterlocuteurs={undefined} representantLegal={undefined} localEmails={undefined} localTelephones={undefined} localCoordonneesBancaires={undefined} localLiensNotes={undefined} setLocalLiensNotes={undefined} localLiensTaches={undefined} setLocalLiensTaches={undefined} />
+                                <OngletCourtier
+                                    agenceId={props.agenceId}
+                                    localAgence={localAgence}
+                                    localInterlocuteurs={localInterlocuteurs}
+                                    representantLegal={representantLegal}
+                                    localEmails={localEmails}
+                                    localTelephones={localTelephones}
+                                    localCoordonneesBancaires={localCoordonneesBancaires}
+                                    localLiensNotes={localLiensNotes} setLocalLiensNotes={setLocalLiensNotes}
+                                    localLiensTaches={localLiensTaches} setLocalLiensTaches={setLocalLiensTaches}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "INFORMATIONS",
                             key: "2",
                             children:
-                                <OngletAgence agenceId={props.agenceId} setActiveKey={setActiveKey} representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal} localAgence={localAgence} setLocalAgence={setLocalAgence} localInterlocuteurs={localInterlocuteurs} interlocuteursNoms={interlocuteursNoms} />
+                                <OngletAgence
+                                    agenceId={props.agenceId}
+                                    localAgence={localAgence} setLocalAgence={setLocalAgence}
+                                    localInterlocuteurs={localInterlocuteurs}
+                                    representantLegal={representantLegal} setRepresentantLegal={setRepresentantLegal}
+                                    interlocuteursNoms={interlocuteursNoms}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "INTERLOCUTEURS (" + (localInterlocuteurs != undefined ? localInterlocuteurs?.length : "0") + ")",
                             key: "3",
                             children:
-                                <OngletInterlocuteurs setActiveKey={setActiveKey} localAgence={localAgence} localInterlocuteurs={localInterlocuteurs} setLocalInterlocuteurs={setLocalInterlocuteurs}  />
+                                <OngletInterlocuteurs
+                                    localAgence={localAgence}
+                                    localInterlocuteurs={localInterlocuteurs} setLocalInterlocuteurs={setLocalInterlocuteurs}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "CONTACT",
                             key: "4",
                             children:
-                                <OngletCoordonnees agenceId={props.agenceId} setActiveKey={setActiveKey} localAgence={localAgence} setLocalAgence={setLocalAgence} />
+                                <OngletCoordonnees
+                                    agenceId={props.agenceId}
+                                    localAgence={localAgence} setLocalAgence={setLocalAgence}
+                                    localEmails={localEmails} setLocalEmails={setLocalEmails}
+                                    localTelephones={localTelephones} setLocalTelephones={setLocalTelephones}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "COORDONNEES BANCAIRES (" + (localCoordonneesBancaires != undefined ? localCoordonneesBancaires?.length : "0") + ")",
                             key: "5",
                             children:
-                                <OngletCoordonneesBancaires agenceId={props.agenceId} setActiveKey={setActiveKey} localAgence={localAgence} localCoordonneesBancaires={localCoordonneesBancaires} setLocalCoordonneesBancaires={setLocalCoordonneesBancaires} />
+                                <OngletCoordonneesBancaires
+                                    agenceId={props.agenceId}
+                                    localAgence={localAgence}
+                                    localCoordonneesBancaires={localCoordonneesBancaires} setLocalCoordonneesBancaires={setLocalCoordonneesBancaires}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "NOTES (" + (localLiensNotes != undefined ? localLiensNotes?.length : "0") + ")",
                             key: "6",
                             children:
-                                <OngletNotes setActiveKey={setActiveKey} localAgence={localAgence} setLocalAgence={setLocalAgence} />
+                                <OngletNotes
+                                    localAgence={localAgence} setLocalAgence={setLocalAgence}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                         {
                             label: "TACHES (" + (localLiensTaches != undefined ? localLiensTaches?.length : "0") + ")",
                             key: "7",
                             children:
-                                <OngletTaches setActiveKey={setActiveKey} localAgence={localAgence} setLocalAgence={setLocalAgence} />
+                                <OngletTaches
+                                    localAgence={localAgence} setLocalAgence={setLocalAgence}
+                                    setActiveKey={setActiveKey}
+                                />
                         },
                     ]}
                 />

@@ -21,9 +21,9 @@ export default observer(function ResumeAgence(props: IMyProps) {
                         <>
                             <HomeOutlined onClick={() => props.setActiveKey("1")} />
                             <Typography.Title type="secondary" level={5} style={{ whiteSpace: 'nowrap', color: "black" }}>
-                                {props.displayAgence?.id}
+                                {/*props.displayAgence?.id
                                 <CopyOutlined onClick={() => navigator.clipboard.writeText(props.displayAgence?.id == undefined ? "" : props.displayAgence?.id)} />
-
+                                */}       
                                 <div>
                                     {props.displayAgence?.nomCommercial != undefined ?
                                         props.displayAgence?.nomCommercial

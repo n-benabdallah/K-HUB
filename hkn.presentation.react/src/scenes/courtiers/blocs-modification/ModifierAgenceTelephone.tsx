@@ -126,7 +126,7 @@ export default observer(function AjouterAgenceTelephone(props: IMyProps) {
                             <Input placeholder="NumeroTelephone" showCount maxLength={15} onChange={handleNumeroTelephoneChange} value={props.numeroTelephone} />
                         </Form.Item>
                         <Form.Item>
-                            <Input placeholder="Libelle" showCount maxLength={10} onChange={handleLibelleChange} value={props.libelle} />
+                            <Input placeholder="Libelle" showCount maxLength={100} onChange={handleLibelleChange} value={props.libelle} />
                         </Form.Item>
                     </Form>
                 </Drawer>

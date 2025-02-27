@@ -135,7 +135,22 @@ export default observer(function ResumeAgenceInterlocuteurs(props: IMyProps) {
                                 key={index}
                                 avatar={<Tag>{interlocuteurRoleItems.find(e => e.label == interlocuteur.role)?.tag}</Tag>}
                                 titre={<InfoCopiable info={interlocuteur.civilite + " " + interlocuteur.nomPrenom} />}
-                                description={<><div>{<InfoCopiable info={interlocuteur.email?.adresseMail} />}</div><div>{<InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />}</div></>}
+                                description={
+                                    <>
+                                        <div>
+                                            {interlocuteur.email != undefined ?
+                                                <InfoCopiable info={interlocuteur.email?.adresseMail} />
+                                                : undefined
+                                            }
+                                        </div>
+                                        <div>
+                                            {interlocuteur.telephone != undefined ?
+                                                <InfoCopiable info={interlocuteur.telephone?.numeroTelephone} />
+                                                : undefined
+                                            }
+                                        </div>
+                                    </>
+                                }
                                 action={
                                     <Space direction="horizontal" style={{ justifyContent: 'right', alignItems: "baseline" }}>
                                         <div>{interlocuteur.statut != InterlocuteurStatutEnum.Actif ? interlocuteur.statut : undefined}</div>
