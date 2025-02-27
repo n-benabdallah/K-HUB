@@ -3,17 +3,17 @@ import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import CreerTache from './CreerTache';
+import ModalTache from './ModalTache';
+import ModifierTache from './ModifierTache';
 import BoutonAction from '../../composants/commun/BoutonAction';
 import { BoutonShapeEnum, BoutonSizeEnum } from '../../composants/commun/BoutonEnum';
 import ReturnDiv from '../../composants/commun/ReturnDiv';
-import FiltrerTaches from '../../composants/taches/composants/FiltrerTaches';
-import ListeTaches from '../../composants/taches/composants/ListeTaches';
-import CreerTache from '../../composants/taches/scenes/CreerTache';
-import ModalTache from '../../composants/taches/scenes/ModalTache';
-import ModifierTache from '../../composants/taches/scenes/ModifierTache';
 import { FiltrerLienTacheCommand } from '../../services/models/taches/LienTache';
 import { LienTacheCoucheMetierEnum } from '../../services/models/taches/LienTacheCoucheMetierEnum';
 import { useStore } from '../../services/stores/Store';
+import FiltrerTaches from './FiltrerTaches';
+import ListeTaches from './ListeTaches';
 
 interface IMyProps {
     coucheMetierId: string,

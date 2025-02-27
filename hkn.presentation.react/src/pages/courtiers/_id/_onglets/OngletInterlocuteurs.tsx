@@ -1,0 +1,54 @@
+/* eslint-disable react-refresh/only-export-components */
+
+import { Badge, Card, Col, Row } from "antd";
+import { observer } from "mobx-react-lite";
+import ReturnDiv from "../../../../composants/commun/ReturnDiv";
+import DetailInterlocuteurs from "../../../../scenes/courtiers/blocs-detail/DetailInterlocuteurs";
+import ResumeAgence from "../../../../scenes/courtiers/blocs-resume/ResumeAgence";
+import { AgenceStatutEnum } from "../../../../services/models/courtiers/agences/AgenceStatutEnum";
+import { AgenceTypeEnum } from "../../../../services/models/courtiers/agences/AgenceTypeEnum";
+import { colorsEnum } from "../../../../services/models/courtiers/common/GlobalTheme";
+interface IMyProps {
+    localAgence,
+    setActiveKey,
+    localInterlocuteurs, setLocalInterlocuteurs
+    
+}
+
+// TODO : implementer avec les routes
+// Arborescence : pages/courtiers/{id} => recapCourtier
+
+export default observer(function Courtiers(props: IMyProps) {
+    return (
+        <ReturnDiv
+            content={
+                <div>
+                    <Row>
+                        <Col span={24}>
+                            <Badge.Ribbon text={props.localAgence?.statut} color={props.localAgence?.statut == AgenceStatutEnum.Suspendu ? "orange" : props.localAgence?.statut == AgenceStatutEnum.Radie ? "red" : "green"}>
+                                <Badge.Ribbon text={props.localAgence?.type + (props.localAgence?.type == AgenceTypeEnum.Agent ? " de " + props.localAgence?.compagnie?.libelle : "")} color={colorsEnum.PrincipalBlue} style={{ transform: "translate(0px,40px)" }}>
+                                    <Card hoverable={true} style={{ marginBottom: "1%", cursor: "default", border: "2px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                        <ResumeAgence
+                                            displayAgence={props.localAgence}
+                                            setActiveKey={props.setActiveKey}
+                                        />
+                                    </Card>
+                                </Badge.Ribbon>
+                            </Badge.Ribbon>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={24}>
+                            <Card style={{ border: "1px solid", borderColor: colorsEnum.PrincipalBlue }}>
+                                <DetailInterlocuteurs
+                                    agenceId={props.localAgence == undefined ? "" : props.localAgence.id}
+                                    interlocuteurs={props.localInterlocuteurs} setInterlocuteurs={props.setLocalInterlocuteurs}
+                                />
+                            </Card>
+                        </Col >
+                    </Row>
+                </div>
+            }
+        />
+    );
+});

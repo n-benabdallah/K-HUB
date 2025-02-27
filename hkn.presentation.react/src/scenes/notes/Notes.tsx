@@ -2,19 +2,19 @@
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
 import { observer } from 'mobx-react-lite';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import BoutonAction from '../../composants/commun/BoutonAction';
 import { BoutonShapeEnum, BoutonSizeEnum } from '../../composants/commun/BoutonEnum';
 import ReturnDiv from '../../composants/commun/ReturnDiv';
-import FiltrerNotes from '../../composants/notes/composants/FiltrerNotes';
-import ListeNotes from '../../composants/notes/composants/ListeNotes';
-import CreerNote from '../../composants/notes/scenes/CreerNote';
-import ModifierNote from '../../composants/notes/scenes/ModifierNote';
 import { FiltrerLienNoteCommand } from '../../services/models/notes/LienNote';
 import { NoteCriticiteEnum } from '../../services/models/notes/NoteCriticiteEnum';
 import { NoteStatutEnum } from '../../services/models/notes/NoteStatutEnum';
 import { NoteVisibiliteEnum } from '../../services/models/notes/NoteVisibiliteEnum';
 import { useStore } from '../../services/stores/Store';
+import CreerNote from './CreerNote';
+import FiltrerNotes from './FiltrerNotes';
+import ListeNotes from './ListeNotes';
+import ModifierNote from './ModifierNote';
 
 interface IMyProps {
     coucheMetierId: string,

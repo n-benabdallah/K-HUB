@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
-import AffecterTaches from '../../composants/taches/scenes/AffecterTaches';
-import ListerAgences from '../../scenes/courtiers/ListerAgences';
 import Notes from '../../scenes/notes/Notes';
+import AffecterTaches from '../../scenes/taches/AffecterTaches';
 import Taches from '../../scenes/taches/Taches';
+import ListerAgences from '../../pages/courtiers/ListerAgences';
 import ConfigProvider from './ConfigProvider';
-
 const { Content, Footer, Sider } = Layout;
 
 type MenuItem = Required<MenuProps>['items'][number];
