@@ -1,4 +1,4 @@
-﻿namespace Hkn.Domain.Modules.Transaction.Enums;
+﻿namespace Hkn.Domain.Modules.Transactions.Enums;
 
 public enum TransactionModeEnum
 {

@@ -1,0 +1,33 @@
+﻿using Hkn.Domain.Common.Interfaces;
+using Hkn.Domain.Modules.Transactions.Enums;
+
+namespace Hkn.Domain.Modules.Transactions.Entities;
+
+public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
+{
+    public Guid Id { get; set; }
+    public Guid ApplicationId { get; set; }
+    public TransactionStatutEnum Statut { get; set; }
+    public TransactionTypeEnum Type { get; set; }
+    public TransactionModeEnum Mode { get; set; }
+    public float Montant { get; set; }
+    // Devise format ?
+    public string Libelle { get; set; }
+    public Guid HokenRibId { get; set; }
+    public DateTimeOffset DateTransaction { get; set; }
+
+
+
+    // IAuditableEntity
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
+    public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
+    public Guid? SuppressionToken { get; set; } = null;
+
+
+    // IAuditableUserEntity
+    public Guid CreationUserId { get; set; }
+    public Guid ModificationUserId { get; set; }
+    public Guid? SuppressionUserId { get; set; }
+}

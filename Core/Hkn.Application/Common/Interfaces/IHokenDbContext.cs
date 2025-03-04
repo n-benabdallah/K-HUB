@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
@@ -87,6 +88,10 @@ public interface IHokenDbContext
 
     #region Courtiers.Groupements_Agences 
     DbSet<GroupementEntity_AgenceEntity> Groupements_Agences { get; }
+    #endregion
+
+    #region Module.Transactions
+    DbSet<TransactionEntity> Transactions { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
