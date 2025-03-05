@@ -1,5 +1,12 @@
-﻿namespace Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Modules.Transactions.Models;
+
+namespace Hkn.Application.Modules.Transactions.Interfaces;
 
 public interface ITransactionsService
 {
+    Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default);
+    Task<Transaction> DeleteTransactionAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<Transaction> GetTransactionByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<Transaction> GetTransactionByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default);
+    Task<Transaction> UpdateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default);
 }

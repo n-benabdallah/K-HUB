@@ -1,9 +1,9 @@
 ﻿using Hkn.Application.Modules.Transactions.Interfaces;
-using Hkn.Module.Transaction.Services;
+using Hkn.Module.Transactions.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
-namespace Hkn.Module.Transaction;
+namespace Hkn.Module.Transactions;
 
 public static class DependencyInjection
 {

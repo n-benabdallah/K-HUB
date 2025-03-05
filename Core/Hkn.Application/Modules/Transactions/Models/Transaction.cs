@@ -6,7 +6,7 @@ namespace Hkn.Application.Modules.Transactions.Models;
 public class Transaction : IAuditable, IAuditableUser
 {
     public Guid Id { get; set; }
-    public Guid ApplicationId { get; set; }
+    public Guid ModuleId { get; set; }
     public TransactionStatut Statut { get; set; }
     public TransactionType Type { get; set; }
     public TransactionMode Mode { get; set; }
