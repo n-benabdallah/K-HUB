@@ -42,7 +42,7 @@ public class CreerTransactionCommand : IRequest<Transaction>
                         dtoTransaction,
                         cancellationToken);
 
-                transaction.Id = transaction.ModuleId;
+                transaction.Id = transaction.ModuleId; // à changer quand il y aura LienTransaction
 
                 transaction = await _transactionsServices
                      .UpdateTransactionAsync(

@@ -18,7 +18,15 @@ class TransactionProfile : Profile
             .ForMember(e => e.Devise, o => o.MapFrom(n => n.Devise))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
             .ForMember(e => e.HokenRibId, o => o.MapFrom(n => n.HokenRibId))
-            .ForMember(e => e.DateTransaction, o => o.MapFrom(n => n.DateTransaction));
+            .ForMember(e => e.DateTransaction, o => o.MapFrom(n => n.DateTransaction))
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore()); ;
 
         _ = CreateMap<Transaction, TransactionEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
@@ -35,6 +43,14 @@ class TransactionProfile : Profile
             .ForMember(e => e.ModificationDate, opt => opt.Ignore())
             .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
             .ForMember(e => e.EstSupprime, opt => opt.Ignore())
-            .ForMember(e => e.SuppressionToken, opt => opt.Ignore());
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationDate, opt => opt.Ignore())
+            .ForMember(e => e.ModificationDate, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionDate, opt => opt.Ignore())
+            .ForMember(e => e.EstSupprime, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionToken, opt => opt.Ignore())
+            .ForMember(e => e.CreationUserId, opt => opt.Ignore())
+            .ForMember(e => e.ModificationUserId, opt => opt.Ignore())
+            .ForMember(e => e.SuppressionUserId, opt => opt.Ignore());
     }
 }
