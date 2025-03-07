@@ -1084,6 +1084,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("DateTransaction")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("Devise")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 

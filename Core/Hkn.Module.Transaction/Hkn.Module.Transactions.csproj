@@ -11,8 +11,4 @@
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Mappings\" />
-  </ItemGroup>
-
 </Project>

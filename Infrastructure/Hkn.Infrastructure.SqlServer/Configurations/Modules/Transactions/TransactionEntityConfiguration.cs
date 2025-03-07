@@ -35,6 +35,11 @@ class TransactionEntityConfiguration : IEntityTypeConfiguration<TransactionEntit
         _ = builder.Property(x => x.Montant)
             .IsRequired();
 
+        _ = builder.Property(x => x.Devise)
+            .HasConversion<string>()
+            .IsRequired()
+            .HasMaxLength(Constantes.Enum);
+
         _ = builder.Property(x => x.Libelle)
             .HasMaxLength(Constantes.StringLong);
 

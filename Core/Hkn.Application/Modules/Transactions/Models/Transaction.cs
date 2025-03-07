@@ -11,7 +11,7 @@ public class Transaction : IAuditable, IAuditableUser
     public TransactionType Type { get; set; }
     public TransactionMode Mode { get; set; }
     public float Montant { get; set; }
-    // Devise format ?
+    public TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
     public DateTimeOffset DateTransaction { get; set; }

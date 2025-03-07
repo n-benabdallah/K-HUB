@@ -3,6 +3,8 @@
 public enum TransactionStatut
 {
     Attente,
-    Paye,
-    Rejet
+    Effectue,
+    Annule,
+    Expire,
+    Transfere
 }
