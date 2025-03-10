@@ -5,6 +5,8 @@ using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using Hkn.Application.Modules.Transactions.Features;
+using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
@@ -70,6 +72,66 @@ public class TransactionsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ModifierTransaction([Required][FromBody] ModifierTransactionCommand command)
     {
+        Transaction result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Annuler une transaction
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}/Annuler")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Transaction), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AnnulerTransaction([Required][FromRoute] Guid id)
+    {
+        AnnulerTransactionCommand command = new() { Id = id };
+
+        Transaction result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Valider une transaction
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}/Valider")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Transaction), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ValiderTransaction([Required][FromRoute] Guid id)
+    {
+        ValiderTransactionCommand command = new() { Id = id };
+
+        Transaction result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer une transaction
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/{id}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Transaction), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerTransaction([Required][FromRoute] Guid id)
+    {
+        SupprimerTransactionCommand command = new() { Id = id };
+
         Transaction result = await _mediator.Send(command);
 
         return Ok(result);

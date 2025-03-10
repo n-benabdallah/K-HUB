@@ -1,0 +1,38 @@
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Transactions.Interfaces;
+using Hkn.Application.Modules.Transactions.Models;
+using MediatR;
+
+namespace Hkn.Application.Modules.Transactions.Features;
+
+public class SupprimerTransactionCommand : IRequest<Transaction>
+{
+    public required Guid Id { get; set; }
+    public Guid SuppressionToken { get; set; } = Guid.NewGuid();
+
+    private class Handler : IRequestHandler<SupprimerTransactionCommand, Transaction>
+    {
+        private readonly ITransactionsService _transactionsServices;
+        private readonly IHokenDbContext _context;
+
+        public Handler(ITransactionsService transactionsService, IHokenDbContext context)
+        {
+            _transactionsServices = transactionsService;
+            _context = context;
+        }
+
+        public async Task<Transaction> Handle(SupprimerTransactionCommand request, CancellationToken cancellationToken)
+        {
+            Transaction dto = await _transactionsServices.GetTransactionByIdAsync(request.Id, cancellationToken);
+
+            Transaction transaction = await _transactionsServices
+                .DeleteTransactionAsync(
+                    dto.ModuleId,
+                    cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
+
+            return transaction;
+        }
+    }
+}

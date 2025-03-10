@@ -3,8 +3,10 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Domain.Modules.Transactions.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -130,6 +132,17 @@ public class TransactionsService : ITransactionsService
             {
                 throw new ArgumentException(
                     "Cette transaction a été supprimée.");
+            }
+
+            if (entity.Statut == TransactionStatutEnum.Expire)
+            {
+                throw new ArgumentException(
+                    "Le lien de la transaction a expiré.");
+            }
+            else if (entity.Statut == TransactionStatutEnum.Annule)
+            {
+                throw new ArgumentException(
+                    "La transaction a été annulée");
             }
 
             _ = _mapper.Map(transaction, entity);
