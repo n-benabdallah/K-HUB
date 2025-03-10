@@ -1,7 +1,10 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
+using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -152,6 +155,55 @@ public class TransactionsService : ITransactionsService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la mise à jour de la transaction.", ex);
+        }
+    }
+
+    public async Task<List<Transaction>> FilterTransactionsAsync(TransactionFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<TransactionEntity> query = _context.Transactions.Where(x => true);
+
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.HokenRibId != null)
+                query = query.Where(x => x.HokenRibId == filtre.HokenRibId);
+
+            if (filtre.Statut != null)
+                query = query.Where(x => x.Statut == _mapper.Map<TransactionStatutEnum>(filtre.Statut));
+            if (filtre.Type != null)
+                query = query.Where(x => x.Type == _mapper.Map<TransactionTypeEnum>(filtre.Type));
+            if (filtre.Mode != null)
+                query = query.Where(x => x.Mode == _mapper.Map<TransactionModeEnum>(filtre.Mode));
+
+            if (filtre.DateTransactionDebut != null)
+                query = query.Where(x => x.DateTransaction.HasValue && x.DateTransaction.Value.Date >= filtre.DateTransactionDebut.Value.Date);
+            if (filtre.DateTransactionFin != null)
+                query = query.Where(x => x.DateTransaction.HasValue && x.DateTransaction.Value.Date <= filtre.DateTransactionFin.Value.Date);
+
+            if (filtre.Montant != null)
+                query = query.Where(x => x.Montant == filtre.Montant);
+
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            
+            if (filtre.Libelle != null)
+                query = query.Where(x => x.Libelle != null && EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
+            if (filtre.Devise != null)
+                query = query.Where(x => x.Devise == _mapper.Map<TransactionDeviseEnum>(filtre.Devise));
+
+
+            List<TransactionEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<Transaction>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des transactions.", ex);
         }
     }
 }

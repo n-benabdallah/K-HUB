@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Hkn.Application.Modules.Transactions.Features;
 using Hkn.Application.Modules.Transactions.Models;
+using Hkn.Application.Modules.Transactions.Features;
+using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Presentation.WebApi.Controller;
 
@@ -134,6 +136,24 @@ public class TransactionsController : ControllerBase
 
         Transaction result = await _mediator.Send(command);
 
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les transactions
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Transaction>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTransactions([FromQuery] TransactionFiltre filtre)
+    {
+        FiltrerTransactionsQuery command = new() { Filtre = filtre };
+        List<Transaction> result = await _mediator.Send(command);
         return Ok(result);
     }
 }
