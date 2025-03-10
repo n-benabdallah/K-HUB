@@ -14,9 +14,7 @@ public class Transaction : IAuditable, IAuditableUser
     public TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset DateTransaction { get; set; }
-
-
+    public DateTimeOffset? DateTransaction { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
@@ -24,7 +22,6 @@ public class Transaction : IAuditable, IAuditableUser
     public DateTimeOffset? SuppressionDate { get; set; }
     public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
-
 
     // IAuditableUserEntity
     public Guid CreationUserId { get; set; }
