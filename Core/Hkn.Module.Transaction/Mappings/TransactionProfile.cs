@@ -6,7 +6,7 @@ namespace Hkn.Module.Transactions.Mappings;
 
 class TransactionProfile : Profile
 {
-    public TransactionProfile()
+    public TransactionProfile() 
     {
         _ = CreateMap<TransactionEntity, Transaction>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
