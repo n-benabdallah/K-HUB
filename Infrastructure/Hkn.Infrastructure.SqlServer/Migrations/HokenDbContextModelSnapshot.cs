@@ -1081,7 +1081,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset>("DateTransaction")
+                    b.Property<DateTimeOffset?>("DateTransaction")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Devise")
