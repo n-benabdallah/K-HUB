@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Transactions.Features;
 using Hkn.Application.Modules.Transactions.Models;
+using Hkn.Domain.Modules.Transactions.Entities;
 
 namespace Hkn.Application.Modules.Transactions.Mappings;
 
@@ -11,5 +12,13 @@ public class TransactionProfile : Profile
         _ = CreateMap<CreerTransactionCommand, Transaction>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
+
+        _ = CreateMap<CreerTransactionCBCommand, TransactionCB>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ModuleId, opt => opt.Ignore());
+
+        _ = CreateMap<TransactionCBEntity, TransactionCB>();
+        _ = CreateMap<TransactionCB, TransactionCBEntity>();
+
     }
 }

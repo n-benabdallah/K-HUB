@@ -14,15 +14,18 @@ public class TransactionsService : ITransactionsService
     private readonly ILogger<TransactionsService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
+    private readonly ISystempayService _systempayService;
 
     public TransactionsService(
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
-        IMapper mapper)
+        IMapper mapper,
+        ISystempayService systempayService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
+        _systempayService = systempayService;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)
@@ -202,4 +205,66 @@ public class TransactionsService : ITransactionsService
             throw new Exception("Erreur lors du filtrage des transactions.", ex);
         }
     }
+
+    public async Task<TransactionCB> CreateTransactionCBAsync(TransactionCB transaction, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (transaction == null)
+                throw new ArgumentNullException(nameof(transaction));            
+
+            TransactionCB? transactionOrder = await _systempayService.CreatePaymentOrder(transaction, cancellationToken);
+
+            TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transactionOrder);
+
+            _ = await _context.Transactions.AddAsync(entity, cancellationToken);
+
+            TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
+
+            return transactionCree;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la création de la transaction CB.", ex);
+        }
+    }
+
+    //public async Task<Transaction> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+    //        TransactionCBEntity? entity = await _context.Transactions.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
+
+    //        if (entity == null)
+    //        {
+    //            throw new ArgumentException(
+    //                "Cette transaction n'existe pas.");
+    //        }
+
+    //        if (entity.EstSupprime)
+    //        {
+    //            throw new ArgumentException(
+    //                "Cette transaction a été supprimée.");
+    //        }
+
+    //        if (entity.Statut == TransactionStatutEnum.Expire)
+    //        {
+    //            throw new ArgumentException(
+    //                "Le lien de la transaction a expiré.");
+    //        }
+    //        else if (entity.Statut == TransactionStatutEnum.Annule)
+    //        {
+    //            throw new ArgumentException(
+    //                "La transaction a été annulée");
+    //        }
+
+    //        _ = _mapper.Map(transaction, entity);
+
+    //        return _mapper.Map<Transaction>(entity);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors de la mise à jour de la transaction.", ex);
+    //    }
+    //}
 }

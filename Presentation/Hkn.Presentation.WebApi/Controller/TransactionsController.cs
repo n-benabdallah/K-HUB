@@ -150,4 +150,22 @@ public class TransactionsController : ControllerBase
         List<Transaction> result = await _mediator.Send(command);
         return Ok(result);
     }
+
+    /// <summary>
+    /// Créer une transaction CB
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/TransactionCB")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerTransactionCB([Required][FromBody] CreerTransactionCBCommand command)
+    {
+        TransactionCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

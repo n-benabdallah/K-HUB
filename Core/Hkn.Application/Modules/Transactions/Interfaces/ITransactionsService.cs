@@ -10,4 +10,5 @@ public interface ITransactionsService
     Task<Transaction> GetTransactionByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default);
     Task<Transaction> UpdateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default);
     Task<List<Transaction>> FilterTransactionsAsync(TransactionFiltre filtre, CancellationToken cancellationToken = default);
+    Task<TransactionCB> CreateTransactionCBAsync(TransactionCB transaction, CancellationToken cancellationToken = default);
 }

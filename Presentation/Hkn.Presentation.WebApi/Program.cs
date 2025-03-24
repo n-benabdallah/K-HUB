@@ -1,4 +1,5 @@
 using Hkn.Application;
+using Hkn.Infrasctructure.Systempay;
 using Hkn.Infrastructure.Data;
 using Hkn.Infrastructure.Hangfire;
 using Hkn.Infrastructure.SqlServer;
@@ -24,7 +25,8 @@ _ = builder.Services
     .AddModuleTaches()
     .AddModuleRelances()
     .AddModuleTransactions()
-    .AddInfrastructureData();
+    .AddInfrastructureData()
+    .AddInfrastructureSystempay();
 
 WebApplication app = builder.Build();
 

@@ -25,6 +25,7 @@
     <ProjectReference Include="..\..\Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Transaction\Hkn.Module.Transactions.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Infrasctructure.Systempay\Hkn.Infrasctructure.Systempay.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Data\Hkn.Infrastructure.Data.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Hangfire\Hkn.Infrastructure.Hangfire.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj" />
