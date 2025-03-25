@@ -75,8 +75,8 @@ public class SystempayService : ISystempayService
         {
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
 
-            transaction = _mapper.Map<TransactionCB>(results);
-            return transaction;
+            //_mapper.Map<PaymentOrder, TransactionCB>(results, transaction);
+            return _mapper.Map<PaymentOrder, TransactionCB>(results, transaction);
         }
         catch (Exception e)
         {

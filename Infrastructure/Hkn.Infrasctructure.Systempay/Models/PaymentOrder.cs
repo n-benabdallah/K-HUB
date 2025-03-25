@@ -11,7 +11,7 @@ public class PaymentOrder
     public string? FormAction { get; set; } // Type de comportement souhaité lors de la création de la transaction (PAYMENT/REGISTER/REGISTER_PAY/REGISTER_UPDATE/REGISTER_UPDATE_PAY/ASK_REGISTER_PAY/null)
 
     // extensions.Détail de l'ordre de paiement
-    public string? CreationDate { get; set; } // Date et heure de creation de l'ordre de paiement.
+    public DateTime? CreationDate { get; set; } // Date et heure de creation de l'ordre de paiement.
     public string? Message { get; set; } // Message de l'ordre de paiement.
     public string? UpdateDate { get; set; } // Date et heure de de mise à jour de l'ordre de paiement.
     public string? PaymentUrl { get; set; } // URL à appeler pour afficher l'ordre de paiement
@@ -19,7 +19,7 @@ public class PaymentOrder
 
     // options générales
     public bool? DataCollectionForm { get; set; } // Utilisation du formulaire de collecte de données. Si défini à true, le formulaire de collecte de données sera affiché avant le formulaire de paiement.
-    public string? ExpirationDate { get; set; } // Date et heure d'expiration de l'ordre de paiement, au format ISO-8601.
+    public DateTime? ExpirationDate { get; set; } // Date et heure d'expiration de l'ordre de paiement, au format ISO-8601.
     public string? Locale { get; set; } // Permet de définir la langue des pages de paiement et de l'e-mail de confirmation
     public string? MerchantComment { get; set; } // Commentaire associé à l'ordre de paiement.
     public string? PaymentReceiptEmail { get; set; } // Adresse e-mail de l'acheteur à laquelle le ticket de paiement est envoyé.

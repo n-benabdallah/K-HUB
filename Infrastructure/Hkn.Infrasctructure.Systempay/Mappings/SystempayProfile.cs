@@ -94,6 +94,6 @@ public class SystempayProfile : Profile
             .ForMember(e => e.RedirectSuccessTimeout, o => o.Ignore())
             .ForMember(e => e.RedirectErrorTimeout, o => o.Ignore())
             .ForMember(e => e.Customer, o => o.Ignore())
-            .ForMember(e => e.ExpirationDate, o => o.Ignore()); //o=> o.MapFrom(n => n.DateExpirationLien));
+            .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.DateExpirationLien.DateTime));
     }
 }

@@ -233,7 +233,7 @@ public class TransactionsService : ITransactionsService
     //{
     //    try
     //    {
-    //        TransactionCBEntity? entity = await _context.Transactions.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
+    //        TransactionCBEntity? entity = await _context.Transactions.FindAsync([transactionCB.ModuleId], cancellationToken: cancellationToken);
 
     //        if (entity == null)
     //        {
@@ -258,7 +258,7 @@ public class TransactionsService : ITransactionsService
     //                "La transaction a été annulée");
     //        }
 
-    //        _ = _mapper.Map(transaction, entity);
+    //        _ = _mapper.Map(transactionCB, entity);
 
     //        return _mapper.Map<Transaction>(entity);
     //    }

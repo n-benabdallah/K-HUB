@@ -8,4 +8,8 @@ public partial class HokenDbContext
     internal const string _schemaModuleTransactions = nameof(Transactions);
 
     public DbSet<TransactionEntity> Transactions => Set<TransactionEntity>();
+    
+    internal const string _schemaModuleTransactionsCB = nameof(TransactionsCB);
+
+    public DbSet<TransactionCBEntity> TransactionsCB => Set<TransactionCBEntity>();
 }

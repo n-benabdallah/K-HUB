@@ -94,6 +94,10 @@ public interface IHokenDbContext
     DbSet<TransactionEntity> Transactions { get; }
     #endregion
 
+    #region Module.TransactionsCB
+    DbSet<TransactionCBEntity> TransactionsCB { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

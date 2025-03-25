@@ -1136,6 +1136,18 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Transactions", "Transactions");
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
+
+                    b.Property<DateTimeOffset>("DateExpirationLien")
+                        .HasColumnType("datetimeoffset");
+
+                    b.ToTable("TransactionsCB", "TransactionsCB");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
@@ -1252,6 +1264,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired();
 
                     b.Navigation("Interlocuteur");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>

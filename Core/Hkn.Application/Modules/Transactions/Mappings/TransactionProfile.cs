@@ -17,8 +17,5 @@ public class TransactionProfile : Profile
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
 
-        _ = CreateMap<TransactionCBEntity, TransactionCB>();
-        _ = CreateMap<TransactionCB, TransactionCBEntity>();
-
     }
 }

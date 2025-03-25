@@ -10,6 +10,8 @@ class TransactionEntityConfiguration : IEntityTypeConfiguration<TransactionEntit
 {
     public void Configure(EntityTypeBuilder<TransactionEntity> builder)
     {
+        _ = builder.UseTptMappingStrategy();
+
         _ = builder.ToTable(nameof(IHokenDbContext.Transactions), HokenDbContext._schemaModuleTransactions);
 
         _ = builder.HasKey(x => x.Id);
