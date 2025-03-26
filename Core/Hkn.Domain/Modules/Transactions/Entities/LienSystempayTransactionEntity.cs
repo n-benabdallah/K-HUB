@@ -2,6 +2,7 @@
 
 public class LienSystempayTransactionEntity
 {
-    public Guid TransactionId { get; set; }
-    public Guid SystempayId { get; set; }
+    public required Guid ModuleId { get; set; }
+    public required string SystempayId { get; set; }
+    public required string LienTransaction { get; set; }
 }

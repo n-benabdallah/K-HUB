@@ -1066,6 +1066,24 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Taches", "Taches");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionEntity", b =>
+                {
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SystempayId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LienTransaction")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("ModuleId", "SystempayId");
+
+                    b.ToTable("LiensSystempayTransactions", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1147,7 +1165,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("DateExpirationLien")
                         .HasColumnType("datetimeoffset");
 
-                    b.ToTable("TransactionsCB", "TransactionsCB");
+                    b.ToTable("TransactionsCB", "Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>

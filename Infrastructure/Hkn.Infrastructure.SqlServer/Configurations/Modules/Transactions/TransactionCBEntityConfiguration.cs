@@ -9,7 +9,7 @@ public class TransactionCBEntityConfiguration : IEntityTypeConfiguration<Transac
 {
     public void Configure(EntityTypeBuilder<TransactionCBEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.TransactionsCB), HokenDbContext._schemaModuleTransactionsCB);
+        _ = builder.ToTable(nameof(IHokenDbContext.TransactionsCB), HokenDbContext._schemaModuleTransactions);
 
         _ = builder.Property(x => x.DateExpirationLien)
             .IsRequired();

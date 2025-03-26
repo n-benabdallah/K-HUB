@@ -2,6 +2,7 @@
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Domain.Modules.Transactions.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer;
@@ -11,4 +12,5 @@ public partial class HokenDbContext
     public DbSet<LienTacheEntity> LiensTaches => Set<LienTacheEntity>();
     public DbSet<LienRelanceEntity> LiensRelances => Set<LienRelanceEntity>();
     public DbSet<LienHangfireRelanceEntity> LiensHangfireRelances => Set<LienHangfireRelanceEntity>();
+    public DbSet<LienSystempayTransactionEntity> LiensSystempayTransactions => Set<LienSystempayTransactionEntity>();
 }

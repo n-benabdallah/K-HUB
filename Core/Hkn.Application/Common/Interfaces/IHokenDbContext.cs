@@ -98,6 +98,10 @@ public interface IHokenDbContext
     DbSet<TransactionCBEntity> TransactionsCB { get; }
     #endregion
 
+    #region Module.LiensSystempayTransactions
+    DbSet<LienSystempayTransactionEntity> LiensSystempayTransactions { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }
