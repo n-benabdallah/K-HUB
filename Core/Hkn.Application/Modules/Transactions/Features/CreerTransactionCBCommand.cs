@@ -45,11 +45,11 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
 
                 transactionCB.Id = transactionCB.ModuleId; // à changer quand il y aura LienTransaction
 
-                //transactionCB = await _transactionsServices
-                //     .UpdateTransactionAsync(
-                //         transactionCB,
-                //         cancellationToken
-                //     );
+                transactionCB = await _transactionsServices
+                     .UpdateTransactionCBAsync(
+                         transactionCB,
+                         cancellationToken
+                     );
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 

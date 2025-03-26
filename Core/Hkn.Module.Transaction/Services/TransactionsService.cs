@@ -217,7 +217,7 @@ public class TransactionsService : ITransactionsService
 
             TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transactionOrder);
 
-            _ = await _context.Transactions.AddAsync(entity, cancellationToken);
+            _ = await _context.TransactionsCB.AddAsync(entity, cancellationToken);
 
             TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
 
@@ -229,42 +229,42 @@ public class TransactionsService : ITransactionsService
         }
     }
 
-    //public async Task<Transaction> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default)
-    //{
-    //    try
-    //    {
-    //        TransactionCBEntity? entity = await _context.Transactions.FindAsync([transactionCB.ModuleId], cancellationToken: cancellationToken);
+    public async Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([transactionCB.ModuleId], cancellationToken: cancellationToken);
 
-    //        if (entity == null)
-    //        {
-    //            throw new ArgumentException(
-    //                "Cette transaction n'existe pas.");
-    //        }
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette transaction n'existe pas.");
+            }
 
-    //        if (entity.EstSupprime)
-    //        {
-    //            throw new ArgumentException(
-    //                "Cette transaction a été supprimée.");
-    //        }
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Cette transaction a été supprimée.");
+            }
 
-    //        if (entity.Statut == TransactionStatutEnum.Expire)
-    //        {
-    //            throw new ArgumentException(
-    //                "Le lien de la transaction a expiré.");
-    //        }
-    //        else if (entity.Statut == TransactionStatutEnum.Annule)
-    //        {
-    //            throw new ArgumentException(
-    //                "La transaction a été annulée");
-    //        }
+            if (entity.Statut == TransactionStatutEnum.Expire)
+            {
+                throw new ArgumentException(
+                    "Le lien de la transaction a expiré.");
+            }
+            else if (entity.Statut == TransactionStatutEnum.Annule)
+            {
+                throw new ArgumentException(
+                    "La transaction a été annulée");
+            }
 
-    //        _ = _mapper.Map(transactionCB, entity);
+            _ = _mapper.Map(transactionCB, entity);
 
-    //        return _mapper.Map<Transaction>(entity);
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        throw new Exception("Erreur lors de la mise à jour de la transaction.", ex);
-    //    }
-    //}
+            return _mapper.Map<TransactionCB>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de la transaction.", ex);
+        }
+    }
 }

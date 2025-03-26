@@ -11,7 +11,6 @@ public class TransactionCBEntityConfiguration : IEntityTypeConfiguration<Transac
     {
         _ = builder.ToTable(nameof(IHokenDbContext.TransactionsCB), HokenDbContext._schemaModuleTransactionsCB);
 
-
         _ = builder.Property(x => x.DateExpirationLien)
             .IsRequired();
     }

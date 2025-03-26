@@ -51,7 +51,7 @@ public class SystempayService : ISystempayService
                 return null;
 
             if (sysresponse.Status == SystempayResponse.StatusSuccess)
-                return sysresponse.Answer;//.AsOrdrePaiementDto();
+                return sysresponse.Answer;
             else
                 return null;
 
@@ -65,17 +65,12 @@ public class SystempayService : ISystempayService
 
     public async Task<TransactionCB?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
-
-        //if (string.IsNullOrWhiteSpace(OrderId))
-        //    throw new ArgumentNullException(nameof(OrderId), $"{nameof(SystempayService)}.{nameof(CreatePaymentOrder)}");
-
         PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
 
         try
         {
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
 
-            //_mapper.Map<PaymentOrder, TransactionCB>(results, transaction);
             return _mapper.Map<PaymentOrder, TransactionCB>(results, transaction);
         }
         catch (Exception e)
