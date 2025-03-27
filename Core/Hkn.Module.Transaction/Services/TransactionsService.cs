@@ -221,7 +221,7 @@ public class TransactionsService : ITransactionsService
 
             TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
 
-            LienSystempayTransaction lien = await _transactionsCBService.CreatePaymentOrder(transaction, cancellationToken);
+            LienSystempayTransaction lien = await _transactionsCBService.CreatePaymentOrder(transactionCree, cancellationToken);
 
             LienSystempayTransactionEntity lienEntity = _mapper.Map<LienSystempayTransactionEntity>(lien);
 

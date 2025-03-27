@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Module.Transactions.Models;
 
 namespace Hkn.Module.Transactions.Mappings;
 
@@ -49,7 +50,7 @@ class TransactionProfile : Profile
             .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId));
 
         _ = CreateMap<TransactionCBEntity, TransactionCB>()
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
@@ -71,7 +72,7 @@ class TransactionProfile : Profile
 
         _ = CreateMap<TransactionCB, TransactionCBEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
             .ForMember(e => e.Mode, o => o.MapFrom(n => n.Mode))
@@ -89,5 +90,15 @@ class TransactionProfile : Profile
             .ForMember(e => e.ModificationUserId, o => o.MapFrom(n => n.ModificationUserId))
             .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
             .ForMember(e => e.DateExpirationLien, o => o.MapFrom(n => n.DateExpirationLien));
+
+        _ = CreateMap<LienSystempayTransaction, LienSystempayTransactionEntity>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
+
+        _ = CreateMap<LienSystempayTransactionEntity, LienSystempayTransaction>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
     }
 }

@@ -72,7 +72,7 @@ public class SystempayService : ITransactionsCBService
         {
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
 
-            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.OrderId, UrlTransaction = results.PaymentUrl };
+            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.PaymentOrderId, UrlTransaction = results.PaymentUrl };
             
             return lien;
         }
