@@ -13,7 +13,7 @@ public class LienSystempayTransactionEntityConfiguration : IEntityTypeConfigurat
 
         _ = builder.HasKey(x => new { x.ModuleId, x.SystempayId });
 
-        _ = builder.Property(x => x.LienTransaction)
+        _ = builder.Property(x => x.UrlTransaction)
             .HasMaxLength(Constantes.StringLong)
             .IsRequired();
     }

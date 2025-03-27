@@ -4,6 +4,8 @@ using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
+using Hkn.Module.Transactions.Interfaces;
+using Hkn.Module.Transactions.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -14,18 +16,18 @@ public class TransactionsService : ITransactionsService
     private readonly ILogger<TransactionsService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    private readonly ISystempayService _systempayService;
+    private readonly ITransactionsCBService _transactionsCBService;
 
     public TransactionsService(
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        ISystempayService systempayService)
+        ITransactionsCBService transactionsCBService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
-        _systempayService = systempayService;
+        _transactionsCBService = transactionsCBService;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)
@@ -213,13 +215,17 @@ public class TransactionsService : ITransactionsService
             if (transaction == null)
                 throw new ArgumentNullException(nameof(transaction));            
 
-            TransactionCB? transactionOrder = await _systempayService.CreatePaymentOrder(transaction, cancellationToken);
-
-            TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transactionOrder);
+            TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transaction);
 
             _ = await _context.TransactionsCB.AddAsync(entity, cancellationToken);
 
             TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
+
+            LienSystempayTransaction lien = await _transactionsCBService.CreatePaymentOrder(transaction, cancellationToken);
+
+            LienSystempayTransactionEntity lienEntity = _mapper.Map<LienSystempayTransactionEntity>(lien);
+
+            _ = await _context.LiensSystempayTransactions.AddAsync(lienEntity, cancellationToken);
 
             return transactionCree;
         }

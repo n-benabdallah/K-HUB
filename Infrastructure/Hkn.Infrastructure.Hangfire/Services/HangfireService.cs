@@ -8,7 +8,7 @@ public class HangfireService : IHangfireService
     public string RegisterScheduledJob<T>(Expression<Func<T, Task>> expression, DateTime startTime)
     {
         TimeSpan intervalle = startTime - DateTime.Now;
-        return BackgroundJob.Schedule<T>(expression, intervalle);
+        return BackgroundJob.Schedule(expression, intervalle);
     }
 
     public string GetJobStateById(string id)
@@ -19,7 +19,7 @@ public class HangfireService : IHangfireService
 
     public void AddOrUpdateRecurringJob<T>(Expression<Func<T, Task>> expression, string id, string cron)
     {
-        RecurringJob.AddOrUpdate<T>(id, expression, cron, new RecurringJobOptions
+        RecurringJob.AddOrUpdate(id, expression, cron, new RecurringJobOptions
         {
             TimeZone = TimeZoneInfo.Local
         });
@@ -27,7 +27,7 @@ public class HangfireService : IHangfireService
 
     public void Enqueue<T>(Expression<Func<T, Task>> expression)
     {
-        _ = BackgroundJob.Enqueue<T>(expression);
+        _ = BackgroundJob.Enqueue(expression);
     }
 
     public void RemoveScheduledJob(string id)

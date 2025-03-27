@@ -1,5 +1,5 @@
-﻿using Hkn.Application.Modules.Transactions.Interfaces;
-using Hkn.Infrasctructure.Systempay.Services;
+﻿using Hkn.Infrasctructure.Systempay.Services;
+using Hkn.Module.Transactions.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -11,7 +11,7 @@ public static class DependencyInjection
     {
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
-        _ = services.AddScoped<ISystempayService, SystempayService>();
+        _ = services.AddScoped<ITransactionsCBService, SystempayService>();
 
         return services;
     }

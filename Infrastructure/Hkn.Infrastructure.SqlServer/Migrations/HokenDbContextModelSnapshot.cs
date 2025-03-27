@@ -1074,7 +1074,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<string>("SystempayId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("LienTransaction")
+                    b.Property<string>("UrlTransaction")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");

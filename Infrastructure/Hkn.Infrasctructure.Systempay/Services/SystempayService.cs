@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrasctructure.Systempay.Models;
 using Hkn.Infrasctructure.Systempay.Settings;
 using Hkn.Infrastructure.Systempay.Helpers;
+using Hkn.Module.Transactions.Interfaces;
+using Hkn.Module.Transactions.Models;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -11,7 +12,7 @@ using Newtonsoft.Json.Serialization;
 
 namespace Hkn.Infrasctructure.Systempay.Services;
 
-public class SystempayService : ISystempayService
+public class SystempayService : ITransactionsCBService
 {
     private readonly SystempayCredentials _credentials;
 
@@ -63,7 +64,7 @@ public class SystempayService : ISystempayService
         }
     }
 
-    public async Task<TransactionCB?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
+    public async Task<LienSystempayTransaction?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
 
@@ -71,7 +72,9 @@ public class SystempayService : ISystempayService
         {
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
 
-            return _mapper.Map<PaymentOrder, TransactionCB>(results, transaction);
+            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.OrderId, UrlTransaction = results.PaymentUrl };
+            
+            return lien;
         }
         catch (Exception e)
         {
