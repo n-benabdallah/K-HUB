@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrasctructure.Systempay.Models;
-using System.Threading.Channels;
+using Hkn.Module.Transactions.Models;
 
 namespace Hkn.Infrasctructure.Systempay.Mappings;
 
@@ -67,7 +67,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Currency, o => o.MapFrom(n => DeviseTrad(n.Devise.ToString())))
             .ForMember(e => e.ChannelDetails, o => o.Ignore())
             .ForMember(e => e.OrderId, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.PaymentOrderId, o => o.Ignore())
+            .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.FormAction, o => o.Ignore())
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.Message, o => o.MapFrom(n => n.Libelle))
@@ -95,5 +95,10 @@ public class SystempayProfile : Profile
             .ForMember(e => e.RedirectErrorTimeout, o => o.Ignore())
             .ForMember(e => e.Customer, o => o.Ignore())
             .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.DateExpirationLien.DateTime));
+
+
+
+        _ = CreateMap<LienSystempayTransaction, PaymentOrder>()
+            .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
     }
 }

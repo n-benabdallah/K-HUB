@@ -25,7 +25,7 @@ public class AnnulerTransactionCommand : IRequest<Transaction>
             Transaction dto = await _transactionsServices.GetTransactionByIdAsync(request.Id, cancellationToken);
 
             dto.Statut = Enums.TransactionStatut.Annule;
-
+            
             Transaction transaction = await _transactionsServices
                 .UpdateTransactionAsync(
                     dto,
