@@ -25,11 +25,16 @@ public class AnnulerTransactionCommand : IRequest<Transaction>
             Transaction dto = await _transactionsServices.GetTransactionByIdAsync(request.Id, cancellationToken);
 
             dto.Statut = Enums.TransactionStatut.Annule;
-            
+
             Transaction transaction = await _transactionsServices
                 .UpdateTransactionAsync(
                     dto,
                     cancellationToken);
+
+            if (transaction.Mode == Enums.TransactionMode.CB)
+            {
+                _ = await _transactionsServices.CancelTransactionCBAsync(request.Id, cancellationToken);
+            }
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

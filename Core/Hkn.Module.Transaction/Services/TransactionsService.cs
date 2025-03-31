@@ -11,23 +11,26 @@ using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.Transactions.Services;
 
-public class TransactionsService : ITransactionsService
+public partial class TransactionsService : ITransactionsService
 {
     private readonly ILogger<TransactionsService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     private readonly ITransactionsCBService _transactionsCBService;
+    private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
 
     public TransactionsService(
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        ITransactionsCBService transactionsCBService)
+        ITransactionsCBService transactionsCBService,
+        ILiensSystempayTransactionsService liensSystempayTransactionsService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
         _transactionsCBService = transactionsCBService;
+        _liensSystempayTransactionsService = liensSystempayTransactionsService;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)
@@ -119,7 +122,6 @@ public class TransactionsService : ITransactionsService
         }
     }
 
-
     public async Task<Transaction> UpdateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)
     {
         try
@@ -197,7 +199,6 @@ public class TransactionsService : ITransactionsService
             if (filtre.Devise != null)
                 query = query.Where(x => x.Devise == _mapper.Map<TransactionDeviseEnum>(filtre.Devise));
 
-
             List<TransactionEntity> listeEntity = await query.ToListAsync();
 
             return _mapper.Map<List<Transaction>>(listeEntity);
@@ -205,72 +206,6 @@ public class TransactionsService : ITransactionsService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors du filtrage des transactions.", ex);
-        }
-    }
-
-    public async Task<TransactionCB> CreateTransactionCBAsync(TransactionCB transaction, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));            
-
-            TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transaction);
-
-            _ = await _context.TransactionsCB.AddAsync(entity, cancellationToken);
-
-            TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
-
-            LienSystempayTransaction lien = await _transactionsCBService.CreatePaymentOrder(transactionCree, cancellationToken);
-
-            LienSystempayTransactionEntity lienEntity = _mapper.Map<LienSystempayTransactionEntity>(lien);
-
-            _ = await _context.LiensSystempayTransactions.AddAsync(lienEntity, cancellationToken);
-
-            return transactionCree;
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors de la création de la transaction CB.", ex);
-        }
-    }
-
-    public async Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([transactionCB.ModuleId], cancellationToken: cancellationToken);
-
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
-
-            if (entity.EstSupprime)
-            {
-                throw new ArgumentException(
-                    "Cette transaction a été supprimée.");
-            }
-
-            if (entity.Statut == TransactionStatutEnum.Expire)
-            {
-                throw new ArgumentException(
-                    "Le lien de la transaction a expiré.");
-            }
-            else if (entity.Statut == TransactionStatutEnum.Annule)
-            {
-                throw new ArgumentException(
-                    "La transaction a été annulée");
-            }
-
-            _ = _mapper.Map(transactionCB, entity);
-
-            return _mapper.Map<TransactionCB>(entity);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("Erreur lors de la mise à jour de la transaction.", ex);
         }
     }
 }

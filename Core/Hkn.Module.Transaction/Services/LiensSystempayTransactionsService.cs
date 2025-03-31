@@ -3,7 +3,9 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -35,6 +37,46 @@ public class LiensSystempayTransactionsService : ILiensSystempayTransactionsServ
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la création du lien entre Systempay et la transaction.", ex);
+        }
+    }
+
+    public async Task<LienSystempayTransaction> GetLienByTransactionIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayTransactionEntity? entity = await _context.LiensSystempayTransactions.FirstOrDefaultAsync(q => q.ModuleId == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce lien n'existe pas.");
+            }
+
+            return _mapper.Map<LienSystempayTransaction>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du lien par sa Id de Transaction.", ex);
+        }
+    }
+
+    public async Task<LienSystempayTransaction> GetLienBySystempayIdAsync(string id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayTransactionEntity? entity = await _context.LiensSystempayTransactions.FirstOrDefaultAsync(q => q.SystempayId == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce lien n'existe pas.");
+            }
+
+            return _mapper.Map<LienSystempayTransaction>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du lien par son Id de Systempay.", ex);
         }
     }
 }

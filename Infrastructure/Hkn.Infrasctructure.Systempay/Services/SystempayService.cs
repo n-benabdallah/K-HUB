@@ -18,11 +18,14 @@ public class SystempayService : ITransactionsCBService
 
     private readonly ILogger<SystempayService> _logger;
     private readonly IMapper _mapper;
-    public SystempayService(ILogger<SystempayService> logger, IMapper mapper)
+    private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
+
+    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsService liensSystempayTransactionsService)
     {
         _logger = logger;
         _mapper = mapper;
         _credentials = new SystempayCredentials(SystempaySettings.Username, SystempaySettings.Password);
+        _liensSystempayTransactionsService = liensSystempayTransactionsService;
     }
 
     private async Task<PaymentOrder?> GetResultsAsync(string query, PaymentOrder paymentOrder, CancellationToken cancellationToken = default)
@@ -66,10 +69,10 @@ public class SystempayService : ITransactionsCBService
 
     public async Task<LienSystempayTransaction?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
-        PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
-
         try
         {
+            PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
+
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
 
             LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.PaymentOrderId, UrlTransaction = results.PaymentUrl };
@@ -84,12 +87,12 @@ public class SystempayService : ITransactionsCBService
     }
 
     public async Task<TransactionCB?> UpdatePaymentOrder(TransactionCB newTransaction, string paymentOrderId, CancellationToken cancellationToken = default)
-    {
-        PaymentOrder newOrder = _mapper.Map<PaymentOrder>(newTransaction);
-        newOrder.PaymentOrderId = paymentOrderId;
-
+    {   
         try
         {
+            PaymentOrder newOrder = _mapper.Map<PaymentOrder>(newTransaction);
+            newOrder.PaymentOrderId = paymentOrderId;
+
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Update", newOrder, cancellationToken);
 
             TransactionCB updatedTransaction = _mapper.Map<TransactionCB>(results);
@@ -103,11 +106,14 @@ public class SystempayService : ITransactionsCBService
         }
     }
 
-    public async Task<TransactionCB?> GetPaymentOrder(LienSystempayTransaction lien, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB?> GetPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default)
     {
-        PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
         try
         {
+            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+
+            PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+
             PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", order, cancellationToken);
 
             TransactionCB transaction = _mapper.Map<TransactionCB>(results);
@@ -121,12 +127,15 @@ public class SystempayService : ITransactionsCBService
         }
     }
 
-    public async Task<TransactionCB?> CancelPaymentOrder(LienSystempayTransaction lien, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB?> CancelPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default)
     {
-        PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
         try
         {
-            PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", order, cancellationToken);
+            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+
+            PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+
+            PaymentOrder ? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", order, cancellationToken);
 
             TransactionCB transaction = _mapper.Map<TransactionCB>(results);
 
