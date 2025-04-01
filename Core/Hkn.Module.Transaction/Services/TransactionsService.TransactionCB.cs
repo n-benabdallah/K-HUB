@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Modules.Transactions.Enums;
+using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
@@ -110,6 +111,33 @@ public partial class TransactionsService : ITransactionsService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération de la transaction par son Id Externe.", ex);
+        }
+    }
+
+    public async Task<List<Transaction>> CheckCBLinksAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            List<Transaction> transactionsSuspectes = [];
+
+            TransactionFiltre filtre = new TransactionFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
+            List<Transaction>  transactionsAVerifier = await FilterTransactionsAsync(filtre, cancellationToken);
+
+            for (int i=0; i<transactionsAVerifier.Count; i++)
+            {
+                TransactionCB? transactionCB = await _transactionsCBService.GetPaymentOrder(transactionsAVerifier[i].Id, cancellationToken);
+
+                if (transactionCB?.Statut != transactionsAVerifier[i].Statut)
+                {
+                    transactionsSuspectes.Add(transactionsAVerifier[i]);
+                }
+            }                        
+
+            return transactionsSuspectes;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la vérification de la conformité des transactions CB.", ex);
         }
     }
 }

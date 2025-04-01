@@ -16,4 +16,5 @@ public interface ITransactionsService
     Task<TransactionCB> GetTransactionCBByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default);
     Task<TransactionCB?> CancelTransactionCBAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<List<Transaction>> CheckCBLinksAsync(CancellationToken cancellationToken = default);
 }

@@ -5,7 +5,6 @@ using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
-using Hkn.Module.Transactions.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

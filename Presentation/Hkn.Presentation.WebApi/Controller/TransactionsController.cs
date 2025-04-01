@@ -168,4 +168,21 @@ public class TransactionsController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Vérifier que les transations CB en attente ont bien un lien CB encore actif. 
+    /// Les transactions retournées seront celles qui ne sont pas conformes.
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/verifier-liens-CB")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Transaction>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> VerifierLiensCB([FromQuery] VerifierLiensCBActifsQuery command)
+    {
+        List<Transaction> result = await _mediator.Send(command);
+        return Ok(result);
+    }
 }
