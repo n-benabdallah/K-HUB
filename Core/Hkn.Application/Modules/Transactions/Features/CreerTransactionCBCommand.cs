@@ -38,18 +38,12 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
             {
                 TransactionCB dtoTransactionCB = _mapper.Map<TransactionCB>(request);
 
+                dtoTransactionCB.Id = Guid.NewGuid(); // MOCK  à changer quand il y aura LienTransaction
+
                 TransactionCB transactionCB = await _transactionsServices
                     .CreateTransactionCBAsync(
                         dtoTransactionCB,
                         cancellationToken);
-
-                transactionCB.Id = transactionCB.ModuleId; // à changer quand il y aura LienTransaction
-
-                transactionCB = await _transactionsServices
-                     .UpdateTransactionCBAsync(
-                         transactionCB,
-                         cancellationToken
-                     );
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
 

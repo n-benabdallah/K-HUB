@@ -86,11 +86,11 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
-            LienSystempayTransaction? lienEntity = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionCB.ModuleId);
+            LienSystempayTransaction? lienEntity = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionCB.ModuleId, cancellationToken);
 
-            TransactionCB? updatedTransaction = await _transactionsCBService.UpdatePaymentOrder(transactionCB, lienEntity.SystempayId, cancellationToken);
+            TransactionCB updatedTransaction = await _transactionsCBService.UpdatePaymentOrder(transactionCB, lienEntity.SystempayId, cancellationToken);
 
-            return _mapper.Map<TransactionCB>(updatedTransaction);
+            return updatedTransaction;
         }
         catch (Exception ex)
         {

@@ -6,6 +6,5 @@ public class SystempayResponse
     public const string StatusError = "ERROR";
 
     public string Status { get; set; }
-    public PaymentOrder Answer { get; set; }
-    //public SysAnswer Answer { get; set; }
+    public SystempayAnswer Answer { get; set; }
 }

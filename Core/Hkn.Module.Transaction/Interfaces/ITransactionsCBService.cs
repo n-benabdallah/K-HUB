@@ -9,4 +9,5 @@ public interface ITransactionsCBService
     Task<TransactionCB?> UpdatePaymentOrder(TransactionCB newTransaction, string paymentOrderId, CancellationToken cancellationToken = default);
     Task<TransactionCB?> GetPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default);
     Task<TransactionCB?> CancelPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default);
+    Task<TransactionCB?> GetTransaction(string transactionId, CancellationToken cancellationToken = default);
 }

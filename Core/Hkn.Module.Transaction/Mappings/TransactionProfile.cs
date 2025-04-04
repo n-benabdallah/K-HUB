@@ -50,7 +50,7 @@ class TransactionProfile : Profile
             .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId));
 
         _ = CreateMap<TransactionCBEntity, TransactionCB>()
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
             .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
@@ -72,7 +72,7 @@ class TransactionProfile : Profile
 
         _ = CreateMap<TransactionCB, TransactionCBEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.ModuleId))
             .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
             .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
             .ForMember(e => e.Mode, o => o.MapFrom(n => n.Mode))

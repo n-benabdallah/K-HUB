@@ -96,9 +96,30 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Customer, o => o.Ignore())
             .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.DateExpirationLien.DateTime));
 
-
-
         _ = CreateMap<LienSystempayTransaction, PaymentOrder>()
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
+
+        _ = CreateMap<SystempayAnswer, PaymentOrder>();
+        _ = CreateMap<SystempayAnswer, Models.Transaction>();
+
+        _ = CreateMap<SystempayAnswer, TransactionCB>()
+            .ForMember(e => e.Id, o => o.Ignore())
+            .ForMember(e => e.ModuleId, o => o.Ignore())
+            .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
+            .ForMember(e => e.Type, o => o.Ignore())
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
+            .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
+            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
+            .ForMember(e => e.HokenRibId, o => o.Ignore())
+            .ForMember(e => e.DateTransaction, o => o.Ignore())
+            .ForMember(e => e.CreationDate, o => o.Ignore())
+            .ForMember(e => e.ModificationDate, o => o.Ignore())
+            .ForMember(e => e.SuppressionDate, o => o.Ignore())
+            .ForMember(e => e.EstSupprime, o => o.Ignore())
+            .ForMember(e => e.SuppressionToken, o => o.Ignore())
+            .ForMember(e => e.CreationUserId, o => o.Ignore())
+            .ForMember(e => e.ModificationUserId, o => o.Ignore())
+            .ForMember(e => e.SuppressionUserId, o => o.Ignore())
+            .ForMember(e => e.DateExpirationLien, o => o.MapFrom(n => n.ExpirationDate));
     }
 }

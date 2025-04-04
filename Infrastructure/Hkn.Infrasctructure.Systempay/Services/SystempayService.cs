@@ -28,13 +28,10 @@ public class SystempayService : ITransactionsCBService
         _liensSystempayTransactionsService = liensSystempayTransactionsService;
     }
 
-    private async Task<PaymentOrder?> GetResultsAsync(string query, PaymentOrder paymentOrder, CancellationToken cancellationToken = default)
+    private async Task<SystempayAnswer?> GetResultsAsync(string query, JObject data, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(query))
             throw new ArgumentNullException(nameof(query), $"{nameof(SystempayService)}.{nameof(GetResultsAsync)}");
-
-        JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
-        JObject data = JObject.Parse(JsonConvert.SerializeObject(paymentOrder, camelSettings));
 
         using HttpClient httpClient = new HttpClient();
         ApiHelper apiHelper = new(httpClient);
@@ -73,9 +70,12 @@ public class SystempayService : ITransactionsCBService
         {
             PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
 
-            PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", order, cancellationToken);
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
 
-            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.PaymentOrderId, UrlTransaction = results.PaymentUrl };
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", data, cancellationToken);
+
+            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results?.PaymentOrderId, UrlTransaction = results?.PaymentUrl };
 
             return lien;
         }
@@ -93,11 +93,14 @@ public class SystempayService : ITransactionsCBService
             PaymentOrder newOrder = _mapper.Map<PaymentOrder>(newTransaction);
             newOrder.PaymentOrderId = paymentOrderId;
 
-            PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Update", newOrder, cancellationToken);
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(newOrder, camelSettings));
 
-            TransactionCB updatedTransaction = _mapper.Map<TransactionCB>(results);
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Update", data, cancellationToken);
 
-            return updatedTransaction;
+            _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, newTransaction);
+
+            return newTransaction;
         }
         catch (Exception e)
         {
@@ -114,7 +117,10 @@ public class SystempayService : ITransactionsCBService
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
-            PaymentOrder? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", order, cancellationToken);
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", data, cancellationToken);
 
             TransactionCB transaction = _mapper.Map<TransactionCB>(results);
 
@@ -135,11 +141,41 @@ public class SystempayService : ITransactionsCBService
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
-            PaymentOrder ? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", order, cancellationToken);
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
+            
+            TransactionCB? resBonus = await GetTransaction("5091fb8965344d6ebb63d793c5a560e3", cancellationToken);
 
             TransactionCB transaction = _mapper.Map<TransactionCB>(results);
 
             return transaction;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            return null;
+        }
+    }
+
+    public async Task<TransactionCB?> GetTransaction(string transactionId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            //LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+
+            //PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+            Models.Transaction transaction = new Models.Transaction() { Uuid = transactionId };
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(transaction, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync("Transaction/Get", data, cancellationToken);
+
+            TransactionCB transactionRes = _mapper.Map<TransactionCB>(results);
+
+            return transactionRes;
         }
         catch (Exception e)
         {
