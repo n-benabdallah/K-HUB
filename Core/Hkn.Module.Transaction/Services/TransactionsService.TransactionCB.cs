@@ -86,11 +86,13 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
-            LienSystempayTransaction? lienEntity = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionCB.ModuleId, cancellationToken);
+            LienSystempayTransaction lienEntity = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionCB.ModuleId, cancellationToken);
 
             TransactionCB updatedTransaction = await _transactionsCBService.UpdatePaymentOrder(transactionCB, lienEntity.SystempayId, cancellationToken);
 
-            return updatedTransaction;
+            _ = _mapper.Map<TransactionCB, TransactionCB>(updatedTransaction, transactionCB);
+
+            return transactionCB;
         }
         catch (Exception ex)
         {
@@ -102,11 +104,12 @@ public partial class TransactionsService : ITransactionsService
     {
         try
         {
-            TransactionEntity? entity = await _context.Transactions.FirstOrDefaultAsync(q => q.ApplicationId == id, cancellationToken: cancellationToken);
+            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken); 
+            TransactionCB transactionCB = _mapper.Map<TransactionCB>(entity);
 
-            TransactionCB? transactionCB = await _transactionsCBService.CancelPaymentOrder(id, cancellationToken);
+            TransactionCB? canceledTransactionCB = await _transactionsCBService.CancelPaymentOrder(transactionCB, cancellationToken);
 
-            return transactionCB;
+            return canceledTransactionCB;
         }
         catch (Exception ex)
         {
@@ -120,16 +123,16 @@ public partial class TransactionsService : ITransactionsService
         {
             List<Transaction> transactionsSuspectes = [];
 
-            TransactionFiltre filtre = new TransactionFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
-            List<Transaction>  transactionsAVerifier = await FilterTransactionsAsync(filtre, cancellationToken);
+            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
+            List<TransactionCB> transactionsAVerifier = await FilterTransactionsAsync<TransactionCB, TransactionCBFiltre>(filtre, cancellationToken);
 
-            for (int i=0; i<transactionsAVerifier.Count; i++)
+            foreach (TransactionCB transactionAVerifier in transactionsAVerifier)
             {
-                TransactionCB? transactionCB = await _transactionsCBService.GetPaymentOrder(transactionsAVerifier[i].Id, cancellationToken);
+                TransactionCB? systempayTransaction = await _transactionsCBService.GetPaymentOrder(transactionAVerifier, cancellationToken);
 
-                if (transactionCB?.Statut != transactionsAVerifier[i].Statut)
+                if (transactionAVerifier.Statut != systempayTransaction.Statut)
                 {
-                    transactionsSuspectes.Add(transactionsAVerifier[i]);
+                    transactionsSuspectes.Add(transactionAVerifier);
                 }
             }                        
 
@@ -138,6 +141,31 @@ public partial class TransactionsService : ITransactionsService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la vérification de la conformité des transactions CB.", ex);
+        }
+    }
+
+    public async Task<TransactionCB> UpdateTransactionStatusAsync(Guid oldTransactionId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([oldTransactionId], cancellationToken: cancellationToken);
+            TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
+
+            TransactionCB? transactionCB = await _transactionsCBService.GetPaymentOrder(oldTransaction, cancellationToken);
+
+            if (transactionCB == null)
+            {
+                throw new ArgumentException(
+                    "Cette transaction n'existe pas dans systempay.");
+            }
+
+            _ = _mapper.Map<TransactionCB, TransactionCB>(transactionCB, oldTransaction);
+
+            return oldTransaction;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
         }
     }
 }

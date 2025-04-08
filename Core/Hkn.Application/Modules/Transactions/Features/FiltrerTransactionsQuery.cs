@@ -22,7 +22,7 @@ public class FiltrerTransactionsQuery : IRequest<List<Transaction>>
             TransactionFiltre dto = request.Filtre;
 
             List<Transaction> liste = await _transactionsServices
-                .FilterTransactionsAsync(
+                .FilterTransactionsAsync<Transaction, TransactionFiltre>(
                     dto,
                     cancellationToken);
 

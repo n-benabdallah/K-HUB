@@ -1,6 +1,6 @@
 ﻿namespace Hkn.Infrasctructure.Systempay.Models;
 
-public class Transaction
+public class SystempayTransaction
 {
     public string? Uuid { get; set; }
     public int? Amount { get; set; }

@@ -7,6 +7,8 @@ using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics.Eventing.Reader;
+using System.Linq;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -160,11 +162,24 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async Task<List<Transaction>> FilterTransactionsAsync(TransactionFiltre filtre, CancellationToken cancellationToken = default)
+    public async Task<List<T>> FilterTransactionsAsync<T,F>(F filtre, CancellationToken cancellationToken = default) where T : Transaction where F : TransactionFiltre
+    {
+        if (typeof(T) == typeof(TransactionCB))
+        {
+            List<TransactionCBEntity> transactionsEntity = await FiltreGenerique<TransactionCBEntity, F>(filtre, cancellationToken);
+            return _mapper.Map<List<T>>(transactionsEntity);
+        } else
+        {
+            List<TransactionEntity> transactionsEntity = await FiltreGenerique<TransactionEntity, F>(filtre, cancellationToken);
+            return _mapper.Map<List<T>>(transactionsEntity);
+        }
+    }
+
+    private async Task<List<T>> FiltreGenerique<T, F>(F filtre, CancellationToken cancellationToken = default) where T : TransactionEntity where F : TransactionFiltre
     {
         try
         {
-            IQueryable<TransactionEntity> query = _context.Transactions.Where(x => true);
+            IQueryable<T> query = _context.Transactions.OfType<T>().Where(x => true);
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);
@@ -195,12 +210,21 @@ public partial class TransactionsService : ITransactionsService
             
             if (filtre.Libelle != null)
                 query = query.Where(x => x.Libelle != null && EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
+
             if (filtre.Devise != null)
                 query = query.Where(x => x.Devise == _mapper.Map<TransactionDeviseEnum>(filtre.Devise));
 
-            List<TransactionEntity> listeEntity = await query.ToListAsync();
+            if (filtre is TransactionCBFiltre filtreCB && typeof(T) == typeof(TransactionCBEntity))
+            {
+                if (filtreCB.DateExpirationDebut != null)
+                    query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date >= filtreCB.DateExpirationDebut.Value.Date);
+                if (filtreCB.DateExpirationFin != null)
+                    query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date <= filtreCB.DateExpirationFin.Value.Date);
+            }
 
-            return _mapper.Map<List<Transaction>>(listeEntity);
+            List<T> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<T>>(listeEntity);            
         }
         catch (Exception ex)
         {

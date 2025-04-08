@@ -9,7 +9,7 @@ public interface ITransactionsService
     Task<Transaction> GetTransactionByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<Transaction> GetTransactionByApplicationIdAsync(Guid applicationId, CancellationToken cancellationToken = default);
     Task<Transaction> UpdateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default);
-    Task<List<Transaction>> FilterTransactionsAsync(TransactionFiltre filtre, CancellationToken cancellationToken = default);
+    Task<List<T>> FilterTransactionsAsync<T, F>(F filtre, CancellationToken cancellationToken = default) where T : Transaction where F : TransactionFiltre;
 
     // Transaction CB
     Task<TransactionCB> CreateTransactionCBAsync(TransactionCB transaction, CancellationToken cancellationToken = default);
@@ -17,4 +17,5 @@ public interface ITransactionsService
     Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default);
     Task<TransactionCB?> CancelTransactionCBAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<Transaction>> CheckCBLinksAsync(CancellationToken cancellationToken = default);
+    Task<TransactionCB> UpdateTransactionStatusAsync(Guid oldTransactionId, CancellationToken cancellationToken = default);
 }

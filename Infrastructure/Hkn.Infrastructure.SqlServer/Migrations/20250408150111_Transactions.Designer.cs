@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hkn.Infrastructure.SqlServer.Migrations
 {
     [DbContext(typeof(HokenDbContext))]
-    [Migration("20250311083830_TransactionDateConfig")]
-    partial class TransactionDateConfig
+    [Migration("20250408150111_Transactions")]
+    partial class Transactions
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1069,6 +1069,24 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Taches", "Taches");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionEntity", b =>
+                {
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SystempayId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UrlTransaction")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("ModuleId", "SystempayId");
+
+                    b.ToTable("LiensSystempayTransactions", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1139,6 +1157,18 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Transactions", "Transactions");
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
+
+                    b.Property<DateTimeOffset>("DateExpirationLien")
+                        .HasColumnType("datetimeoffset");
+
+                    b.ToTable("TransactionsCB", "Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
@@ -1255,6 +1285,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .IsRequired();
 
                     b.Navigation("Interlocuteur");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>

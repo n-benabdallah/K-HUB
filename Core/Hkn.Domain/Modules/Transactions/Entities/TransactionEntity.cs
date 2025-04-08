@@ -19,6 +19,7 @@ public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
 
 
 
+
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
     public required DateTimeOffset ModificationDate { get; set; }

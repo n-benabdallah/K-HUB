@@ -64,7 +64,7 @@ public class SystempayService : ITransactionsCBService
         }
     }
 
-    public async Task<LienSystempayTransaction?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
+    public async Task<LienSystempayTransaction> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -82,11 +82,11 @@ public class SystempayService : ITransactionsCBService
         catch (Exception e)
         {
             Console.WriteLine(e);
-            return null;
+            throw new Exception("Erreur lors de la création du paymentOrder.", e);
         }
     }
 
-    public async Task<TransactionCB?> UpdatePaymentOrder(TransactionCB newTransaction, string paymentOrderId, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB> UpdatePaymentOrder(TransactionCB newTransaction, string paymentOrderId, CancellationToken cancellationToken = default)
     {   
         try
         {
@@ -98,6 +98,12 @@ public class SystempayService : ITransactionsCBService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Update", data, cancellationToken);
 
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "La mise à jour du paymentOrder a échoué");
+            }
+
             _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, newTransaction);
 
             return newTransaction;
@@ -105,15 +111,15 @@ public class SystempayService : ITransactionsCBService
         catch (Exception e)
         {
             Console.WriteLine(e);
-            return null;
+            throw new Exception("Erreur lors de la mise à jour du paymentOrder.", e);
         }
     }
 
-    public async Task<TransactionCB?> GetPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB> GetPaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transaction.ModuleId);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -122,22 +128,30 @@ public class SystempayService : ITransactionsCBService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", data, cancellationToken);
 
-            TransactionCB transaction = _mapper.Map<TransactionCB>(results);
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "Ce paymentOrder n'existe pas");
+            }
 
-            return transaction;
+            TransactionCB transactionRes = transaction;
+            
+            _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, transactionRes); 
+
+            return transactionRes;
         }
         catch (Exception e)
         {
             Console.WriteLine(e);
-            return null;
+            throw new Exception("Erreur lors de la récupération du paymentOrder.", e);
         }
     }
 
-    public async Task<TransactionCB?> CancelPaymentOrder(Guid transactionId, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB> CancelPaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transaction.Id);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -145,28 +159,29 @@ public class SystempayService : ITransactionsCBService
             JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
-            
-            TransactionCB? resBonus = await GetTransaction("5091fb8965344d6ebb63d793c5a560e3", cancellationToken);
 
-            TransactionCB transaction = _mapper.Map<TransactionCB>(results);
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "Ce paymentOrder n'existe pas");
+            }
+
+            _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, transaction);
 
             return transaction;
         }
         catch (Exception e)
         {
             Console.WriteLine(e);
-            return null;
+            throw new Exception("Erreur lors de l'annulation du paymentOrder.", e);
         }
     }
 
-    public async Task<TransactionCB?> GetTransaction(string transactionId, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB> GetTransaction(string transactionId, CancellationToken cancellationToken = default)
     {
         try
         {
-            //LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
-
-            //PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
-            Models.Transaction transaction = new Models.Transaction() { Uuid = transactionId };
+            SystempayTransaction transaction = new SystempayTransaction() { Uuid = transactionId };
 
             JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
             JObject data = JObject.Parse(JsonConvert.SerializeObject(transaction, camelSettings));
@@ -180,7 +195,7 @@ public class SystempayService : ITransactionsCBService
         catch (Exception e)
         {
             Console.WriteLine(e);
-            return null;
+            throw new Exception("Erreur lors de la récupération de la SystempayTransaction .", e);
         }
     }
 }

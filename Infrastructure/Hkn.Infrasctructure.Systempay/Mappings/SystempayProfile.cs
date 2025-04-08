@@ -100,7 +100,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
 
         _ = CreateMap<SystempayAnswer, PaymentOrder>();
-        _ = CreateMap<SystempayAnswer, Models.Transaction>();
+        _ = CreateMap<SystempayAnswer, SystempayTransaction>();
 
         _ = CreateMap<SystempayAnswer, TransactionCB>()
             .ForMember(e => e.Id, o => o.Ignore())

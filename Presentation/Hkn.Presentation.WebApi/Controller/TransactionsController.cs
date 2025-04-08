@@ -156,7 +156,7 @@ public class TransactionsController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/TransactionCB")]
+    [Route("api/[controller]/transaction-cb")]
     [HttpPost]
     [ProducesResponseType(typeof(TransactionCB), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -174,7 +174,7 @@ public class TransactionsController : ControllerBase
     /// Les transactions retournées seront celles qui ne sont pas conformes.
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/verifier-liens-CB")]
+    [Route("api/[controller]/transaction-cb/verifier-liens-cb")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Transaction>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -183,6 +183,44 @@ public class TransactionsController : ControllerBase
     public async Task<IActionResult> VerifierLiensCB([FromQuery] VerifierLiensCBActifsQuery command)
     {
         List<Transaction> result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Mettre à jour le statut d'une transaction CB
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-cb/{id}/update-status")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> MettreAJourTransaction([Required][FromRoute] Guid id)
+    {
+        MettreAJourTransactionCommand command = new() { Id = id };
+
+        TransactionCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les transactions CB
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-cb/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<TransactionCB>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTransactionsCB([FromQuery] TransactionCBFiltre filtre)
+    {
+        FiltrerTransactionsCBQuery command = new() { Filtre = filtre };
+        List<TransactionCB> result = await _mediator.Send(command);
         return Ok(result);
     }
 }
