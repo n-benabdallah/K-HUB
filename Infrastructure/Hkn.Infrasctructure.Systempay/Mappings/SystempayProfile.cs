@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.Modules.Transactions.Enums;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrasctructure.Systempay.Models;
 using Hkn.Module.Transactions.Models;
@@ -45,6 +46,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Id, o => o.Ignore())
             .ForMember(e => e.ModuleId, o => o.Ignore())
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
+            .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
             .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
@@ -106,6 +108,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Id, o => o.Ignore())
             .ForMember(e => e.ModuleId, o => o.Ignore())
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
+            .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
             .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))

@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Common.Interfaces;
+﻿using AutoMapper;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;

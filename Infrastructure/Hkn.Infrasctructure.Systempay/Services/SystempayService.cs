@@ -134,9 +134,7 @@ public class SystempayService : ITransactionsCBService
                     "Ce paymentOrder n'existe pas");
             }
 
-            TransactionCB transactionRes = transaction;
-            
-            _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, transactionRes); 
+            TransactionCB transactionRes = _mapper.Map<SystempayAnswer, TransactionCB>(results); 
 
             return transactionRes;
         }

@@ -4,6 +4,7 @@ using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Models;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Module.Transactions.Services;
@@ -159,7 +160,8 @@ public partial class TransactionsService : ITransactionsService
                     "Cette transaction n'existe pas dans systempay.");
             }
 
-            _ = _mapper.Map<TransactionCB, TransactionCB>(transactionCB, oldTransaction);
+            _ = _mapper.Map(transactionCB, oldTransaction);
+            _ = _mapper.Map(oldTransaction, entity);
 
             return oldTransaction;
         }
