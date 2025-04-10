@@ -1168,6 +1168,22 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("TransactionsCB", "Transactions");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
+
+                    b.Property<Guid>("ClientRibId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DateTransfert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("DateVirement")
+                        .HasColumnType("datetimeoffset");
+
+                    b.ToTable("TransactionsVirement", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceEntity", "Agence")
@@ -1289,6 +1305,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
                         .WithOne()
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
