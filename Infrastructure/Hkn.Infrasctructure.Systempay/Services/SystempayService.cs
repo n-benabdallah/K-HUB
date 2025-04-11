@@ -104,7 +104,7 @@ public class SystempayService : ITransactionsCBService
                     "La mise à jour du paymentOrder a échoué");
             }
 
-            _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, newTransaction);
+            _ = _mapper.Map(results, newTransaction);
 
             return newTransaction;
         }

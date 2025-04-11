@@ -4,8 +4,6 @@ using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Models;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -91,9 +89,9 @@ public partial class TransactionsService : ITransactionsService
 
             TransactionCB updatedTransaction = await _transactionsCBService.UpdatePaymentOrder(transactionCB, lienEntity.SystempayId, cancellationToken);
 
-            _ = _mapper.Map<TransactionCB, TransactionCB>(updatedTransaction, transactionCB);
+            _ = _mapper.Map(updatedTransaction, entity);
 
-            return transactionCB;
+            return _mapper.Map<TransactionCB>(entity);
         }
         catch (Exception ex)
         {

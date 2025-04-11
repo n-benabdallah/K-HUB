@@ -1175,10 +1175,10 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("ClientRibId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset>("DateTransfert")
+                    b.Property<DateTimeOffset?>("DateTransfert")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTimeOffset>("DateVirement")
+                    b.Property<DateTimeOffset?>("DateVirement")
                         .HasColumnType("datetimeoffset");
 
                     b.ToTable("TransactionsVirement", "Transactions");

@@ -22,13 +22,9 @@ public class ModifierTransactionCommand : IRequest<Transaction>
 
         public async Task<Transaction> Handle(ModifierTransactionCommand request, CancellationToken cancellationToken)
         {
-            _ = await _transactionsServices.GetTransactionByIdAsync(request.Transaction.Id, cancellationToken);
-
-            Transaction dto = request.Transaction;
-
             Transaction transaction = await _transactionsServices
                 .UpdateTransactionAsync(
-                    dto,
+                    request.Transaction,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);

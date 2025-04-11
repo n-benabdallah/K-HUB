@@ -30,7 +30,6 @@ public class SupprimerTransactionCommand : IRequest<Transaction>
                     dto.ModuleId,
                     cancellationToken);
 
-
             if (transaction.Mode == Enums.TransactionMode.CB)
             {
                 _ = await _transactionsServices.CancelTransactionCBAsync(request.Id, cancellationToken);

@@ -170,6 +170,24 @@ public class TransactionsController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier une transaction CB
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-cb/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(TransactionCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierTransactionCB([Required][FromBody] ModifierTransactionCBCommand command)
+    {
+        TransactionCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Vérifier que les transations CB en attente ont bien un lien CB encore actif. 
     /// Les transactions retournées seront celles qui ne sont pas conformes.
     /// </summary>
@@ -221,6 +239,60 @@ public class TransactionsController : ControllerBase
     {
         FiltrerTransactionsCBQuery command = new() { Filtre = filtre };
         List<TransactionCB> result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Créer une transaction Virement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-virement")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionVirement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerTransactionVirement([Required][FromBody] CreerTransactionVirementCommand command)
+    {
+        TransactionVirement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une transaction virement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-virement/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(TransactionVirement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierTransactionVirement([Required][FromBody] ModifierTransactionVirementCommand command)
+    {
+        TransactionVirement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les transactions Virement
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-virement/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<TransactionVirement>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTransactionsVirement([FromQuery] TransactionVirementFiltre filtre)
+    {
+        FiltrerTransactionsVirementQuery command = new() { Filtre = filtre };
+        List<TransactionVirement> result = await _mediator.Send(command);
         return Ok(result);
     }
 }

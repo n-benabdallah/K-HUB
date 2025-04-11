@@ -7,8 +7,6 @@ using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Diagnostics.Eventing.Reader;
-using System.Linq;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -168,7 +166,13 @@ public partial class TransactionsService : ITransactionsService
         {
             List<TransactionCBEntity> transactionsEntity = await FiltreGenerique<TransactionCBEntity, F>(filtre, cancellationToken);
             return _mapper.Map<List<T>>(transactionsEntity);
-        } else
+        } 
+        else if (typeof(T) == typeof(TransactionVirement))
+        {
+            List<TransactionVirementEntity> transactionsEntity = await FiltreGenerique<TransactionVirementEntity, F>(filtre, cancellationToken);
+            return _mapper.Map<List<T>>(transactionsEntity);
+        } 
+        else
         {
             List<TransactionEntity> transactionsEntity = await FiltreGenerique<TransactionEntity, F>(filtre, cancellationToken);
             return _mapper.Map<List<T>>(transactionsEntity);
@@ -220,6 +224,20 @@ public partial class TransactionsService : ITransactionsService
                     query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date >= filtreCB.DateExpirationDebut.Value.Date);
                 if (filtreCB.DateExpirationFin != null)
                     query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date <= filtreCB.DateExpirationFin.Value.Date);
+            }
+
+            if (filtre is TransactionVirementFiltre filtreVirement && typeof(T) == typeof(TransactionVirementEntity))
+            {
+                if (filtreVirement.ClientRibId != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.ClientRibId == filtreVirement.ClientRibId);
+                if (filtreVirement.DateTransfertDebut != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.DateTransfert >= filtreVirement.DateTransfertDebut.Value.Date);
+                if (filtreVirement.DateTransfertFin != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.DateTransfert <= filtreVirement.DateTransfertFin.Value.Date);
+                if (filtreVirement.DateVirementDebut != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement >= filtreVirement.DateVirementDebut.Value.Date);
+                if (filtreVirement.DateVirementFin != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement <= filtreVirement.DateVirementFin.Value.Date);
             }
 
             List<T> listeEntity = await query.ToListAsync();
