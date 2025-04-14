@@ -19,5 +19,9 @@ public class TransactionProfile : Profile
         _ = CreateMap<CreerTransactionVirementCommand, TransactionVirement>()
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
+
+        _ = CreateMap<CreerTransactionPrelevementCBCommand, TransactionPrelevementCB>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ModuleId, opt => opt.Ignore());
     }
 }

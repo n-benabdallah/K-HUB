@@ -1168,6 +1168,17 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("TransactionsCB", "Transactions");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
+
+                    b.Property<DateTimeOffset?>("DatePrelevement")
+                        .IsRequired()
+                        .HasColumnType("datetimeoffset");
+
+                    b.ToTable("TransactionsPrelevementCB", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", b =>
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
@@ -1305,6 +1316,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
                         .WithOne()
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

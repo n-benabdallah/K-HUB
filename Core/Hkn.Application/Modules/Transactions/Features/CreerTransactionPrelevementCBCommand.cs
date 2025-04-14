@@ -1,0 +1,58 @@
+﻿using AutoMapper;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Transactions.Enums;
+using Hkn.Application.Modules.Transactions.Interfaces;
+using Hkn.Application.Modules.Transactions.Models;
+using MediatR;
+
+namespace Hkn.Application.Modules.Transactions.Features;
+
+public class CreerTransactionPrelevementCBCommand : IRequest<TransactionPrelevementCB>
+{
+    public required TransactionStatut Statut { get; set; }
+    public required TransactionType Type { get; set; }
+    public required TransactionMode Mode { get; set; }
+    public required float Montant { get; set; }
+    public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
+    public string Libelle { get; set; }
+    public Guid HokenRibId { get; set; }
+    public DateTimeOffset? DateTransaction { get; set; }
+    public DateTimeOffset? DatePrelevement { get; set; }
+
+    private class Handler : IRequestHandler<CreerTransactionPrelevementCBCommand, TransactionPrelevementCB>
+    {
+        private readonly ITransactionsService _transactionsServices;
+        private readonly IHokenDbContext _context;
+        private readonly IMapper _mapper;
+
+        public Handler(ITransactionsService transactionsService, IHokenDbContext context, IMapper mapper)
+        {
+            _transactionsServices = transactionsService;
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<TransactionPrelevementCB> Handle(CreerTransactionPrelevementCBCommand request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                TransactionPrelevementCB dtoTransactionPrelevementCB = _mapper.Map<TransactionPrelevementCB>(request);
+
+                dtoTransactionPrelevementCB.Id = Guid.NewGuid(); // MOCK  à changer quand il y aura LienTransaction
+
+                TransactionPrelevementCB transactionPrelevementCB = await _transactionsServices
+                    .CreateTransactionPrelevementCBAsync(
+                        dtoTransactionPrelevementCB,
+                        cancellationToken);
+
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
+                return transactionPrelevementCB;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+    }
+}

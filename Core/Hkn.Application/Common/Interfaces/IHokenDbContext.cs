@@ -106,6 +106,10 @@ public interface IHokenDbContext
     DbSet<TransactionVirementEntity> TransactionsVirement { get; }
     #endregion
 
+    #region Module.TransactionsPrelevementCB
+    DbSet<TransactionPrelevementCBEntity> TransactionsPrelevementCB { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

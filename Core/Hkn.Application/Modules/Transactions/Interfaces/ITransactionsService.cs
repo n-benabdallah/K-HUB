@@ -23,4 +23,8 @@ public interface ITransactionsService
     Task<TransactionVirement> CreateTransactionVirementAsync(TransactionVirement transaction, CancellationToken cancellationToken = default);
     Task<TransactionVirement> GetTransactionVirementByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<TransactionVirement> UpdateTransactionVirementAsync(TransactionVirement transaction, CancellationToken cancellationToken = default);
+
+    // Transaction Prelevement CB
+    Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
+    Task<TransactionPrelevementCB> UpdateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
 }

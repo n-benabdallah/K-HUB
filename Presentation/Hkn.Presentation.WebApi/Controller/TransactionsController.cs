@@ -295,4 +295,58 @@ public class TransactionsController : ControllerBase
         List<TransactionVirement> result = await _mediator.Send(command);
         return Ok(result);
     }
+
+    /// <summary>
+    /// Créer une transaction PrelevementCB
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionPrelevementCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerTransactionPrelevementCB([Required][FromBody] CreerTransactionPrelevementCBCommand command)
+    {
+        TransactionPrelevementCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une transaction prelevement cb
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(TransactionPrelevementCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierTransactionPrelevementCB([Required][FromBody] ModifierTransactionPrelevementCBCommand command)
+    {
+        TransactionPrelevementCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les transactions PrelevementCB
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<TransactionPrelevementCB>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTransactionsPrelevementCB([FromQuery] TransactionPrelevementCBFiltre filtre)
+    {
+        FiltrerTransactionsPrelevementCBQuery command = new() { Filtre = filtre };
+        List<TransactionPrelevementCB> result = await _mediator.Send(command);
+        return Ok(result);
+    }
 }

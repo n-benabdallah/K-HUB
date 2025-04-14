@@ -36,6 +36,11 @@ public class AnnulerTransactionCommand : IRequest<Transaction>
                 _ = await _transactionsServices.CancelTransactionCBAsync(request.Id, cancellationToken);
             }
 
+            if (transaction.Mode == Enums.TransactionMode.PrelevementCB)
+            {
+                // TODO : cancel subscription
+            }
+
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return transaction;

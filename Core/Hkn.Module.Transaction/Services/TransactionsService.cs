@@ -172,6 +172,11 @@ public partial class TransactionsService : ITransactionsService
             List<TransactionVirementEntity> transactionsEntity = await FiltreGenerique<TransactionVirementEntity, F>(filtre, cancellationToken);
             return _mapper.Map<List<T>>(transactionsEntity);
         } 
+        else if (typeof(T) == typeof(TransactionPrelevementCB))
+        {
+            List<TransactionPrelevementCBEntity> transactionsEntity = await FiltreGenerique<TransactionPrelevementCBEntity, F>(filtre, cancellationToken);
+            return _mapper.Map<List<T>>(transactionsEntity);
+        } 
         else
         {
             List<TransactionEntity> transactionsEntity = await FiltreGenerique<TransactionEntity, F>(filtre, cancellationToken);
@@ -238,6 +243,14 @@ public partial class TransactionsService : ITransactionsService
                     query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement >= filtreVirement.DateVirementDebut.Value.Date);
                 if (filtreVirement.DateVirementFin != null)
                     query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement <= filtreVirement.DateVirementFin.Value.Date);
+            }
+
+            if (filtre is TransactionPrelevementCBFiltre filtrePrelevementCB && typeof(T) == typeof(TransactionPrelevementCBEntity))
+            {
+                if (filtrePrelevementCB.DatePrelevementDebut != null)
+                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement >= filtrePrelevementCB.DatePrelevementDebut.Value.Date);
+                if (filtrePrelevementCB.DatePrelevementFin != null)
+                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement <= filtrePrelevementCB.DatePrelevementFin.Value.Date);
             }
 
             List<T> listeEntity = await query.ToListAsync();
