@@ -69,6 +69,7 @@ public class SystempayService : ITransactionsCBService
         try
         {
             PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
+            order.IpnTargetUrl = "https://"+/*url*/"/transactions/transaction-cb/" + transaction.ModuleId+"/update-status"; // TODO : remplacer le lien une fois en prod
 
             JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
             JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));

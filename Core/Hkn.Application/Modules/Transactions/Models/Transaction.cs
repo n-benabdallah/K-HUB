@@ -15,6 +15,7 @@ public class Transaction : IAuditable, IAuditableUser
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? DateTransaction { get; set; }
+    public string? MetaData { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
