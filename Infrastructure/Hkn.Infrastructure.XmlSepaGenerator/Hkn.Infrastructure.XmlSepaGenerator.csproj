@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Transaction\Hkn.Module.Transactions.csproj" />
+  </ItemGroup>
+
+</Project>

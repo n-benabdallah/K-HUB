@@ -110,6 +110,18 @@ public interface IHokenDbContext
     DbSet<TransactionPrelevementCBEntity> TransactionsPrelevementCB { get; }
     #endregion
 
+    #region Module.TransactionsPrelevementSepa
+    DbSet<TransactionPrelevementSepaEntity> TransactionsPrelevementSepa { get; }
+    #endregion
+
+    #region Module.Mandats
+    DbSet<MandatEntity> Mandats { get; }
+    #endregion
+
+    #region Module.LotsPrelevements
+    DbSet<LotPrelevementsEntity> LotsPrelevements { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

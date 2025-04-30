@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ISO20022.Suite" />
+    <PackageReference Include="Perrich.SepaWriter" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Hkn.Application\Hkn.Application.csproj" />
     <ProjectReference Include="..\Hkn.Domain\Hkn.Domain.csproj" />
   </ItemGroup>

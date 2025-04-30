@@ -64,6 +64,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Module.Transactions", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrasctructure.Systempay", "Infrastructure\Hkn.Infrasctructure.Systempay\Hkn.Infrasctructure.Systempay.csproj", "{2A5027F6-E460-4A31-BE86-2D8EE33D4253}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hkn.Infrastructure.XmlSepaGenerator", "Infrastructure\Hkn.Infrastructure.XmlSepaGenerator\Hkn.Infrastructure.XmlSepaGenerator.csproj", "{845010DB-220E-40C3-8716-AD089AC3BCF9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -148,6 +150,10 @@ Global
 		{2A5027F6-E460-4A31-BE86-2D8EE33D4253}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A5027F6-E460-4A31-BE86-2D8EE33D4253}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2A5027F6-E460-4A31-BE86-2D8EE33D4253}.Release|Any CPU.Build.0 = Release|Any CPU
+		{845010DB-220E-40C3-8716-AD089AC3BCF9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{845010DB-220E-40C3-8716-AD089AC3BCF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{845010DB-220E-40C3-8716-AD089AC3BCF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{845010DB-220E-40C3-8716-AD089AC3BCF9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -174,6 +180,7 @@ Global
 		{BF8F5FC8-3E22-4D9C-8F4C-5A8DE130D1E2} = {3960877F-A20A-4B63-BC25-8255142BEA41}
 		{C6E91168-44EB-46E8-8D42-CEFF4B5B84F8} = {D7E2152B-C607-4A65-9E4A-E92023CA2EE3}
 		{2A5027F6-E460-4A31-BE86-2D8EE33D4253} = {472C7B60-7032-4187-8741-AE7EDF711A95}
+		{845010DB-220E-40C3-8716-AD089AC3BCF9} = {472C7B60-7032-4187-8741-AE7EDF711A95}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0D96E8D-FCA7-43B9-A77F-223153F4B4E9}

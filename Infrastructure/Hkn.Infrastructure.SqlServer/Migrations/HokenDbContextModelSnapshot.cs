@@ -1084,6 +1084,79 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("LiensSystempayTransactions", "Transactions");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DateTransfert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Transactions")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LotsPrelevements", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.MandatEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClientRibId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("DernierPrelevementDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("DossierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("HokenRibId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ICS")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("RumId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Mandats", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1177,6 +1250,22 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.ToTable("TransactionsPrelevementCB", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementSepaEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
+
+                    b.Property<DateTimeOffset?>("DatePrelevement")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("DateTransfert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("MandatId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.ToTable("TransactionsPrelevementSepa", "Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", b =>
@@ -1325,6 +1414,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
                         .WithOne()
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementSepaEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementSepaEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

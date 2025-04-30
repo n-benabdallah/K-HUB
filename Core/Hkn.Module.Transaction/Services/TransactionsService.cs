@@ -17,19 +17,26 @@ public partial class TransactionsService : ITransactionsService
     private readonly IMapper _mapper;
     private readonly ITransactionsCBService _transactionsCBService;
     private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
+    private readonly ILotPrelevementsService _lotsPrelevementsService;
+    private readonly IXmlSepaGeneratorService _xmlSepaGeneratorService;
+
 
     public TransactionsService(
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
         IMapper mapper,
         ITransactionsCBService transactionsCBService,
-        ILiensSystempayTransactionsService liensSystempayTransactionsService)
+        ILiensSystempayTransactionsService liensSystempayTransactionsService,
+        ILotPrelevementsService lotsPrelevementsService,
+        IXmlSepaGeneratorService xmlSepaGeneratorService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
         _transactionsCBService = transactionsCBService;
         _liensSystempayTransactionsService = liensSystempayTransactionsService;
+        _lotsPrelevementsService = lotsPrelevementsService;
+        _xmlSepaGeneratorService = xmlSepaGeneratorService;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)
@@ -251,6 +258,68 @@ public partial class TransactionsService : ITransactionsService
                     query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement >= filtrePrelevementCB.DatePrelevementDebut.Value.Date);
                 if (filtrePrelevementCB.DatePrelevementFin != null)
                     query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement <= filtrePrelevementCB.DatePrelevementFin.Value.Date);
+            }
+
+            if (filtre is TransactionPrelevementSepaFiltre filtrePrelevementSepa && typeof(T) == typeof(TransactionPrelevementSepaEntity))
+            {
+                if (filtrePrelevementSepa.DatePrelevementDebut != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DatePrelevement >= filtrePrelevementSepa.DatePrelevementDebut.Value.Date);
+                if (filtrePrelevementSepa.DatePrelevementFin != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DatePrelevement <= filtrePrelevementSepa.DatePrelevementFin.Value.Date);
+                if (filtrePrelevementSepa.DateTransfertDebut != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DateTransfert >= filtrePrelevementSepa.DateTransfertDebut.Value.Date);
+                if (filtrePrelevementSepa.DateTransfertFin != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DateTransfert <= filtrePrelevementSepa.DateTransfertFin.Value.Date);
+
+                if (filtrePrelevementSepa.MandatFiltre != null)
+                {
+                    var queryWithMandat = from transaction in query
+                                          join mandat in _context.Mandats
+                                          on transaction.HokenRibId equals mandat.HokenRibId
+                                          where mandat.EstSupprime == false // Si tu veux uniquement des mandats non supprimés
+                                          select new { transaction, mandat };
+
+                    if (filtrePrelevementSepa.MandatFiltre.FirstPrelevement is not null and true)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate == null);
+
+                    if (filtrePrelevementSepa.MandatFiltre.FirstPrelevement is not null and false)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate != null);
+
+                    if (filtrePrelevementSepa.MandatFiltre.Id != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.Id == filtrePrelevementSepa.MandatFiltre.Id);
+
+                    if (!string.IsNullOrEmpty(filtrePrelevementSepa.MandatFiltre.RumId))
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.RumId == filtrePrelevementSepa.MandatFiltre.RumId);
+
+                    if (!string.IsNullOrEmpty(filtrePrelevementSepa.MandatFiltre.ICS))
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ICS == filtrePrelevementSepa.MandatFiltre.ICS);
+
+                    if (filtrePrelevementSepa.MandatFiltre.DossierId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DossierId == filtrePrelevementSepa.MandatFiltre.DossierId);
+
+                    if (filtrePrelevementSepa.MandatFiltre.HokenRibId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.HokenRibId == filtrePrelevementSepa.MandatFiltre.HokenRibId);
+
+                    if (filtrePrelevementSepa.MandatFiltre.ClientRibId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ClientRibId == filtrePrelevementSepa.MandatFiltre.ClientRibId);
+
+                    if (filtrePrelevementSepa.MandatFiltre.DebutDernierPrelevementDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate >= filtrePrelevementSepa.MandatFiltre.DebutDernierPrelevementDate);
+
+                    if (filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate <= filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate);
+
+                    if (filtrePrelevementSepa.MandatFiltre.EstActif != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstActif == filtrePrelevementSepa.MandatFiltre.EstActif);
+
+                    if (filtrePrelevementSepa.MandatFiltre.DebutDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DebutDate >= filtrePrelevementSepa.MandatFiltre.DebutDate);
+
+                    if (filtrePrelevementSepa.MandatFiltre.FinDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.FinDate <= filtrePrelevementSepa.MandatFiltre.FinDate);
+
+                    query = queryWithMandat.Select(t => t.transaction);
+                }
             }
 
             List<T> listeEntity = await query.ToListAsync();
