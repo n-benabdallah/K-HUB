@@ -10,7 +10,7 @@ namespace Hkn.Presentation.WebApi.Controller;
 /// 
 /// </summary>
 [ApiController]
-public class TransactionsController : ControllerBase
+public partial class TransactionsController : ControllerBase
 {
     private readonly IMediator _mediator;
 
@@ -20,6 +20,7 @@ public class TransactionsController : ControllerBase
         _mediator = mediator;
     }
 
+    [Obsolete]
     /// <summary>
     /// Créer une transaction
     /// </summary>
@@ -347,6 +348,77 @@ public class TransactionsController : ControllerBase
     {
         FiltrerTransactionsPrelevementCBQuery command = new() { Filtre = filtre };
         List<TransactionPrelevementCB> result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Créer une transaction PrelevementSepa
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-sepa")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionPrelevementSepa), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerTransactionPrelevementSepa([Required][FromBody] CreerTransactionPrelevementSepaCommand command)
+    {
+        TransactionPrelevementSepa result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une transaction prelevement sepa
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-sepa/{id}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(TransactionPrelevementSepa), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierTransactionPrelevementSepa([Required][FromBody] ModifierTransactionPrelevementSepaCommand command)
+    {
+        TransactionPrelevementSepa result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les transactions PrelevementSepa
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-sepa/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<TransactionPrelevementSepa>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerTransactionsPrelevementSepa([FromQuery] TransactionPrelevementSepaFiltre filtre)
+    {
+        FiltrerTransactionsPrelevementSepaQuery command = new() { Filtre = filtre };
+        List<TransactionPrelevementSepa> result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Generer les fichiers xml des prelevements sepa en attente
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-sepa/generer-xml")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<TransactionPrelevementCB>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GenererXmlPrelevementsEnAttente()
+    {
+        GenererXmlPrelevementsEnAttenteQuery command = new();
+        bool result = await _mediator.Send(command);
         return Ok(result);
     }
 }

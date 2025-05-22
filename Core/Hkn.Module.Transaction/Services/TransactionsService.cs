@@ -20,7 +20,6 @@ public partial class TransactionsService : ITransactionsService
     private readonly ILotPrelevementsService _lotsPrelevementsService;
     private readonly IXmlSepaGeneratorService _xmlSepaGeneratorService;
 
-
     public TransactionsService(
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
@@ -182,6 +181,11 @@ public partial class TransactionsService : ITransactionsService
         else if (typeof(T) == typeof(TransactionPrelevementCB))
         {
             List<TransactionPrelevementCBEntity> transactionsEntity = await FiltreGenerique<TransactionPrelevementCBEntity, F>(filtre, cancellationToken);
+            return _mapper.Map<List<T>>(transactionsEntity);
+        } 
+        else if (typeof(T) == typeof(TransactionPrelevementSepa))
+        {
+            List<TransactionPrelevementSepaEntity> transactionsEntity = await FiltreGenerique<TransactionPrelevementSepaEntity, F>(filtre, cancellationToken);
             return _mapper.Map<List<T>>(transactionsEntity);
         } 
         else

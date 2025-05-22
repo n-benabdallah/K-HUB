@@ -1,0 +1,10 @@
+﻿using Hkn.Application.Modules.Transactions.Models;
+
+namespace Hkn.Application.Modules.Transactions.Interfaces;
+
+public interface ITransactionsRibService
+{
+    Task<TransactionRib> CreateTransactionRibAsync(TransactionRib transactionRib, CancellationToken cancellationToken = default);
+    Task<TransactionRib> DeleteTransactionRibAsync(Guid moduleId, CancellationToken cancellationToken = default);
+    Task<TransactionRib> GetTransactionRibByIdAsync(Guid id, CancellationToken cancellationToken = default);
+}

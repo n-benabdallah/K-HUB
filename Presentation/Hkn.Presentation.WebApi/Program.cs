@@ -3,6 +3,7 @@ using Hkn.Infrasctructure.Systempay;
 using Hkn.Infrastructure.Data;
 using Hkn.Infrastructure.Hangfire;
 using Hkn.Infrastructure.SqlServer;
+using Hkn.Infrastructure.XmlSepaGenerator;
 using Hkn.Module.Notes;
 using Hkn.Module.Relances;
 using Hkn.Module.Taches;
@@ -26,7 +27,8 @@ _ = builder.Services
     .AddModuleRelances()
     .AddModuleTransactions()
     .AddInfrastructureData()
-    .AddInfrastructureSystempay();
+    .AddInfrastructureSystempay()
+    .AddInfrastructureXmlSepaGenerator();
 
 WebApplication app = builder.Build();
 

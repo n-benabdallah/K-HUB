@@ -122,6 +122,10 @@ public interface IHokenDbContext
     DbSet<LotPrelevementsEntity> LotsPrelevements { get; }
     #endregion
 
+    #region Module.TransactionsRib
+    DbSet<TransactionRibEntity> TransactionsRib { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

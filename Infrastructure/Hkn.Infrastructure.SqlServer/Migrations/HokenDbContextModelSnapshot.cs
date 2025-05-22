@@ -1231,6 +1231,42 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.UseTptMappingStrategy();
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionRibEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Bic")
+                        .IsRequired()
+                        .HasMaxLength(11)
+                        .HasColumnType("nvarchar(11)");
+
+                    b.Property<string>("Domiciliation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Iban")
+                        .IsRequired()
+                        .HasMaxLength(34)
+                        .HasColumnType("nvarchar(34)");
+
+                    b.Property<string>("Titulaire")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TransactionsRib", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");

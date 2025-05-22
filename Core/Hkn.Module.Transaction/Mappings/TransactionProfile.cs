@@ -188,5 +188,17 @@ class TransactionProfile : Profile
             .ForMember(e => e.ModificationUserId, o => o.MapFrom(n => n.ModificationUserId))
             .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
             .ForMember(e => e.DatePrelevement, o => o.MapFrom(n => n.DatePrelevement));
+
+        _ = CreateMap<LotPrelevements, LotPrelevementsEntity>();
+        _ = CreateMap<LotPrelevementsEntity, LotPrelevements>();
+
+        _ = CreateMap<Mandat, MandatEntity>();
+        _ = CreateMap<MandatEntity, Mandat>();
+
+        _ = CreateMap<TransactionRib, TransactionRibEntity>();
+        _ = CreateMap<TransactionRibEntity, TransactionRib>();
+
+        _ = CreateMap<TransactionPrelevementSepa, TransactionPrelevementSepaEntity>();
+        _ = CreateMap<TransactionPrelevementSepaEntity, TransactionPrelevementSepa>();
     }
 }

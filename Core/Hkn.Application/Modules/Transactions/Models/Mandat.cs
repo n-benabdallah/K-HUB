@@ -5,7 +5,7 @@ public class Mandat : IBornable, IAuditable
 {
     public Guid Id { get; set; }
     public required string RumId { get; set; }
-    public required string ICS { get; set; }
+    public required string ICS { get; set; } // Identifiant creancier
     public Guid DossierId { get; set; }
     public Guid HokenRibId { get; set; }
     public Guid ClientRibId { get; set; }

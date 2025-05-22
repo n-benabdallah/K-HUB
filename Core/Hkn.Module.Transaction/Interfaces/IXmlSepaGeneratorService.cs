@@ -4,6 +4,6 @@ namespace Hkn.Module.Transactions.Interfaces;
 
 public interface IXmlSepaGeneratorService
 {
-    void GenerateXml(LotPrelevements lotSource, CancellationToken cancellationToken = default);
+    Task GenerateXml(List<TransactionPrelevementSepa> lotTransactionsSource, bool firstPrel, CancellationToken cancellationToken = default);
 }
  

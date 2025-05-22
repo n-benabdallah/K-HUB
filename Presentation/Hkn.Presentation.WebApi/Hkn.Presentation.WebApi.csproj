@@ -7,6 +7,10 @@
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
+  
+  <ItemGroup>
+    <None Include="C:\Users\NourBENABDALLAH\OneDrive - HOKEN\Bureau\sepa_pain008_aveclot.xml" Link="sepa_pain008_aveclot.xml" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AutoMapper" />
@@ -32,6 +36,7 @@
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Data\Hkn.Infrastructure.Data.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Hangfire\Hkn.Infrastructure.Hangfire.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.SqlServer\Hkn.Infrastructure.SqlServer.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.XmlSepaGenerator\Hkn.Infrastructure.XmlSepaGenerator.csproj" />
   </ItemGroup>
 
 </Project>

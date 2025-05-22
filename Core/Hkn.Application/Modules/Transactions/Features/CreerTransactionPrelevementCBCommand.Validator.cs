@@ -8,7 +8,7 @@ public class CreerTransactionPrelevementCBCommandValidator : AbstractValidator<C
     {
         RuleFor(command => command.Mode)
             .Equal(Enums.TransactionMode.PrelevementCB)
-            .WithMessage("Le mode de la transaction doit être virement.");
+            .WithMessage("Le mode de la transaction doit être prelevement CB.");
 
         RuleFor(command => command.Montant)
             .GreaterThanOrEqualTo(100)

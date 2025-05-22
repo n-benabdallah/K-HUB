@@ -3,7 +3,7 @@ using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
-using Hkn.Module.Transactions.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -27,6 +27,26 @@ public partial class TransactionsService : ITransactionsService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la création de la transaction virement.", ex);
+        }
+    }
+
+    public async Task<TransactionPrelevementSepa> GetTransactionPrelevementSepaByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionPrelevementSepaEntity? entity = await _context.TransactionsPrelevementSepa.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette transaction n'existe pas.");
+            }
+
+            return _mapper.Map<TransactionPrelevementSepa>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la transaction par son Id.", ex);
         }
     }
 
@@ -69,7 +89,7 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async void GenerateXmlFileAsync(CancellationToken cancellationToken = default)
+    public async Task GenerateXmlFileAsync(CancellationToken cancellationToken = default)
     {
         // Filtrage des transactions SEPA en attente split en deux groupes (first et recurr)
         MandatFiltre filtreMandatFirst = new MandatFiltre() { FirstPrelevement = true, InclureSupprime = false, EstActif = true };
@@ -92,16 +112,43 @@ public partial class TransactionsService : ITransactionsService
         LotPrelevements dbLotRecurr = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotRecurr, cancellationToken);
 
         // Génération d'un xml sepa pour chaque lot
-        _xmlSepaGeneratorService.GenerateXml(dbLotFirst, cancellationToken);
-        _xmlSepaGeneratorService.GenerateXml(dbLotRecurr, cancellationToken);
+        await _xmlSepaGeneratorService.GenerateXml(transactionsSepaFirst, true, cancellationToken);
+        await _xmlSepaGeneratorService.GenerateXml(transactionsSepaRecurr, false, cancellationToken);
     }
 
-    public async void XmlDeposes(Guid idLot, CancellationToken cancellationToken = default)
+    public async Task XmlDeposes(Guid idLot, CancellationToken cancellationToken = default)
     {
         // TODO : pour chaque transaction mettre à jour le staut = transfere, mettre à jour dateTransfert
+        LotPrelevements lot = await _lotsPrelevementsService.GetLotPrelevementsByIdAsync(idLot, cancellationToken);
+
+        foreach (Guid transactionId in lot.Transactions)
+        {
+            TransactionPrelevementSepa transaction = await GetTransactionPrelevementSepaByIdAsync(transactionId);
+            transaction.Statut = TransactionStatut.Transfere;
+            transaction.DateTransfert = DateTimeOffset.Now;
+        }
     }
 
-    // TODO: une fonction qui recup un fichier xml de transactions prelevees et qui met à jour les datesDernierPrelevement dans les mandats
-    // TODO : une fonction qui filtre les mandats seuls + fonction de maj des mandats
+    public async Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default)
+    {
+        // TODO: une fonction qui recup un fichier xml de transactions prelevees et qui met à jour les datesDernierPrelevement dans les mandats
+        IQueryable<MandatEntity> query = _context.Mandats.OfType<MandatEntity>().Where(x => true);
 
+        var queryTransactionsWithMandat = from mandat in query
+                                          join transaction in _context.TransactionsPrelevementSepa
+                                          on mandat.HokenRibId equals transaction.HokenRibId
+                                          where mandat.EstSupprime == false && mandat.EstActif == true
+                                          select new { mandat, transaction };
+
+        queryTransactionsWithMandat = queryTransactionsWithMandat.Where(x => idsTransactionsPrelevees.Contains(x.transaction.Id));
+
+        query = queryTransactionsWithMandat.Select(t => t.mandat);
+
+        List<MandatEntity> mandatsEntityList = await query.ToListAsync();
+
+        foreach(MandatEntity mandatEntity in mandatsEntityList)
+        {
+            mandatEntity.DernierPrelevementDate = datePrelevement;
+        }
+    }
 }
