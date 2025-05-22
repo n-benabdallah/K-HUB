@@ -1090,12 +1090,29 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset>("DateTransfert")
+                    b.Property<DateTimeOffset>("CreationDate")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<string>("Transactions")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("NombreTransactions")
+                        .HasColumnType("int");
+
+                    b.Property<float>("SommeTotale")
+                        .HasColumnType("real");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("TransfertDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
 
@@ -1172,9 +1189,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("CreationUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset?>("DateTransaction")
-                        .HasColumnType("datetimeoffset");
-
                     b.Property<string>("Devise")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -1218,6 +1232,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.Property<Guid?>("SuppressionUserId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("TransactionDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -1271,7 +1288,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
 
-                    b.Property<DateTimeOffset>("DateExpirationLien")
+                    b.Property<DateTimeOffset>("ExpirationLienDate")
                         .HasColumnType("datetimeoffset");
 
                     b.ToTable("TransactionsCB", "Transactions");
@@ -1281,7 +1298,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
 
-                    b.Property<DateTimeOffset?>("DatePrelevement")
+                    b.Property<DateTimeOffset?>("PrelevementDate")
                         .IsRequired()
                         .HasColumnType("datetimeoffset");
 
@@ -1292,14 +1309,19 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
 
-                    b.Property<DateTimeOffset?>("DatePrelevement")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<DateTimeOffset?>("DateTransfert")
-                        .HasColumnType("datetimeoffset");
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("MandatId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("PrelevementDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("TransfertDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasIndex("LotId");
 
                     b.ToTable("TransactionsPrelevementSepa", "Transactions");
                 });
@@ -1311,10 +1333,10 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("ClientRibId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTimeOffset?>("DateTransfert")
+                    b.Property<DateTimeOffset?>("TransfertDate")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTimeOffset?>("DateVirement")
+                    b.Property<DateTimeOffset?>("VirementDate")
                         .HasColumnType("datetimeoffset");
 
                     b.ToTable("TransactionsVirement", "Transactions");
@@ -1461,6 +1483,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementSepaEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", "Lot")
+                        .WithMany("Transactions")
+                        .HasForeignKey("LotId");
+
+                    b.Navigation("Lot");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", b =>
@@ -1504,6 +1532,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Emails");
 
                     b.Navigation("Telephones");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }

@@ -213,10 +213,10 @@ public partial class TransactionsService : ITransactionsService
             if (filtre.Mode != null)
                 query = query.Where(x => x.Mode == _mapper.Map<TransactionModeEnum>(filtre.Mode));
 
-            if (filtre.DateTransactionDebut != null)
-                query = query.Where(x => x.DateTransaction.HasValue && x.DateTransaction.Value.Date >= filtre.DateTransactionDebut.Value.Date);
-            if (filtre.DateTransactionFin != null)
-                query = query.Where(x => x.DateTransaction.HasValue && x.DateTransaction.Value.Date <= filtre.DateTransactionFin.Value.Date);
+            if (filtre.DebutTransactionDate != null)
+                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value.Date >= filtre.DebutTransactionDate.Value.Date);
+            if (filtre.FinTransactionDate != null)
+                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value.Date <= filtre.FinTransactionDate.Value.Date);
 
             if (filtre.Montant != null)
                 query = query.Where(x => x.Montant == filtre.Montant);
@@ -236,44 +236,44 @@ public partial class TransactionsService : ITransactionsService
 
             if (filtre is TransactionCBFiltre filtreCB && typeof(T) == typeof(TransactionCBEntity))
             {
-                if (filtreCB.DateExpirationDebut != null)
-                    query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date >= filtreCB.DateExpirationDebut.Value.Date);
-                if (filtreCB.DateExpirationFin != null)
-                    query = query.Where(x => (x as TransactionCBEntity)!.DateExpirationLien.Date <= filtreCB.DateExpirationFin.Value.Date);
+                if (filtreCB.DebutExpirationDate != null)
+                    query = query.Where(x => (x as TransactionCBEntity)!.ExpirationLienDate.Date >= filtreCB.DebutExpirationDate.Value.Date);
+                if (filtreCB.FinExpirationDate != null)
+                    query = query.Where(x => (x as TransactionCBEntity)!.ExpirationLienDate.Date <= filtreCB.FinExpirationDate.Value.Date);
             }
 
             if (filtre is TransactionVirementFiltre filtreVirement && typeof(T) == typeof(TransactionVirementEntity))
             {
                 if (filtreVirement.ClientRibId != null)
                     query = query.Where(x => (x as TransactionVirementEntity)!.ClientRibId == filtreVirement.ClientRibId);
-                if (filtreVirement.DateTransfertDebut != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.DateTransfert >= filtreVirement.DateTransfertDebut.Value.Date);
-                if (filtreVirement.DateTransfertFin != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.DateTransfert <= filtreVirement.DateTransfertFin.Value.Date);
-                if (filtreVirement.DateVirementDebut != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement >= filtreVirement.DateVirementDebut.Value.Date);
-                if (filtreVirement.DateVirementFin != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.DateVirement <= filtreVirement.DateVirementFin.Value.Date);
+                if (filtreVirement.DebutTransfertDate != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.TransfertDate >= filtreVirement.DebutTransfertDate.Value.Date);
+                if (filtreVirement.FinTransfertDate != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.TransfertDate <= filtreVirement.FinTransfertDate.Value.Date);
+                if (filtreVirement.DebutVirementDate != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.VirementDate >= filtreVirement.DebutVirementDate.Value.Date);
+                if (filtreVirement.FinVirementDate != null)
+                    query = query.Where(x => (x as TransactionVirementEntity)!.VirementDate <= filtreVirement.FinVirementDate.Value.Date);
             }
 
             if (filtre is TransactionPrelevementCBFiltre filtrePrelevementCB && typeof(T) == typeof(TransactionPrelevementCBEntity))
             {
-                if (filtrePrelevementCB.DatePrelevementDebut != null)
-                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement >= filtrePrelevementCB.DatePrelevementDebut.Value.Date);
-                if (filtrePrelevementCB.DatePrelevementFin != null)
-                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.DatePrelevement <= filtrePrelevementCB.DatePrelevementFin.Value.Date);
+                if (filtrePrelevementCB.DebutPrelevementDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.PrelevementDate >= filtrePrelevementCB.DebutPrelevementDate.Value.Date);
+                if (filtrePrelevementCB.FinPrelevementDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.PrelevementDate <= filtrePrelevementCB.FinPrelevementDate.Value.Date);
             }
 
             if (filtre is TransactionPrelevementSepaFiltre filtrePrelevementSepa && typeof(T) == typeof(TransactionPrelevementSepaEntity))
             {
-                if (filtrePrelevementSepa.DatePrelevementDebut != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DatePrelevement >= filtrePrelevementSepa.DatePrelevementDebut.Value.Date);
-                if (filtrePrelevementSepa.DatePrelevementFin != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DatePrelevement <= filtrePrelevementSepa.DatePrelevementFin.Value.Date);
-                if (filtrePrelevementSepa.DateTransfertDebut != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DateTransfert >= filtrePrelevementSepa.DateTransfertDebut.Value.Date);
-                if (filtrePrelevementSepa.DateTransfertFin != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.DateTransfert <= filtrePrelevementSepa.DateTransfertFin.Value.Date);
+                if (filtrePrelevementSepa.DebutPrelevementDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.PrelevementDate >= filtrePrelevementSepa.DebutPrelevementDate.Value.Date);
+                if (filtrePrelevementSepa.FinPrelevementDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.PrelevementDate <= filtrePrelevementSepa.FinPrelevementDate.Value.Date);
+                if (filtrePrelevementSepa.DebutTransfertDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.TransfertDate >= filtrePrelevementSepa.DebutTransfertDate.Value.Date);
+                if (filtrePrelevementSepa.FinTransfertDate != null)
+                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.TransfertDate <= filtrePrelevementSepa.FinTransfertDate.Value.Date);
 
                 if (filtrePrelevementSepa.MandatFiltre != null)
                 {

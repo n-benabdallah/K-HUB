@@ -52,7 +52,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.HokenRibId, o => o.Ignore())
-            .ForMember(e => e.DateTransaction, o => o.Ignore())
+            .ForMember(e => e.TransactionDate, o => o.Ignore())
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.ModificationDate, o => o.Ignore())
             .ForMember(e => e.SuppressionDate, o => o.Ignore())
@@ -61,7 +61,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.CreationUserId, o => o.Ignore())
             .ForMember(e => e.ModificationUserId, o => o.Ignore())
             .ForMember(e => e.SuppressionUserId, o => o.Ignore())
-            .ForMember(e => e.DateExpirationLien, o => o.MapFrom(n => n.ExpirationDate));
+            .ForMember(e => e.ExpirationLienDate, o => o.MapFrom(n => n.ExpirationDate));
 
         // Requete
         _ = CreateMap<TransactionCB, PaymentOrder>()
@@ -96,7 +96,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.RedirectSuccessTimeout, o => o.Ignore())
             .ForMember(e => e.RedirectErrorTimeout, o => o.Ignore())
             .ForMember(e => e.Customer, o => o.Ignore())
-            .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.DateExpirationLien.DateTime));
+            .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.ExpirationLienDate.DateTime));
 
         _ = CreateMap<LienSystempayTransaction, PaymentOrder>()
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
@@ -114,7 +114,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.HokenRibId, o => o.Ignore())
-            .ForMember(e => e.DateTransaction, o => o.Ignore())
+            .ForMember(e => e.TransactionDate, o => o.Ignore())
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.ModificationDate, o => o.Ignore())
             .ForMember(e => e.SuppressionDate, o => o.Ignore())
@@ -123,6 +123,6 @@ public class SystempayProfile : Profile
             .ForMember(e => e.CreationUserId, o => o.Ignore())
             .ForMember(e => e.ModificationUserId, o => o.Ignore())
             .ForMember(e => e.SuppressionUserId, o => o.Ignore())
-            .ForMember(e => e.DateExpirationLien, o => o.MapFrom(n => n.ExpirationDate));
+            .ForMember(e => e.ExpirationLienDate, o => o.MapFrom(n => n.ExpirationDate));
     }
 }

@@ -16,8 +16,8 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset? DateTransaction { get; set; }
-    public DateTimeOffset DateExpirationLien { get; set; }
+    public DateTimeOffset? TransactionDate { get; set; }
+    public DateTimeOffset ExpirationLienDate { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionCBCommand, TransactionCB>
     {

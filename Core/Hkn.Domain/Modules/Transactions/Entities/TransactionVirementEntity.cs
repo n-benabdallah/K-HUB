@@ -3,6 +3,6 @@
 public class TransactionVirementEntity : TransactionEntity
 {
     public Guid ClientRibId { get; set; }
-    public DateTimeOffset? DateTransfert { get; set; }
-    public DateTimeOffset? DateVirement { get; set; }
+    public DateTimeOffset? TransfertDate { get; set; }
+    public DateTimeOffset? VirementDate { get; set; }
 }

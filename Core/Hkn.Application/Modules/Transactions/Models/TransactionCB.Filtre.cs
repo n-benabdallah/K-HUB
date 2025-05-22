@@ -2,6 +2,6 @@
 
 public class TransactionCBFiltre : TransactionFiltre
 {
-    public DateTimeOffset? DateExpirationDebut { get; set; }
-    public DateTimeOffset? DateExpirationFin { get; set; }
+    public DateTimeOffset? DebutExpirationDate { get; set; }
+    public DateTimeOffset? FinExpirationDate { get; set; }
 }

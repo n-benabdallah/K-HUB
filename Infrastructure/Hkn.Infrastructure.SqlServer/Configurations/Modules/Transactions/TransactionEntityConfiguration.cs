@@ -48,7 +48,7 @@ class TransactionEntityConfiguration : IEntityTypeConfiguration<TransactionEntit
         _ = builder.Property(x => x.HokenRibId)
             .IsRequired();
 
-        _ = builder.Property(x => x.DateTransaction);
+        _ = builder.Property(x => x.TransactionDate);
 
         _ = builder.ConfigureAuditableEntity();
 

@@ -11,7 +11,7 @@ public class TransactionPrelevementCBEntityConfiguration : IEntityTypeConfigurat
     {
         _ = builder.ToTable(nameof(IHokenDbContext.TransactionsPrelevementCB), HokenDbContext._schemaModuleTransactions);
 
-        _ = builder.Property(x => x.DatePrelevement)
+        _ = builder.Property(x => x.PrelevementDate)
             .IsRequired();
     }
 }

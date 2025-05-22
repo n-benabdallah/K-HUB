@@ -14,11 +14,8 @@ public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
     public TransactionDeviseEnum Devise { get; set; } = TransactionDeviseEnum.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset? DateTransaction { get; set; }
+    public DateTimeOffset? TransactionDate { get; set; }
     //public TransactionRetourEnum Retour { get; set; } // RejetPrelevement ou RetourVirement
-
-
-
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

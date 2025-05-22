@@ -2,9 +2,9 @@
 
 public class TransactionPrelevementSepaFiltre : TransactionFiltre
 {
-    public DateTimeOffset? DateTransfertDebut { get; set; }
-    public DateTimeOffset? DateTransfertFin { get; set; }
-    public DateTimeOffset? DatePrelevementDebut { get; set; }
-    public DateTimeOffset? DatePrelevementFin { get; set; }
+    public DateTimeOffset? DebutTransfertDate { get; set; }
+    public DateTimeOffset? FinTransfertDate { get; set; }
+    public DateTimeOffset? DebutPrelevementDate { get; set; }
+    public DateTimeOffset? FinPrelevementDate { get; set; }
     public MandatFiltre? MandatFiltre { get; set; }
 }

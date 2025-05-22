@@ -14,7 +14,7 @@ public class CreerTransactionCBCommandValidator : AbstractValidator<CreerTransac
             .GreaterThanOrEqualTo(100)
             .WithMessage("Le montant doit être supérieur à 1 euro.");
 
-        RuleFor(command => command.DateExpirationLien)
+        RuleFor(command => command.ExpirationLienDate)
             .GreaterThan(DateTime.Now)
             .WithMessage("La date d'expiration doit être postérieure à " + DateTime.Now);
     }

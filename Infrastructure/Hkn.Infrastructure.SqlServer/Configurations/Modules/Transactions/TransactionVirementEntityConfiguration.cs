@@ -14,8 +14,8 @@ public class TransactionVirementEntityConfiguration : IEntityTypeConfiguration<T
         _ = builder.Property(x => x.ClientRibId)
             .IsRequired();
 
-        _ = builder.Property(x => x.DateTransfert);
+        _ = builder.Property(x => x.TransfertDate);
 
-        _ = builder.Property(x => x.DateVirement);
+        _ = builder.Property(x => x.VirementDate);
     }
 }

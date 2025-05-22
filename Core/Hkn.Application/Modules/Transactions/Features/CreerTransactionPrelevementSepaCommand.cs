@@ -16,10 +16,11 @@ public class CreerTransactionPrelevementSepaCommand : IRequest<TransactionPrelev
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset? DateTransaction { get; set; }
+    public DateTimeOffset? TransactionDate { get; set; }
     public Guid MandatId { get; set; }
-    public DateTimeOffset? DateTransfert { get; set; }
-    public DateTimeOffset? DatePrelevement { get; set; }
+    public DateTimeOffset? TransfertDate { get; set; }
+    public DateTimeOffset? PrelevementDate { get; set; }
+    public Guid? LotId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionPrelevementSepaCommand, TransactionPrelevementSepa>
     {

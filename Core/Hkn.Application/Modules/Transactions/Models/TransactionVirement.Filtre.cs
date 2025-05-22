@@ -6,8 +6,8 @@ public class TransactionVirementFiltre : TransactionFiltre
 {
     [BindNever]
     public Guid? ClientRibId { get; set; }
-    public DateTimeOffset? DateTransfertDebut { get; set; }
-    public DateTimeOffset? DateTransfertFin { get; set; }
-    public DateTimeOffset? DateVirementDebut { get; set; }
-    public DateTimeOffset? DateVirementFin { get; set; }
+    public DateTimeOffset? DebutTransfertDate { get; set; }
+    public DateTimeOffset? FinTransfertDate { get; set; }
+    public DateTimeOffset? DebutVirementDate { get; set; }
+    public DateTimeOffset? FinVirementDate { get; set; }
 }

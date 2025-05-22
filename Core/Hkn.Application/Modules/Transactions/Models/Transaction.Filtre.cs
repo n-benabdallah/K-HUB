@@ -13,8 +13,8 @@ public class TransactionFiltre : IAuditableFiltre, IAuditableUserFiltre
     public TransactionDevise? Devise { get; set; } = TransactionDevise.Euro;
     public string? Libelle { get; set; }
     public Guid? HokenRibId { get; set; }
-    public DateTimeOffset? DateTransactionDebut { get; set; }
-    public DateTimeOffset? DateTransactionFin { get; set; }
+    public DateTimeOffset? DebutTransactionDate { get; set; }
+    public DateTimeOffset? FinTransactionDate { get; set; }
 
     public bool? InclureSupprime { get; set; } = false;
     [SwaggerSchema(ReadOnly = true)]

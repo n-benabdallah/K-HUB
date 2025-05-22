@@ -31,14 +31,14 @@ public class FiltrerTransactionsCBQueryValidator : AbstractValidator<FiltrerTran
             .IsInEnum()
             .WithMessage("Cette devise n'existe pas.");
 
-        RuleFor(command => command.Filtre.DateTransactionDebut)
-            .LessThan(command => command.Filtre.DateTransactionFin)
-            .When(command => command.Filtre.DateTransactionDebut != null && command.Filtre.DateTransactionFin != null)
+        RuleFor(command => command.Filtre.DebutTransactionDate)
+            .LessThan(command => command.Filtre.FinTransactionDate)
+            .When(command => command.Filtre.DebutTransactionDate != null && command.Filtre.FinTransactionDate != null)
             .WithMessage("L'intervalle de début de la date de transaction doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DateExpirationDebut)
-            .LessThan(command => command.Filtre.DateExpirationFin)
-            .When(command => command.Filtre.DateExpirationDebut != null && command.Filtre.DateExpirationFin != null)
+        RuleFor(command => command.Filtre.DebutExpirationDate)
+            .LessThan(command => command.Filtre.FinExpirationDate)
+            .When(command => command.Filtre.DebutExpirationDate != null && command.Filtre.FinExpirationDate != null)
             .WithMessage("L'intervalle de début de la date d'expiration doit être inférieur à celui de fin.");
     }
 }

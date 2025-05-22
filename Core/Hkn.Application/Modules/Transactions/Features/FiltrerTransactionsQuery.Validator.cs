@@ -22,9 +22,9 @@ public class FiltrerTransactionsQueryValidator : AbstractValidator<FiltrerTransa
             .IsInEnum()
             .WithMessage("Cette devise n'existe pas.");
 
-        RuleFor(command => command.Filtre.DateTransactionDebut)
-            .LessThan(command => command.Filtre.DateTransactionFin)
-            .When(command => command.Filtre.DateTransactionDebut != null && command.Filtre.DateTransactionFin != null)
+        RuleFor(command => command.Filtre.DebutTransactionDate)
+            .LessThan(command => command.Filtre.FinTransactionDate)
+            .When(command => command.Filtre.DebutTransactionDate != null && command.Filtre.FinTransactionDate != null)
             .WithMessage("L'intervalle de début de la date de transaction doit être inférieur à celui de fin.");
     }
 }

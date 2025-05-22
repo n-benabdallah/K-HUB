@@ -1,8 +1,18 @@
-﻿namespace Hkn.Application.Modules.Transactions.Models;
+﻿using Hkn.Application.Common.Interfaces;
 
-public class LotPrelevements
+namespace Hkn.Application.Modules.Transactions.Models;
+
+public class LotPrelevements : IAuditable
 {
     public Guid Id { get; set; }
-    public List<Guid> Transactions { get; set; } = [];
-    public DateTimeOffset DateTransfert { get; set; }
+    public DateTimeOffset TransfertDate { get; set; }
+    public int NombreTransactions { get; set; }
+    public float SommeTotale { get; set; }
+
+    // IAuditable
+    public required DateTimeOffset CreationDate { get; set; }
+    public required DateTimeOffset ModificationDate { get; set; }
+    public DateTimeOffset? SuppressionDate { get; set; }
+    public required bool EstSupprime { get; set; } = false;
+    public Guid? SuppressionToken { get; set; } = null;
 }

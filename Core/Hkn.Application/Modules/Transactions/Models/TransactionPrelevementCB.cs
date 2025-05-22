@@ -2,5 +2,5 @@
 
 public class TransactionPrelevementCB : Transaction
 {
-    public DateTimeOffset? DatePrelevement { get; set; }
+    public DateTimeOffset? PrelevementDate { get; set; }
 }

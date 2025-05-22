@@ -2,5 +2,5 @@
 
 public class TransactionCB : Transaction
 {
-    public DateTimeOffset DateExpirationLien { get; set; }
+    public DateTimeOffset ExpirationLienDate { get; set; }
 }

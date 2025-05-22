@@ -31,14 +31,14 @@ public class FiltrerTransactionsPrelevementCBQueryValidator : AbstractValidator<
             .IsInEnum()
             .WithMessage("Cette devise n'existe pas.");
 
-        RuleFor(command => command.Filtre.DateTransactionDebut)
-            .LessThan(command => command.Filtre.DateTransactionFin)
-            .When(command => command.Filtre.DateTransactionDebut != null && command.Filtre.DateTransactionFin != null)
+        RuleFor(command => command.Filtre.DebutTransactionDate)
+            .LessThan(command => command.Filtre.FinTransactionDate)
+            .When(command => command.Filtre.DebutTransactionDate != null && command.Filtre.FinTransactionDate != null)
             .WithMessage("L'intervalle de début de la date de transaction doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DatePrelevementDebut)
-            .LessThan(command => command.Filtre.DatePrelevementFin)
-            .When(command => command.Filtre.DatePrelevementDebut != null && command.Filtre.DatePrelevementFin != null)
+        RuleFor(command => command.Filtre.DebutPrelevementDate)
+            .LessThan(command => command.Filtre.FinPrelevementDate)
+            .When(command => command.Filtre.DebutPrelevementDate != null && command.Filtre.FinPrelevementDate != null)
             .WithMessage("L'intervalle de début de la date de prelevement doit être inférieur à celui de fin.");
     }
 }

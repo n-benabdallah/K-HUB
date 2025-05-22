@@ -31,19 +31,19 @@ public class FiltrerTransactionsVirementQueryValidator : AbstractValidator<Filtr
             .IsInEnum()
             .WithMessage("Cette devise n'existe pas.");
 
-        RuleFor(command => command.Filtre.DateTransactionDebut)
-            .LessThan(command => command.Filtre.DateTransactionFin)
-            .When(command => command.Filtre.DateTransactionDebut != null && command.Filtre.DateTransactionFin != null)
+        RuleFor(command => command.Filtre.DebutTransactionDate)
+            .LessThan(command => command.Filtre.FinTransactionDate)
+            .When(command => command.Filtre.DebutTransactionDate != null && command.Filtre.FinTransactionDate != null)
             .WithMessage("L'intervalle de début de la date de transaction doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DateTransfertDebut)
-            .LessThan(command => command.Filtre.DateTransfertFin)
-            .When(command => command.Filtre.DateTransfertDebut != null && command.Filtre.DateTransfertFin != null)
+        RuleFor(command => command.Filtre.DebutTransfertDate)
+            .LessThan(command => command.Filtre.FinTransfertDate)
+            .When(command => command.Filtre.DebutTransfertDate != null && command.Filtre.FinTransfertDate != null)
             .WithMessage("L'intervalle de début de la date de transfert doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DateVirementDebut)
-            .LessThan(command => command.Filtre.DateVirementFin)
-            .When(command => command.Filtre.DateVirementDebut != null && command.Filtre.DateVirementFin != null)
+        RuleFor(command => command.Filtre.DebutVirementDate)
+            .LessThan(command => command.Filtre.FinVirementDate)
+            .When(command => command.Filtre.DebutVirementDate != null && command.Filtre.FinVirementDate != null)
             .WithMessage("L'intervalle de début de la date de virement doit être inférieur à celui de fin.");
     }
 }

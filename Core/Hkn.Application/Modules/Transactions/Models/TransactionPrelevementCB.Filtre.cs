@@ -2,6 +2,6 @@
 
 public class TransactionPrelevementCBFiltre : TransactionFiltre
 {
-    public DateTimeOffset? DatePrelevementDebut { get; set; }
-    public DateTimeOffset? DatePrelevementFin { get; set; }
+    public DateTimeOffset? DebutPrelevementDate { get; set; }
+    public DateTimeOffset? FinPrelevementDate { get; set; }
 }

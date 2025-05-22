@@ -2,5 +2,5 @@
 
 public class TransactionPrelevementCBEntity : TransactionEntity
 {
-    public DateTimeOffset? DatePrelevement { get; set; }
+    public DateTimeOffset? PrelevementDate { get; set; }
 }

@@ -16,10 +16,10 @@ public class CreerTransactionVirementCommand : IRequest<TransactionVirement>
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset? DateTransaction { get; set; }
+    public DateTimeOffset? TransactionDate { get; set; }
     public Guid ClientRibId { get; set; }
-    public DateTimeOffset? DateTransfert { get; set; }
-    public DateTimeOffset? DateVirement { get; set; }
+    public DateTimeOffset? TransfertDate { get; set; }
+    public DateTimeOffset? VirementDate { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionVirementCommand, TransactionVirement>
     {

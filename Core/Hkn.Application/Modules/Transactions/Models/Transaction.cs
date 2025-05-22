@@ -14,17 +14,17 @@ public class Transaction : IAuditable, IAuditableUser
     public TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
-    public DateTimeOffset? DateTransaction { get; set; }
+    public DateTimeOffset? TransactionDate { get; set; }
     public string? MetaData { get; set; }
 
-    // IAuditableEntity
+    // IAuditable
     public required DateTimeOffset CreationDate { get; set; }
     public required DateTimeOffset ModificationDate { get; set; }
     public DateTimeOffset? SuppressionDate { get; set; }
     public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
 
-    // IAuditableUserEntity
+    // IAuditableUser
     public Guid CreationUserId { get; set; }
     public Guid ModificationUserId { get; set; }
     public Guid? SuppressionUserId { get; set; }

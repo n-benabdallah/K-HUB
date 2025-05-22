@@ -104,12 +104,12 @@ public partial class TransactionsService : ITransactionsService
         List<Guid> idsTransactionsSepaFirst = transactionsSepaFirst.Select(e => e.Id).ToList();
         List<Guid> idsTransactionsSepaRecurr = transactionsSepaRecurr.Select(e => e.Id).ToList();
 
-        // Création d'un lot pour chaque groupe
-        LotPrelevements lotFirst = new() { DateTransfert = DateTimeOffset.Now, Transactions = idsTransactionsSepaFirst };
-        LotPrelevements lotRecurr = new() { DateTransfert = DateTimeOffset.Now, Transactions = idsTransactionsSepaRecurr };
+        //// Création d'un lot pour chaque groupe
+        //LotPrelevements lotFirst = new() { TransfertDate = DateTimeOffset.Now, Transactions = idsTransactionsSepaFirst };
+        //LotPrelevements lotRecurr = new() { TransfertDate = DateTimeOffset.Now, Transactions = idsTransactionsSepaRecurr };
 
-        LotPrelevements dbLotFirst = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotFirst, cancellationToken);
-        LotPrelevements dbLotRecurr = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotRecurr, cancellationToken);
+        //LotPrelevements dbLotFirst = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotFirst, cancellationToken);
+        //LotPrelevements dbLotRecurr = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotRecurr, cancellationToken);
 
         // Génération d'un xml sepa pour chaque lot
         await _xmlSepaGeneratorService.GenerateXml(transactionsSepaFirst, true, cancellationToken);
@@ -121,12 +121,12 @@ public partial class TransactionsService : ITransactionsService
         // TODO : pour chaque transaction mettre à jour le staut = transfere, mettre à jour dateTransfert
         LotPrelevements lot = await _lotsPrelevementsService.GetLotPrelevementsByIdAsync(idLot, cancellationToken);
 
-        foreach (Guid transactionId in lot.Transactions)
-        {
-            TransactionPrelevementSepa transaction = await GetTransactionPrelevementSepaByIdAsync(transactionId);
-            transaction.Statut = TransactionStatut.Transfere;
-            transaction.DateTransfert = DateTimeOffset.Now;
-        }
+        //foreach (Guid transactionId in lot.Transactions)
+        //{
+        //    TransactionPrelevementSepa transaction = await GetTransactionPrelevementSepaByIdAsync(transactionId);
+        //    transaction.Statut = TransactionStatut.Transfere;
+        //    transaction.TransfertDate = DateTimeOffset.Now;
+        //}
     }
 
     public async Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default)

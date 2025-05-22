@@ -31,19 +31,19 @@ public class FiltrerTransactionsPrelevementSepaQueryValidator : AbstractValidato
             .IsInEnum()
             .WithMessage("Cette devise n'existe pas.");
 
-        RuleFor(command => command.Filtre.DateTransactionDebut)
-            .LessThan(command => command.Filtre.DateTransactionFin)
-            .When(command => command.Filtre.DateTransactionDebut != null && command.Filtre.DateTransactionFin != null)
+        RuleFor(command => command.Filtre.DebutTransactionDate)
+            .LessThan(command => command.Filtre.FinTransactionDate)
+            .When(command => command.Filtre.DebutTransactionDate != null && command.Filtre.FinTransactionDate != null)
             .WithMessage("L'intervalle de début de la date de transaction doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DateTransfertDebut)
-            .LessThan(command => command.Filtre.DateTransfertFin)
-            .When(command => command.Filtre.DateTransfertDebut != null && command.Filtre.DateTransfertFin != null)
+        RuleFor(command => command.Filtre.DebutTransfertDate)
+            .LessThan(command => command.Filtre.FinTransfertDate)
+            .When(command => command.Filtre.DebutTransfertDate != null && command.Filtre.FinTransfertDate != null)
             .WithMessage("L'intervalle de début de la date de transfert doit être inférieur à celui de fin.");
 
-        RuleFor(command => command.Filtre.DatePrelevementDebut)
-            .LessThan(command => command.Filtre.DatePrelevementFin)
-            .When(command => command.Filtre.DatePrelevementDebut != null && command.Filtre.DatePrelevementFin != null)
+        RuleFor(command => command.Filtre.DebutPrelevementDate)
+            .LessThan(command => command.Filtre.FinPrelevementDate)
+            .When(command => command.Filtre.DebutPrelevementDate != null && command.Filtre.FinPrelevementDate != null)
             .WithMessage("L'intervalle de début de la date de prelevement doit être inférieur à celui de fin.");
     }
 }

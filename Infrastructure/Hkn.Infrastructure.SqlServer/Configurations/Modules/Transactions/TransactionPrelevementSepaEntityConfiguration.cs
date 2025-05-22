@@ -13,8 +13,14 @@ public class TransactionPrelevementSepaEntityConfiguration : IEntityTypeConfigur
 
         _ = builder.Property(x => x.MandatId);
             
-        _ = builder.Property(x => x.DateTransfert);
+        _ = builder.Property(x => x.TransfertDate);
 
-        _ = builder.Property(x => x.DatePrelevement);
+        _ = builder.Property(x => x.PrelevementDate);
+
+        _ = builder.Property(x => x.LotId);
+
+        _ = builder.HasOne(x => x.Lot)
+            .WithMany(x => x.Transactions)
+            .HasForeignKey(x => x.LotId);
     }
 }
