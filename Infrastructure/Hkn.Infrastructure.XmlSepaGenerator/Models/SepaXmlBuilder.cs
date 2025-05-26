@@ -5,15 +5,22 @@ namespace Hkn.Infrastructure.XmlSepaGenerator.Models;
 
 public class SepaXmlBuilder
 {
-    public static XDocument BuildSepaDocument(GroupHeader header, PaymentInfo paymentInfo)
+    public static XDocument BuildSepaDocument(GroupHeader header,List<PaymentInfo> paymentInfos)
     {
         XNamespace ns = "urn:iso:std:iso:20022:tech:xsd:pain.008.001.02";
+
+        XElement headerXml = BuildGroupHeader(header, paymentInfos, ns);
+        XElement paymentInfosXml = new XElement(ns + "PmtInf");
+        foreach (PaymentInfo pi in paymentInfos)
+        {
+            paymentInfosXml.Add(BuildPaymentInfo(pi, ns));
+        }
 
         XDocument doc = new XDocument(
             new XElement(ns + "Document",
                 new XElement(ns + "CstmrDrctDbtInitn",
-                    BuildGroupHeader(header, paymentInfo, ns),
-                    BuildPaymentInfo(paymentInfo, ns)
+                    headerXml,
+                    paymentInfosXml
                 )
             )
         );
@@ -21,13 +28,13 @@ public class SepaXmlBuilder
         return doc;
     }
 
-    private static XElement BuildGroupHeader(GroupHeader header, PaymentInfo paymentInfo, XNamespace ns)
+    private static XElement BuildGroupHeader(GroupHeader header, List<PaymentInfo> paymentInfos, XNamespace ns)
     {
         return new XElement(ns + "GrpHdr",
             new XElement(ns + "MsgId", header.MessageId), // // Identifiant unique du fichier
             new XElement(ns + "CreDtTm", header.CreationDateTime.ToString("yyyy-MM-ddTHH:mm:ss")), // Date/heure de création
-            new XElement(ns + "NbOfTxs", paymentInfo.Transactions.Count), // Nombre total de prélèvements
-            new XElement(ns + "CtrlSum", paymentInfo.Transactions.Sum(t => t.Amount).ToString("F2", CultureInfo.InvariantCulture)), // Somme totale de tous les montants
+            new XElement(ns + "NbOfTxs", paymentInfos.Sum(sousListe => sousListe.Transactions.Count)), // Nombre total de prélèvements
+            new XElement(ns + "CtrlSum", paymentInfos.Sum(sousListe => sousListe.Transactions.Sum(e => e.Amount))), // Somme totale de tous les montants
             new XElement(ns + "InitgPty",
                 new XElement(ns + "Nm", header.InitiatingPartyName) //Nom du créancier 
             )
@@ -36,6 +43,7 @@ public class SepaXmlBuilder
 
     private static XElement BuildPaymentInfo(PaymentInfo pi, XNamespace ns)
     {
+        
         XElement pmtInf = new XElement(ns + "PmtInf",
             new XElement(ns + "PmtInfId", pi.PaymentInfoId), // Identifiant du lot
             new XElement(ns + "PmtMtd", "DD"), // Méthode de paiement : DD = Direct Debit
@@ -48,9 +56,16 @@ public class SepaXmlBuilder
                 new XElement(ns + "SeqTp", pi.SequenceType)
             ),
             new XElement(ns + "ReqdColltnDt", pi.RequestedCollectionDate.ToString("yyyy-MM-dd")), // Date d’exécution demandée
-            new XElement(ns + "Cdtr", new XElement(ns + "Nm", pi.CreditorName)), //	Informations sur le créancier (nom)
+            new XElement(ns + "Cdtr", // Informations sur le créancier (nom, adresse postale)
+                new XElement(ns + "Nm", pi.CreditorName),
+                new XElement(ns + "PstlAdr",
+                    new XElement(ns + "Ctry", pi.CreditorCountry),
+                    new XElement(ns + "AdrLine", pi.CreditorName),
+                    new XElement(ns + "AdrLine", pi.CreditorAdress)
+                )
+            ), 
             new XElement(ns + "CdtrAcct", // Compte bancaire du créancier
-                new XElement(ns + "Id", new XElement(ns + "IBAN", pi.CreditorIBAN)), // 
+                new XElement(ns + "Id", new XElement(ns + "IBAN", pi.CreditorIBAN)), // IBAN du créancier
                 new XElement(ns + "Ccy", "EUR")
             ),
             new XElement(ns + "CdtrAgt", // Banque du créancier (via BIC)
@@ -85,18 +100,25 @@ public class SepaXmlBuilder
                     new XElement(ns + "DrctDbtTx", // Données du mandat
                         new XElement(ns + "MndtRltdInf", // Détail du mandat
                             new XElement(ns + "MndtId", tx.MandateId), // Référence du mandat
-                            new XElement(ns + "DtOfSgntr", tx.MandateSignatureDate.ToString("yyyy-MM-dd")) // Date de signature du mandat
+                            new XElement(ns + "DtOfSgntr", tx.MandateSignatureDate.ToString("yyyy-MM-dd")), // Date de signature du mandat
+                            new XElement(ns + "AmdmntInd", false) // True si le mandat a été modifié depuis sa signature
                         )
                     ),
                     new XElement(ns + "DbtrAgt", // Banque du débiteur (via BIC)
-                        new XElement(ns + "FinInstnId", new XElement(ns + "Othr", new XElement(ns + "Id", "NOTPROVIDED")))
+                        new XElement(ns + "FinInstnId", new XElement(ns + "BIC", tx.DebtorBic))
                     ),
-                    new XElement(ns + "Dbtr", new XElement(ns + "Nm", tx.DebtorName)), // Nom et adresse du débiteur
+                    new XElement(ns + "Dbtr", // Nom et adresse du débiteur
+                        new XElement(ns + "Nm", tx.DebtorName),
+                        new XElement(ns + "PstlAdr",
+                            new XElement(ns + "Ctry", tx.DebtorCountry),
+                            new XElement(ns + "AdrLine", tx.DebtorName),
+                            new XElement(ns + "AdrLine", tx.DebtorAdress)
+                        )
+                    ),
                     new XElement(ns + "DbtrAcct", // Compte bancaire débité (IBAN)
                         new XElement(ns + "Id", new XElement(ns + "IBAN", tx.DebtorIban))
                     ),
                     new XElement(ns + "RmtInf", new XElement(ns + "Ustrd", tx.RemittanceInfo)) // Information de facturation (libellé visible)
-
                 )
             );
         }

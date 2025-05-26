@@ -4,6 +4,8 @@ public class PaymentInfo
 {
     public string PaymentInfoId { get; set; } // Identifiant du lot
     public string CreditorName { get; set; } //	Nom du créancier 
+    public string CreditorAdress { get; set; } // Adresse postale du créancier 
+    public string CreditorCountry { get; set; } // Pays du créancier (FR)
     public string CreditorIBAN { get; set; }
     public string CreditorBIC { get; set; }
     public string CreditorIdentifier { get; set; } // ICS

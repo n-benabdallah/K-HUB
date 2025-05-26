@@ -3,7 +3,7 @@
   <CstmrDrctDbtInitn>
     <GrpHdr>
       <MsgId>MSG20250424-001</MsgId>
-      <CreDtTm>2025-05-21T14:04:53</CreDtTm>
+      <CreDtTm>2025-05-23T09:10:22</CreDtTm>
       <NbOfTxs>0</NbOfTxs>
       <CtrlSum>0.00</CtrlSum>
       <InitgPty>
@@ -25,9 +25,14 @@
         </LclInstrm>
         <SeqTp>RCUR</SeqTp>
       </PmtTpInf>
-      <ReqdColltnDt>2025-05-26</ReqdColltnDt>
+      <ReqdColltnDt>2025-05-28</ReqdColltnDt>
       <Cdtr>
         <Nm>HOKEN</Nm>
+        <PstlAdr>
+          <Ctry>FR</Ctry>
+          <AdrLine>HOKEN</AdrLine>
+          <AdrLine>69100-VILLEURBANNE-FRANCE</AdrLine>
+        </PstlAdr>
       </Cdtr>
       <CdtrAcct>
         <Id>

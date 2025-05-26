@@ -417,7 +417,7 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GenererXmlPrelevementsEnAttente()
     {
-        GenererXmlPrelevementsEnAttenteQuery command = new();
+        GenererXmlPrelevementsEnAttenteCommand command = new();
         bool result = await _mediator.Send(command);
         return Ok(result);
     }
