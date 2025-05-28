@@ -8,22 +8,18 @@ public class SepaXmlBuilder
     public static XDocument BuildSepaDocument(GroupHeader header,List<PaymentInfo> paymentInfos)
     {
         XNamespace ns = "urn:iso:std:iso:20022:tech:xsd:pain.008.001.02";
-
-        XElement headerXml = BuildGroupHeader(header, paymentInfos, ns);
-        XElement paymentInfosXml = new XElement(ns + "PmtInf");
+ 
+        XElement conteneur = new XElement(ns + "CstmrDrctDbtInitn", BuildGroupHeader(header, paymentInfos, ns));
         foreach (PaymentInfo pi in paymentInfos)
         {
-            paymentInfosXml.Add(BuildPaymentInfo(pi, ns));
+            conteneur.Add(BuildPaymentInfo(pi, ns));
         }
 
         XDocument doc = new XDocument(
             new XElement(ns + "Document",
-                new XElement(ns + "CstmrDrctDbtInitn",
-                    headerXml,
-                    paymentInfosXml
-                )
+                conteneur
             )
-        );
+        );       
 
         return doc;
     }

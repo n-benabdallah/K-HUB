@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Transactions.Interfaces;
 using MediatR;
 
 namespace Hkn.Application.Modules.Transactions.Features;
@@ -14,15 +15,19 @@ public class GenererXmlPrelevementsEnAttenteCommand : IRequest<bool>
     public class Handler : IRequestHandler<GenererXmlPrelevementsEnAttenteCommand, bool>
     {
         private readonly ITransactionsService _transactionsServices;
+        private readonly IHokenDbContext _context;
 
-        public Handler(ITransactionsService transactionsService)
+        public Handler(ITransactionsService transactionsService, IHokenDbContext context)
         {
             _transactionsServices = transactionsService;
+            _context = context;
         }
 
         public async Task<bool> Handle(GenererXmlPrelevementsEnAttenteCommand request, CancellationToken cancellationToken)
         {
-            await _transactionsServices.GenerateXmlFileAsync(cancellationToken);
+            await _transactionsServices.GenerateXmlFileAsync(request.ICS, request.HokenIban, request.DebutPrelevementDate, request.FinPrelevementDate, request.NewPrelevementDate, cancellationToken);
+
+            _ = await _context.SaveChangesAsync(cancellationToken);
 
             return true;
         }

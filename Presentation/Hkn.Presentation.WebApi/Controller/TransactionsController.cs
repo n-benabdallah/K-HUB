@@ -408,17 +408,18 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Generer les fichiers xml des prelevements sepa en attente
     /// </summary>
+    /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/transaction-prelevement-sepa/generer-xml")]
-    [HttpGet]
+    [HttpPost]
     [ProducesResponseType(typeof(List<TransactionPrelevementCB>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GenererXmlPrelevementsEnAttente()
+    public async Task<IActionResult> GenererXmlPrelevementsEnAttente([Required][FromBody] GenererXmlPrelevementsEnAttenteCommand command)
     {
-        GenererXmlPrelevementsEnAttenteCommand command = new();
         bool result = await _mediator.Send(command);
+
         return Ok(result);
     }
 }

@@ -39,4 +39,8 @@
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.XmlSepaGenerator\Hkn.Infrastructure.XmlSepaGenerator.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="XML_Prelevements_Sepa\" />
+  </ItemGroup>
+
 </Project>

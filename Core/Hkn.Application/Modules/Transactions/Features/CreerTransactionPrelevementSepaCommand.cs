@@ -59,3 +59,17 @@ public class CreerTransactionPrelevementSepaCommand : IRequest<TransactionPrelev
         }
     }
 }
+
+/*
+{
+  "statut": "Attente",
+  "type": "Credit",
+  "mode": "Prelevement",
+  "montant": 650,
+  "devise": "Euro",
+  "libelle": "PREL 3",
+  "hokenRibId": "0D535E19-DB9C-4AC6-7AD1-08DD948D3FF4",
+  "mandatId": "698A0ED6-657A-4C8B-CB24-08DD9490A61C",
+  "prelevementDate": "2025-05-30T09:37:33.565Z"
+}
+*/

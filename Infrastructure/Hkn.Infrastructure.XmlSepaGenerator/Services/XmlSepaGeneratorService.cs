@@ -42,57 +42,59 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
         // TODO : CORRIGER CETTE FONCTION POUR QU'ELLE GENERE LES INFOS A PARTIR DU LOT
         try
         {
-            GroupHeader header = new()
+            if (lotsTransactionsSource.Count > 0)
             {
-                MessageId = "MSG20250424-001", 
-                CreationDateTime = DateTime.UtcNow,
-                InitiatingPartyName = "HOKEN"
-            };
-
-            List<PaymentInfo> paymentInfos = [];
-            foreach (List<TransactionPrelevementSepa> lot in lotsTransactionsSource)
-            {
-                PaymentInfo paymentInfo = new()
+                GroupHeader header = new()
                 {
-                    PaymentInfoId = lot[0].LotId.ToString(), // mettre le mandat ID dans le lot? pour les infos du crediteur
-                    CreditorName = "HOKEN",
-                    CreditorAdress = "69100-VILLEURBANNE-FRANCE",
-                    CreditorCountry = "FR",
-                    CreditorIBAN = "FR7630004000031234567890143",
-                    CreditorBIC = "CMCIFR2B",
-                    CreditorIdentifier = "FR12ZZZ123456",
-                    RequestedCollectionDate = lot[0].PrelevementDate!.Value.Date,
-                    SequenceType = firstPrel ? "FRST" : "RCUR"
+                    MessageId = "MSG20250424-001",
+                    CreationDateTime = DateTime.UtcNow,
+                    InitiatingPartyName = "HOKEN"
                 };
 
-                foreach (TransactionPrelevementSepa transaction in lot)
+                List<PaymentInfo> paymentInfos = [];
+                foreach (List<TransactionPrelevementSepa> lot in lotsTransactionsSource)
                 {
-                    //TransactionPrelevementSepa transaction = await _transactionsService.GetTransactionPrelevementSepaByIdAsync(transactionId);
-                    Mandat mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId);
-                    TransactionRib clientRib = new TransactionRib() { Titulaire = "Client", Bic = "CCBPFRPPGRE", Iban = "FR7616807004313651661821374", Domiciliation = "69100-VILLEURBANNE-FRANCE", Type = CoordonneesBancairesType.Defaut, Id = Guid.NewGuid() };
-
-                    paymentInfo.Transactions.Add(new DirectDebitTransaction
+                    PaymentInfo paymentInfo = new()
                     {
-                        EndToEndId = "FR93ZZZ868A00-2730-0000470207",
-                        MandateId = "022145-1",
-                        MandateSignatureDate = mandat.DebutDate.DateTime,
-                        DebtorName = clientRib.Titulaire,
-                        DebtorCountry = "FR",
-                        DebtorAdress = "69100-VILLEURBANNE-FRANCE",
-                        DebtorIban = clientRib.Iban,
-                        DebtorBic = clientRib.Bic,
-                        Amount = ((decimal)transaction.Montant),
-                        Currency = "EUR",
-                        RemittanceInfo = transaction.Libelle
-                    });
+                        PaymentInfoId = lot[0].LotId.ToString(), // mettre le mandat ID dans le lot? pour les infos du crediteur
+                        CreditorName = "HOKEN",
+                        CreditorAdress = "69100-VILLEURBANNE-FRANCE",
+                        CreditorCountry = "FR",
+                        CreditorIBAN = "FR7630004000031234567890143",
+                        CreditorBIC = "CMCIFR2B",
+                        CreditorIdentifier = "FR12ZZZ123456",
+                        RequestedCollectionDate = lot[0].PrelevementDate!.Value.Date,
+                        SequenceType = firstPrel ? "FRST" : "RCUR"
+                    };
+
+                    foreach (TransactionPrelevementSepa transaction in lot)
+                    {
+                        //TransactionPrelevementSepa transaction = await _transactionsService.GetTransactionPrelevementSepaByIdAsync(transactionId);
+                        Mandat mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId);
+                        TransactionRib clientRib = new TransactionRib() { Titulaire = "Client", Bic = "CCBPFRPPGRE", Iban = "FR7616807004313651661821374", Domiciliation = "69100-VILLEURBANNE-FRANCE", Type = CoordonneesBancairesType.Defaut, Id = Guid.NewGuid() };
+
+                        paymentInfo.Transactions.Add(new DirectDebitTransaction
+                        {
+                            EndToEndId = "FR93ZZZ868A00-2730-0000470207",
+                            MandateId = "022145-1",
+                            MandateSignatureDate = mandat.DebutDate.DateTime,
+                            DebtorName = clientRib.Titulaire,
+                            DebtorCountry = "FR",
+                            DebtorAdress = "69100-VILLEURBANNE-FRANCE",
+                            DebtorIban = clientRib.Iban,
+                            DebtorBic = clientRib.Bic,
+                            Amount = (decimal)transaction.Montant,
+                            Currency = "EUR",
+                            RemittanceInfo = transaction.Libelle
+                        });
+                    }
+
+                    paymentInfos.Add(paymentInfo);
                 }
 
-                paymentInfos.Add(paymentInfo);
-            }
-            
-
-            System.Xml.Linq.XDocument doc = SepaXmlBuilder.BuildSepaDocument(header, paymentInfos);
-            doc.Save("sepa_pain008.xml");
+                System.Xml.Linq.XDocument doc = SepaXmlBuilder.BuildSepaDocument(header, paymentInfos);
+                doc.Save("XML_Prelevements_Sepa/PRLV" + DateTimeOffset.Now.ToString("yyyyMMddHHmmss") + "_" + lotsTransactionsSource[0]?[0]?.LotId?.ToString().Substring(0, 6) + ".xml");
+            }            
         }
         catch (Exception e)
         {
