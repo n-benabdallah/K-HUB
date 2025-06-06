@@ -4,7 +4,6 @@ using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Microsoft.EntityFrameworkCore;
-using System.Threading;
 
 namespace Hkn.Module.Transactions.Services;
 
@@ -168,19 +167,6 @@ public partial class TransactionsService : ITransactionsService
         await _xmlSepaGeneratorService.GenerateXml(transactionsSepaFirstGroupee, true, cancellationToken);
         await _xmlSepaGeneratorService.GenerateXml(transactionsSepaRecurrGroupee, false, cancellationToken);
     }
-
-    //public async Task XmlDeposes(Guid idLot, CancellationToken cancellationToken = default)
-    //{
-    //    // TODO : pour chaque transaction mettre à jour le staut = transfere, mettre à jour dateTransfert
-    //    LotPrelevements lot = await _lotsPrelevementsService.GetLotPrelevementsByIdAsync(idLot, cancellationToken);
-
-    //    //foreach (Guid transactionId in lot.Transactions)
-    //    //{
-    //    //    TransactionPrelevementSepa transaction = await GetTransactionPrelevementSepaByIdAsync(transactionId);
-    //    //    transaction.Statut = TransactionStatut.Transfere;
-    //    //    transaction.TransfertDate = DateTimeOffset.Now;
-    //    //}
-    //}
 
     public async Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default)
     {

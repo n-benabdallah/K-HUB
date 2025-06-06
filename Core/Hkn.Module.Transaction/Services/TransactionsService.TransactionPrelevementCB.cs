@@ -28,6 +28,26 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
+    public async Task<TransactionPrelevementCB> GetTransactionPrelevementCBByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionPrelevementCBEntity? entity = await _context.TransactionsPrelevementCB.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette transaction n'existe pas.");
+            }
+
+            return _mapper.Map<TransactionPrelevementCB>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la transaction par son Id.", ex);
+        }
+    }
+
     public async Task<TransactionPrelevementCB> UpdateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default)
     {
         try

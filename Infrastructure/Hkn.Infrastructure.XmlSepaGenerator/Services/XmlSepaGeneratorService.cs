@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common.Enums;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
@@ -15,7 +14,7 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
     private readonly ILotPrelevementsService _lotsPrelevementsService;
-    //private readonly ITransactionsService _transactionsService; // Dépendance de services circulaire
+    private readonly ITransactionsRibService _transactionsRibService;
     private readonly IMandatsService _mandatsService;
 
 
@@ -26,20 +25,19 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
         ITransactionsCBService transactionsCBService,
         ILiensSystempayTransactionsService liensSystempayTransactionsService,
         ILotPrelevementsService lotsPrelevementsService,
-        //ITransactionsService transactionsService,
+        ITransactionsRibService transactionsRibService,
         IMandatsService mandatsService)
     {
         _logger = logger;
         _context = context;
         _mapper = mapper;
         _lotsPrelevementsService = lotsPrelevementsService;
-        //_transactionsService = transactionsService;
+        _transactionsRibService = transactionsRibService;
         _mandatsService = mandatsService;
     }
 
     public async Task GenerateXml(List<List<TransactionPrelevementSepa>> lotsTransactionsSource, bool firstPrel, CancellationToken cancellationToken = default)
     {
-        // TODO : CORRIGER CETTE FONCTION POUR QU'ELLE GENERE LES INFOS A PARTIR DU LOT
         try
         {
             if (lotsTransactionsSource.Count > 0)
@@ -54,33 +52,34 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
                 List<PaymentInfo> paymentInfos = [];
                 foreach (List<TransactionPrelevementSepa> lot in lotsTransactionsSource)
                 {
+                    TransactionRib creditorRib = await _transactionsRibService.GetTransactionRibByIdAsync(lot[0].HokenRibId);
+                    Mandat mandat = await _mandatsService.GetMandatByIdAsync(lot[0].MandatId);
+
                     PaymentInfo paymentInfo = new()
                     {
                         PaymentInfoId = lot[0].LotId.ToString(), // mettre le mandat ID dans le lot? pour les infos du crediteur
-                        CreditorName = "HOKEN",
-                        CreditorAdress = "69100-VILLEURBANNE-FRANCE",
+                        CreditorName = creditorRib.Titulaire,
+                        CreditorAdress = creditorRib.Domiciliation,
                         CreditorCountry = "FR",
-                        CreditorIBAN = "FR7630004000031234567890143",
-                        CreditorBIC = "CMCIFR2B",
-                        CreditorIdentifier = "FR12ZZZ123456",
+                        CreditorIBAN = creditorRib.Iban,
+                        CreditorBIC = creditorRib.Bic,
+                        CreditorIdentifier = mandat.ICS,
                         RequestedCollectionDate = lot[0].PrelevementDate!.Value.Date,
                         SequenceType = firstPrel ? "FRST" : "RCUR"
                     };
 
                     foreach (TransactionPrelevementSepa transaction in lot)
                     {
-                        //TransactionPrelevementSepa transaction = await _transactionsService.GetTransactionPrelevementSepaByIdAsync(transactionId);
-                        Mandat mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId);
-                        TransactionRib clientRib = new TransactionRib() { Titulaire = "Client", Bic = "CCBPFRPPGRE", Iban = "FR7616807004313651661821374", Domiciliation = "69100-VILLEURBANNE-FRANCE", Type = CoordonneesBancairesType.Defaut, Id = Guid.NewGuid() };
-
+                        mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId);
+                        TransactionRib clientRib = await _transactionsRibService.GetTransactionRibByIdAsync(mandat.ClientRibId);
                         paymentInfo.Transactions.Add(new DirectDebitTransaction
                         {
-                            EndToEndId = "FR93ZZZ868A00-2730-0000470207",
-                            MandateId = "022145-1",
+                            EndToEndId = mandat.Id.ToString(),
+                            MandateId = mandat.RumId,
                             MandateSignatureDate = mandat.DebutDate.DateTime,
                             DebtorName = clientRib.Titulaire,
                             DebtorCountry = "FR",
-                            DebtorAdress = "69100-VILLEURBANNE-FRANCE",
+                            DebtorAdress = clientRib.Domiciliation,
                             DebtorIban = clientRib.Iban,
                             DebtorBic = clientRib.Bic,
                             Amount = (decimal)transaction.Montant,

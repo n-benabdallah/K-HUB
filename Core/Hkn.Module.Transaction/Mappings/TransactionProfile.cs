@@ -191,18 +191,122 @@ class TransactionProfile : Profile
 
         _ = CreateMap<TransactionPrelevementSepa, TransactionPrelevementSepaEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
-            .ForMember(e => e.Id, o => o.MapFrom(n => n.ModuleId));
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
+            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
+            .ForMember(e => e.Mode, o => o.MapFrom(n => n.Mode))
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Montant))
+            .ForMember(e => e.Devise, o => o.MapFrom(n => n.Devise))
+            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
+            .ForMember(e => e.HokenRibId, o => o.MapFrom(n => n.HokenRibId))
+            .ForMember(e => e.TransactionDate, o => o.MapFrom(n => n.TransactionDate))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken))
+            .ForMember(e => e.CreationUserId, o => o.MapFrom(n => n.CreationUserId))
+            .ForMember(e => e.ModificationUserId, o => o.MapFrom(n => n.ModificationUserId))
+            .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
+            .ForMember(e => e.MandatId, o => o.MapFrom(n => n.MandatId))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.PrelevementDate, o => o.MapFrom(n => n.PrelevementDate))
+            .ForMember(e => e.LotId, o => o.MapFrom(n => n.LotId));
+
         _ = CreateMap<TransactionPrelevementSepaEntity, TransactionPrelevementSepa>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.ApplicationId))
-            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.Id));
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.Statut, o => o.MapFrom(n => n.Statut))
+            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
+            .ForMember(e => e.Mode, o => o.MapFrom(n => n.Mode))
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Montant))
+            .ForMember(e => e.Devise, o => o.MapFrom(n => n.Devise))
+            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Libelle))
+            .ForMember(e => e.HokenRibId, o => o.MapFrom(n => n.HokenRibId))
+            .ForMember(e => e.TransactionDate, o => o.MapFrom(n => n.TransactionDate))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken))
+            .ForMember(e => e.CreationUserId, o => o.MapFrom(n => n.CreationUserId))
+            .ForMember(e => e.ModificationUserId, o => o.MapFrom(n => n.ModificationUserId))
+            .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
+            .ForMember(e => e.MandatId, o => o.MapFrom(n => n.MandatId))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.PrelevementDate, o => o.MapFrom(n => n.PrelevementDate))
+            .ForMember(e => e.LotId, o => o.MapFrom(n => n.LotId));
 
-        _ = CreateMap<LotPrelevements, LotPrelevementsEntity>();
-        _ = CreateMap<LotPrelevementsEntity, LotPrelevements>();
+        _ = CreateMap<LotPrelevements, LotPrelevementsEntity>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.NombreTransactions, o => o.MapFrom(n => n.NombreTransactions))
+            .ForMember(e => e.SommeTotale, o => o.MapFrom(n => n.SommeTotale))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
 
-        _ = CreateMap<Mandat, MandatEntity>();
-        _ = CreateMap<MandatEntity, Mandat>();
+        _ = CreateMap<LotPrelevementsEntity, LotPrelevements>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.NombreTransactions, o => o.MapFrom(n => n.NombreTransactions))
+            .ForMember(e => e.SommeTotale, o => o.MapFrom(n => n.SommeTotale))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
 
-        _ = CreateMap<TransactionRib, TransactionRibEntity>();
-        _ = CreateMap<TransactionRibEntity, TransactionRib>();
+        _ = CreateMap<Mandat, MandatEntity>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.RumId, o => o.MapFrom(n => n.RumId))
+            .ForMember(e => e.ICS, o => o.MapFrom(n => n.ICS))
+            .ForMember(e => e.DossierId, o => o.MapFrom(n => n.DossierId))
+            .ForMember(e => e.HokenRibId, o => o.MapFrom(n => n.HokenRibId))
+            .ForMember(e => e.ClientRibId, o => o.MapFrom(n => n.ClientRibId))
+            .ForMember(e => e.DernierPrelevementDate, o => o.MapFrom(n => n.DernierPrelevementDate))
+            .ForMember(e => e.EstActif, o => o.MapFrom(n => n.EstActif))
+            .ForMember(e => e.DebutDate, o => o.MapFrom(n => n.DebutDate))
+            .ForMember(e => e.FinDate, o => o.MapFrom(n => n.FinDate))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
+
+        _ = CreateMap<MandatEntity, Mandat>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.RumId, o => o.MapFrom(n => n.RumId))
+            .ForMember(e => e.ICS, o => o.MapFrom(n => n.ICS))
+            .ForMember(e => e.DossierId, o => o.MapFrom(n => n.DossierId))
+            .ForMember(e => e.HokenRibId, o => o.MapFrom(n => n.HokenRibId))
+            .ForMember(e => e.ClientRibId, o => o.MapFrom(n => n.ClientRibId))
+            .ForMember(e => e.DernierPrelevementDate, o => o.MapFrom(n => n.DernierPrelevementDate))
+            .ForMember(e => e.EstActif, o => o.MapFrom(n => n.EstActif))
+            .ForMember(e => e.DebutDate, o => o.MapFrom(n => n.DebutDate))
+            .ForMember(e => e.FinDate, o => o.MapFrom(n => n.FinDate))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
+
+        _ = CreateMap<TransactionRib, TransactionRibEntity>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
+            .ForMember(e => e.Titulaire, o => o.MapFrom(n => n.Titulaire))
+            .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
+            .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban))
+            .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic));
+
+        _ = CreateMap<TransactionRibEntity, TransactionRib>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.Type, o => o.MapFrom(n => n.Type))
+            .ForMember(e => e.Titulaire, o => o.MapFrom(n => n.Titulaire))
+            .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
+            .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban))
+            .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic));
     }
 }

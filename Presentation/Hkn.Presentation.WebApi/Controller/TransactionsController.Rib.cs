@@ -1,4 +1,4 @@
-﻿using Hkn.Application.Modules.TransactionRibs.Features;
+﻿using Hkn.Application.Modules.Transactions.Features.Rib;
 using Hkn.Application.Modules.Transactions.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;

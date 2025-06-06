@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Mandats.Features;
-using Hkn.Application.Modules.TransactionRibs.Features;
-using Hkn.Application.Modules.Transactions.Features;
+using Hkn.Application.Modules.Transactions.Features.Mandats;
+using Hkn.Application.Modules.Transactions.Features.Rib;
+using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Application.Modules.Transactions.Mappings;

@@ -85,4 +85,25 @@ public class TransactionsRibService : ITransactionsRibService
         }
     }
 
+    public async Task<TransactionRib> UpdateTransactionRibAsync(TransactionRib transactionRib, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionRibEntity? entity = await _context.TransactionsRib.FindAsync([transactionRib.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce RIB n'existe pas.");
+            }
+
+            _ = _mapper.Map(transactionRib, entity);
+
+            return _mapper.Map<TransactionRib>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du mise à jour du RIB.", ex);
+        }
+    }
 }

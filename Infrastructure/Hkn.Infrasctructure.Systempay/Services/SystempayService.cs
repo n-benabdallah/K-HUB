@@ -197,4 +197,31 @@ public class SystempayService : ITransactionsCBService
             throw new Exception("Erreur lors de la récupération de la SystempayTransaction .", e);
         }
     }
+
+    public async Task<bool> CheckIfExist(Guid transactionId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            //LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
+
+            //PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(new { PaymentOrderId = transactionId }, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
+
+            if (results == null)
+            {
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la vérification de l'existance du payment order .", e);
+        }
+    }
 }

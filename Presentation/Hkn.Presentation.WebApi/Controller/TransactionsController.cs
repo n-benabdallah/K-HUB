@@ -1,7 +1,8 @@
-﻿using Hkn.Application.Modules.Transactions.Features;
+﻿using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controller;
@@ -206,21 +207,20 @@ public partial class TransactionsController : ControllerBase
     }
 
     /// <summary>
-    /// Mettre à jour le statut d'une transaction CB
+    /// Mettre à jour le statut des transaction CB de la liste en accordance avec leur équivalent dans systempay
     /// </summary>
-    /// <param name="id"></param>
     /// <returns></returns>
-    [Route("api/[controller]/transaction-cb/{id}/update-status")]
+    [Route("api/[controller]/transaction-cb/update-status")]
     [HttpPost]
-    [ProducesResponseType(typeof(TransactionCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> MettreAJourTransaction([Required][FromRoute] Guid id)
+    public async Task<IActionResult> MettreAJourTransactions([Required][FromQuery] List<Guid> ids)
     {
-        MettreAJourTransactionCommand command = new() { Id = id };
+        MettreAJourTransactionsCommand command = new() { Ids = ids };
 
-        TransactionCB result = await _mediator.Send(command);
+        bool result = await _mediator.Send(command);
 
         return Ok(result);
     }

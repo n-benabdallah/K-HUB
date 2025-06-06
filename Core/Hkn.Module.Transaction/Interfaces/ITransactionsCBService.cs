@@ -10,4 +10,5 @@ public interface ITransactionsCBService
     Task<TransactionCB> GetPaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default);
     Task<TransactionCB> CancelPaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default);
     Task<TransactionCB> GetTransaction(string transactionId, CancellationToken cancellationToken = default);
+    Task<bool> CheckIfExist(Guid transactionId, CancellationToken cancellationToken = default);
 }

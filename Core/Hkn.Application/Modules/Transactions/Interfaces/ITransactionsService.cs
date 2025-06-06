@@ -17,7 +17,7 @@ public interface ITransactionsService
     Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default);
     Task<TransactionCB?> CancelTransactionCBAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<Transaction>> CheckCBLinksAsync(CancellationToken cancellationToken = default);
-    Task<TransactionCB> UpdateTransactionStatusAsync(Guid oldTransactionId, CancellationToken cancellationToken = default);
+    Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default);
 
     // Transaction Virement
     Task<TransactionVirement> CreateTransactionVirementAsync(TransactionVirement transaction, CancellationToken cancellationToken = default);
@@ -26,6 +26,7 @@ public interface ITransactionsService
 
     // Transaction Prelevement CB
     Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
+    Task<TransactionPrelevementCB> GetTransactionPrelevementCBByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementCB> UpdateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
 
     // Transaction Prelevement Sepa
@@ -33,6 +34,5 @@ public interface ITransactionsService
     Task<TransactionPrelevementSepa> GetTransactionPrelevementSepaByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementSepa> UpdateTransactionPrelevementSepaAsync(TransactionPrelevementSepa transaction, CancellationToken cancellationToken = default);
     Task GenerateXmlFileAsync(string ics, string hokenIban, DateTimeOffset debutPrelevementDate, DateTimeOffset finPrelevementDate, DateTimeOffset? newPrelevementDate, CancellationToken cancellationToken = default);
-    //Task XmlDeposes(Guid idLot, CancellationToken cancellationToken = default);
     Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default);
 }

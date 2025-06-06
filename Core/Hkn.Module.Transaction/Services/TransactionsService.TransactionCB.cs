@@ -122,14 +122,21 @@ public partial class TransactionsService : ITransactionsService
         {
             List<Transaction> transactionsSuspectes = [];
 
-            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
+            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente }; 
             List<TransactionCB> transactionsAVerifier = await FilterTransactionsAsync<TransactionCB, TransactionCBFiltre>(filtre, cancellationToken);
 
             foreach (TransactionCB transactionAVerifier in transactionsAVerifier)
             {
-                TransactionCB? systempayTransaction = await _transactionsCBService.GetPaymentOrder(transactionAVerifier, cancellationToken);
+                if (await _transactionsCBService.CheckIfExist(transactionAVerifier.Id, cancellationToken) )
+                {
+                    TransactionCB? systempayTransaction = await _transactionsCBService.GetPaymentOrder(transactionAVerifier, cancellationToken); 
 
-                if (transactionAVerifier.Statut != systempayTransaction.Statut)
+                    if (transactionAVerifier.Statut != systempayTransaction.Statut)
+                    {
+                        transactionsSuspectes.Add(transactionAVerifier);
+                    }
+                }
+                else
                 {
                     transactionsSuspectes.Add(transactionAVerifier);
                 }
@@ -143,25 +150,48 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async Task<TransactionCB> UpdateTransactionStatusAsync(Guid oldTransactionId, CancellationToken cancellationToken = default)
+    //public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+            
+    //            await UpdateTransactionStatusAsync(id, cancellationToken);
+            
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
+    //    }
+    //}
+
+     public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
     {
         try
         {
-            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([oldTransactionId], cancellationToken: cancellationToken);
-            TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
-
-            TransactionCB? transactionCB = await _transactionsCBService.GetPaymentOrder(oldTransaction, cancellationToken);
-
-            if (transactionCB == null)
+            foreach (Guid id in oldTransactionsId)
             {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas dans systempay.");
+                TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
+
+                if (entity == null)
+                {
+                    throw new ArgumentException(
+                        "Cette transaction n'existe pas.");
+                }
+
+                TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
+
+                if (await _transactionsCBService.CheckIfExist(oldTransaction.Id, cancellationToken))
+                {
+                    TransactionCB? transactionCB = await _transactionsCBService.GetPaymentOrder(oldTransaction, cancellationToken);
+                    _ = _mapper.Map(transactionCB, oldTransaction);
+                }
+                else
+                {
+                    oldTransaction.Statut = TransactionStatut.Expire;
+                }
+                
+                _ = _mapper.Map(oldTransaction, entity);
             }
-
-            _ = _mapper.Map(transactionCB, oldTransaction);
-            _ = _mapper.Map(oldTransaction, entity);
-
-            return oldTransaction;
         }
         catch (Exception ex)
         {

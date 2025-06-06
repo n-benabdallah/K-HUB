@@ -7,4 +7,5 @@ public interface ITransactionsRibService
     Task<TransactionRib> CreateTransactionRibAsync(TransactionRib transactionRib, CancellationToken cancellationToken = default);
     Task<TransactionRib> DeleteTransactionRibAsync(Guid moduleId, CancellationToken cancellationToken = default);
     Task<TransactionRib> GetTransactionRibByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<TransactionRib> UpdateTransactionRibAsync(TransactionRib transactionRib, CancellationToken cancellationToken = default);
 }
