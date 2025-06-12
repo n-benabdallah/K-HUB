@@ -36,6 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="XML_Virements_Sepa\" />
     <Folder Include="XML_Prelevements_Sepa\" />
   </ItemGroup>
 

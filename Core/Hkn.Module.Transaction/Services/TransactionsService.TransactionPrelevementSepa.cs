@@ -89,7 +89,7 @@ public partial class TransactionsService : ITransactionsService
         }
     }
      
-    public async Task GenerateXmlFileAsync(string ics, string hokenIban, DateTimeOffset debutPrelevementDate, DateTimeOffset finPrelevementDate, DateTimeOffset? newPrelevementDate, CancellationToken cancellationToken = default)
+    public async Task GenerateXmlPrelevementsFileAsync(string ics, string hokenIban, DateTimeOffset debutPrelevementDate, DateTimeOffset finPrelevementDate, DateTimeOffset? newPrelevementDate, CancellationToken cancellationToken = default)
     {
         // Filtrage des transactions SEPA en attente split en deux groupes (first et recurr)
         MandatFiltre filtreMandatFirst = new MandatFiltre() { FirstPrelevement = true, InclureSupprime = false, EstActif = true, ICS = ics };
@@ -164,8 +164,8 @@ public partial class TransactionsService : ITransactionsService
         }
 
         // Génération d'un xml sepa pour chaque groupe de lots
-        await _xmlSepaGeneratorService.GenerateXml(transactionsSepaFirstGroupee, true, cancellationToken);
-        await _xmlSepaGeneratorService.GenerateXml(transactionsSepaRecurrGroupee, false, cancellationToken);
+        await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaFirstGroupee, true, cancellationToken);
+        await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaRecurrGroupee, false, cancellationToken);
     }
 
     public async Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default)

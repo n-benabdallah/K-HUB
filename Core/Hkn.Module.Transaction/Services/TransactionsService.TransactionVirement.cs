@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Modules.Transactions.Enums;
+using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
@@ -85,5 +86,50 @@ public partial class TransactionsService : ITransactionsService
         {
             throw new Exception("Erreur lors de la mise à jour de la transaction virement.", ex);
         }
+    }
+
+    public async Task GenerateXmlVirementsFileAsync(DateTimeOffset debutVirementDate, DateTimeOffset finVirementDate, DateTimeOffset? newVirementDate, CancellationToken cancellationToken = default)
+    {
+        TransactionVirementFiltre filtreTransactions = new TransactionVirementFiltre() { Mode = TransactionMode.Virement, Statut = TransactionStatut.Attente, DebutVirementDate = debutVirementDate, FinVirementDate = finVirementDate };
+
+        List<TransactionVirement> transactionsSepa = await FilterTransactionsAsync<TransactionVirement, TransactionVirementFiltre>(filtreTransactions, cancellationToken);
+
+        List<List<TransactionVirement>> transactionsSepaGroupee = [];
+
+        if (newVirementDate == null)
+        {
+            DateTimeOffset transfertDateNow = DateTimeOffset.Now;
+            transactionsSepaGroupee = transactionsSepa.Where(t => t.VirementDate != null).GroupBy(t => t.VirementDate.Value.Date).Select(g => g.ToList()).ToList();
+            transactionsSepaGroupee.ForEach(async groupe =>
+            {
+                LotVirements lot = new() { TransfertDate = transfertDateNow, SommeTotale = groupe.Sum(e => e.Montant), NombreTransactions = groupe.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
+                LotVirements dbLot = await _lotsVirementsService.CreateLotVirementsAsync(lot, cancellationToken);
+                groupe.ForEach(async transaction =>
+                {
+                    transaction.Statut = TransactionStatut.Transfere;
+                    transaction.TransfertDate = transfertDateNow;
+                    transaction.LotId = dbLot.Id;
+                    transaction = await UpdateTransactionVirementAsync(transaction);
+                });
+            });
+        }
+        else
+        {
+            DateTimeOffset transfertDateNow = DateTimeOffset.Now;
+            LotVirements lot = new() { TransfertDate = transfertDateNow, SommeTotale = transactionsSepa.Sum(e => e.Montant), NombreTransactions = transactionsSepa.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
+            LotVirements dbLot = await _lotsVirementsService.CreateLotVirementsAsync(lot, cancellationToken);
+            transactionsSepa.ForEach(async transaction =>
+            {
+                transaction.Statut = TransactionStatut.Transfere;
+                transaction.TransfertDate = transfertDateNow;
+                transaction.VirementDate = newVirementDate;
+                transaction.LotId = dbLot.Id;
+                transaction = await UpdateTransactionVirementAsync(transaction);
+            });
+            transactionsSepaGroupee = [transactionsSepa];
+        }
+
+        // Génération d'un xml sepa pour chaque groupe de lots
+        await _xmlSepaGeneratorService.GenerateXmlVirement(transactionsSepaGroupee, cancellationToken);
     }
 }

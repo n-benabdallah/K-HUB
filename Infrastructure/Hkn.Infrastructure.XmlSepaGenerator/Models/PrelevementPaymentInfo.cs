@@ -1,6 +1,6 @@
 ﻿namespace Hkn.Infrastructure.XmlSepaGenerator.Models;
 
-public class PaymentInfo
+public class PrelevementPaymentInfo
 {
     public string PaymentInfoId { get; set; } // Identifiant du lot
     public string CreditorName { get; set; } //	Nom du créancier 

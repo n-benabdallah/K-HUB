@@ -40,7 +40,7 @@ public class LotPrelevementsService : ILotPrelevementsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création du lotPrelevements de transactions.", ex);
+            throw new Exception("Erreur lors de la création du lot de prelevements.", ex);
         }
     }
 
@@ -53,7 +53,7 @@ public class LotPrelevementsService : ILotPrelevementsService
             if (lotPrelevementsEntity == null)
             {
                 throw new ArgumentException(
-                    "Cette lotPrelevements n'existe pas.");
+                    "Ce lot de prelevements n'existe pas.");
             }
 
             _ = _context.LotsPrelevements.Remove(lotPrelevementsEntity);
@@ -75,7 +75,7 @@ public class LotPrelevementsService : ILotPrelevementsService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Cette lotPrelevements n'existe pas.");
+                    "Ce lot de prelevements n'existe pas.");
             }
 
             return _mapper.Map<LotPrelevements>(entity);

@@ -298,6 +298,24 @@ public partial class TransactionsController : ControllerBase
     }
 
     /// <summary>
+    /// Generer les fichiers xml des virements sepa en attente
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-virement/generer-xml")]
+    [HttpPost]
+    [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GenererXmlVirementsEnAttente([Required][FromBody] GenererXmlVirementsEnAttenteCommand command)
+    {
+        bool result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Créer une transaction PrelevementCB
     /// </summary>
     /// <param name="command"></param>
@@ -412,7 +430,7 @@ public partial class TransactionsController : ControllerBase
     /// <returns></returns>
     [Route("api/[controller]/transaction-prelevement-sepa/generer-xml")]
     [HttpPost]
-    [ProducesResponseType(typeof(List<TransactionPrelevementCB>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]

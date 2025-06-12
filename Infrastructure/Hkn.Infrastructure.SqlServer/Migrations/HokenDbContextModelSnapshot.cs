@@ -1119,6 +1119,41 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("LotsPrelevements", "Transactions");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotVirementsEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("NombreTransactions")
+                        .HasColumnType("int");
+
+                    b.Property<float>("SommeTotale")
+                        .HasColumnType("real");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("TransfertDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LotsVirements", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.MandatEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1333,11 +1368,16 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("ClientRibId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("LotId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTimeOffset?>("TransfertDate")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<DateTimeOffset?>("VirementDate")
                         .HasColumnType("datetimeoffset");
+
+                    b.HasIndex("LotId");
 
                     b.ToTable("TransactionsVirement", "Transactions");
                 });
@@ -1498,6 +1538,12 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionVirementEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.LotVirementsEntity", "Lot")
+                        .WithMany("Transactions")
+                        .HasForeignKey("LotId");
+
+                    b.Navigation("Lot");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
@@ -1535,6 +1581,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotVirementsEntity", b =>
                 {
                     b.Navigation("Transactions");
                 });

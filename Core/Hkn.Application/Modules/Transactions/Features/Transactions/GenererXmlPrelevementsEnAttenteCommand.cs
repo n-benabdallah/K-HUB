@@ -25,7 +25,7 @@ public class GenererXmlPrelevementsEnAttenteCommand : IRequest<bool>
 
         public async Task<bool> Handle(GenererXmlPrelevementsEnAttenteCommand request, CancellationToken cancellationToken)
         {
-            await _transactionsServices.GenerateXmlFileAsync(request.ICS, request.HokenIban, request.DebutPrelevementDate, request.FinPrelevementDate, request.NewPrelevementDate, cancellationToken);
+            await _transactionsServices.GenerateXmlPrelevementsFileAsync(request.ICS, request.HokenIban, request.DebutPrelevementDate, request.FinPrelevementDate, request.NewPrelevementDate, cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 

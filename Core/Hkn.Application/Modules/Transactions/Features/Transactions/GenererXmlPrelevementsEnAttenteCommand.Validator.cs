@@ -1,5 +1,4 @@
-﻿
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Hkn.Application.Modules.Transactions.Features.Transactions;
 

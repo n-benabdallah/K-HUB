@@ -259,6 +259,28 @@ class TransactionProfile : Profile
             .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
             .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
 
+        _ = CreateMap<LotVirements, LotVirementsEntity>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.NombreTransactions, o => o.MapFrom(n => n.NombreTransactions))
+            .ForMember(e => e.SommeTotale, o => o.MapFrom(n => n.SommeTotale))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
+
+        _ = CreateMap<LotVirementsEntity, LotVirements>()
+            .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
+            .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
+            .ForMember(e => e.NombreTransactions, o => o.MapFrom(n => n.NombreTransactions))
+            .ForMember(e => e.SommeTotale, o => o.MapFrom(n => n.SommeTotale))
+            .ForMember(e => e.CreationDate, o => o.MapFrom(n => n.CreationDate))
+            .ForMember(e => e.ModificationDate, o => o.MapFrom(n => n.ModificationDate))
+            .ForMember(e => e.SuppressionDate, o => o.MapFrom(n => n.SuppressionDate))
+            .ForMember(e => e.EstSupprime, o => o.MapFrom(n => n.EstSupprime))
+            .ForMember(e => e.SuppressionToken, o => o.MapFrom(n => n.SuppressionToken));
+
         _ = CreateMap<Mandat, MandatEntity>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
             .ForMember(e => e.RumId, o => o.MapFrom(n => n.RumId))

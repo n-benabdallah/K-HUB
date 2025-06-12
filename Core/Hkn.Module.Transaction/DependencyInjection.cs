@@ -17,6 +17,7 @@ public static class DependencyInjection
         _ = services.AddScoped<ITransactionsService, TransactionsService>();
         _ = services.AddScoped<ILiensSystempayTransactionsService, LiensSystempayTransactionsService>();
         _ = services.AddScoped<ILotPrelevementsService, LotPrelevementsService>();
+        _ = services.AddScoped<ILotVirementsService, LotVirementsService>();
         _ = services.AddScoped<IMandatsService, MandatsService>();
         _ = services.AddScoped<ITransactionsRibService, TransactionsRibService>();
 

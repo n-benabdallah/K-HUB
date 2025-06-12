@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>VIR20250612095101</MsgId>
+      <CreDtTm>2025-06-12T09:51:01</CreDtTm>
+      <NbOfTxs>3</NbOfTxs>
+      <CtrlSum>1566</CtrlSum>
+      <InitgPty>
+        <Nm>HOKEN</Nm>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>68ee0c68-7f8b-45f2-2bde-08dda996a1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>true</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>987.00</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>2025-06-15</ReqdExctnDt>
+      <Dbtr>
+        <Nm>HOKEN SAS</Nm>
+        <PstlAdr>
+          <Ctry>FR</Ctry>
+          <AdrLine>HOKEN SAS</AdrLine>
+          <AdrLine>HOKEN</AdrLine>
+        </PstlAdr>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>FR7630001007941234567890185</IBAN>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BIC>CMCIFR2B</BIC>
+        </FinInstnId>
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>87bf939b-d64c-4f73-8be5-e255cff9eb37</InstrId>
+          <EndToEndId>87bf939b-d64c-4f73-8be5-e255cff9eb37</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">987.00</InstdAmt>
+        </Amt>
+        <CdtrAgt>
+          <FinInstnId>
+            <BIC>CMBRFR2BXXX</BIC>
+          </FinInstnId>
+        </CdtrAgt>
+        <Cdtr>
+          <Nm>LABLANCHE.O.C RJ</Nm>
+          <PstlAdr>
+            <Ctry>FR</Ctry>
+            <AdrLine>LABLANCHE.O.C RJ</AdrLine>
+            <AdrLine>CREDIT MUTUEL SUD OUEST</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7615589165140600068874333</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>vir1</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>d3deeef3-f8ac-4bf7-2bdf-08dda996a1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>true</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>456.00</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>2025-06-14</ReqdExctnDt>
+      <Dbtr>
+        <Nm>HOKEN SAS</Nm>
+        <PstlAdr>
+          <Ctry>FR</Ctry>
+          <AdrLine>HOKEN SAS</AdrLine>
+          <AdrLine>HOKEN</AdrLine>
+        </PstlAdr>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>FR7630001007941234567890185</IBAN>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BIC>CMCIFR2B</BIC>
+        </FinInstnId>
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>9775cc3c-8a63-4efe-8dc9-f1bf39231846</InstrId>
+          <EndToEndId>9775cc3c-8a63-4efe-8dc9-f1bf39231846</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">456.00</InstdAmt>
+        </Amt>
+        <CdtrAgt>
+          <FinInstnId>
+            <BIC>CMBRFR2BXXX</BIC>
+          </FinInstnId>
+        </CdtrAgt>
+        <Cdtr>
+          <Nm>LABLANCHE.O.C RJ</Nm>
+          <PstlAdr>
+            <Ctry>FR</Ctry>
+            <AdrLine>LABLANCHE.O.C RJ</AdrLine>
+            <AdrLine>CREDIT MUTUEL SUD OUEST</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7615589165140600068874333</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>vir2</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>8f260a14-2912-4925-2be0-08dda996a1</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>true</BtchBookg>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>123.00</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>2025-06-13</ReqdExctnDt>
+      <Dbtr>
+        <Nm>HOKEN SAS</Nm>
+        <PstlAdr>
+          <Ctry>FR</Ctry>
+          <AdrLine>HOKEN SAS</AdrLine>
+          <AdrLine>HOKEN</AdrLine>
+        </PstlAdr>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>FR7630001007941234567890185</IBAN>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BIC>CMCIFR2B</BIC>
+        </FinInstnId>
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>a60dbbc4-ef90-404f-8d88-395ac987948b</InstrId>
+          <EndToEndId>a60dbbc4-ef90-404f-8d88-395ac987948b</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">123.00</InstdAmt>
+        </Amt>
+        <CdtrAgt>
+          <FinInstnId>
+            <BIC>CMBRFR2BXXX</BIC>
+          </FinInstnId>
+        </CdtrAgt>
+        <Cdtr>
+          <Nm>LABLANCHE.O.C RJ</Nm>
+          <PstlAdr>
+            <Ctry>FR</Ctry>
+            <AdrLine>LABLANCHE.O.C RJ</AdrLine>
+            <AdrLine>CREDIT MUTUEL SUD OUEST</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7615589165140600068874333</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>vir3</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

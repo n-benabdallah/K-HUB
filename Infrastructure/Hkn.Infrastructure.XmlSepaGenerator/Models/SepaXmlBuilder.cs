@@ -5,14 +5,14 @@ namespace Hkn.Infrastructure.XmlSepaGenerator.Models;
 
 public class SepaXmlBuilder
 {
-    public static XDocument BuildSepaDocument(GroupHeader header,List<PaymentInfo> paymentInfos)
+    public static XDocument BuildPrelevementSepaDocument(GroupHeader header,List<PrelevementPaymentInfo> paymentInfos)
     {
         XNamespace ns = "urn:iso:std:iso:20022:tech:xsd:pain.008.001.02";
  
-        XElement conteneur = new XElement(ns + "CstmrDrctDbtInitn", BuildGroupHeader(header, paymentInfos, ns));
-        foreach (PaymentInfo pi in paymentInfos)
+        XElement conteneur = new XElement(ns + "CstmrDrctDbtInitn", BuildPrelevementGroupHeader(header, paymentInfos, ns));
+        foreach (PrelevementPaymentInfo pi in paymentInfos)
         {
-            conteneur.Add(BuildPaymentInfo(pi, ns));
+            conteneur.Add(BuildPrelevementPaymentInfo(pi, ns));
         }
 
         XDocument doc = new XDocument(
@@ -24,7 +24,22 @@ public class SepaXmlBuilder
         return doc;
     }
 
-    private static XElement BuildGroupHeader(GroupHeader header, List<PaymentInfo> paymentInfos, XNamespace ns)
+    public static XDocument BuildVirementSepaDocument(GroupHeader header, List<VirementPaymentInfo> paymentInfos)
+    {
+        XNamespace ns = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"; 
+        XElement conteneur = new XElement(ns + "CstmrCdtTrfInitn", BuildVirementGroupHeader(header, paymentInfos, ns));
+
+        foreach (VirementPaymentInfo pi in paymentInfos)
+        {
+            conteneur.Add(BuildVirementPaymentInfo(pi, ns));
+        }
+
+        return new XDocument(
+            new XElement(ns + "Document", conteneur)
+        );
+    }
+
+    private static XElement BuildPrelevementGroupHeader(GroupHeader header, List<PrelevementPaymentInfo> paymentInfos, XNamespace ns)
     {
         return new XElement(ns + "GrpHdr",
             new XElement(ns + "MsgId", header.MessageId), // // Identifiant unique du fichier
@@ -37,7 +52,20 @@ public class SepaXmlBuilder
         );
     }
 
-    private static XElement BuildPaymentInfo(PaymentInfo pi, XNamespace ns)
+    private static XElement BuildVirementGroupHeader(GroupHeader header, List<VirementPaymentInfo> paymentInfos, XNamespace ns)
+    {
+        return new XElement(ns + "GrpHdr",
+            new XElement(ns + "MsgId", header.MessageId), // // Identifiant unique du fichier
+            new XElement(ns + "CreDtTm", header.CreationDateTime.ToString("yyyy-MM-ddTHH:mm:ss")), // Date/heure de création
+            new XElement(ns + "NbOfTxs", paymentInfos.Sum(sousListe => sousListe.Transactions.Count)), // Nombre total de prélèvements
+            new XElement(ns + "CtrlSum", paymentInfos.Sum(sousListe => sousListe.Transactions.Sum(e => e.Amount))), // Somme totale de tous les montants
+            new XElement(ns + "InitgPty",
+                new XElement(ns + "Nm", header.InitiatingPartyName) //Nom du créancier 
+            )
+        );
+    }
+
+    private static XElement BuildPrelevementPaymentInfo(PrelevementPaymentInfo pi, XNamespace ns)
     {
         
         XElement pmtInf = new XElement(ns + "PmtInf",
@@ -115,6 +143,71 @@ public class SepaXmlBuilder
                         new XElement(ns + "Id", new XElement(ns + "IBAN", tx.DebtorIban))
                     ),
                     new XElement(ns + "RmtInf", new XElement(ns + "Ustrd", tx.RemittanceInfo)) // Information de facturation (libellé visible)
+                )
+            );
+        }
+
+        return pmtInf;
+    }
+
+    private static XElement BuildVirementPaymentInfo(VirementPaymentInfo pi, XNamespace ns)
+    {
+        XElement pmtInf = new XElement(ns + "PmtInf",
+            new XElement(ns + "PmtInfId", pi.PaymentInfoId),
+            new XElement(ns + "PmtMtd", "TRF"),
+            new XElement(ns + "BtchBookg", true),
+            new XElement(ns + "NbOfTxs", pi.Transactions.Count),
+            new XElement(ns + "CtrlSum", pi.Transactions.Sum(t => t.Amount).ToString("F2", CultureInfo.InvariantCulture)),
+            new XElement(ns + "PmtTpInf",
+                new XElement(ns + "SvcLvl", new XElement(ns + "Cd", "SEPA"))
+            ),
+            new XElement(ns + "ReqdExctnDt", pi.RequestedExecutionDate.ToString("yyyy-MM-dd")),
+            new XElement(ns + "Dbtr",
+                new XElement(ns + "Nm", pi.DebtorName),
+                new XElement(ns + "PstlAdr",
+                    new XElement(ns + "Ctry", "FR"),
+                    new XElement(ns + "AdrLine", pi.DebtorName),
+                    new XElement(ns + "AdrLine", pi.DebtorAdress)
+                )
+            ),
+            new XElement(ns + "DbtrAcct",
+                new XElement(ns + "Id", new XElement(ns + "IBAN", pi.DebtorIBAN))
+            ),
+            new XElement(ns + "DbtrAgt",
+                new XElement(ns + "FinInstnId", new XElement(ns + "BIC", pi.DebtorBIC))
+            ),
+            new XElement(ns + "ChrgBr", "SLEV")
+        );
+
+        foreach (CreditTransferTransaction tx in pi.Transactions)
+        {
+            pmtInf.Add(
+                new XElement(ns + "CdtTrfTxInf",
+                    new XElement(ns + "PmtId",
+                        new XElement(ns + "InstrId", tx.EndToEndId),
+                        new XElement(ns + "EndToEndId", tx.EndToEndId)
+                    ),
+                    new XElement(ns + "Amt",
+                        new XElement(ns + "InstdAmt",
+                            tx.Amount.ToString("F2", CultureInfo.InvariantCulture),
+                            new XAttribute("Ccy", tx.Currency)
+                        )
+                    ),
+                    new XElement(ns + "CdtrAgt",
+                        new XElement(ns + "FinInstnId", new XElement(ns + "BIC", tx.CreditorBic))
+                    ),
+                    new XElement(ns + "Cdtr",
+                        new XElement(ns + "Nm", tx.CreditorName),
+                        new XElement(ns + "PstlAdr",
+                            new XElement(ns + "Ctry", tx.CreditorCountry),
+                            new XElement(ns + "AdrLine", tx.CreditorName),
+                            new XElement(ns + "AdrLine", tx.CreditorAdress)
+                        )
+                    ),
+                    new XElement(ns + "CdtrAcct",
+                        new XElement(ns + "Id", new XElement(ns + "IBAN", tx.CreditorIban))
+                    ),
+                    new XElement(ns + "RmtInf", new XElement(ns + "Ustrd", tx.RemittanceInfo))
                 )
             );
         }

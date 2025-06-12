@@ -18,6 +18,7 @@ public partial class TransactionsService : ITransactionsService
     private readonly ITransactionsCBService _transactionsCBService;
     private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
     private readonly ILotPrelevementsService _lotsPrelevementsService;
+    private readonly ILotVirementsService _lotsVirementsService;
     private readonly IXmlSepaGeneratorService _xmlSepaGeneratorService;
 
     public TransactionsService(
@@ -27,6 +28,7 @@ public partial class TransactionsService : ITransactionsService
         ITransactionsCBService transactionsCBService,
         ILiensSystempayTransactionsService liensSystempayTransactionsService,
         ILotPrelevementsService lotsPrelevementsService,
+        ILotVirementsService lotsVirementsService,
         IXmlSepaGeneratorService xmlSepaGeneratorService)
     {
         _logger = logger;
@@ -35,6 +37,7 @@ public partial class TransactionsService : ITransactionsService
         _transactionsCBService = transactionsCBService;
         _liensSystempayTransactionsService = liensSystempayTransactionsService;
         _lotsPrelevementsService = lotsPrelevementsService;
+        _lotsVirementsService = lotsVirementsService;
         _xmlSepaGeneratorService = xmlSepaGeneratorService;
     }
 
