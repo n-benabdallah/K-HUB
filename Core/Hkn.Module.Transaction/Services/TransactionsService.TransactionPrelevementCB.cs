@@ -2,29 +2,33 @@
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
+using Hkn.Module.Transactions.Models;
 
 namespace Hkn.Module.Transactions.Services;
 
 public partial class TransactionsService : ITransactionsService
 {
-    public async Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default)
+    public async Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default)
     {
         try
         {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));
-
             TransactionPrelevementCBEntity entity = _mapper.Map<TransactionPrelevementCBEntity>(transaction);
 
             _ = await _context.Transactions.AddAsync(entity, cancellationToken);
 
             TransactionPrelevementCB transactionCree = _mapper.Map<TransactionPrelevementCB>(entity);
 
+            LienSystempayTransactionPrelevementCB lien = await _systempayService.CreateAliasWithPayment(transactionCree, email, cancellationToken);
+
+            LienSystempayTransactionPrelevementCBEntity lienEntity = _mapper.Map<LienSystempayTransactionPrelevementCBEntity>(lien);
+
+            _ = await _context.LiensSystempayTransactionsPrelevementCB.AddAsync(lienEntity, cancellationToken);
+
             return transactionCree;
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de la transaction virement.", ex);
+            throw new Exception("Erreur lors de la création de la transaction prelevement CB.", ex);
         }
     }
 
@@ -83,7 +87,19 @@ public partial class TransactionsService : ITransactionsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour de la transaction virement.", ex);
+            throw new Exception("Erreur lors de la mise à jour de la transaction prelevement CB.", ex);
+        }
+    }
+
+    public async Task CreateAliasSystempayAsync(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await _systempayService.CreateAliasWithPayment(transaction, email, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour du statut de la transaction prelevement CB.", ex);
         }
     }
 }

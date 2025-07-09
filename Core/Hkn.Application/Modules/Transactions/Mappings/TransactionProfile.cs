@@ -30,10 +30,27 @@ public class TransactionProfile : Profile
             .ForMember(e => e.Id, opt => opt.Ignore())
             .ForMember(e => e.ModuleId, opt => opt.Ignore());
 
+        _ = CreateMap<CreerAbonnementPremierPaiementCommand, TransactionPrelevementCB>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.ModuleId, opt => opt.Ignore());
+
         _ = CreateMap<CreerMandatCommand, Mandat>()
             .ForMember(e => e.Id, opt => opt.Ignore());
 
         _ = CreateMap<CreerTransactionRibCommand, TransactionRib>()
             .ForMember(e => e.Id, opt => opt.Ignore());
+
+        _ = CreateMap<CreerAbonnementCommand, Abonnement>()
+            .ForMember(e => e.Id, opt => opt.Ignore())
+            .ForMember(e => e.CBInfosId, opt => opt.Ignore());
+
+        _ = CreateMap<CreerAbonnementPremierPaiementCommand, CreerTransactionPrelevementCBCommand>()
+            .ForMember(e => e.AbonnementId, opt => opt.Ignore());
+
+        _ = CreateMap<CreerAbonnementPremierPaiementCommand, CreerAbonnementCommand>();
+
+        _ = CreateMap<CreerAbonnementPaiementRecurrentCommand, MettreAJourAbonnementCommand>();
+
+        _ = CreateMap<Abonnement, DemarrerAbonnementCommand>();
     }
 }

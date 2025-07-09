@@ -98,8 +98,12 @@ public interface IHokenDbContext
     DbSet<TransactionCBEntity> TransactionsCB { get; }
     #endregion
 
-    #region Module.LiensSystempayTransactions
-    DbSet<LienSystempayTransactionEntity> LiensSystempayTransactions { get; }
+    #region Module.LiensSystempayTransactionsCB
+    DbSet<LienSystempayTransactionCBEntity> LiensSystempayTransactionsCB { get; }
+    #endregion
+
+    #region Module.LiensSystempayTransactionsPrelevementCB
+    DbSet<LienSystempayTransactionPrelevementCBEntity> LiensSystempayTransactionsPrelevementCB { get; }
     #endregion
 
     #region Module.TransactionsVirement
@@ -128,6 +132,14 @@ public interface IHokenDbContext
 
     #region Module.LotsVirements
     DbSet<LotVirementsEntity> LotsVirements { get; }
+    #endregion
+
+    #region Module.CBInfos
+    DbSet<CBInfosEntity> CBInfos { get; }
+    #endregion
+
+    #region Module.Abonnements
+    DbSet<AbonnementEntity> Abonnements { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

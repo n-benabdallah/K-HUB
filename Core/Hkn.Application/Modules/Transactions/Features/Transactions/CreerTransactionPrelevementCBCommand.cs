@@ -18,6 +18,8 @@ public class CreerTransactionPrelevementCBCommand : IRequest<TransactionPrelevem
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     public DateTimeOffset? PrelevementDate { get; set; }
+    public required string ClientEmail { get; set; }
+    public Guid AbonnementId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionPrelevementCBCommand, TransactionPrelevementCB>
     {
@@ -43,6 +45,7 @@ public class CreerTransactionPrelevementCBCommand : IRequest<TransactionPrelevem
                 TransactionPrelevementCB transactionPrelevementCB = await _transactionsServices
                     .CreateTransactionPrelevementCBAsync(
                         dtoTransactionPrelevementCB,
+                        request.ClientEmail,
                         cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

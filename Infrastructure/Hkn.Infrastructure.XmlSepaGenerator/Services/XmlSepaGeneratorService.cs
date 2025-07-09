@@ -21,8 +21,8 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
         ILogger<XmlSepaGeneratorService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        ITransactionsCBService transactionsCBService,
-        ILiensSystempayTransactionsService liensSystempayTransactionsService,
+        ISystempayService transactionsCBService,
+        ILiensSystempayTransactionsCBService liensSystempayTransactionsService,
         ILotPrelevementsService lotsPrelevementsService,
         ITransactionsRibService transactionsRibService,
         IMandatsService mandatsService)

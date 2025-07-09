@@ -26,10 +26,11 @@ public interface ITransactionsService
     Task GenerateXmlVirementsFileAsync(DateTimeOffset debutVirementDate, DateTimeOffset finVirementDate, DateTimeOffset? newVirementDate, CancellationToken cancellationToken = default);
 
     // Transaction Prelevement CB
-    Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
+    Task<TransactionPrelevementCB> CreateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementCB> GetTransactionPrelevementCBByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementCB> UpdateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
-
+    Task CreateAliasSystempayAsync(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default);
+    
     // Transaction Prelevement Sepa
     Task<TransactionPrelevementSepa> CreateTransactionPrelevementSepaAsync(TransactionPrelevementSepa transaction, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementSepa> GetTransactionPrelevementSepaByIdAsync(Guid id, CancellationToken cancellationToken = default);

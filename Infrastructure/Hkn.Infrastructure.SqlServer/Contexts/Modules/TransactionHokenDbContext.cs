@@ -16,4 +16,6 @@ public partial class HokenDbContext
     public DbSet<LotPrelevementsEntity> LotsPrelevements => Set<LotPrelevementsEntity>();
     public DbSet<TransactionRibEntity> TransactionsRib => Set<TransactionRibEntity>();
     public DbSet<LotVirementsEntity> LotsVirements => Set<LotVirementsEntity>();
+    public DbSet<CBInfosEntity> CBInfos => Set<CBInfosEntity>();
+    public DbSet<AbonnementEntity> Abonnements => Set<AbonnementEntity>();
 }

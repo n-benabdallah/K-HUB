@@ -1,6 +1,6 @@
-﻿namespace Hkn.Module.Transactions.Models;
+﻿namespace Hkn.Domain.Modules.Transactions.Entities;
 
-public class LienSystempayTransaction
+public class LienSystempayTransactionPrelevementCBEntity
 {
     public required Guid ModuleId { get; set; }
     public required string SystempayId { get; set; }

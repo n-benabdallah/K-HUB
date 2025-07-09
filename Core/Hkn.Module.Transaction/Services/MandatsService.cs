@@ -68,7 +68,7 @@ public class MandatsService : IMandatsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du suppression du mandat.", ex);
+            throw new Exception("Erreur lors de la suppression du mandat.", ex);
         }
     }
 
@@ -88,7 +88,7 @@ public class MandatsService : IMandatsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du récupération du mandat par son Id.", ex);
+            throw new Exception("Erreur lors de la récupération du mandat par son Id.", ex);
         }
     }
 

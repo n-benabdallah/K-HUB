@@ -26,7 +26,7 @@ public partial class TransactionsService : ITransactionsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de la transaction virement.", ex);
+            throw new Exception("Erreur lors de la création de la transaction prelevement sepa.", ex);
         }
     }
 

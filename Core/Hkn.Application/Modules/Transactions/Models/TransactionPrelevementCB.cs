@@ -3,4 +3,5 @@
 public class TransactionPrelevementCB : Transaction
 {
     public DateTimeOffset? PrelevementDate { get; set; }
+    public Guid? AbonnementId { get; set; }
 }

@@ -15,8 +15,9 @@ public partial class TransactionsService : ITransactionsService
     private readonly ILogger<TransactionsService> _logger;
     private readonly IHokenDbContext _context;
     private readonly IMapper _mapper;
-    private readonly ITransactionsCBService _transactionsCBService;
-    private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
+    private readonly ISystempayService _systempayService;
+    private readonly ILiensSystempayTransactionsCBService _liensSystempayTransactionsCBService;
+    private readonly ILiensSystempayTransactionsPrelevementCBService _liensSystempayTransactionsPrelevementCBService;
     private readonly ILotPrelevementsService _lotsPrelevementsService;
     private readonly ILotVirementsService _lotsVirementsService;
     private readonly IXmlSepaGeneratorService _xmlSepaGeneratorService;
@@ -25,8 +26,9 @@ public partial class TransactionsService : ITransactionsService
         ILogger<TransactionsService> logger,
         IHokenDbContext context,
         IMapper mapper,
-        ITransactionsCBService transactionsCBService,
-        ILiensSystempayTransactionsService liensSystempayTransactionsService,
+        ISystempayService systempayService,
+        ILiensSystempayTransactionsCBService liensSystempayTransactionsCBService,
+        ILiensSystempayTransactionsPrelevementCBService liensSystempayTransactionsPrelevementCBService,
         ILotPrelevementsService lotsPrelevementsService,
         ILotVirementsService lotsVirementsService,
         IXmlSepaGeneratorService xmlSepaGeneratorService)
@@ -34,8 +36,9 @@ public partial class TransactionsService : ITransactionsService
         _logger = logger;
         _context = context;
         _mapper = mapper;
-        _transactionsCBService = transactionsCBService;
-        _liensSystempayTransactionsService = liensSystempayTransactionsService;
+        _systempayService = systempayService;
+        _liensSystempayTransactionsCBService = liensSystempayTransactionsCBService;
+        _liensSystempayTransactionsPrelevementCBService = liensSystempayTransactionsPrelevementCBService;
         _lotsPrelevementsService = lotsPrelevementsService;
         _lotsVirementsService = lotsVirementsService;
         _xmlSepaGeneratorService = xmlSepaGeneratorService;

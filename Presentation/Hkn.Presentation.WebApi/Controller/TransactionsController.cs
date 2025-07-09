@@ -1,8 +1,8 @@
-﻿using Hkn.Application.Modules.Transactions.Features.Transactions;
+﻿using Hkn.Application.Modules.Objects.Features.Objects;
+using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Hkn.Presentation.WebApi.Controller;
@@ -366,6 +366,60 @@ public partial class TransactionsController : ControllerBase
     {
         FiltrerTransactionsPrelevementCBQuery command = new() { Filtre = filtre };
         List<TransactionPrelevementCB> result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Creer le premier paiement d'un abonnement (mode prelevement cb)
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb/abonnement/premier-paiement")]
+    [HttpPost]
+    [ProducesResponseType(typeof(TransactionPrelevementCB), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerAbonnementPremierPaiement([Required][FromBody] CreerAbonnementPremierPaiementCommand command)
+    {
+        TransactionPrelevementCB result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Creer un abonnement (mode prelevement cb)
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb/{id}/abonnement")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Abonnement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerAbonnementPaiementRecurrent([Required][FromRoute] Guid id)
+    {
+        CreerAbonnementPaiementRecurrentCommand command = new() { TransactionId = id };
+
+        Abonnement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer les infos d'une CB à partir de son alias dans systempay
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-prelevement-cb/cb-infos")]
+    [HttpGet]
+    [ProducesResponseType(typeof(CBInfos), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetCBInfos([FromQuery] RecupererCBInfosQuery command)
+    {
+        CBInfos result = await _mediator.Send(command);
         return Ok(result);
     }
 

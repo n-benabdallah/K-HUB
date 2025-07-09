@@ -31,7 +31,7 @@ public class PaymentOrder
     public string? ReturnUrl { get; set; } // URL où sera redirigé par défaut l’acheteur après un appui sur le bouton Retourner à la boutique , si les URL errorUrl , refusedUrl , successUrl ou cancelUrl ne sont pas renseignées.
     public string? CancelUrl { get; set; } // URL où sera redirigé l’acheteur si celui-ci appuie sur Annuler et retourner à la boutique avant d'avoir procédé au paiement
     public string? SuccessUrl { get; set; } // URL où sera redirigé l’acheteur en cas de succès du paiement, après appui du bouton Retourner à la boutique
-    public string? RefusedUrl { get; set; } // URL où sera redirigé l’acheteur en cas de refus, après appui du bouton Retourner à la boutique
+    public string? RefusedUrl { get; set; }  // URL où sera redirigé l’acheteur en cas de refus, après appui du bouton Retourner à la boutique
     public string? ErrorUrl { get; set; } // URL où sera redirigé l’acheteur en cas d'erreur de traitement interne.
     public string? PostWalletUrl { get; set; } // URL vers laquelle sera redirigé l'acheteur lors d'un paiement via un wallet en deux étapes.
     public string? IpnTargetUrl { get; set; } // Vous pouvez surcharger l’URL de notification instantanée (également appelée IPN) dans le formulaire dans le cas où vous utilisez une seule boutique pour différents canaux de ventes, différentes typologies de paiement, différentes langues etc...

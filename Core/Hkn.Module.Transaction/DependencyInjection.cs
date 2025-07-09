@@ -15,11 +15,14 @@ public static class DependencyInjection
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<ITransactionsService, TransactionsService>();
-        _ = services.AddScoped<ILiensSystempayTransactionsService, LiensSystempayTransactionsService>();
+        _ = services.AddScoped<ILiensSystempayTransactionsCBService, LiensSystempayTransactionsCBService>();
+        _ = services.AddScoped<ILiensSystempayTransactionsPrelevementCBService, LiensSystempayTransactionsPrelevementCBService>();
         _ = services.AddScoped<ILotPrelevementsService, LotPrelevementsService>();
         _ = services.AddScoped<ILotVirementsService, LotVirementsService>();
         _ = services.AddScoped<IMandatsService, MandatsService>();
         _ = services.AddScoped<ITransactionsRibService, TransactionsRibService>();
+        _ = services.AddScoped<IAbonnementsService, AbonnementsService>();
+        _ = services.AddScoped<ICBInfosService, CBInfosService>();
 
         return services;
     }

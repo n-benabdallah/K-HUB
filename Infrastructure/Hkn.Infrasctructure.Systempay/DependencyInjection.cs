@@ -11,7 +11,7 @@ public static class DependencyInjection
     {
         _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
-        _ = services.AddScoped<ITransactionsCBService, SystempayService>();
+        _ = services.AddScoped<ISystempayService, SystempayService>();
 
         return services;
     }

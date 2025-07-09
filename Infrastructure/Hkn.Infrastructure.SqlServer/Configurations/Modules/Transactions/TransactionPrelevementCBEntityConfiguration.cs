@@ -13,5 +13,11 @@ public class TransactionPrelevementCBEntityConfiguration : IEntityTypeConfigurat
 
         _ = builder.Property(x => x.PrelevementDate)
             .IsRequired();
+
+        _ = builder.Property(x => x.AbonnementId);
+
+        _ = builder.HasOne(x => x.Abonnement)
+            .WithMany(x => x.Transactions)
+            .HasForeignKey(x => x.AbonnementId);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Hkn.Application.Modules.Transactions.Enums;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrasctructure.Systempay.Models;
 using Hkn.Infrasctructure.Systempay.Settings;
@@ -12,20 +13,19 @@ using Newtonsoft.Json.Serialization;
 
 namespace Hkn.Infrasctructure.Systempay.Services;
 
-public class SystempayService : ITransactionsCBService
+public class SystempayService : ISystempayService
 {
     private readonly SystempayCredentials _credentials;
-
     private readonly ILogger<SystempayService> _logger;
     private readonly IMapper _mapper;
-    private readonly ILiensSystempayTransactionsService _liensSystempayTransactionsService;
+    private readonly ILiensSystempayTransactionsCBService _liensSystempayTransactionsCBService;
 
-    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsService liensSystempayTransactionsService)
+    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsCBService liensSystempayTransactionsService)
     {
         _logger = logger;
         _mapper = mapper;
         _credentials = new SystempayCredentials(SystempaySettings.Username, SystempaySettings.Password);
-        _liensSystempayTransactionsService = liensSystempayTransactionsService;
+        _liensSystempayTransactionsCBService = liensSystempayTransactionsService;
     }
 
     private async Task<SystempayAnswer?> GetResultsAsync(string query, JObject data, CancellationToken cancellationToken = default)
@@ -55,7 +55,6 @@ public class SystempayService : ITransactionsCBService
                 return sysresponse.Answer;
             else
                 return null;
-
         }
         catch (Exception e)
         {
@@ -64,7 +63,7 @@ public class SystempayService : ITransactionsCBService
         }
     }
 
-    public async Task<LienSystempayTransaction> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
+    public async Task<LienSystempayTransactionCB> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -76,7 +75,7 @@ public class SystempayService : ITransactionsCBService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", data, cancellationToken);
 
-            LienSystempayTransaction lien = new() { ModuleId = transaction.ModuleId, SystempayId = results?.PaymentOrderId, UrlTransaction = results?.PaymentUrl };
+            LienSystempayTransactionCB lien = new() { ModuleId = transaction.ModuleId, SystempayId = results?.PaymentOrderId, UrlTransaction = results?.PaymentUrl };
 
             return lien;
         }
@@ -116,11 +115,11 @@ public class SystempayService : ITransactionsCBService
         }
     }
 
-    public async Task<TransactionCB> GetPaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
+    public async Task<Transaction> GetPaymentOrder(Transaction transaction, CancellationToken cancellationToken = default)
     {
         try
         {
-            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transaction.ModuleId);
+            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -150,7 +149,7 @@ public class SystempayService : ITransactionsCBService
     {
         try
         {
-            LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transaction.Id);
+            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.Id);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -222,6 +221,145 @@ public class SystempayService : ITransactionsCBService
         {
             Console.WriteLine(e);
             throw new Exception("Erreur lors de la vérification de l'existance du payment order .", e);
+        }
+    }
+
+    public async Task<LienSystempayTransactionPrelevementCB> CreateAliasWithPayment(TransactionPrelevementCB transaction, string email,  CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            PaymentOrder order = _mapper.Map<PaymentOrder>(transaction);
+            Customer customer = new() { Email = email, Reference = transaction.HokenRibId.ToString() };
+            order.Customer = customer;
+            order.FormAction = "REGISTER_PAY";
+            order.IpnTargetUrl = "https://" +/*url*/"/transactions/transaction-prelevement-cb/" + transaction.ModuleId + "/abonnement"; // TODO : remplacer par le bon lien
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", data, cancellationToken);
+
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "La creation du payement n'a pas fonctionné");
+            }
+
+            LienSystempayTransactionPrelevementCB lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.PaymentOrderId, UrlTransaction = results.PaymentUrl };
+
+            return lien;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la création du payment.", e);
+        }
+    }
+
+    public async Task<Abonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Subscription subscription = new()
+            {
+                Amount = (int)abonnement.MontantRecurrent,
+                Currency = "EUR",
+                EffectDate = new DateTimeOffset(abonnement.DebutDate.Year, abonnement.DebutDate.Month, abonnement.DebutDate.Day, 0, 0, 0, abonnement.DebutDate.Offset).ToString("yyyy-MM-ddTHH:mm:sszzz"), // ou mettre date d'aujourd'hui ? car si abo.DebutDate j'ai peur que ça prenne 2 prelevements avec le premier prelevemnt qui est déjà passé en paymentOrder
+                PaymentMethodToken = alias,
+                Rrule = FormatFrequency(abonnement.Frequence, abonnement.FinDate, abonnement.PrelevementJour),
+                OrderId = abonnement.Id.ToString()
+            };
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(subscription, camelSettings));
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreateSubscription", data, cancellationToken);
+
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "La creation de l'abonnement n'a pas fonctionné");
+            }
+            //_ = _mapper.Map<SystempayAnswer, TransactionPrelevementCB>(results, transaction);
+
+            return abonnement;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la création de l'abonnement.", e);
+        }
+    }
+
+    public async Task<CBInfos> GetCBInfosByAlias(string alias, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(new { paymentMethodToken = alias }, camelSettings));
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.TokenUri + "Get", data, cancellationToken);
+
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "Cet alias n'existe pas");
+            }
+
+            CBInfos updatedCBInfos = _mapper.Map<SystempayAnswer, CBInfos>(results);
+
+            return updatedCBInfos;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la création de l'alias.", e);
+        }
+    }
+
+    public async Task<string?> GetAliasByTransactionId(Guid transactionModuleId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(new { orderId = transactionModuleId }, camelSettings));
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.OrderUri + "Get", data, cancellationToken);
+
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "Aucun Payment Order ne correspond à cet Id");
+            }
+
+            if (results.Transactions == null || results.Transactions.Count == 0)
+            {
+                throw new ArgumentException(
+                    "Aucun paiement n'a encore été effectué pour ce PaymentOrder. L'alias n'existe pas encore.");
+            }
+
+            string? alias = results.Transactions.FirstOrDefault(e => e.Status == "PAID" && e.PaymentMethodToken != null)?.PaymentMethodToken;
+
+            return alias;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la récupération de l'alias.", e);
+        }
+    }
+
+    private string FormatFrequency(AbonnementFrequence frequence, DateTimeOffset finDate, int prelevementJour)
+    {
+        switch(frequence)
+        {
+            case (AbonnementFrequence.Mensuel):
+                return "RRULE:FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY="+prelevementJour+";UNTIL="+finDate.ToString("yyyyMMdd'T'HHmmss'Z'")+";";
+            case (AbonnementFrequence.Trimestriel):
+                return "RRULE:FREQ=MONTHLY;INTERVAL=4;BYMONTHDAY="+prelevementJour+";UNTIL="+finDate.ToString("yyyyMMdd'T'HHmmss'Z'")+";";
+            case (AbonnementFrequence.Semestriel):
+                return "RRULE:FREQ=MONTHLY;INTERVAL=6;BYMONTHDAY="+prelevementJour+";UNTIL="+finDate.ToString("yyyyMMdd'T'HHmmss'Z'")+";";
+            case (AbonnementFrequence.Annuel):
+                return "RRULE:FREQ=YEARLY;INTERVAL=1;BYMONTHDAY="+prelevementJour+";UNTIL="+finDate.ToString("yyyyMMdd'T'HHmmss'Z'")+";";
+            default:
+                throw new Exception("Cette fréquence n'existe pas");
         }
     }
 }

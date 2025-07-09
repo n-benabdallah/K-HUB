@@ -91,12 +91,12 @@ class TransactionProfile : Profile
             .ForMember(e => e.SuppressionUserId, o => o.MapFrom(n => n.SuppressionUserId))
             .ForMember(e => e.ExpirationLienDate, o => o.MapFrom(n => n.ExpirationLienDate));
 
-        _ = CreateMap<LienSystempayTransaction, LienSystempayTransactionEntity>()
+        _ = CreateMap<LienSystempayTransactionCB, LienSystempayTransactionCBEntity>()
             .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
             .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
             .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
 
-        _ = CreateMap<LienSystempayTransactionEntity, LienSystempayTransaction>()
+        _ = CreateMap<LienSystempayTransactionCBEntity, LienSystempayTransactionCB>()
             .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
             .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
             .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
@@ -330,5 +330,23 @@ class TransactionProfile : Profile
             .ForMember(e => e.Domiciliation, o => o.MapFrom(n => n.Domiciliation))
             .ForMember(e => e.Iban, o => o.MapFrom(n => n.Iban))
             .ForMember(e => e.Bic, o => o.MapFrom(n => n.Bic));
+
+        _ = CreateMap<LienSystempayTransactionPrelevementCB, LienSystempayTransactionPrelevementCBEntity>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
+
+        _ = CreateMap<LienSystempayTransactionPrelevementCBEntity, LienSystempayTransactionPrelevementCB>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.UrlTransaction, o => o.MapFrom(n => n.UrlTransaction));
+
+        _ = CreateMap<AbonnementEntity, Abonnement>();
+
+        _ = CreateMap<Abonnement, AbonnementEntity>();
+
+        _ = CreateMap<CBInfosEntity, CBInfos>();
+
+        _ = CreateMap<CBInfos, CBInfosEntity>();
     }
 }

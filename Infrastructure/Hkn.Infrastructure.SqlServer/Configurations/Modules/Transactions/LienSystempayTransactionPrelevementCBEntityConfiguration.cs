@@ -1,15 +1,15 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Entities;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Modules.Transactions;
 
-public class LienSystempayTransactionEntityConfiguration : IEntityTypeConfiguration<LienSystempayTransactionEntity>
+public class LienSystempayTransactionPrelevementCBEntityConfiguration : IEntityTypeConfiguration<LienSystempayTransactionPrelevementCBEntity>
 {
-    public void Configure(EntityTypeBuilder<LienSystempayTransactionEntity> builder)
+    public void Configure(EntityTypeBuilder<LienSystempayTransactionPrelevementCBEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.LiensSystempayTransactions), HokenDbContext._schemaModuleTransactions);
+        _ = builder.ToTable(nameof(IHokenDbContext.LiensSystempayTransactionsPrelevementCB), HokenDbContext._schemaModuleTransactions);
 
         _ = builder.HasKey(x => new { x.ModuleId, x.SystempayId });
 

@@ -1066,7 +1066,73 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Taches", "Taches");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionEntity", b =>
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.AbonnementEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CBInfosId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Frequence")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<float>("MontantInitial")
+                        .HasColumnType("real");
+
+                    b.Property<float>("MontantRecurrent")
+                        .HasColumnType("real");
+
+                    b.Property<int>("PrelevementJour")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CBInfosId");
+
+                    b.ToTable("Abonnements", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.CBInfosEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Alias")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Pan")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CBInfos", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionCBEntity", b =>
                 {
                     b.Property<Guid>("ModuleId")
                         .HasColumnType("uniqueidentifier");
@@ -1081,7 +1147,25 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
                     b.HasKey("ModuleId", "SystempayId");
 
-                    b.ToTable("LiensSystempayTransactions", "Transactions");
+                    b.ToTable("LiensSystempayTransactionsCB", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionPrelevementCBEntity", b =>
+                {
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SystempayId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UrlTransaction")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("ModuleId", "SystempayId");
+
+                    b.ToTable("LiensSystempayTransactionsPrelevementCB", "Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", b =>
@@ -1333,9 +1417,14 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.HasBaseType("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity");
 
+                    b.Property<Guid?>("AbonnementId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTimeOffset?>("PrelevementDate")
                         .IsRequired()
                         .HasColumnType("datetimeoffset");
+
+                    b.HasIndex("AbonnementId");
 
                     b.ToTable("TransactionsPrelevementCB", "Transactions");
                 });
@@ -1498,6 +1587,15 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Interlocuteur");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.AbonnementEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.CBInfosEntity", "CBInfos")
+                        .WithMany("Abonnements")
+                        .HasForeignKey("CBInfosId");
+
+                    b.Navigation("CBInfos");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
@@ -1509,11 +1607,17 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", b =>
                 {
+                    b.HasOne("Hkn.Domain.Modules.Transactions.Entities.AbonnementEntity", "Abonnement")
+                        .WithMany("Transactions")
+                        .HasForeignKey("AbonnementId");
+
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
                         .WithOne()
                         .HasForeignKey("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementCBEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Abonnement");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionPrelevementSepaEntity", b =>
@@ -1578,6 +1682,16 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Emails");
 
                     b.Navigation("Telephones");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.AbonnementEntity", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.CBInfosEntity", b =>
+                {
+                    b.Navigation("Abonnements");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LotPrelevementsEntity", b =>

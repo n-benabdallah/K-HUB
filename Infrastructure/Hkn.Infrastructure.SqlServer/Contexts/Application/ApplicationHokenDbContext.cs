@@ -12,5 +12,6 @@ public partial class HokenDbContext
     public DbSet<LienTacheEntity> LiensTaches => Set<LienTacheEntity>();
     public DbSet<LienRelanceEntity> LiensRelances => Set<LienRelanceEntity>();
     public DbSet<LienHangfireRelanceEntity> LiensHangfireRelances => Set<LienHangfireRelanceEntity>();
-    public DbSet<LienSystempayTransactionEntity> LiensSystempayTransactions => Set<LienSystempayTransactionEntity>();
+    public DbSet<LienSystempayTransactionCBEntity> LiensSystempayTransactionsCB => Set<LienSystempayTransactionCBEntity>();
+    public DbSet<LienSystempayTransactionPrelevementCBEntity> LiensSystempayTransactionsPrelevementCB => Set<LienSystempayTransactionPrelevementCBEntity>();
 }

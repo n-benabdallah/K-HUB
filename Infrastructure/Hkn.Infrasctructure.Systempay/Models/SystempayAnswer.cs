@@ -2,7 +2,7 @@
 
 public class SystempayAnswer
 {
-    public string? PaymentOrderId { get; set; } // Référence unique de l'ordre de paiement générée par la plateforme.
+    public string? PaymentOrderId { get; set; } // SystempayId: Référence unique de l'ordre de paiement générée par la plateforme. 
     public string? PaymentUrl { get; set; } // URL à appeler pour afficher l'ordre de paiement
     public string? PaymentOrderStatus { get; set; } // Statut de l'ordre de paiement. (RUNNING/PAID/REFUSED/EXPIRED/CANCELLED)
     public DateTime? CreationDate { get; set; } // Date et heure de creation de l'ordre de paiement.
@@ -11,7 +11,7 @@ public class SystempayAnswer
     public string? Currency { get; set; } // Devise du paiement
     public string? Locale { get; set; } // Permet de définir la langue des pages de paiement et de l'e-mail de confirmation
     public string? StrongAuthentification { get; set; } //
-    public string? OrderId { get; set; } // Référence de la commande définie par le marchand.
+    public string? OrderId { get; set; } //AppId : Référence de la commande définie par le marchand.
     public ChannelDetails? ChannelDetails { get; set; }
     public string? PaimentReceiptEmail { get; set; } // 
     public string? TaxRate { get; set; } // 
@@ -38,4 +38,20 @@ public class SystempayAnswer
     public string? IpnTargetUrl { get; set; } // Vous pouvez surcharger l’URL de notification instantanée (également appelée IPN) dans le formulaire dans le cas où vous utilisez une seule boutique pour différents canaux de ventes, différentes typologies de paiement, différentes langues etc...
     public string? RedirectSuccessTimeout { get; set; } // délai en secondes avant redirection automatique vers le site marchand à la fin d’un paiement accepté.
     public string? RedirectErrorTimeout { get; set; } // délai en secondes avant redirection automatique vers le site marchand à la fin d’un paiement refusé.
+
+    public string? FormToken { get; set; } // CB alias
+    public string? Type { get; set; }
+
+    public string? SubscriptionId { get; set; } // Identifiant de l'abonnement.
+    public string? Rrule { get; set; } // Description de la règle de l'abonnement sous forme de rrule (RFC-5545). Il est impossible de définir des périodes d’abonnement inférieures à une journée.
+    public DateTimeOffset? EffectDate { get; set; } // Date de début de l’abonnement au format ISO 8601. Il est recommandé de transmettre une valeur dans le fuseau UTC.L'heure doit être fixée à "00:00:00".
+    public int? InitialAmount { get; set; } // Montant des premières échéances. Sa valeur doit être un entier positif (ex: 1234 pour 12.34 EUR).
+    public int? InitialAmountNumber { get; set; } // Nombre d'échéances auxquelles appliquer le montant défini dans initalAmount.
+
+    public string? CancellationDate { get; set; } // Date de résiliation de l'alias (Token).
+    public string? PaymentMethodType { get; set; } // Type de moyen de paiement. Exemple: PAYCONIQ
+    public string? Status { get; set; }
+    public TokenDetails? TokenDetails { get; set; }
+
+    public List<TransactionSystempay>? Transactions { get; set; }
 }
