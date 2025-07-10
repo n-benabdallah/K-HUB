@@ -14,4 +14,5 @@ public partial class HokenDbContext
     public DbSet<LienHangfireRelanceEntity> LiensHangfireRelances => Set<LienHangfireRelanceEntity>();
     public DbSet<LienSystempayTransactionCBEntity> LiensSystempayTransactionsCB => Set<LienSystempayTransactionCBEntity>();
     public DbSet<LienSystempayTransactionPrelevementCBEntity> LiensSystempayTransactionsPrelevementCB => Set<LienSystempayTransactionPrelevementCBEntity>();
+    public DbSet<LienSystempayAbonnementEntity> LiensSystempayAbonnements => Set<LienSystempayAbonnementEntity>();
 }

@@ -1132,6 +1132,24 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("CBInfos", "Transactions");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayAbonnementEntity", b =>
+                {
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SystempayId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Alias")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("ModuleId", "SystempayId");
+
+                    b.ToTable("LienSystempayAbonnement", "Transactions");
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionCBEntity", b =>
                 {
                     b.Property<Guid>("ModuleId")

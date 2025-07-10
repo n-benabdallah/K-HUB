@@ -256,7 +256,7 @@ public class SystempayService : ISystempayService
         }
     }
 
-    public async Task<Abonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default)
+    public async Task<LienSystempayAbonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -279,9 +279,10 @@ public class SystempayService : ISystempayService
                 throw new ArgumentException(
                     "La creation de l'abonnement n'a pas fonctionné");
             }
-            //_ = _mapper.Map<SystempayAnswer, TransactionPrelevementCB>(results, transaction);
 
-            return abonnement;
+            LienSystempayAbonnement lien = new() { ModuleId = abonnement.Id, SystempayId = results.SubscriptionId, Alias = results.PaymentMethodToken };
+
+            return lien;
         }
         catch (Exception e)
         {

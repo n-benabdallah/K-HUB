@@ -12,7 +12,7 @@ public interface ISystempayService
     Task<TransactionCB> GetTransaction(string transactionId, CancellationToken cancellationToken = default);
     Task<bool> CheckIfExist(Guid transactionId, CancellationToken cancellationToken = default);
     Task<LienSystempayTransactionPrelevementCB> CreateAliasWithPayment(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default);
-    Task<Abonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default);
+    Task<LienSystempayAbonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default);
     Task<CBInfos> GetCBInfosByAlias(string alias, CancellationToken cancellationToken = default);
     Task<string?> GetAliasByTransactionId(Guid transactionId, CancellationToken cancellationToken = default);
     //Task<Abonnement> LaunchAbonnement(Abonnement transactionId, CancellationToken cancellationToken = default);

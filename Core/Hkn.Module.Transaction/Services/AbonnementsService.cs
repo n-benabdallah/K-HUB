@@ -4,6 +4,7 @@ using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Interfaces;
+using Hkn.Module.Transactions.Models;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.Transactions.Services;
@@ -101,9 +102,13 @@ public class AbonnementsService : IAbonnementsService
 
             CBInfos cbInfos = await _cbInfosService.GetCBInfosByIdAsync((Guid)abonnement.CBInfosId, cancellationToken);
 
-            Abonnement abonnementCree = await _systempayService.CreateSubscription(abonnement, cbInfos.Alias, cancellationToken);
+            LienSystempayAbonnement lien = await _systempayService.CreateSubscription(abonnement, cbInfos.Alias, cancellationToken);
 
-            return abonnementCree;
+            LienSystempayAbonnementEntity lienEntity = _mapper.Map<LienSystempayAbonnementEntity>(lien);
+
+            _ = await _context.LiensSystempayAbonnements.AddAsync(lienEntity, cancellationToken);
+
+            return abonnement;
         }
         catch(Exception ex)
         {

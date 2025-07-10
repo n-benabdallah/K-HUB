@@ -142,6 +142,10 @@ public interface IHokenDbContext
     DbSet<AbonnementEntity> Abonnements { get; }
     #endregion
 
+    #region Module.LienSystempayAbonnement
+    DbSet<LienSystempayAbonnementEntity> LiensSystempayAbonnements { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }
