@@ -76,7 +76,7 @@ public class AbonnementsService : IAbonnementsService
             if (entity == null)
             {
                 throw new ArgumentException(
-                    "Ce mandat n'existe pas.");
+                    "Cet abonnement n'existe pas.");
             }
 
             _ = _mapper.Map(abonnement, entity);

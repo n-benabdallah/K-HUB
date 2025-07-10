@@ -35,6 +35,9 @@ public class CreerAbonnementPaiementRecurrentCommand : IRequest<Abonnement>
                 DemarrerAbonnementCommand startCommand = _mapper.Map<DemarrerAbonnementCommand>(abonnement);
                 Abonnement abonnementLance = await _mediator.Send(startCommand, cancellationToken);
 
+                _ = await _context.SaveChangesAsync(cancellationToken);
+                await transaction.CommitAsync(cancellationToken);
+
                 return abonnementLance;
             }
             catch (Exception ex)

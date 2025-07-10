@@ -56,14 +56,14 @@ public class MettreAJourAbonnementCommand : IRequest<Abonnement>
 
             abonnement.CBInfosId = cbInfos.Id;
 
-            abonnement = await _abonnementsServices
+            Abonnement newAbonnement = await _abonnementsServices
                 .UpdateAbonnementAsync(
                     abonnement,
                     cancellationToken);
 
             _ = await _context.SaveChangesAsync(cancellationToken);
 
-            return abonnement;
+            return newAbonnement;
         }
     }
 }

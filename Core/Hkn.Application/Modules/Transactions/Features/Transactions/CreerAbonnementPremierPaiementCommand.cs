@@ -56,7 +56,6 @@ public class CreerAbonnementPremierPaiementCommand : IRequest<TransactionPreleve
                 TransactionPrelevementCB transactionPrelevementCB = await _mediator.Send(transactionPrelevementCBCommand, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);
-
                 await transaction.CommitAsync(cancellationToken);
 
                 return transactionPrelevementCB;
