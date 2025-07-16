@@ -138,7 +138,7 @@ public class AbonnementsService : IAbonnementsService
         }
     }
 
-    public async Task<Abonnement> StartAbonnementAsync(Abonnement abonnement, CancellationToken cancellationToken)
+    public async Task<Abonnement> StartAbonnementAsync(Abonnement abonnement, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -163,6 +163,36 @@ public class AbonnementsService : IAbonnementsService
             _ = await _context.LiensSystempayAbonnements.AddAsync(lienEntity, cancellationToken);
 
             return abonnement;
+        }
+        catch(Exception ex)
+        {
+            throw new Exception("Erreur lors du démarrage de l'abonnement", ex);
+        }
+    }
+
+    public async Task<Abonnement> CancelAbonnementAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AbonnementEntity? entity = await _context.Abonnements.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'existe pas.");
+            }
+
+            if (entity.EstActif == false)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'est déjà plus actif.");
+            }
+            
+            entity.EstActif = false; // TODO : mettre à jour la date de fin ? ça ecrasrait la date de fin initialement prévue
+
+            _ = await _systempayService.CancelSubscription(id, cancellationToken);
+
+            return _mapper.Map<Abonnement>(entity);
         }
         catch(Exception ex)
         {

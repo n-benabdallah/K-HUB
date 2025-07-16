@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Objects.Features.Objects;
+﻿using Hkn.Application.Modules.Abonnements.Features.Abonnements;
+using Hkn.Application.Modules.Objects.Features.Objects;
 using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
@@ -374,7 +375,7 @@ public partial class TransactionsController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/transaction-prelevement-cb/abonnement/premier-paiement")]
+    [Route("api/[controller]/abonnement/premier-paiement")]
     [HttpPost]
     [ProducesResponseType(typeof(TransactionPrelevementCB), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -420,6 +421,26 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> ModifierAbonnement([Required][FromBody] ModifierAbonnementCommand command)
     {
+        Abonnement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Annuler un abonnement
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/abonnement/{id}/Annuler")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Abonnement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AnnulerAbonnement([Required][FromRoute] Guid id)
+    {
+        AnnulerAbonnementCommand command = new() { Id = id };
+
         Abonnement result = await _mediator.Send(command);
 
         return Ok(result);

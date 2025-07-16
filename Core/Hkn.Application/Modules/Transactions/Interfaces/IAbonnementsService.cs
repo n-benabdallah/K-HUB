@@ -9,4 +9,5 @@ public interface IAbonnementsService
     Task<Abonnement> UpdateAbonnementAsync(Abonnement abonnement, CancellationToken cancellationToken = default);
     Task<Abonnement> UpdateSubscriptionAsync(Abonnement abonnement, CancellationToken cancellationToken = default);
     Task<Abonnement> StartAbonnementAsync(Abonnement abonnement, CancellationToken cancellationToken = default);
+    Task<Abonnement> CancelAbonnementAsync(Guid id, CancellationToken cancellationToken = default);
 }

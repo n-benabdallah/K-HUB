@@ -392,12 +392,6 @@ public class SystempayService : ISystempayService
 
             lien = await _liensSystempayAbonnementsService.DeleteLienSystempayAbonnementAsync(lien.ModuleId, lien.SystempayId);
 
-            //if (lien.EstSupprime == false)
-            //{
-            //    throw new ArgumentException(
-            //        "La suppression du lien abonnement-subscrption obsolète n'a pas fonctionné");
-            //}
-
             return true;
         }
         catch (Exception e)
