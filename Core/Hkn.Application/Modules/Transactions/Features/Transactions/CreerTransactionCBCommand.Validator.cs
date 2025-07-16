@@ -11,7 +11,7 @@ public class CreerTransactionCBCommandValidator : AbstractValidator<CreerTransac
             .WithMessage("Le mode de la transaction doit être CB.");
 
         RuleFor(command => command.Montant)
-            .GreaterThanOrEqualTo(100)
+            .GreaterThanOrEqualTo(1)
             .WithMessage("Le montant doit être supérieur à 1 euro.");
 
         RuleFor(command => command.ExpirationLienDate)

@@ -23,6 +23,7 @@ public static class DependencyInjection
         _ = services.AddScoped<ITransactionsRibService, TransactionsRibService>();
         _ = services.AddScoped<IAbonnementsService, AbonnementsService>();
         _ = services.AddScoped<ICBInfosService, CBInfosService>();
+        _ = services.AddScoped<ILiensSystempayAbonnementsService, LiensSystempayAbonnementsService>();
 
         return services;
     }

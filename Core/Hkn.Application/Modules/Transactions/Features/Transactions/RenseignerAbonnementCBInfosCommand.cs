@@ -6,11 +6,11 @@ using MediatR;
 
 namespace Hkn.Application.Modules.Transactions.Features.Transactions;
 
-public class MettreAJourAbonnementCommand : IRequest<Abonnement>
+public class RenseignerAbonnementCBInfosCommand : IRequest<Abonnement>
 {
     public Guid TransactionId { get; set; }
 
-    private class Handler : IRequestHandler<MettreAJourAbonnementCommand, Abonnement>
+    private class Handler : IRequestHandler<RenseignerAbonnementCBInfosCommand, Abonnement>
     {
         private readonly IAbonnementsService _abonnementsServices;
         private readonly ICBInfosService _cbInfosServices;
@@ -27,7 +27,7 @@ public class MettreAJourAbonnementCommand : IRequest<Abonnement>
             _mapper = mapper;
         }
 
-        public async Task<Abonnement> Handle(MettreAJourAbonnementCommand request, CancellationToken cancellationToken)
+        public async Task<Abonnement> Handle(RenseignerAbonnementCBInfosCommand request, CancellationToken cancellationToken)
         {
             CBInfos cbInfosDto = await _cbInfosServices
                 .GetCBInfosByTransactionIdAsync(

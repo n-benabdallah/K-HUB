@@ -49,7 +49,7 @@ public class TransactionProfile : Profile
 
         _ = CreateMap<CreerAbonnementPremierPaiementCommand, CreerAbonnementCommand>();
 
-        _ = CreateMap<CreerAbonnementPaiementRecurrentCommand, MettreAJourAbonnementCommand>();
+        _ = CreateMap<CreerAbonnementPaiementRecurrentCommand, RenseignerAbonnementCBInfosCommand>();
 
         _ = CreateMap<Abonnement, DemarrerAbonnementCommand>();
     }

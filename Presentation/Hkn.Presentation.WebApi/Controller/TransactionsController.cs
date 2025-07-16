@@ -408,6 +408,24 @@ public partial class TransactionsController : ControllerBase
     }
 
     /// <summary>
+    /// Modifier un abonnement
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/abonnement")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Abonnement), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierAbonnement([Required][FromBody] ModifierAbonnementCommand command)
+    {
+        Abonnement result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Récupérer les infos d'une CB à partir de son alias dans systempay
     /// </summary>
     /// <returns></returns>

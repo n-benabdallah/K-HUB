@@ -43,7 +43,7 @@ public class LiensSystempayAbonnementsService : ILiensSystempayAbonnementsServic
     {
         try
         {
-            LienSystempayAbonnementEntity? entity = await _context.LiensSystempayAbonnements.FirstOrDefaultAsync(q => q.ModuleId == id, cancellationToken: cancellationToken);
+            LienSystempayAbonnementEntity? entity = await _context.LiensSystempayAbonnements.FirstOrDefaultAsync(q => q.ModuleId == id && q.EstSupprime == false, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -63,7 +63,7 @@ public class LiensSystempayAbonnementsService : ILiensSystempayAbonnementsServic
     {
         try
         {
-            LienSystempayAbonnementEntity? entity = await _context.LiensSystempayAbonnements.FirstOrDefaultAsync(q => q.SystempayId == id, cancellationToken: cancellationToken);
+            LienSystempayAbonnementEntity? entity = await _context.LiensSystempayAbonnements.FirstOrDefaultAsync(q => q.SystempayId == id && q.EstSupprime == false, cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -76,6 +76,28 @@ public class LiensSystempayAbonnementsService : ILiensSystempayAbonnementsServic
         catch (Exception ex)
         {
             throw new Exception("Erreur lors de la récupération du lien par son Id de Systempay", ex);
+        }
+    }
+
+    public async Task<LienSystempayAbonnement> DeleteLienSystempayAbonnementAsync(Guid moduleId, string systempayId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayAbonnementEntity? entity = await _context.LiensSystempayAbonnements.FirstOrDefaultAsync(q => q.ModuleId == moduleId && q.SystempayId == systempayId, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce lien n'existe pas");
+            }
+
+            _ = _context.LiensSystempayAbonnements.Remove(entity);
+
+            return _mapper.Map<LienSystempayAbonnement>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la suppression logique du lien abonnement-systempay", ex);
         }
     }
 }

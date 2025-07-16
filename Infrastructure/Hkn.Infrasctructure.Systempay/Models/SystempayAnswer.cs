@@ -54,4 +54,6 @@ public class SystempayAnswer
     public TokenDetails? TokenDetails { get; set; }
 
     public List<TransactionSystempay>? Transactions { get; set; }
+
+    public int? ResponseCode { get; set; }
 }

@@ -19,13 +19,15 @@ public class SystempayService : ISystempayService
     private readonly ILogger<SystempayService> _logger;
     private readonly IMapper _mapper;
     private readonly ILiensSystempayTransactionsCBService _liensSystempayTransactionsCBService;
+    private readonly ILiensSystempayAbonnementsService _liensSystempayAbonnementsService;
 
-    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsCBService liensSystempayTransactionsService)
+    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsCBService liensSystempayTransactionsService, ILiensSystempayAbonnementsService liensSystempayAbonnementsService)
     {
         _logger = logger;
         _mapper = mapper;
         _credentials = new SystempayCredentials(SystempaySettings.Username, SystempaySettings.Password);
         _liensSystempayTransactionsCBService = liensSystempayTransactionsService;
+        _liensSystempayAbonnementsService = liensSystempayAbonnementsService;
     }
 
     private async Task<SystempayAnswer?> GetResultsAsync(string query, JObject data, CancellationToken cancellationToken = default)
@@ -201,14 +203,12 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            //LienSystempayTransaction lien = await _liensSystempayTransactionsService.GetLienByTransactionIdAsync(transactionId);
-
-            //PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+            //LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transactionId);
 
             JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
             JObject data = JObject.Parse(JsonConvert.SerializeObject(new { PaymentOrderId = transactionId }, camelSettings));
 
-            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", data, cancellationToken);
 
             if (results == null)
             {
@@ -262,11 +262,11 @@ public class SystempayService : ISystempayService
         {
             Subscription subscription = new()
             {
-                Amount = (int)abonnement.MontantRecurrent,
+                Amount = (int)abonnement.MontantRecurrent * 100,
                 Currency = "EUR",
                 EffectDate = new DateTimeOffset(abonnement.DebutDate.Year, abonnement.DebutDate.Month, abonnement.DebutDate.Day, 0, 0, 0, abonnement.DebutDate.Offset).ToString("yyyy-MM-ddTHH:mm:sszzz"), // ou mettre date d'aujourd'hui ? car si abo.DebutDate j'ai peur que ça prenne 2 prelevements avec le premier prelevemnt qui est déjà passé en paymentOrder
                 PaymentMethodToken = alias,
-                Rrule = FormatFrequency(abonnement.Frequence, abonnement.FinDate, abonnement.PrelevementJour),
+                Rrule = FormatFrequency(abonnement.Frequence, abonnement.FinDate!.Value, abonnement.PrelevementJour),
                 OrderId = abonnement.Id.ToString()
             };
 
@@ -280,7 +280,7 @@ public class SystempayService : ISystempayService
                     "La creation de l'abonnement n'a pas fonctionné");
             }
 
-            LienSystempayAbonnement lien = new() { ModuleId = abonnement.Id, SystempayId = results.SubscriptionId, Alias = results.PaymentMethodToken };
+            LienSystempayAbonnement lien = new() { ModuleId = abonnement.Id, SystempayId = results.SubscriptionId, Alias = alias };
 
             return lien;
         }
@@ -344,6 +344,83 @@ public class SystempayService : ISystempayService
         {
             Console.WriteLine(e);
             throw new Exception("Erreur lors de la récupération de l'alias.", e);
+        }
+    }
+
+    public async Task<Abonnement> GetSubscription(Guid abonnementId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId);
+
+            Subscription subscription = _mapper.Map<Subscription>(lien);
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(subscription, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync("Subscription/Get", data, cancellationToken);
+
+            Abonnement abonnementRes = _mapper.Map<Abonnement>(results);
+
+            return abonnementRes;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la récupération de la subscription.", e);
+        }
+    }
+
+    public async Task<bool> CancelSubscription(Guid abonnementId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId);
+
+            Subscription subscription = _mapper.Map<Subscription>(lien);
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(subscription, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync("Subscription/Cancel", data, cancellationToken);
+
+            if (results == null || results.ResponseCode != 0 ) // TODO : ne rend pas 0
+            {
+                throw new ArgumentException(
+                    "L'annulation de la subscription n'a pas fonctionné");
+            }
+
+            lien = await _liensSystempayAbonnementsService.DeleteLienSystempayAbonnementAsync(lien.ModuleId, lien.SystempayId);
+
+            //if (lien.EstSupprime == false)
+            //{
+            //    throw new ArgumentException(
+            //        "La suppression du lien abonnement-subscrption obsolète n'a pas fonctionné");
+            //}
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de l'annulation de la subscription.", e);
+        }
+    }
+
+    public async Task<LienSystempayAbonnement> UpdateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            _ = await CancelSubscription(abonnement.Id, cancellationToken);
+
+            LienSystempayAbonnement lien = await CreateSubscription(abonnement, alias, cancellationToken : cancellationToken);
+
+            return lien;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de la mise à jour de la subscription.", e);
         }
     }
 

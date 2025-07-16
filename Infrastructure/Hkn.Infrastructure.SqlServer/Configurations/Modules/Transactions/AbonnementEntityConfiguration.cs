@@ -2,6 +2,7 @@
 using Hkn.Domain.Modules.Transactions.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Modules.Transactions;
 
@@ -34,5 +35,7 @@ public class AbonnementEntityConfiguration : IEntityTypeConfiguration<Abonnement
             .IsRequired();
 
         _ = builder.Property(x => x.CBInfosId);
+
+        _ = builder.ConfigureBornableEntity();
     }
 }

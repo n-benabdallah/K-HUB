@@ -142,7 +142,7 @@ public interface IHokenDbContext
     DbSet<AbonnementEntity> Abonnements { get; }
     #endregion
 
-    #region Module.LienSystempayAbonnement
+    #region Module.LiensSystempayAbonnements
     DbSet<LienSystempayAbonnementEntity> LiensSystempayAbonnements { get; }
     #endregion
 

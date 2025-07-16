@@ -13,7 +13,9 @@ public interface ISystempayService
     Task<bool> CheckIfExist(Guid transactionId, CancellationToken cancellationToken = default);
     Task<LienSystempayTransactionPrelevementCB> CreateAliasWithPayment(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default);
     Task<LienSystempayAbonnement> CreateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default);
+    Task<Abonnement> GetSubscription(Guid abonnementId, CancellationToken cancellationToken = default);
     Task<CBInfos> GetCBInfosByAlias(string alias, CancellationToken cancellationToken = default);
     Task<string?> GetAliasByTransactionId(Guid transactionId, CancellationToken cancellationToken = default);
-    //Task<Abonnement> LaunchAbonnement(Abonnement transactionId, CancellationToken cancellationToken = default);
+    Task<bool> CancelSubscription(Guid abonnementId, CancellationToken cancellationToken = default);
+    Task<LienSystempayAbonnement> UpdateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default);
 }

@@ -80,7 +80,55 @@ public class AbonnementsService : IAbonnementsService
                     "Cet abonnement n'existe pas.");
             }
 
+            if (entity.EstActif == false)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'est plus actif.");
+            }
+
             _ = _mapper.Map(abonnement, entity);
+
+            return _mapper.Map<Abonnement>(entity);
+        }
+        catch(Exception ex)
+        {
+            throw new Exception("Erreur lors de la mise à jour de l'abonnement.", ex);
+        }
+    }
+
+    public async Task<Abonnement> UpdateSubscriptionAsync(Abonnement abonnement, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            AbonnementEntity? entity = await _context.Abonnements.FindAsync([abonnement.Id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'existe pas.");
+            }
+
+            if (entity.EstActif == false)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'est plus actif.");
+            }
+
+            _ = _mapper.Map(abonnement, entity);
+
+            if (abonnement.CBInfosId == null)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'a pas d'alias");
+            }
+
+            CBInfos cbInfos = await _cbInfosService.GetCBInfosByIdAsync((Guid)abonnement.CBInfosId, cancellationToken);
+
+            LienSystempayAbonnement lien = await _systempayService.UpdateSubscription(abonnement, cbInfos.Alias, cancellationToken);
+
+            LienSystempayAbonnementEntity lienEntity = _mapper.Map<LienSystempayAbonnementEntity>(lien);
+
+            _ = await _context.LiensSystempayAbonnements.AddAsync(lienEntity, cancellationToken);
 
             return _mapper.Map<Abonnement>(entity);
         }
@@ -94,6 +142,12 @@ public class AbonnementsService : IAbonnementsService
     {
         try
         {
+            if (abonnement.EstActif == false)
+            {
+                throw new ArgumentException(
+                    "Cet abonnement n'est plus actif.");
+            }
+
             if (abonnement.CBInfosId == null)
             {
                 throw new ArgumentException(

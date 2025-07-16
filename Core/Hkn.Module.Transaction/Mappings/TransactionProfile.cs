@@ -2,6 +2,7 @@
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Models;
+using Microsoft.AspNetCore.Components;
 
 namespace Hkn.Module.Transactions.Mappings;
 
@@ -348,5 +349,15 @@ class TransactionProfile : Profile
         _ = CreateMap<CBInfosEntity, CBInfos>();
 
         _ = CreateMap<CBInfos, CBInfosEntity>();
+
+        _ = CreateMap<LienSystempayAbonnementEntity, LienSystempayAbonnement>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.Alias, o => o.MapFrom(n => n.Alias));
+
+        _ = CreateMap<LienSystempayAbonnement, LienSystempayAbonnementEntity>()
+            .ForMember(e => e.ModuleId, o => o.MapFrom(n => n.ModuleId))
+            .ForMember(e => e.SystempayId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.Alias, o => o.MapFrom(n => n.Alias));
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Infrastructure.SqlServer.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,5 +17,7 @@ public class LienSystempayAbonnementEntityConfiguration : IEntityTypeConfigurati
         _ = builder.Property(x => x.Alias)
             .HasMaxLength(Constantes.StringLong)
             .IsRequired();
+
+        _ = builder.ConfigureAuditableEntity();
     }
 }

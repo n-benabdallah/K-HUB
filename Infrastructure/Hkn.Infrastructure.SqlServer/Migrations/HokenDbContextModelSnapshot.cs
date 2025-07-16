@@ -1078,7 +1078,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<DateTimeOffset>("DebutDate")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTimeOffset>("FinDate")
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .IsRequired()
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Frequence")
@@ -1145,9 +1149,24 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("ModuleId", "SystempayId");
 
-                    b.ToTable("LienSystempayAbonnement", "Transactions");
+                    b.ToTable("LiensSystempayAbonnements", "Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.LienSystempayTransactionCBEntity", b =>

@@ -29,7 +29,7 @@ public class CreerAbonnementPaiementRecurrentCommand : IRequest<Abonnement>
 
             try
             {
-                MettreAJourAbonnementCommand majCommand = _mapper.Map<MettreAJourAbonnementCommand>(request);
+                RenseignerAbonnementCBInfosCommand majCommand = _mapper.Map<RenseignerAbonnementCBInfosCommand>(request);
                 Abonnement abonnement = await _mediator.Send(majCommand, cancellationToken);
 
                 DemarrerAbonnementCommand startCommand = _mapper.Map<DemarrerAbonnementCommand>(abonnement);
