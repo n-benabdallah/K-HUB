@@ -6,10 +6,6 @@ public class CreerTransactionCBCommandValidator : AbstractValidator<CreerTransac
 {
     public CreerTransactionCBCommandValidator()
     {
-        RuleFor(command => command.Mode)
-            .Equal(Enums.TransactionMode.CB)
-            .WithMessage("Le mode de la transaction doit être CB.");
-
         RuleFor(command => command.Montant)
             .GreaterThanOrEqualTo(1)
             .WithMessage("Le montant doit être supérieur à 1 euro.");

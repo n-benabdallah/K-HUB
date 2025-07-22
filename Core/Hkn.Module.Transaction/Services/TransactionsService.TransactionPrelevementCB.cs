@@ -102,4 +102,21 @@ public partial class TransactionsService : ITransactionsService
             throw new Exception("Erreur lors de la mise à jour du statut de la transaction prelevement CB.", ex);
         }
     }
+
+    public async Task<TransactionPrelevementCB> CancelTransactionPrelevementCBAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            TransactionEntity? entity = await _context.TransactionsPrelevementCB.FindAsync([id], cancellationToken: cancellationToken);
+            TransactionPrelevementCB transaction = _mapper.Map<TransactionPrelevementCB>(entity);
+
+            TransactionPrelevementCB canceledTransaction = await _systempayService.CancelPaymentOrder(transaction, cancellationToken);
+
+            return canceledTransaction;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de l'annulation de la transaction prelevement CB.", ex);
+        }
+    }
 }

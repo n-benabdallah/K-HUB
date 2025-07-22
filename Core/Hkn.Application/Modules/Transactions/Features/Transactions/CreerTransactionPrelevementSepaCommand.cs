@@ -11,7 +11,6 @@ public class CreerTransactionPrelevementSepaCommand : IRequest<TransactionPrelev
 {
     public required TransactionStatut Statut { get; set; }
     public required TransactionType Type { get; set; }
-    public required TransactionMode Mode { get; set; }
     public required float Montant { get; set; }
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
@@ -42,6 +41,7 @@ public class CreerTransactionPrelevementSepaCommand : IRequest<TransactionPrelev
                 TransactionPrelevementSepa dtoTransactionPrelevementSepa = _mapper.Map<TransactionPrelevementSepa>(request);
 
                 dtoTransactionPrelevementSepa.Id = Guid.NewGuid(); // MOCK  à changer quand il y aura LienTransaction
+                dtoTransactionPrelevementSepa.Mode = TransactionMode.Prelevement;
 
                 TransactionPrelevementSepa transactionPrelevementSepa = await _transactionsServices
                     .CreateTransactionPrelevementSepaAsync(

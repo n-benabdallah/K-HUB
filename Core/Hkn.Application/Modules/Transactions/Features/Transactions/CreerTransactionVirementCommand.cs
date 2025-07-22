@@ -11,7 +11,6 @@ public class CreerTransactionVirementCommand : IRequest<TransactionVirement>
 {
     public required TransactionStatut Statut { get; set; }
     public required TransactionType Type { get; set; }
-    public required TransactionMode Mode { get; set; }
     public required float Montant { get; set; }
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
@@ -41,6 +40,7 @@ public class CreerTransactionVirementCommand : IRequest<TransactionVirement>
                 TransactionVirement dtoTransactionVirement = _mapper.Map<TransactionVirement>(request);
 
                 dtoTransactionVirement.Id = Guid.NewGuid(); // MOCK  à changer quand il y aura LienTransaction
+                dtoTransactionVirement.Mode = TransactionMode.Virement;
 
                 TransactionVirement transactionVirement = await _transactionsServices
                     .CreateTransactionVirementAsync(

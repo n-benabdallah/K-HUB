@@ -19,14 +19,16 @@ public class SystempayService : ISystempayService
     private readonly ILogger<SystempayService> _logger;
     private readonly IMapper _mapper;
     private readonly ILiensSystempayTransactionsCBService _liensSystempayTransactionsCBService;
+    private readonly ILiensSystempayTransactionsPrelevementCBService _liensSystempayTransactionsPrelevementCBService;
     private readonly ILiensSystempayAbonnementsService _liensSystempayAbonnementsService;
 
-    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsCBService liensSystempayTransactionsService, ILiensSystempayAbonnementsService liensSystempayAbonnementsService)
+    public SystempayService(ILogger<SystempayService> logger, IMapper mapper, ILiensSystempayTransactionsCBService liensSystempayTransactionsService, ILiensSystempayTransactionsPrelevementCBService liensSystempayTransactionsPrelevementCBService, ILiensSystempayAbonnementsService liensSystempayAbonnementsService)
     {
         _logger = logger;
         _mapper = mapper;
         _credentials = new SystempayCredentials(SystempaySettings.Username, SystempaySettings.Password);
         _liensSystempayTransactionsCBService = liensSystempayTransactionsService;
+        _liensSystempayTransactionsPrelevementCBService = liensSystempayTransactionsPrelevementCBService;
         _liensSystempayAbonnementsService = liensSystempayAbonnementsService;
     }
 
@@ -264,7 +266,7 @@ public class SystempayService : ISystempayService
             {
                 Amount = (int)abonnement.MontantRecurrent * 100,
                 Currency = "EUR",
-                EffectDate = new DateTimeOffset(abonnement.DebutDate.Year, abonnement.DebutDate.Month, abonnement.DebutDate.Day, 0, 0, 0, abonnement.DebutDate.Offset).ToString("yyyy-MM-ddTHH:mm:sszzz"), // ou mettre date d'aujourd'hui ? car si abo.DebutDate j'ai peur que ça prenne 2 prelevements avec le premier prelevemnt qui est déjà passé en paymentOrder
+                EffectDate = CalculateEffectDate(abonnement.Frequence, abonnement.DebutDate),
                 PaymentMethodToken = alias,
                 Rrule = FormatFrequency(abonnement.Frequence, abonnement.FinDate!.Value, abonnement.PrelevementJour),
                 OrderId = abonnement.Id.ToString()
@@ -371,6 +373,36 @@ public class SystempayService : ISystempayService
         }
     }
 
+    public async Task<TransactionPrelevementCB> CancelPaymentOrder(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            LienSystempayTransactionPrelevementCB lien = await _liensSystempayTransactionsPrelevementCBService.GetLienByTransactionIdAsync(transaction.Id);
+
+            PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
+
+            JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
+            JObject data = JObject.Parse(JsonConvert.SerializeObject(order, camelSettings));
+
+            SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
+
+            if (results == null)
+            {
+                throw new ArgumentException(
+                    "Ce paymentOrder n'existe pas");
+            }
+
+            _ = _mapper.Map<SystempayAnswer, TransactionPrelevementCB>(results, transaction);
+
+            return transaction;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw new Exception("Erreur lors de l'annulation du paymentOrder.", e);
+        }
+    }
+
     public async Task<bool> CancelSubscription(Guid abonnementId, CancellationToken cancellationToken = default)
     {
         try
@@ -433,5 +465,45 @@ public class SystempayService : ISystempayService
             default:
                 throw new Exception("Cette fréquence n'existe pas");
         }
+    }
+
+    private string CalculateEffectDate(AbonnementFrequence frequence, DateTimeOffset debutDate)
+    {
+        int annee = debutDate.Year;
+        int mois = debutDate.Month;
+        int jour = debutDate.Day;
+
+        switch (frequence)
+        {
+            case (AbonnementFrequence.Mensuel):
+                mois += 1;
+                mois %= 12;
+                if (mois == 0)
+                    mois = 12;
+                if (mois == 1)
+                    annee += 1;
+                break;
+            case (AbonnementFrequence.Trimestriel):
+                mois += 4;
+                mois %= 12;
+                if (mois == 0)
+                    mois = 12;
+                if (mois <= 4)
+                    annee += 1;
+                break;
+            case (AbonnementFrequence.Semestriel):
+                mois += 6;
+                mois %= 12;
+                if (mois == 0)
+                    mois = 12;
+                if (mois <= 6)
+                    annee += 1;
+                break;
+            case (AbonnementFrequence.Annuel):
+                annee += 1;
+                break;
+        }
+
+        return new DateTimeOffset(annee, mois, jour, 0, 0, 0, debutDate.Offset).ToString("yyyy-MM-ddTHH:mm:sszzz");
     }
 }

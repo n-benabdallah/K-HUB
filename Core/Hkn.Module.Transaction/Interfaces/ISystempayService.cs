@@ -18,4 +18,5 @@ public interface ISystempayService
     Task<string?> GetAliasByTransactionId(Guid transactionId, CancellationToken cancellationToken = default);
     Task<bool> CancelSubscription(Guid abonnementId, CancellationToken cancellationToken = default);
     Task<LienSystempayAbonnement> UpdateSubscription(Abonnement abonnement, string alias, CancellationToken cancellationToken = default);
+    Task<TransactionPrelevementCB> CancelPaymentOrder(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
 }

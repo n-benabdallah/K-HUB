@@ -49,10 +49,8 @@ public class CreerAbonnementPremierPaiementCommand : IRequest<TransactionPreleve
                 Abonnement abonnement = await _mediator.Send(abonnementCommand, cancellationToken);
 
                 CreerTransactionPrelevementCBCommand transactionPrelevementCBCommand = _mapper.Map<CreerTransactionPrelevementCBCommand>(request);
-                transactionPrelevementCBCommand.Montant = request.MontantInitial;
                 transactionPrelevementCBCommand.AbonnementId = abonnement.Id;
-                transactionPrelevementCBCommand.Mode = TransactionMode.PrelevementCB;
-                transactionPrelevementCBCommand.Type = TransactionType.Credit;
+
                 TransactionPrelevementCB transactionPrelevementCB = await _mediator.Send(transactionPrelevementCBCommand, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

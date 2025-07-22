@@ -104,15 +104,15 @@ public partial class TransactionsService : ITransactionsService
         try
         {
             TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken); 
-            TransactionCB transactionCB = _mapper.Map<TransactionCB>(entity);
+            TransactionCB transaction = _mapper.Map<TransactionCB>(entity);
 
-            TransactionCB? canceledTransactionCB = await _systempayService.CancelPaymentOrder(transactionCB, cancellationToken);
+            TransactionCB? canceledTransaction = await _systempayService.CancelPaymentOrder(transaction, cancellationToken);
 
-            return canceledTransactionCB;
+            return canceledTransaction;
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de la transaction par son Id Externe.", ex);
+            throw new Exception("Erreur lors de l'annulation de la transaction CB.", ex);
         }
     }
 
@@ -149,20 +149,6 @@ public partial class TransactionsService : ITransactionsService
             throw new Exception("Erreur lors de la vérification de la conformité des transactions CB.", ex);
         }
     }
-
-    //public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
-    //{
-    //    try
-    //    {
-            
-    //            await UpdateTransactionStatusAsync(id, cancellationToken);
-            
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
-    //    }
-    //}
 
      public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
      {

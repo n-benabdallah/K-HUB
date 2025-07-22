@@ -6,10 +6,6 @@ class CreerTransactionPrelevementSepaCommandValidator : AbstractValidator<CreerT
 {
     public CreerTransactionPrelevementSepaCommandValidator()
     {
-        RuleFor(command => command.Mode)
-            .Equal(Enums.TransactionMode.Prelevement)
-            .WithMessage("Le mode de la transaction doit être prelevement SEPA.");
-
         RuleFor(command => command.Montant)
             .GreaterThanOrEqualTo(1)
             .WithMessage("Le montant doit être supérieur à 1 euro.");

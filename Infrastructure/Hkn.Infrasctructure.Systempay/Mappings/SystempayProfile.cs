@@ -80,7 +80,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount)) // TODO : Converstion
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.HokenRibId, o => o.Ignore())
@@ -97,7 +97,7 @@ public class SystempayProfile : Profile
 
         // Requete
         _ = CreateMap<TransactionCB, PaymentOrder>()
-            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant))) // TODO : Converstion
+            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant)))
             .ForMember(e => e.Currency, o => o.MapFrom(n => DeviseTrad(n.Devise.ToString())))
             .ForMember(e => e.ChannelDetails, o => o.Ignore())
             .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId))
@@ -136,7 +136,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount)) // TODO : Converstion
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.HokenRibId, o => o.Ignore())
@@ -153,7 +153,7 @@ public class SystempayProfile : Profile
 
         // Requete
         _ = CreateMap<TransactionPrelevementCB, PaymentOrder>()
-            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant))) // TODO : Converstion
+            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant)))
             .ForMember(e => e.Currency, o => o.MapFrom(n => DeviseTrad(n.Devise.ToString())))
             .ForMember(e => e.ChannelDetails, o => o.Ignore())
             .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId))
@@ -189,6 +189,9 @@ public class SystempayProfile : Profile
         _ = CreateMap<LienSystempayTransactionCB, PaymentOrder>()
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
 
+        _ = CreateMap<LienSystempayTransactionPrelevementCB, PaymentOrder>()
+            .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
+
         _ = CreateMap<SystempayAnswer, PaymentOrder>();
         _ = CreateMap<SystempayAnswer, SystempayTransaction>();
 
@@ -198,7 +201,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount)) // TODO : Converstion
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
             .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.HokenRibId, o => o.Ignore())

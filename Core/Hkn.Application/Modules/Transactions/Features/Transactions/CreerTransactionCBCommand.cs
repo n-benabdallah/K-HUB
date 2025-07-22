@@ -11,7 +11,6 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
 {
     public required TransactionStatut Statut { get; set; }
     public required TransactionType Type { get; set; }
-    public required TransactionMode Mode { get; set; }
     public required float Montant { get; set; }
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
     public string Libelle { get; set; }
@@ -39,6 +38,7 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
                 TransactionCB dtoTransactionCB = _mapper.Map<TransactionCB>(request);
 
                 dtoTransactionCB.Id = Guid.NewGuid(); // MOCK  à changer quand il y aura LienTransaction
+                dtoTransactionCB.Mode = TransactionMode.CB;
 
                 TransactionCB transactionCB = await _transactionsServices
                     .CreateTransactionCBAsync(

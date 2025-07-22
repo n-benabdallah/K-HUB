@@ -45,6 +45,7 @@ public class TransactionProfile : Profile
             .ForMember(e => e.CBInfosId, opt => opt.Ignore());
 
         _ = CreateMap<CreerAbonnementPremierPaiementCommand, CreerTransactionPrelevementCBCommand>()
+            .ForMember(e => e.Montant, opt => opt.MapFrom(e => e.MontantInitial))
             .ForMember(e => e.AbonnementId, opt => opt.Ignore());
 
         _ = CreateMap<CreerAbonnementPremierPaiementCommand, CreerAbonnementCommand>();
