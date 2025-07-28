@@ -81,6 +81,11 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
+            if (await _systempayService.CheckIfExist(transaction.ModuleId))
+            {
+                await _systempayService.UpdatePaymentOrder(transaction, cancellationToken);
+            }
+
             _ = _mapper.Map(transaction, entity);
 
             return _mapper.Map<TransactionPrelevementCB>(entity);

@@ -4,7 +4,6 @@ using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Interfaces;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.Transactions.Services;
@@ -127,7 +126,7 @@ public class CBInfosService : ICBInfosService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour du statut de la transaction prelevement CB.", ex);
+            throw new Exception("Erreur lors de la récupération des CB infos dans systempay.", ex);
         }
     }
 }

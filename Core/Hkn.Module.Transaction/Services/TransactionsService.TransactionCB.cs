@@ -56,11 +56,11 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default)
+    public async Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
-            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([transactionCB.ModuleId], cancellationToken: cancellationToken);
+            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
 
             if (entity == null)
             {
@@ -85,11 +85,12 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
-            LienSystempayTransactionCB lienEntity = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transactionCB.ModuleId, cancellationToken);
+            if (await _systempayService.CheckIfExist(transaction.ModuleId))
+            {
+                await _systempayService.UpdatePaymentOrder(transaction, cancellationToken);
+            }
 
-            TransactionCB updatedTransaction = await _systempayService.UpdatePaymentOrder(transactionCB, lienEntity.SystempayId, cancellationToken);
-
-            _ = _mapper.Map(updatedTransaction, entity);
+            _ = _mapper.Map(transaction, entity);
 
             return _mapper.Map<TransactionCB>(entity);
         }
@@ -103,7 +104,7 @@ public partial class TransactionsService : ITransactionsService
     {
         try
         {
-            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken); 
+            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
             TransactionCB transaction = _mapper.Map<TransactionCB>(entity);
 
             TransactionCB? canceledTransaction = await _systempayService.CancelPaymentOrder(transaction, cancellationToken);
@@ -122,14 +123,14 @@ public partial class TransactionsService : ITransactionsService
         {
             List<Transaction> transactionsSuspectes = [];
 
-            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente }; 
+            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
             List<TransactionCB> transactionsAVerifier = await FilterTransactionsAsync<TransactionCB, TransactionCBFiltre>(filtre, cancellationToken);
 
             foreach (TransactionCB transactionAVerifier in transactionsAVerifier)
             {
-                if (await _systempayService.CheckIfExist(transactionAVerifier.Id, cancellationToken) )
+                if (await _systempayService.CheckIfExist(transactionAVerifier.ModuleId, cancellationToken))
                 {
-                    Transaction? systempayTransaction = await _systempayService.GetPaymentOrder(transactionAVerifier, cancellationToken); 
+                    Transaction? systempayTransaction = await _systempayService.GetPaymentOrder(transactionAVerifier, cancellationToken);
 
                     if (transactionAVerifier.Statut != systempayTransaction.Statut)
                     {
@@ -140,7 +141,7 @@ public partial class TransactionsService : ITransactionsService
                 {
                     transactionsSuspectes.Add(transactionAVerifier);
                 }
-            }                        
+            }
 
             return transactionsSuspectes;
         }
@@ -150,8 +151,8 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-     public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
-     {
+    public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
+    {
         try
         {
             foreach (Guid id in oldTransactionsId)
@@ -175,7 +176,7 @@ public partial class TransactionsService : ITransactionsService
                 {
                     oldTransaction.Statut = TransactionStatut.Expire;
                 }
-                
+
                 _ = _mapper.Map(oldTransaction, entity);
             }
         }
@@ -183,5 +184,5 @@ public partial class TransactionsService : ITransactionsService
         {
             throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
         }
-     }
+    }
 }

@@ -21,6 +21,7 @@ public partial class TransactionsService : ITransactionsService
     private readonly ILotPrelevementsService _lotsPrelevementsService;
     private readonly ILotVirementsService _lotsVirementsService;
     private readonly IXmlSepaGeneratorService _xmlSepaGeneratorService;
+    private readonly IAbonnementsService _abonnementsService;
 
     public TransactionsService(
         ILogger<TransactionsService> logger,
@@ -31,7 +32,8 @@ public partial class TransactionsService : ITransactionsService
         ILiensSystempayTransactionsPrelevementCBService liensSystempayTransactionsPrelevementCBService,
         ILotPrelevementsService lotsPrelevementsService,
         ILotVirementsService lotsVirementsService,
-        IXmlSepaGeneratorService xmlSepaGeneratorService)
+        IXmlSepaGeneratorService xmlSepaGeneratorService, 
+        IAbonnementsService abonnementsService)
     {
         _logger = logger;
         _context = context;
@@ -42,6 +44,7 @@ public partial class TransactionsService : ITransactionsService
         _lotsPrelevementsService = lotsPrelevementsService;
         _lotsVirementsService = lotsVirementsService;
         _xmlSepaGeneratorService = xmlSepaGeneratorService;
+        _abonnementsService = abonnementsService;
     }
 
     public async Task<Transaction> CreateTransactionAsync(Transaction transaction, CancellationToken cancellationToken = default)

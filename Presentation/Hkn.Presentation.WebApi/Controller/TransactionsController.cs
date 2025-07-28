@@ -316,6 +316,7 @@ public partial class TransactionsController : ControllerBase
         return Ok(result);
     }
 
+    [Obsolete]
     /// <summary>
     /// Créer une transaction PrelevementCB
     /// </summary>

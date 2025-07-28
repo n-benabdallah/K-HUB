@@ -66,23 +66,17 @@ public class SystempayProfile : Profile
         return null;
     }
 
-     private float MontantToAmount(float montant)
-    {
-        return montant * 100;
-    }
-
     public SystempayProfile()
     {
-        // Resultat
         _ = CreateMap<PaymentOrder, TransactionCB>()
             .ForMember(e => e.Id, o => o.Ignore())
             .ForMember(e => e.ModuleId, o => o.Ignore())
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount / 100))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
-            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
+            .ForMember(e => e.Libelle, o => o.Ignore())
             .ForMember(e => e.HokenRibId, o => o.Ignore())
             .ForMember(e => e.TransactionDate, o => o.Ignore())
             .ForMember(e => e.CreationDate, o => o.Ignore())
@@ -95,9 +89,8 @@ public class SystempayProfile : Profile
             .ForMember(e => e.SuppressionUserId, o => o.Ignore())
             .ForMember(e => e.ExpirationLienDate, o => o.MapFrom(n => n.ExpirationDate));
 
-        // Requete
         _ = CreateMap<TransactionCB, PaymentOrder>()
-            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant)))
+            .ForMember(e => e.Amount, o => o.MapFrom(n => n.Montant * 100))
             .ForMember(e => e.Currency, o => o.MapFrom(n => DeviseTrad(n.Devise.ToString())))
             .ForMember(e => e.ChannelDetails, o => o.Ignore())
             .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId))
@@ -128,19 +121,20 @@ public class SystempayProfile : Profile
             .ForMember(e => e.RedirectSuccessTimeout, o => o.Ignore())
             .ForMember(e => e.RedirectErrorTimeout, o => o.Ignore())
             .ForMember(e => e.Customer, o => o.Ignore())
-            .ForMember(e => e.ExpirationDate, o=> o.MapFrom(n => n.ExpirationLienDate.DateTime));
-        
+            .ForMember(e => e.ExpirationDate, o => o.MapFrom(n => n.ExpirationLienDate.DateTime));
+
         _ = CreateMap<PaymentOrder, TransactionPrelevementCB>()
             .ForMember(e => e.Id, o => o.Ignore())
             .ForMember(e => e.ModuleId, o => o.Ignore())
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount / 100))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
-            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
+            .ForMember(e => e.Libelle, o => o.Ignore())
             .ForMember(e => e.HokenRibId, o => o.Ignore())
             .ForMember(e => e.TransactionDate, o => o.Ignore())
+            .ForMember(e => e.MetaData, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.ModificationDate, o => o.Ignore())
             .ForMember(e => e.SuppressionDate, o => o.Ignore())
@@ -149,11 +143,11 @@ public class SystempayProfile : Profile
             .ForMember(e => e.CreationUserId, o => o.Ignore())
             .ForMember(e => e.ModificationUserId, o => o.Ignore())
             .ForMember(e => e.SuppressionUserId, o => o.Ignore())
-            .ForMember(e => e.PrelevementDate, o => o.Ignore());
+            .ForMember(e => e.PrelevementDate, o => o.Ignore())
+            .ForMember(e => e.AbonnementId, o => o.Ignore());
 
-        // Requete
         _ = CreateMap<TransactionPrelevementCB, PaymentOrder>()
-            .ForMember(e => e.Amount, o => o.MapFrom(n => MontantToAmount(n.Montant)))
+            .ForMember(e => e.Amount, o => o.MapFrom(n => n.Montant * 100))
             .ForMember(e => e.Currency, o => o.MapFrom(n => DeviseTrad(n.Devise.ToString())))
             .ForMember(e => e.ChannelDetails, o => o.Ignore())
             .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId))
@@ -184,7 +178,7 @@ public class SystempayProfile : Profile
             .ForMember(e => e.RedirectSuccessTimeout, o => o.Ignore())
             .ForMember(e => e.RedirectErrorTimeout, o => o.Ignore())
             .ForMember(e => e.Customer, o => o.Ignore())
-            .ForMember(e => e.ExpirationDate, o=> o.Ignore());
+            .ForMember(e => e.ExpirationDate, o => o.Ignore());
 
         _ = CreateMap<LienSystempayTransactionCB, PaymentOrder>()
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
@@ -192,8 +186,10 @@ public class SystempayProfile : Profile
         _ = CreateMap<LienSystempayTransactionPrelevementCB, PaymentOrder>()
             .ForMember(e => e.PaymentOrderId, o => o.MapFrom(n => n.SystempayId));
 
-        _ = CreateMap<SystempayAnswer, PaymentOrder>();
-        _ = CreateMap<SystempayAnswer, SystempayTransaction>();
+        _ = CreateMap<LienSystempayAbonnement, Subscription>()
+            .ForMember(e => e.SubscriptionId, o => o.MapFrom(n => n.SystempayId))
+            .ForMember(e => e.PaymentMethodToken, o => o.MapFrom(n => n.Alias))
+            .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId));
 
         _ = CreateMap<SystempayAnswer, TransactionCB>()
             .ForMember(e => e.Id, o => o.Ignore())
@@ -201,11 +197,12 @@ public class SystempayProfile : Profile
             .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
             .ForMember(e => e.Mode, o => o.Ignore())
             .ForMember(e => e.Type, o => o.Ignore())
-            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount))
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount / 100))
             .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
-            .ForMember(e => e.Libelle, o => o.MapFrom(n => n.Message))
+            .ForMember(e => e.Libelle, o => o.Ignore())
             .ForMember(e => e.HokenRibId, o => o.Ignore())
             .ForMember(e => e.TransactionDate, o => o.Ignore())
+            .ForMember(e => e.MetaData, o => o.MapFrom(n => n.Message))
             .ForMember(e => e.CreationDate, o => o.Ignore())
             .ForMember(e => e.ModificationDate, o => o.Ignore())
             .ForMember(e => e.SuppressionDate, o => o.Ignore())
@@ -215,6 +212,29 @@ public class SystempayProfile : Profile
             .ForMember(e => e.ModificationUserId, o => o.Ignore())
             .ForMember(e => e.SuppressionUserId, o => o.Ignore())
             .ForMember(e => e.ExpirationLienDate, o => o.MapFrom(n => n.ExpirationDate));
+
+        _ = CreateMap<SystempayAnswer, TransactionPrelevementCB>()
+            .ForMember(e => e.Id, o => o.Ignore())
+            .ForMember(e => e.ModuleId, o => o.Ignore())
+            .ForMember(e => e.Statut, o => o.MapFrom(n => OrderStatusToStatus(n.PaymentOrderStatus)))
+            .ForMember(e => e.Mode, o => o.Ignore())
+            .ForMember(e => e.Type, o => o.Ignore())
+            .ForMember(e => e.Montant, o => o.MapFrom(n => n.Amount / 100))
+            .ForMember(e => e.Devise, o => o.MapFrom(n => DeviseTrad(n.Currency)))
+            .ForMember(e => e.Libelle, o => o.Ignore())
+            .ForMember(e => e.HokenRibId, o => o.Ignore())
+            .ForMember(e => e.TransactionDate, o => o.Ignore())
+            .ForMember(e => e.MetaData, o => o.MapFrom(n => n.Message))
+            .ForMember(e => e.CreationDate, o => o.Ignore())
+            .ForMember(e => e.ModificationDate, o => o.Ignore())
+            .ForMember(e => e.SuppressionDate, o => o.Ignore())
+            .ForMember(e => e.EstSupprime, o => o.Ignore())
+            .ForMember(e => e.SuppressionToken, o => o.Ignore())
+            .ForMember(e => e.CreationUserId, o => o.Ignore())
+            .ForMember(e => e.ModificationUserId, o => o.Ignore())
+            .ForMember(e => e.SuppressionUserId, o => o.Ignore())
+            .ForMember(e => e.PrelevementDate, o => o.Ignore())
+            .ForMember(e => e.AbonnementId, o => o.Ignore());
 
         _ = CreateMap<SystempayAnswer, CBInfos>()
             .ForMember(e => e.Id, o => o.Ignore())
@@ -224,19 +244,19 @@ public class SystempayProfile : Profile
             .ForMember(e => e.FinDate, o => o.MapFrom(n => n.TokenDetails == null ? null :  CBInfosToDateExpiration(n.TokenDetails.ExpiryMonth, n.TokenDetails.ExpiryYear)))
             .ForMember(e => e.EstActif, o => o.MapFrom(n => CBStatusToBool(n.Status)));
 
-        _ = CreateMap<LienSystempayAbonnement, Subscription>()
-            .ForMember(e => e.SubscriptionId, o => o.MapFrom(n => n.SystempayId))
-            .ForMember(e => e.PaymentMethodToken, o => o.MapFrom(n => n.Alias))
-            .ForMember(e => e.OrderId, o => o.MapFrom(n => n.ModuleId));
-
         _ = CreateMap<SystempayAnswer, Abonnement>()
             .ForMember(e => e.Id, o => o.Ignore())
             .ForMember(e => e.MontantInitial, o => o.Ignore())
-            .ForMember(e => e.MontantRecurrent, o => o.MapFrom(n => n.Amount))
+            .ForMember(e => e.MontantRecurrent, o => o.MapFrom(n => n.Amount / 100))
             .ForMember(e => e.DebutDate, o => o.Ignore())
             .ForMember(e => e.FinDate, o => o.Ignore())
             .ForMember(e => e.Frequence, o => o.Ignore())
             .ForMember(e => e.PrelevementJour, o => o.Ignore())
-            .ForMember(e => e.CBInfosId, o => o.Ignore());
+            .ForMember(e => e.CBInfosId, o => o.Ignore())
+            .ForMember(e => e.EstActif, o => o.Ignore());
+
+        _ = CreateMap<SystempayAnswer, PaymentOrder>();
+
+        _ = CreateMap<SystempayAnswer, SystempayTransaction>();
     }
 }

@@ -19,7 +19,7 @@ public class CreerTransactionPrelevementSepaCommand : IRequest<TransactionPrelev
     public Guid MandatId { get; set; }
     public DateTimeOffset? TransfertDate { get; set; }
     public DateTimeOffset? PrelevementDate { get; set; }
-    public Guid? LotId { get; set; }
+    //public Guid? LotId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionPrelevementSepaCommand, TransactionPrelevementSepa>
     {

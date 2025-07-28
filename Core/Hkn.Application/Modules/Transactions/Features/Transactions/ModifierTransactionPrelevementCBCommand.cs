@@ -29,6 +29,21 @@ public class ModifierTransactionPrelevementCBCommand : IRequest<TransactionPrele
                     dto,
                     cancellationToken);
 
+            //if (dto.AbonnementId != null)
+            //{
+            //    Abonnement dtoAbonnement = await _abonnementsService
+            //        .GetAbonnementByIdAsync(
+            //            (Guid)dto.AbonnementId,
+            //            cancellationToken);
+
+            //    dtoAbonnement.MontantInitial = dto.Montant;
+
+            //    await _abonnementsService
+            //        .UpdateAbonnementAsync(
+            //            dtoAbonnement,
+            //            cancellationToken);
+            //}
+
             _ = await _context.SaveChangesAsync(cancellationToken);
 
             return transaction;

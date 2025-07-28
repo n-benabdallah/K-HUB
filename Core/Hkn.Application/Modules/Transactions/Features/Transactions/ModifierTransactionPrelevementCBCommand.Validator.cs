@@ -7,7 +7,7 @@ public class ModifierTransactionPrelevementCBCommandValidator : AbstractValidato
     public ModifierTransactionPrelevementCBCommandValidator()
     {
         RuleFor(command => command.Transaction.Mode)
-            .Equal(Enums.TransactionMode.Prelevement)
+            .Equal(Enums.TransactionMode.PrelevementCB)
             .WithMessage("Le mode de la transaction doit être prelevement CB.");
 
         RuleFor(command => command.Transaction.Montant)

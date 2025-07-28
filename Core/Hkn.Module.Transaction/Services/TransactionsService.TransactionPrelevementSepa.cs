@@ -120,6 +120,8 @@ public partial class TransactionsService : ITransactionsService
                     transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
                 });
             });
+            await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaFirstGroupee, true, cancellationToken);
+
             transactionsSepaRecurrGroupee = transactionsSepaRecurr.Where(t => t.PrelevementDate != null).GroupBy(t => t.PrelevementDate.Value.Date).Select(g => g.ToList()).ToList();
             transactionsSepaRecurrGroupee.ForEach(async groupe =>
             {
@@ -133,39 +135,45 @@ public partial class TransactionsService : ITransactionsService
                     transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
                 });
             });
+            await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaRecurrGroupee, false, cancellationToken);
         }
         else
         {
             DateTimeOffset transfertDateNow = DateTimeOffset.Now;
-            LotPrelevements lotFirst = new() { TransfertDate = transfertDateNow, SommeTotale = transactionsSepaFirst.Sum(e => e.Montant), NombreTransactions = transactionsSepaFirst.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
-            LotPrelevements dbLotFirst = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotFirst, cancellationToken);
-            transactionsSepaFirst.ForEach(async transaction =>
+            if (transactionsSepaFirst.Count > 0)
             {
-                transaction.Statut = TransactionStatut.Transfere;
-                transaction.TransfertDate = transfertDateNow;
-                transaction.PrelevementDate = newPrelevementDate;
-                transaction.LotId = dbLotFirst.Id;
-                transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
-            });
-            transactionsSepaFirstGroupee = [transactionsSepaFirst];
+                LotPrelevements lotFirst = new() { TransfertDate = transfertDateNow, SommeTotale = transactionsSepaFirst.Sum(e => e.Montant), NombreTransactions = transactionsSepaFirst.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
+                LotPrelevements dbLotFirst = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotFirst, cancellationToken);
+                transactionsSepaFirst.ForEach(async transaction =>
+                {
+                    transaction.Statut = TransactionStatut.Transfere;
+                    transaction.TransfertDate = transfertDateNow;
+                    transaction.PrelevementDate = newPrelevementDate;
+                    transaction.LotId = dbLotFirst.Id;
+                    transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
+                });
+                transactionsSepaFirstGroupee = [transactionsSepaFirst];
 
-
-            LotPrelevements lotRecurr = new() { TransfertDate = transfertDateNow, SommeTotale = transactionsSepaRecurr.Sum(e => e.Montant), NombreTransactions = transactionsSepaRecurr.Count , CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
-            LotPrelevements dbLotRecurr = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotRecurr, cancellationToken);
-            transactionsSepaRecurr.ForEach(async transaction =>
+                await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaFirstGroupee, true, cancellationToken);
+            }
+            
+            if (transactionsSepaRecurr.Count > 0)
             {
-                transaction.Statut = TransactionStatut.Transfere;
-                transaction.TransfertDate = transfertDateNow;
-                transaction.PrelevementDate = newPrelevementDate;
-                transaction.LotId = dbLotRecurr.Id;
-                transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
-            });
-            transactionsSepaRecurrGroupee = [transactionsSepaRecurr];
+                LotPrelevements lotRecurr = new() { TransfertDate = transfertDateNow, SommeTotale = transactionsSepaRecurr.Sum(e => e.Montant), NombreTransactions = transactionsSepaRecurr.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
+                LotPrelevements dbLotRecurr = await _lotsPrelevementsService.CreateLotPrelevementsAsync(lotRecurr, cancellationToken);
+                transactionsSepaRecurr.ForEach(async transaction =>
+                {
+                    transaction.Statut = TransactionStatut.Transfere;
+                    transaction.TransfertDate = transfertDateNow;
+                    transaction.PrelevementDate = newPrelevementDate;
+                    transaction.LotId = dbLotRecurr.Id;
+                    transaction = await UpdateTransactionPrelevementSepaAsync(transaction);
+                });
+                transactionsSepaRecurrGroupee = [transactionsSepaRecurr];
+
+                await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaRecurrGroupee, false, cancellationToken);
+            }
         }
-
-        // Génération d'un xml sepa pour chaque groupe de lots
-        await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaFirstGroupee, true, cancellationToken);
-        await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaRecurrGroupee, false, cancellationToken);
     }
 
     public async Task TansactionsPrelevees(List<Guid> idsTransactionsPrelevees, DateTimeOffset datePrelevement, CancellationToken cancellationToken = default)
