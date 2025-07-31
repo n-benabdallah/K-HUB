@@ -2,7 +2,9 @@
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
+using Hkn.Domain.Common.Enums;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.TransactionsRib.Services;
@@ -43,7 +45,7 @@ public class TransactionsRibService : ITransactionsRibService
         }
     }
 
-    public async Task<TransactionRib> DeleteTransactionRibAsync(Guid moduleId, CancellationToken cancellationToken = default)
+    public async Task<TransactionRib> SoftDeleteTransactionRibAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -53,6 +55,12 @@ public class TransactionsRibService : ITransactionsRibService
             {
                 throw new ArgumentException(
                     "Ce RIB n'existe pas.");
+            }
+
+            if (transactionRibEntity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce RIB a déjà été supprimé.");
             }
 
             _ = _context.TransactionsRib.Remove(transactionRibEntity);
@@ -97,6 +105,12 @@ public class TransactionsRibService : ITransactionsRibService
                     "Ce RIB n'existe pas.");
             }
 
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce RIB a été supprimé.");
+            }
+
             _ = _mapper.Map(transactionRib, entity);
 
             return _mapper.Map<TransactionRib>(entity);
@@ -104,6 +118,46 @@ public class TransactionsRibService : ITransactionsRibService
         catch (Exception ex)
         {
             throw new Exception("Erreur lors du mise à jour du RIB.", ex);
+        }
+    }
+
+    public async Task<List<TransactionRib>> FilterTransactionsRibsAsync(TransactionRibFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<TransactionRibEntity> query = _context.TransactionsRib.Where(x => true);
+
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+
+            if (filtre.Iban != null)
+                query = query.Where(x => x.Iban == filtre.Iban);
+            if (filtre.Bic != null)
+                query = query.Where(x => x.Bic == filtre.Bic);
+
+            if (filtre.Titulaire != null)
+                query = query.Where(x => x.Titulaire == filtre.Titulaire);
+            if (filtre.Type != null)
+                query = query.Where(x => x.Type == _mapper.Map<CoordonneesBancairesTypeEnum>(filtre.Type));
+            if (filtre.Domiciliation != null)
+                query = query.Where(x => EF.Functions.Like(x.Domiciliation, $"%{filtre.Domiciliation}%"));
+
+            if (filtre.SuppressionToken != null)
+                query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            if (filtre.SuppressionDate != null)
+                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            if (filtre.ModificationDate != null)
+                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+
+            List<TransactionRibEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<TransactionRib>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des mandats.", ex);
         }
     }
 }

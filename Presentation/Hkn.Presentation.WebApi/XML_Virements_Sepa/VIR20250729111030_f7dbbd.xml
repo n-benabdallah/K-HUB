@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>VIR20250729091030</MsgId>
+      <CreDtTm>2025-07-29T09:10:30</CreDtTm>
+      <NbOfTxs>2</NbOfTxs>
+      <CtrlSum>10</CtrlSum>
+      <InitgPty>
+        <Nm>HOKEN</Nm>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>f7dbbd42-c565-4cf6-618c-08ddce76cb01</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>true</BtchBookg>
+      <NbOfTxs>2</NbOfTxs>
+      <CtrlSum>10.00</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl>
+          <Cd>SEPA</Cd>
+        </SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>2025-07-31</ReqdExctnDt>
+      <Dbtr>
+        <Nm>HOKEN SAS</Nm>
+        <PstlAdr>
+          <Ctry>FR</Ctry>
+          <AdrLine>HOKEN SAS</AdrLine>
+          <AdrLine>HOKEN</AdrLine>
+        </PstlAdr>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>FR7630001007941234567890185</IBAN>
+        </Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BIC>CMCIFR2B</BIC>
+        </FinInstnId>
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>f157e852-bc18-4d0b-9df3-19577febf6d8</InstrId>
+          <EndToEndId>f157e852-bc18-4d0b-9df3-19577febf6d8</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">5.00</InstdAmt>
+        </Amt>
+        <CdtrAgt>
+          <FinInstnId>
+            <BIC>CMBRFR2BXXX</BIC>
+          </FinInstnId>
+        </CdtrAgt>
+        <Cdtr>
+          <Nm>LABLANCHE.O.C RJ</Nm>
+          <PstlAdr>
+            <Ctry>FR</Ctry>
+            <AdrLine>LABLANCHE.O.C RJ</AdrLine>
+            <AdrLine>CREDIT MUTUEL SUD OUEST</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7615589165140600068874333</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>string</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>2b2976a2-f76a-4397-a14d-6482aa8461e0</InstrId>
+          <EndToEndId>2b2976a2-f76a-4397-a14d-6482aa8461e0</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="EUR">5.00</InstdAmt>
+        </Amt>
+        <CdtrAgt>
+          <FinInstnId>
+            <BIC>CMBRFR2BXXX</BIC>
+          </FinInstnId>
+        </CdtrAgt>
+        <Cdtr>
+          <Nm>LABLANCHE.O.C RJ</Nm>
+          <PstlAdr>
+            <Ctry>FR</Ctry>
+            <AdrLine>LABLANCHE.O.C RJ</AdrLine>
+            <AdrLine>CREDIT MUTUEL SUD OUEST</AdrLine>
+          </PstlAdr>
+        </Cdtr>
+        <CdtrAcct>
+          <Id>
+            <IBAN>FR7615589165140600068874333</IBAN>
+          </Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>string</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

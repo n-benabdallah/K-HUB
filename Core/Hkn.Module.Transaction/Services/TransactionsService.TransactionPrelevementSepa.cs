@@ -92,8 +92,8 @@ public partial class TransactionsService : ITransactionsService
     public async Task GenerateXmlPrelevementsFileAsync(string ics, string hokenIban, DateTimeOffset debutPrelevementDate, DateTimeOffset finPrelevementDate, DateTimeOffset? newPrelevementDate, CancellationToken cancellationToken = default)
     {
         // Filtrage des transactions SEPA en attente split en deux groupes (first et recurr)
-        MandatFiltre filtreMandatFirst = new MandatFiltre() { FirstPrelevement = true, InclureSupprime = false, EstActif = true, ICS = ics };
-        MandatFiltre filtreMandatRecurr = new MandatFiltre() { FirstPrelevement = false, InclureSupprime = false, EstActif = true, ICS = ics };
+        MandatFiltre filtreMandatFirst = new MandatFiltre() { FirstPrelevement = true, InclureSupprime = false, InclureNonActif = false, ICS = ics };
+        MandatFiltre filtreMandatRecurr = new MandatFiltre() { FirstPrelevement = false, InclureSupprime = false, InclureNonActif = false, ICS = ics };
 
         TransactionPrelevementSepaFiltre filtreTransactionsFirst = new TransactionPrelevementSepaFiltre() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatFirst };
         TransactionPrelevementSepaFiltre filtreTransactionsRecurr = new TransactionPrelevementSepaFiltre() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatRecurr };

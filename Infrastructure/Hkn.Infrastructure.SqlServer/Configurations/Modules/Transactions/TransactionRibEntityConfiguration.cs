@@ -15,5 +15,7 @@ public class TransactionRibEntityConfiguration : IEntityTypeConfiguration<Transa
         _ = builder.HasKey(x => x.Id);
 
         _ = builder.ConfigureCoordonneesBancairesEntity();
+
+        _ = builder.ConfigureAuditableEntity();
     }
 }

@@ -68,7 +68,7 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async Task<Transaction> DeleteTransactionAsync(Guid moduleId, CancellationToken cancellationToken = default)
+    public async Task<Transaction> SoftDeleteTransactionAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -298,9 +298,6 @@ public partial class TransactionsService : ITransactionsService
                     if (filtrePrelevementSepa.MandatFiltre.FirstPrelevement is not null and false)
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate != null);
 
-                    if (filtrePrelevementSepa.MandatFiltre.Id != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.Id == filtrePrelevementSepa.MandatFiltre.Id);
-
                     if (!string.IsNullOrEmpty(filtrePrelevementSepa.MandatFiltre.RumId))
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.RumId == filtrePrelevementSepa.MandatFiltre.RumId);
 
@@ -322,8 +319,8 @@ public partial class TransactionsService : ITransactionsService
                     if (filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate != null)
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate <= filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate);
 
-                    if (filtrePrelevementSepa.MandatFiltre.EstActif != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstActif == filtrePrelevementSepa.MandatFiltre.EstActif);
+                    if (filtrePrelevementSepa.MandatFiltre.InclureNonActif != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstActif == filtrePrelevementSepa.MandatFiltre.InclureNonActif);
 
                     if (filtrePrelevementSepa.MandatFiltre.DebutDate != null)
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.DebutDate >= filtrePrelevementSepa.MandatFiltre.DebutDate);

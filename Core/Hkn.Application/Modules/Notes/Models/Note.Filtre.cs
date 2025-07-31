@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Notes.Enums;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace Hkn.Application.Modules.Notes.Models;
+
 public class NoteFiltre : IAuditableFiltre
 {
     public NoteStatut? Statut { get; set; }

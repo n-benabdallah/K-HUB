@@ -26,7 +26,7 @@ public class SupprimerTransactionCommand : IRequest<Transaction>
             Transaction dto = await _transactionsServices.GetTransactionByIdAsync(request.Id, cancellationToken);
 
             Transaction transaction = await _transactionsServices
-                .DeleteTransactionAsync(
+                .SoftDeleteTransactionAsync(
                     dto.ModuleId,
                     cancellationToken);
 

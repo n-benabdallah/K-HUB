@@ -126,7 +126,7 @@ class TransactionProfile : Profile
             .ForMember(e => e.ClientRibId, o => o.MapFrom(n => n.ClientRibId))
             .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
             .ForMember(e => e.VirementDate, o => o.MapFrom(n => n.VirementDate))
-            .ForMember(e => e.LotId, o => o.Ignore());
+            .ForMember(e => e.LotId, o => o.MapFrom(n => n.LotId));
 
         _ = CreateMap<TransactionVirement, TransactionVirementEntity>()
             .ForMember(e => e.ApplicationId, o => o.MapFrom(n => n.Id))
@@ -150,6 +150,7 @@ class TransactionProfile : Profile
             .ForMember(e => e.ClientRibId, o => o.MapFrom(n => n.ClientRibId))
             .ForMember(e => e.TransfertDate, o => o.MapFrom(n => n.TransfertDate))
             .ForMember(e => e.VirementDate, o => o.MapFrom(n => n.VirementDate))
+            .ForMember(e => e.LotId, o => o.MapFrom(n => n.LotId))
             .ForMember(e => e.Lot, o => o.Ignore());
 
         _ = CreateMap<TransactionPrelevementCBEntity, TransactionPrelevementCB>()

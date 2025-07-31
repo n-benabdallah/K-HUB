@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Taches.Models;
 using MediatR;
 
 namespace Hkn.Application.Modules.Taches.Features;
+
 public class FiltrerTachesQuery : IRequest<List<Tache>>
 {
     public required TacheFiltre Filtre { get; set; }

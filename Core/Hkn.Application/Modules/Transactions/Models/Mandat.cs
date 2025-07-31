@@ -1,6 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 
 namespace Hkn.Application.Modules.Transactions.Models;
+
 public class Mandat : IBornable, IAuditable
 {
     public Guid Id { get; set; }

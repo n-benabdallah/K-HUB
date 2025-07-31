@@ -117,7 +117,7 @@ public partial class TransactionsController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer une transaction
+    /// Supprimer logiquement une transaction
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>

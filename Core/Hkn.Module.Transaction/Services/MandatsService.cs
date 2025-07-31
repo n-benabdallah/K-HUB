@@ -3,6 +3,7 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.Mandats.Services;
@@ -44,7 +45,7 @@ public class MandatsService : IMandatsService
         }
     }
 
-    public async Task<Mandat> DeleteMandatAsync(Guid moduleId, CancellationToken cancellationToken = default)
+    public async Task<Mandat> SoftDeleteMandatAsync(Guid moduleId, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -122,7 +123,88 @@ public class MandatsService : IMandatsService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du mise à jour du mandat.", ex);
+            throw new Exception("Erreur lors de la mise à jour du mandat.", ex);
+        }
+    }
+
+    public async Task<List<Mandat>> FilterMandatsAsync(MandatFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<MandatEntity> query = _context.Mandats.Where(x => true);
+
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+            if (filtre.InclureNonActif is null or false)
+                query = query.Where(x => x.EstActif == true);
+            if (filtre.FirstPrelevement != null)
+                query = query.Where(x => filtre.FirstPrelevement == true ? x.DernierPrelevementDate == null : x.DernierPrelevementDate != null);
+
+            if (filtre.ICS != null)
+                query = query.Where(x => x.ICS == filtre.ICS);
+            if (filtre.RumId != null)
+                query = query.Where(x => x.RumId == filtre.RumId);
+            if (filtre.DossierId != null)
+                query = query.Where(x => x.DossierId == filtre.DossierId);
+            if (filtre.ClientRibId != null)
+                query = query.Where(x => x.ClientRibId == filtre.ClientRibId);
+            if (filtre.HokenRibId != null)
+                query = query.Where(x => x.HokenRibId == filtre.HokenRibId);
+
+            if (filtre.DebutDernierPrelevementDate != null)
+                query = query.Where(x => x.DernierPrelevementDate.HasValue && x.DernierPrelevementDate.Value.Date >= filtre.DebutDernierPrelevementDate.Value.Date);
+            if (filtre.FinDernierPrelevementDate != null)
+                query = query.Where(x => x.DernierPrelevementDate.HasValue && x.DernierPrelevementDate.Value.Date <= filtre.FinDernierPrelevementDate.Value.Date);
+
+            if (filtre.DebutDate != null)
+                query = query.Where(x => x.DebutDate.Date >= filtre.DebutDate.Value.Date);
+            if (filtre.FinDate != null)
+                query = query.Where(x => x.FinDate.HasValue && x.FinDate.Value.Date <= filtre.FinDate.Value.Date);
+            if (filtre.CreationDate != null)
+                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+
+            List<MandatEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<Mandat>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des mandats.", ex);
+        }
+    }
+
+    public async Task<Mandat> DeactivateMandatAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            MandatEntity? entity = await _context.Mandats.FindAsync([id], cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Ce mandat n'existe pas.");
+            }
+
+            if (entity.EstSupprime)
+            {
+                throw new ArgumentException(
+                    "Ce mandat a été supprimé.");
+            }
+
+            if (!entity.EstActif)
+            {
+                throw new ArgumentException(
+                    "Ce mandat a déjà été désactivé.");
+            }
+
+            entity.EstActif = false;
+            entity.FinDate = DateTime.Now; // Attention : on perd l'info de la date de fin de mandat initialement prévue
+
+            return _mapper.Map<Mandat>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la désactivation du mandat.", ex);
         }
     }
 }

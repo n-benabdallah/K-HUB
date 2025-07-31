@@ -2,6 +2,7 @@
 using Hkn.Application.Common.Validators;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
+
 public class AjouterAgenceCoordonneesBancairesCommandValidator : AbstractValidator<AjouterAgenceCoordonneesBancairesCommand>
 {
     public AjouterAgenceCoordonneesBancairesCommandValidator()
