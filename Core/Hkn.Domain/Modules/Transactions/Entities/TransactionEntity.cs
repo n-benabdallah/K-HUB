@@ -1,4 +1,5 @@
-﻿using Hkn.Domain.Common.Interfaces;
+﻿using Hkn.Domain.Application.CoucheCompta.Entities;
+using Hkn.Domain.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Enums;
 
 namespace Hkn.Domain.Modules.Transactions.Entities;
@@ -16,6 +17,10 @@ public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     //public TransactionRetourEnum Retour { get; set; } // RejetPrelevement ou RetourVirement
+    public Guid? QuittanceId { get; set; }
+    public Guid DossierId { get; set; }
+
+    public virtual QuittanceEntity? Quittance { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

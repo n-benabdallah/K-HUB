@@ -1,15 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using Hkn.Domain.Modules.Taches.Entities;
-using Hkn.Domain.Modules.Relances.Entities;
-using Hkn.Domain.Modules.Transactions.Entities;
+﻿using Hkn.Domain.Application.CoucheCompta.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
+using Hkn.Domain.Application.CoucheCourtiers.Groupements;
+using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Modules.Notes.Entities;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
-using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
-using Hkn.Domain.Application.CoucheCourtiers.Groupements;
+using Hkn.Domain.Modules.Relances.Entities;
+using Hkn.Domain.Modules.Taches.Entities;
+using Hkn.Domain.Modules.Transactions.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Hkn.Application.Common.Interfaces;
 public interface IHokenDbContext
@@ -144,6 +145,18 @@ public interface IHokenDbContext
 
     #region Module.LiensSystempayAbonnements
     DbSet<LienSystempayAbonnementEntity> LiensSystempayAbonnements { get; }
+    #endregion
+
+    #region Compta.Echeances
+    DbSet<EcheanceEntity> Echeances { get; }
+    #endregion
+
+    #region Compta.Quittances
+    DbSet<QuittanceEntity> Quittances { get; }
+    #endregion
+
+    #region Compta.QuittancesAssurance
+    DbSet<QuittanceAssuranceEntity> QuittancesAssurance { get; }
     #endregion
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);

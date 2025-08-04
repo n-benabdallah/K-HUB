@@ -50,6 +50,15 @@ class TransactionEntityConfiguration : IEntityTypeConfiguration<TransactionEntit
 
         _ = builder.Property(x => x.TransactionDate);
 
+        _ = builder.Property(x => x.QuittanceId);
+
+        _ = builder.Property(x => x.DossierId)
+            .IsRequired();
+
+        _ = builder.HasOne(x => x.Quittance)
+            .WithMany(x => x.Transactions)
+            .HasForeignKey(x => x.QuittanceId);
+
         _ = builder.ConfigureAuditableEntity();
 
         _ = builder.ConfigureAuditableUserEntity();

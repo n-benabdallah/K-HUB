@@ -25,6 +25,129 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.EcheanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("DebutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("DossierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("FinDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("MEDDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<float>("MontantTotal")
+                        .HasColumnType("real");
+
+                    b.Property<string>("Nature")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset?>("RNPPDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<float>("RestantDu")
+                        .HasColumnType("real");
+
+                    b.Property<DateTimeOffset?>("SUSPDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("StatutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Echeances", "Compta");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<float>("ClientSommeTTC")
+                        .HasColumnType("real");
+
+                    b.Property<Guid>("ContratId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("ModificationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Nature")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTimeOffset>("StatutDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("SuppressionDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("SuppressionToken")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Quittances", "Compta");
+
+                    b.UseTptMappingStrategy();
+                });
+
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1350,6 +1473,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<Guid>("DossierId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
@@ -1375,6 +1501,9 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<float>("Montant")
                         .HasColumnType("real");
 
+                    b.Property<Guid?>("QuittanceId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Statut")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -1398,6 +1527,8 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("QuittanceId");
 
                     b.ToTable("Transactions", "Transactions");
 
@@ -1453,6 +1584,25 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TransactionsRib", "Transactions");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceAssuranceEntity", b =>
+                {
+                    b.HasBaseType("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity");
+
+                    b.Property<float>("CompagnieHT")
+                        .HasColumnType("real");
+
+                    b.Property<float>("CompagnieTTC")
+                        .HasColumnType("real");
+
+                    b.Property<float>("CourtierHonoraires")
+                        .HasColumnType("real");
+
+                    b.Property<float>("HokenCommission")
+                        .HasColumnType("real");
+
+                    b.ToTable("QuittancesAssurance", "Compta");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
@@ -1648,6 +1798,24 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("CBInfos");
                 });
 
+            modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", "Quittance")
+                        .WithMany("Transactions")
+                        .HasForeignKey("QuittanceId");
+
+                    b.Navigation("Quittance");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceAssuranceEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", null)
+                        .WithOne()
+                        .HasForeignKey("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceAssuranceEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Hkn.Domain.Modules.Transactions.Entities.TransactionCBEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", null)
@@ -1700,6 +1868,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                         .HasForeignKey("LotId");
 
                     b.Navigation("Lot");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
