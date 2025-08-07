@@ -50,7 +50,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer toutes les compagnies
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/compagnies/Filtrer")]
+    [Route("api/[controller]/compagnies/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<AgenceCompagnie>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -69,7 +69,7 @@ public partial class CourtiersController : ControllerBase
     /// Filtrer les agences d'une compagnie
     /// </summary>
     /// <returns></returns>
-    [Route("api/[controller]/compagnies/{compagnieId}/Filtrer")]
+    [Route("api/[controller]/compagnies/{compagnieId}/filtrer")]
     [HttpGet]
     [ProducesResponseType(typeof(List<Agence>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]

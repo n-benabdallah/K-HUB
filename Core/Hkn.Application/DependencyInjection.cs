@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Behaviors;
+using Hkn.Application.CoucheCompta.Services;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Services;
 using Hkn.Application.Modules.Notes.Interfaces;
@@ -35,6 +36,7 @@ public static class DependencyInjection
         //_ = services.AddScoped<ILiensHangfireRelancesService, LiensHangfireRelancesService>();
 
         _ = services.AddScoped<ICourtierService, CourtierService>();
+        _ = services.AddScoped<IComptaService, ComptaService>();
 
         return services;
     }

@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Modules.Mandats.Features.Mandats;
 using Hkn.Application.Modules.Transactions.Features.Mandats;
-using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;

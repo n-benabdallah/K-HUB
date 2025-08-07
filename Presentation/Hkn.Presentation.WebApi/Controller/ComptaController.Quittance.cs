@@ -1,0 +1,107 @@
+﻿using Hkn.Application.CoucheCompta.Features;
+using Hkn.Application.CoucheCompta.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class ComptaController : ControllerBase
+{
+
+    /// <summary>
+    /// Creer une quittance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerQuittance([Required][FromBody] CreerQuittanceCommand command)
+    {
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer une quittance via son id
+    /// </summary>
+    /// <param name="quittanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances/{quittanceId}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererQuittance([FromRoute] Guid quittanceId)
+    {
+        RecupererQuittanceParIdQuery command = new RecupererQuittanceParIdQuery() { Id = quittanceId };
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer (logiquement) une quittance ainsi que ses données en cascade
+    /// </summary>
+    /// <param name="quittanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances/{quittanceId}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerQuittance([Required][FromRoute] Guid quittanceId)
+    {
+        SupprimerQuittanceCommand command = new() { Id = quittanceId };
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une quittance
+    /// </summary>
+    /// <param name="quittanceId"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances/{quittanceId}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierQuittance([FromRoute] Guid quittanceId, [Required][FromBody] ModifierQuittanceCommand command)
+    {
+        if (command.Quittance.Id != quittanceId)
+            throw new Exception("Vous devez renseigner un seul identifiant de quittance");
+
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les quittances
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Quittance>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerQuittances([FromQuery] QuittanceFiltre filtre)
+    {
+        FiltrerQuittancesQuery command = new() { Filtre = filtre };
+        List<Quittance> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

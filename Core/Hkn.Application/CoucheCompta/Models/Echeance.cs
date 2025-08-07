@@ -3,7 +3,7 @@ using Hkn.Application.CoucheCompta.Enums;
 
 namespace Hkn.Application.CoucheCompta.Models;
 
-public class Echeance : IAuditable, IBornable
+public class Echeance : IAuditable
 {
     public Guid Id { get; set; }
     public Guid DossierId { get; set; }
@@ -13,6 +13,8 @@ public class Echeance : IAuditable, IBornable
     public EcheanceNature Nature { get; set; }
     public float MontantTotal { get; set; }
     public float RestantDu { get; set; }
+    public DateTimeOffset DebutDate { get; set; }
+    public DateTimeOffset FinDate { get; set; }
     public DateTimeOffset? MEDDate { get; set; }
     public DateTimeOffset? SUSPDate { get; set; }
     public DateTimeOffset? RNPPDate { get; set; }
@@ -23,9 +25,4 @@ public class Echeance : IAuditable, IBornable
     public DateTimeOffset? SuppressionDate { get; set; }
     public required bool EstSupprime { get; set; } = false;
     public Guid? SuppressionToken { get; set; } = null;
-
-    // IBornable
-    public required bool EstActif { get; set; }
-    public required DateTimeOffset DebutDate { get; set; }
-    public DateTimeOffset? FinDate { get; set; }
 }

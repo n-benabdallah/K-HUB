@@ -41,6 +41,12 @@ public class EcheanceEntityConfiguration : IEntityTypeConfiguration<EcheanceEnti
         _ = builder.Property(x => x.RestantDu)
             .IsRequired();
 
+        _ = builder.Property(x => x.DebutDate)
+            .IsRequired();
+
+        _ = builder.Property(x => x.FinDate)
+            .IsRequired();
+
         _ = builder.Property(x => x.MEDDate);
 
         _ = builder.Property(x => x.SUSPDate);
@@ -48,7 +54,5 @@ public class EcheanceEntityConfiguration : IEntityTypeConfiguration<EcheanceEnti
         _ = builder.Property(x => x.RNPPDate);
 
         _ = builder.ConfigureAuditableEntity();
-
-        _ = builder.ConfigureBornableEntity();
     }
 }

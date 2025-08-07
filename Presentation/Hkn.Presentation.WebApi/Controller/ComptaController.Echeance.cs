@@ -1,0 +1,106 @@
+﻿using Hkn.Application.CoucheCompta.Features;
+using Hkn.Application.CoucheCompta.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+
+namespace Hkn.Presentation.WebApi.Controller;
+
+public partial class ComptaController : ControllerBase
+{
+    /// <summary>
+    /// Creer une echeance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerEcheance([Required][FromBody] CreerEcheanceCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Récupérer une echeance via son id
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererEcheance([FromRoute] Guid echeanceId)
+    {
+        RecupererEcheanceParIdQuery command = new RecupererEcheanceParIdQuery() { Id = echeanceId };
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Supprimer (logiquement) une echeance ainsi que ses données en cascade
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}")]
+    [HttpDelete]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SupprimerEcheance([Required][FromRoute] Guid echeanceId)
+    {
+        SupprimerEcheanceCommand command = new() { Id = echeanceId };
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une echeance
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierEcheance([FromRoute] Guid echeanceId, [Required][FromBody] ModifierEcheanceCommand command)
+    {
+        if (command.Echeance.Id != echeanceId)
+            throw new Exception("Vous devez renseigner un seul identifiant d'echeance");
+
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtrer les echeances
+    /// </summary>
+    /// <param name="filtre"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/filtrer")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Echeance>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> FiltrerEcheances([FromQuery] EcheanceFiltre filtre)
+    {
+        FiltrerEcheancesQuery command = new() { Filtre = filtre };
+        List<Echeance> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+}

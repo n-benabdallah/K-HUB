@@ -1,5 +1,7 @@
-﻿using Hkn.Application.CoucheCompta.Models;
+﻿using Hkn.Application.CoucheCompta.Enums;
+using Hkn.Application.CoucheCompta.Models;
 using Hkn.Domain.Application.CoucheCompta.Entities;
+using Hkn.Domain.Application.CoucheCompta.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCompta.Services;
@@ -18,7 +20,7 @@ public partial class ComptaService : IComptaService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la création de l'quittance.", ex);
+            throw new Exception("Erreur lors de la création de la quittance.", ex);
         }
     }
 
@@ -40,13 +42,18 @@ public partial class ComptaService : IComptaService
                     "Cette quittance a été supprimée.");
             }
 
+            if (quittance.Statut != _mapper.Map<QuittanceStatut>(entity.Statut))
+            {
+                entity.StatutDate = DateTimeOffset.Now;
+            }
+
             _ = _mapper.Map(quittance, entity);
 
             return _mapper.Map<Quittance>(entity);
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour de l'quittance.", ex);
+            throw new Exception("Erreur lors de la mise à jour de la quittance.", ex);
         }
     }
 
@@ -76,7 +83,7 @@ public partial class ComptaService : IComptaService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la suppression de l'quittance.", ex);
+            throw new Exception("Erreur lors de la suppression de la quittance.", ex);
         }
     }
 
@@ -96,7 +103,38 @@ public partial class ComptaService : IComptaService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération de l'quittance par son Id.", ex);
+            throw new Exception("Erreur lors de la récupération de la quittance par son Id.", ex);
+        }
+    }
+
+    public async Task<List<Quittance>> FilterQuittancesAsync(QuittanceFiltre filtre, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            IQueryable<QuittanceEntity> query = _context.Quittances.Where(x => true);
+
+            if (filtre.ContratId != null)
+                query = query.Where(x => x.ContratId == filtre.ContratId);
+            if (filtre.InclureSupprime is null or false)
+                query = query.Where(x => x.EstSupprime == false);
+
+            if (filtre.Statut != null)
+                query = query.Where(x => x.Statut == _mapper.Map<QuittanceStatutEnum>(filtre.Statut));
+            if (filtre.Type != null)
+                query = query.Where(x => x.Type == _mapper.Map<QuittanceTypeEnum>(filtre.Type));
+            if (filtre.Nature != null)
+                query = query.Where(x => x.Nature == _mapper.Map<QuittanceNatureEnum>(filtre.Nature));
+
+            if (filtre.ClientSommeTTC != null)
+                query = query.Where(x => x.ClientSommeTTC == filtre.ClientSommeTTC);
+
+            List<QuittanceEntity> listeEntity = await query.ToListAsync();
+
+            return _mapper.Map<List<Quittance>>(listeEntity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors du filtrage des quittances.", ex);
         }
     }
 }

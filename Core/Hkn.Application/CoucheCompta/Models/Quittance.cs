@@ -4,7 +4,6 @@ using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Application.CoucheCompta.Models;
 
-
 public class Quittance : IAuditable
 {
     public Guid Id { get; set; }

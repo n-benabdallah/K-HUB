@@ -1,6 +1,4 @@
-﻿using AutoMapper;
-using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
 
@@ -14,7 +12,7 @@ public class RecupererMandatParIdQuery : IRequest<Mandat>
     {
         private readonly IMandatsService _mandatsServices;
 
-        public Handler(IMandatsService mandatsService, IHokenDbContext context, IMapper mapper)
+        public Handler(IMandatsService mandatsService)
         {
             _mandatsServices = mandatsService;
         }

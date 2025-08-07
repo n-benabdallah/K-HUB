@@ -22,7 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="CoucheCompta\Features\" />
     <Folder Include="Modules\Notes\Services\" />
   </ItemGroup>
 

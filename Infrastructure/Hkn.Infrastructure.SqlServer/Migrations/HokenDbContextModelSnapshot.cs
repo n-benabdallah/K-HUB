@@ -40,13 +40,11 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Property<Guid>("DossierId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("EstActif")
-                        .HasColumnType("bit");
-
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset?>("FinDate")
+                        .IsRequired()
                         .HasColumnType("datetimeoffset");
 
                     b.Property<DateTimeOffset?>("MEDDate")
