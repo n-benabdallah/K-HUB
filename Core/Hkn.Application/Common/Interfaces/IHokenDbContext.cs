@@ -159,6 +159,10 @@ public interface IHokenDbContext
     DbSet<QuittanceAssuranceEntity> QuittancesAssurance { get; }
     #endregion
 
+    #region Compta.LiensQuittances_Transactions
+    DbSet<LienQuittance_TransactionEntity> LiensQuittances_Transactions { get; }
+    #endregion
+
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 
     DatabaseFacade DatabaseFacade { get; }

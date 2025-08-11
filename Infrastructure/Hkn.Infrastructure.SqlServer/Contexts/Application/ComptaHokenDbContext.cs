@@ -10,4 +10,5 @@ public partial class HokenDbContext
     public DbSet<EcheanceEntity> Echeances => Set<EcheanceEntity>();
     public DbSet<QuittanceEntity> Quittances => Set<QuittanceEntity>();
     public DbSet<QuittanceAssuranceEntity> QuittancesAssurance => Set<QuittanceAssuranceEntity>();
+    public DbSet<LienQuittance_TransactionEntity> LiensQuittances_Transactions => Set<LienQuittance_TransactionEntity>();
 }

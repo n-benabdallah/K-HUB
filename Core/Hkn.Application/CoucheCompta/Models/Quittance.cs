@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCompta.Enums;
-using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Application.CoucheCompta.Models;
 
@@ -13,7 +12,10 @@ public class Quittance : IAuditable
     public QuittanceType Type { get; set; }
     public QuittanceNature Nature { get; set; }
     public float ClientSommeTTC { get; set; }
-    public virtual ICollection<Transaction>? Transactions { get; set; }
+    public Guid EcheanceId { get; set; }
+
+    public virtual Echeance? Echeance { get; set; }
+    public virtual ICollection<LienQuittance_Transaction>? LiensTransactions { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCompta.Models;
 using Hkn.Application.Modules.Transactions.Enums;
 
 namespace Hkn.Application.Modules.Transactions.Models;
@@ -16,6 +17,8 @@ public class Transaction : IAuditable, IAuditableUser
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     public string? MetaData { get; set; }
+    public Guid DossierId { get; set; }
+    public virtual ICollection<LienQuittance_Transaction>? LiensQuittances { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

@@ -7,7 +7,6 @@ namespace Hkn.Presentation.WebApi.Controller;
 
 public partial class ComptaController : ControllerBase
 {
-
     /// <summary>
     /// Creer une quittance
     /// </summary>
@@ -101,6 +100,46 @@ public partial class ComptaController : ControllerBase
     {
         FiltrerQuittancesQuery command = new() { Filtre = filtre };
         List<Quittance> result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Creer une quittance de type assurance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances-assurance")]
+    [HttpPost]
+    [ProducesResponseType(typeof(QuittanceAssurance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreerQuittanceAssurance([Required][FromBody] CreerQuittanceAssuranceCommand command)
+    {
+        QuittanceAssurance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Modifier une quittance de type assurance
+    /// </summary>
+    /// <param name="quittanceId"></param>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/quittances-assurance/{quittanceId}")]
+    [HttpPut]
+    [ProducesResponseType(typeof(QuittanceAssurance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ModifierQuittanceAssurance([FromRoute] Guid quittanceId, [Required][FromBody] ModifierQuittanceAssuranceCommand command)
+    {
+        if (command.QuittanceAssurance.Id != quittanceId)
+            throw new Exception("Vous devez renseigner un seul identifiant de quittance");
+
+        QuittanceAssurance result = await _mediator.Send(command);
 
         return Ok(result);
     }

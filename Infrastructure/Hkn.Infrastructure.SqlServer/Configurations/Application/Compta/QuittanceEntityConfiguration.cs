@@ -38,6 +38,10 @@ public class QuittanceEntityConfiguration : IEntityTypeConfiguration<QuittanceEn
         _ = builder.Property(x => x.ClientSommeTTC)
             .IsRequired();
 
+        _ = builder.HasOne(x => x.Echeance)
+            .WithMany(x => x.Quittances)
+            .HasForeignKey(x => x.EcheanceId);
+
         _ = builder.ConfigureAuditableEntity();
     }
 }

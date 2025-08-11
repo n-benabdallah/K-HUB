@@ -19,6 +19,8 @@ public class EcheanceEntity : IAuditableEntity
     public DateTimeOffset? SUSPDate { get; set; }
     public DateTimeOffset? RNPPDate { get; set; }
 
+    public virtual ICollection<QuittanceEntity>? Quittances { get; set; }
+
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }
     public required DateTimeOffset ModificationDate { get; set; }
