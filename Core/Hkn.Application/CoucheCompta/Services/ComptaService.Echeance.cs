@@ -1,10 +1,7 @@
 ﻿using Hkn.Application.CoucheCompta.Enums;
 using Hkn.Application.CoucheCompta.Models;
-using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Application.CoucheCompta.Entities;
 using Hkn.Domain.Application.CoucheCompta.Enums;
-using Hkn.Domain.Modules.Transactions.Entities;
-using Hkn.Domain.Modules.Transactions.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Application.CoucheCompta.Services;
@@ -47,7 +44,7 @@ public partial class ComptaService : IComptaService
 
             if (echeance.Statut != _mapper.Map<EcheanceStatut>(entity.Statut))
             {
-                entity.StatutDate = DateTimeOffset.Now;
+                echeance.StatutDate = DateTimeOffset.Now;
             }
 
             _ = _mapper.Map(echeance, entity);

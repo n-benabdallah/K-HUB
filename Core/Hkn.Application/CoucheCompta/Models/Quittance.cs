@@ -14,8 +14,8 @@ public class Quittance : IAuditable
     public float ClientSommeTTC { get; set; }
     public Guid EcheanceId { get; set; }
 
-    public virtual Echeance? Echeance { get; set; }
-    public virtual ICollection<LienQuittance_Transaction>? LiensTransactions { get; set; }
+    //public virtual Echeance? Echeance { get; set; }
+    //public virtual ICollection<LienQuittance_Transaction>? LiensTransactions { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

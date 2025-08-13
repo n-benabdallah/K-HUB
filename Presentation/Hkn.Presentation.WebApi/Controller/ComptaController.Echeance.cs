@@ -103,4 +103,61 @@ public partial class ComptaController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Valider une quittance (dans une échéance)
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <param name="quittanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> ValiderQuittanceDansEcheance([FromRoute] Guid echeanceId, [FromRoute] Guid quittanceId)
+    {
+        // TODO : vérifier que echeanceId correspond bien à une echeance active qui a une Quittance avec quittanceId comme Id
+        ValiderQuittanceDansEcheanceCommand command = new() { QuittanceId = quittanceId };
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Passer une echeance en impayé
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/impaye")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> PasserEcheanceImpaye([Required][FromBody] PasserEcheanceImpayeCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Passer une echeance en bloqué
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/bloquer")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> BloquerEcheance([Required][FromBody] BloquerEcheanceCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

@@ -10,6 +10,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 public class CreerQuittanceCommand : IRequest<Quittance>
 {
     public required Guid ContratId { get; set; }
+    public required Guid EcheanceId { get; set; }
     public required QuittanceStatut Statut { get; set; }
     public required DateTimeOffset StatutDate { get; set; }
     public required QuittanceType Type { get; set; }

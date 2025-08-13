@@ -10,6 +10,7 @@ public class QuittanceProfile : Profile
     public QuittanceProfile()
     {
         _ = CreateMap<CreerQuittanceCommand, Quittance>();
+        _ = CreateMap<ValiderQuittanceDansEcheanceCommand, ValiderQuittanceCommand>();
 
         _ = CreateMap<QuittanceEntity, Quittance>();
         _ = CreateMap<Quittance, QuittanceEntity>();

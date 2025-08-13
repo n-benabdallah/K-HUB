@@ -44,7 +44,7 @@ public partial class ComptaService : IComptaService
 
             if (quittance.Statut != _mapper.Map<QuittanceStatut>(entity.Statut))
             {
-                entity.StatutDate = DateTimeOffset.Now;
+                quittance.StatutDate = DateTimeOffset.Now;
             }
 
             _ = _mapper.Map(quittance, entity);

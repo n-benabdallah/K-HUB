@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Hkn.Application.CoucheCompta.Features;
 
-class BloquerEcheanceCommand : IRequest<Echeance>
+public class BloquerEcheanceCommand : IRequest<Echeance>
 {
     public required Guid EcheanceId { get; set; }
 

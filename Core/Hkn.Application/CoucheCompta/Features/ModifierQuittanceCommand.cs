@@ -29,6 +29,8 @@ public class ModifierQuittanceCommand : IRequest<Quittance>
                         request.Quittance,
                         cancellationToken);
 
+                _ = await _context.SaveChangesAsync(cancellationToken);
+
                 return quittance;
             }
             catch (Exception ex)

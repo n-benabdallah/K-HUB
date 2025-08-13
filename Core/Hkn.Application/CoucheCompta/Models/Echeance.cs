@@ -19,7 +19,7 @@ public class Echeance : IAuditable
     public DateTimeOffset? SUSPDate { get; set; }
     public DateTimeOffset? RNPPDate { get; set; }
 
-    public virtual ICollection<Quittance>? Quittances { get; set; }
+    //public virtual ICollection<Quittance>? Quittances { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

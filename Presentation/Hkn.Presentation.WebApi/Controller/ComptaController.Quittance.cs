@@ -10,15 +10,16 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Creer une quittance
     /// </summary>
+    /// <param name="echeanceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/quittances")]
+    [Route("api/[controller]/echeances/{echeanceId}/quittances")]
     [HttpPost]
     [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerQuittance([Required][FromBody] CreerQuittanceCommand command)
+    public async Task<IActionResult> CreerQuittance([FromRoute] Guid echeanceId, [Required][FromBody] CreerQuittanceCommand command)
     {
         Quittance result = await _mediator.Send(command);
 
@@ -28,6 +29,7 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Récupérer une quittance via son id
     /// </summary>
+    /// <param name="echeanceId"></param>
     /// <param name="quittanceId"></param>
     /// <returns></returns>
     [Route("api/[controller]/quittances/{quittanceId}")]
@@ -36,7 +38,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> RecupererQuittance([FromRoute] Guid quittanceId)
+    public async Task<IActionResult> RecupererQuittance([FromRoute] Guid echeanceId, [FromRoute] Guid quittanceId)
     {
         RecupererQuittanceParIdQuery command = new RecupererQuittanceParIdQuery() { Id = quittanceId };
         Quittance result = await _mediator.Send(command);
@@ -47,15 +49,16 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Supprimer (logiquement) une quittance ainsi que ses données en cascade
     /// </summary>
+    /// <param name="echeanceId"></param>
     /// <param name="quittanceId"></param>
     /// <returns></returns>
-    [Route("api/[controller]/quittances/{quittanceId}")]
+    [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}")]
     [HttpDelete]
     [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerQuittance([Required][FromRoute] Guid quittanceId)
+    public async Task<IActionResult> SupprimerQuittance([FromRoute] Guid echeanceId, [Required][FromRoute] Guid quittanceId)
     {
         SupprimerQuittanceCommand command = new() { Id = quittanceId };
         Quittance result = await _mediator.Send(command);
@@ -69,7 +72,7 @@ public partial class ComptaController : ControllerBase
     /// <param name="quittanceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/quittances/{quittanceId}")]
+    [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}")]
     [HttpPut]
     [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -107,15 +110,16 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Creer une quittance de type assurance
     /// </summary>
+    /// <param name="echeanceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/quittances-assurance")]
+    [Route("api/[controller]/echeances/{echeanceId}/quittances-assurance")]
     [HttpPost]
     [ProducesResponseType(typeof(QuittanceAssurance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerQuittanceAssurance([Required][FromBody] CreerQuittanceAssuranceCommand command)
+    public async Task<IActionResult> CreerQuittanceAssurance([FromRoute] Guid echeanceId, [Required][FromBody] CreerQuittanceAssuranceCommand command)
     {
         QuittanceAssurance result = await _mediator.Send(command);
 
@@ -125,16 +129,17 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Modifier une quittance de type assurance
     /// </summary>
+    /// <param name="echeanceId"></param>
     /// <param name="quittanceId"></param>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/quittances-assurance/{quittanceId}")]
+    [Route("api/[controller]/echeances/{echeanceId}/quittances-assurance/{quittanceId}")]
     [HttpPut]
     [ProducesResponseType(typeof(QuittanceAssurance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierQuittanceAssurance([FromRoute] Guid quittanceId, [Required][FromBody] ModifierQuittanceAssuranceCommand command)
+    public async Task<IActionResult> ModifierQuittanceAssurance([FromRoute] Guid echeanceId, [FromRoute] Guid quittanceId, [Required][FromBody] ModifierQuittanceAssuranceCommand command)
     {
         if (command.QuittanceAssurance.Id != quittanceId)
             throw new Exception("Vous devez renseigner un seul identifiant de quittance");
