@@ -55,5 +55,4 @@ public partial class ComptaService : IComptaService
             throw new Exception("Erreur lors de la mise à jour de la quittance.", ex);
         }
     }
-
 }

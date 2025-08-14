@@ -16,6 +16,10 @@ public class CreerQuittanceAssuranceCommand : IRequest<QuittanceAssurance>
     public required QuittanceType Type { get; set; }
     public required QuittanceNature Nature { get; set; }
     public required float ClientSommeTTC { get; set; }
+    public required float CompagnieHT { get; set; }
+    public required float CompagnieTTC { get; set; }
+    public required float HokenCommission { get; set; }
+    public required float CourtierHonoraires { get; set; }
 
     private class Handler : IRequestHandler<CreerQuittanceAssuranceCommand, QuittanceAssurance>
     {

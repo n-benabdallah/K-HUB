@@ -113,6 +113,8 @@ public partial class ComptaService : IComptaService
         {
             IQueryable<QuittanceEntity> query = _context.Quittances.Where(x => true);
 
+            if (filtre.EcheanceId != null)
+                query = query.Where(x => x.EcheanceId == filtre.EcheanceId);
             if (filtre.ContratId != null)
                 query = query.Where(x => x.ContratId == filtre.ContratId);
             if (filtre.InclureSupprime is null or false)

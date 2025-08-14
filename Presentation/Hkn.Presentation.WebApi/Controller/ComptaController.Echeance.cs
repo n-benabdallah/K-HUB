@@ -45,7 +45,7 @@ public partial class ComptaController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer (logiquement) une echeance ainsi que ses données en cascade
+    /// Supprimer logiquement une echeance ainsi que ses données (quittances) en cascade
     /// </summary>
     /// <param name="echeanceId"></param>
     /// <returns></returns>
@@ -55,9 +55,9 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> SupprimerEcheance([Required][FromRoute] Guid echeanceId)
+    public async Task<IActionResult> SupprimerEcheanceCascade([Required][FromRoute] Guid echeanceId)
     {
-        SupprimerEcheanceCommand command = new() { Id = echeanceId };
+        SupprimerEcheanceCascadeCommand command = new() { Id = echeanceId };
         Echeance result = await _mediator.Send(command);
 
         return Ok(result);

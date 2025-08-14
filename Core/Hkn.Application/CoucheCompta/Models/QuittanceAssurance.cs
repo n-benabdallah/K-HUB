@@ -1,6 +1,4 @@
-﻿using Hkn.Domain.Application.CoucheCompta.Entities;
-
-namespace Hkn.Application.CoucheCompta.Models;
+﻿namespace Hkn.Application.CoucheCompta.Models;
 
 public class QuittanceAssurance : Quittance
 {

@@ -47,7 +47,7 @@ public partial class ComptaController : ControllerBase
     }
 
     /// <summary>
-    /// Supprimer (logiquement) une quittance ainsi que ses données en cascade
+    /// Supprimer logiquement une quittance
     /// </summary>
     /// <param name="echeanceId"></param>
     /// <param name="quittanceId"></param>
