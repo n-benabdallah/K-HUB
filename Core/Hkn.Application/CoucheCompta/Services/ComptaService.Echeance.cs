@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.CoucheCompta.Enums;
+using Hkn.Application.CoucheCompta.Interfaces;
 using Hkn.Application.CoucheCompta.Models;
 using Hkn.Domain.Application.CoucheCompta.Entities;
 using Hkn.Domain.Application.CoucheCompta.Enums;

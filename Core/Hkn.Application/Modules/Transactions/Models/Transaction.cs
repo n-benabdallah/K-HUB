@@ -18,7 +18,7 @@ public class Transaction : IAuditable, IAuditableUser
     public DateTimeOffset? TransactionDate { get; set; }
     public string? MetaData { get; set; }
     public Guid DossierId { get; set; }
-    public virtual ICollection<LienQuittance_Transaction>? LiensQuittances { get; set; }
+    public virtual ICollection<Quittance_Transaction>? LiensQuittances { get; set; }
 
     // IAuditable
     public required DateTimeOffset CreationDate { get; set; }

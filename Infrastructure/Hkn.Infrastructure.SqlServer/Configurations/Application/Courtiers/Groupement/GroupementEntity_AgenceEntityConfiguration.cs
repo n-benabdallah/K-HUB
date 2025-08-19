@@ -1,8 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
-using Hkn.Domain.Application.CoucheCourtiers.Interlocuteurs.Entities;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
 using Hkn.Domain.Application.CoucheCourtiers.Groupements;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Courtiers.Groupement;
 public class GroupementEntity_AgenceEntityConfiguration : IEntityTypeConfiguration<GroupementEntity_AgenceEntity>

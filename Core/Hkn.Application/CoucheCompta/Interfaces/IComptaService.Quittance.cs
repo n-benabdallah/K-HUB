@@ -1,6 +1,6 @@
 ﻿using Hkn.Application.CoucheCompta.Models;
 
-namespace Hkn.Application.CoucheCompta.Services;
+namespace Hkn.Application.CoucheCompta.Interfaces;
 
 public partial interface IComptaService
 {

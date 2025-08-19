@@ -19,7 +19,7 @@ public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
     //public TransactionRetourEnum Retour { get; set; } // RejetPrelevement ou RetourVirement
     public Guid DossierId { get; set; }
 
-    public virtual ICollection<LienQuittance_TransactionEntity>? LiensQuittances { get; set; }
+    public virtual ICollection<QuittanceEntity_TransactionEntity>? LiensQuittances { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Hkn.Application.Common.Behaviors;
+using Hkn.Application.CoucheCompta.Interfaces;
 using Hkn.Application.CoucheCompta.Services;
 using Hkn.Application.CoucheCourtiers.Interfaces;
 using Hkn.Application.CoucheCourtiers.Services;

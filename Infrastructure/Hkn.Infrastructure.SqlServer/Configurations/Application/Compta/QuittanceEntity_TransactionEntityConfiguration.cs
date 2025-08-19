@@ -5,13 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hkn.Infrastructure.SqlServer.Configurations.Application.Compta;
 
-public class LienQuittance_TransactionEntityConfiguration : IEntityTypeConfiguration<LienQuittance_TransactionEntity>
+public class QuittanceEntity_TransactionEntityConfiguration : IEntityTypeConfiguration<QuittanceEntity_TransactionEntity>
 {
-    public void Configure(EntityTypeBuilder<LienQuittance_TransactionEntity> builder)
+    public void Configure(EntityTypeBuilder<QuittanceEntity_TransactionEntity> builder)
     {
-        _ = builder.ToTable(nameof(IHokenDbContext.LiensQuittances_Transactions), HokenDbContext._schemaCoucheCompta);
+        _ = builder.ToTable(nameof(IHokenDbContext.Quittances_Transactions), HokenDbContext._schemaCoucheCompta);
 
-        _ = builder.HasKey(x => x.Id);
+        _ = builder.HasKey(x => new { x.QuittanceId, x.TransactionId });
 
         _ = builder.Property(x => x.QuittanceId)
             .IsRequired();

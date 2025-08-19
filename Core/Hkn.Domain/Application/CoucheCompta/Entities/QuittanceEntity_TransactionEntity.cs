@@ -2,9 +2,8 @@
 
 namespace Hkn.Domain.Application.CoucheCompta.Entities;
 
-public class LienQuittance_TransactionEntity
+public class QuittanceEntity_TransactionEntity
 {
-    public Guid Id { get; set; }
     public Guid QuittanceId { get; set; }
     public Guid TransactionId { get; set; }
 

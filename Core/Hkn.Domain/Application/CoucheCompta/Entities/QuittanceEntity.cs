@@ -15,7 +15,7 @@ public class QuittanceEntity : IAuditableEntity
     public Guid EcheanceId { get; set; }
 
     public virtual EcheanceEntity? Echeance { get; set; }
-    public virtual ICollection<LienQuittance_TransactionEntity>? LiensTransactions { get; set; }
+    public virtual ICollection<QuittanceEntity_TransactionEntity>? LiensTransactions { get; set; }
 
     // IAuditableEntity
     public required DateTimeOffset CreationDate { get; set; }

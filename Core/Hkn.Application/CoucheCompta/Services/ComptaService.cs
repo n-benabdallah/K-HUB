@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
+using Hkn.Application.CoucheCompta.Interfaces;
 using Microsoft.Extensions.Logging;
 
 namespace Hkn.Application.CoucheCompta.Services;

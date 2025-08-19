@@ -1,7 +1,7 @@
 ﻿using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCompta.Enums;
+using Hkn.Application.CoucheCompta.Interfaces;
 using Hkn.Application.CoucheCompta.Models;
-using Hkn.Application.CoucheCompta.Services;
 using MediatR;
 
 namespace Hkn.Application.CoucheCompta.Features;

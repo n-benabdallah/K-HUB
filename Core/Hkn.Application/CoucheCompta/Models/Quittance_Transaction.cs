@@ -2,9 +2,8 @@
 
 namespace Hkn.Application.CoucheCompta.Models;
 
-public class LienQuittance_Transaction
+public class Quittance_Transaction
 {
-    public Guid Id { get; set; }
     public Guid QuittanceId { get; set; }
     public Guid TransactionId { get; set; }
 

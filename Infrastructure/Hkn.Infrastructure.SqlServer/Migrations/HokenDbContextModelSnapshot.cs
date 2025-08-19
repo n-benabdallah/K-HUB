@@ -94,27 +94,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Echeances", "Compta");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.LienQuittance_TransactionEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("QuittanceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("TransactionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("QuittanceId");
-
-                    b.HasIndex("TransactionId");
-
-                    b.ToTable("LiensQuittances_Transactions", "Compta");
-                });
-
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -170,6 +149,21 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("Quittances", "Compta");
 
                     b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity_TransactionEntity", b =>
+                {
+                    b.Property<Guid>("QuittanceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("QuittanceId", "TransactionId");
+
+                    b.HasIndex("TransactionId");
+
+                    b.ToTable("Quittances_Transactions", "Compta");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCompagnieEntity", b =>
@@ -1692,7 +1686,18 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.ToTable("TransactionsVirement", "Transactions");
                 });
 
-            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.LienQuittance_TransactionEntity", b =>
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", b =>
+                {
+                    b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.EcheanceEntity", "Echeance")
+                        .WithMany("Quittances")
+                        .HasForeignKey("EcheanceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Echeance");
+                });
+
+            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity_TransactionEntity", b =>
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", "Quittance")
                         .WithMany("LiensTransactions")
@@ -1709,17 +1714,6 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                     b.Navigation("Quittance");
 
                     b.Navigation("Transaction");
-                });
-
-            modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", b =>
-                {
-                    b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.EcheanceEntity", "Echeance")
-                        .WithMany("Quittances")
-                        .HasForeignKey("EcheanceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Echeance");
                 });
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCourtiers.Agences.Entities.AgenceCoordonneesBancairesEntity", b =>
