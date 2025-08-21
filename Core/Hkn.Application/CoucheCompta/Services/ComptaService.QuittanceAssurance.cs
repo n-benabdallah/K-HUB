@@ -56,4 +56,24 @@ public partial class ComptaService : IComptaService
             throw new Exception("Erreur lors de la mise à jour de la quittance.", ex);
         }
     }
+
+    public async Task<QuittanceAssurance> GetQuittanceAssuranceByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            QuittanceAssuranceEntity? entity = await _context.QuittancesAssurance.FirstOrDefaultAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+            if (entity == null)
+            {
+                throw new ArgumentException(
+                    "Cette quittance n'existe pas.");
+            }
+
+            return _mapper.Map<QuittanceAssurance>(entity);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération de la quittance par son Id.", ex);
+        }
+    }
 }

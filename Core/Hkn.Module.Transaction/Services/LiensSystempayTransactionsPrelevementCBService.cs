@@ -56,7 +56,7 @@ public class LiensSystempayTransactionsPrelevementCBService : ILiensSystempayTra
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la récupération du lien par sa Id de Transaction.", ex);
+            throw new Exception("Erreur lors de la récupération du lien par son Id de Transaction.", ex);
         }
     }
 

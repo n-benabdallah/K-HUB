@@ -34,8 +34,6 @@ public class RecupererQuittance_TransactionParIdQuery : IRequest<Quittance_Trans
                         request.TransactionId,
                         cancellationToken);
 
-                _ = await _context.SaveChangesAsync(cancellationToken);
-
                 return quittance_transaction;
             }
             catch (Exception ex)

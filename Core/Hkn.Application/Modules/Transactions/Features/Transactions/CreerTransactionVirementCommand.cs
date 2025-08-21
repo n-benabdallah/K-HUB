@@ -19,6 +19,7 @@ public class CreerTransactionVirementCommand : IRequest<TransactionVirement>
     public Guid ClientRibId { get; set; }
     public DateTimeOffset? TransfertDate { get; set; }
     public DateTimeOffset? VirementDate { get; set; }
+    public Guid DossierId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionVirementCommand, TransactionVirement>
     {

@@ -11,7 +11,12 @@ public class Quittance_TransactionProfile : Profile
     {
         _ = CreateMap<CreerQuittance_TransactionCommand, Quittance_Transaction>();
 
-        _ = CreateMap<QuittanceEntity_TransactionEntity, Quittance_Transaction>();
-        _ = CreateMap<Quittance_Transaction, QuittanceEntity_TransactionEntity>();
+        _ = CreateMap<QuittanceEntity_TransactionEntity, Quittance_Transaction>()
+            .ForMember(e => e.QuittanceId, o => o.MapFrom(n => n.QuittanceId))
+            .ForMember(e => e.TransactionId, o => o.MapFrom(n => n.TransactionId));
+
+        _ = CreateMap<Quittance_Transaction, QuittanceEntity_TransactionEntity>()
+            .ForMember(e => e.QuittanceId, o => o.MapFrom(n => n.QuittanceId))
+            .ForMember(e => e.TransactionId, o => o.MapFrom(n => n.TransactionId));
     }
 }

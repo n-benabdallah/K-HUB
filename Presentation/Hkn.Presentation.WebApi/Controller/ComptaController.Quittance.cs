@@ -148,4 +148,24 @@ public partial class ComptaController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Récupérer une quittance de type assurance par son id
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <param name="quittanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/quittance-assurance/{quittanceId}")]
+    [HttpGet]
+    [ProducesResponseType(typeof(QuittanceAssurance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> RecupererQuittanceAssurance([FromRoute] Guid echeanceId, [FromRoute] Guid quittanceId)
+    {
+        RecupererQuittanceAssuranceParIdQuery command = new() { Id = quittanceId };
+        QuittanceAssurance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

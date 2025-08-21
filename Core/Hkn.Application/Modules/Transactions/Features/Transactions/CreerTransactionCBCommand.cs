@@ -17,6 +17,7 @@ public class CreerTransactionCBCommand : IRequest<TransactionCB>
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     public DateTimeOffset ExpirationLienDate { get; set; }
+    public Guid DossierId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionCBCommand, TransactionCB>
     {

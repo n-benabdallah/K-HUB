@@ -3,9 +3,9 @@ using Hkn.Application.Common.Validators;
 using Hkn.Application.CoucheCourtiers.Enums;
 
 namespace Hkn.Application.CoucheCourtiers.Features.Agences;
-public class CreerAgenceCommandValidator : AbstractValidator<AjouterAgenceCommand>
+public class AjouterAgenceCommandValidator : AbstractValidator<AjouterAgenceCommand>
 {
-    public CreerAgenceCommandValidator()
+    public AjouterAgenceCommandValidator()
     {
         RuleFor(command => command.Siren)
             .Must(siren => siren != null ? siren.SirenEstValide() : true)

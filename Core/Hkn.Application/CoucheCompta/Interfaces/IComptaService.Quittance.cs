@@ -11,4 +11,5 @@ public partial interface IComptaService
     Task<List<Quittance>> FilterQuittancesAsync(QuittanceFiltre filtre, CancellationToken cancellationToken = default);
     Task<QuittanceAssurance> CreateQuittanceAssuranceAsync(QuittanceAssurance quittance, CancellationToken cancellationToken = default);
     Task<QuittanceAssurance> UpdateQuittanceAssuranceAsync(QuittanceAssurance quittance, CancellationToken cancellationToken = default);
+    Task<QuittanceAssurance> GetQuittanceAssuranceByIdAsync(Guid id, CancellationToken cancellationToken = default);
 }

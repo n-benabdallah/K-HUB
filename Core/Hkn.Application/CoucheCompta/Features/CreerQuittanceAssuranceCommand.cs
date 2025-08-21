@@ -13,7 +13,6 @@ public class CreerQuittanceAssuranceCommand : IRequest<QuittanceAssurance>
     public required Guid EcheanceId { get; set; }
     public required QuittanceStatut Statut { get; set; }
     public required DateTimeOffset StatutDate { get; set; }
-    public required QuittanceType Type { get; set; }
     public required QuittanceNature Nature { get; set; }
     public required float ClientSommeTTC { get; set; }
     public required float CompagnieHT { get; set; }
@@ -39,6 +38,7 @@ public class CreerQuittanceAssuranceCommand : IRequest<QuittanceAssurance>
             try
             {
                 QuittanceAssurance dtoQuittanceAssurance = _mapper.Map<QuittanceAssurance>(request);
+                dtoQuittanceAssurance.Type = QuittanceType.Assurance;
 
                 QuittanceAssurance quittanceAssurance = await _comptaServices
                     .CreateQuittanceAssuranceAsync(

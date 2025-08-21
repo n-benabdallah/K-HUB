@@ -18,6 +18,7 @@ public class CreerTransactionPrelevementCBCommand : IRequest<TransactionPrelevem
     public DateTimeOffset? PrelevementDate { get; set; }
     public required string ClientEmail { get; set; }
     public Guid AbonnementId { get; set; }
+    public Guid DossierId { get; set; }
 
     private class Handler : IRequestHandler<CreerTransactionPrelevementCBCommand, TransactionPrelevementCB>
     {
