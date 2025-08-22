@@ -67,21 +67,3 @@ public class CreerAbonnementPremierPaiementCommand : IRequest<TransactionPreleve
         }
     }
 }
-
-/*
-{
-  "montantInitial": 1000,
-  "montantRecurrent": 800,
-  "debutDate": "2025-06-04T15:47:01.525Z",
-  "finDate": "2025-07-04T15:47:01.525Z",
-  "frequence": "Mensuel",
-  "prelevementJour": 4,
-  "statut": "Attente",
-  "devise": "Euro",
-  "libelle": "lubulul",
-  "hokenRibId": "0D535E19-DB9C-4AC6-7AD1-08DD948D3FF4",
-  "transactionDate": "2025-07-04T15:47:01.525Z",
-  "prelevementDate": "2025-07-04T15:47:01.525Z",
-  "clientEmail": "client@email.fr"
-}
-*/

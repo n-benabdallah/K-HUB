@@ -38,6 +38,5 @@ public class DesactiverMandatCommand : IRequest<Mandat>
                 throw new Exception(ex.Message);
             }
         }
-
     }
 }

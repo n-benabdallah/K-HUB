@@ -11,4 +11,3 @@ public class CreerTransactionVirementCommandValidator : AbstractValidator<CreerT
             .WithMessage("Le montant doit être supérieur à 1 euro.");
     }
 }
-

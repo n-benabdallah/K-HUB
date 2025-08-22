@@ -1,5 +1,5 @@
-﻿using Hkn.Application.CoucheCompta.Models;
-using Hkn.Application.CoucheCompta.Interfaces;
+﻿using Hkn.Application.CoucheCompta.Interfaces;
+using Hkn.Application.CoucheCompta.Models;
 using MediatR;
 
 namespace Hkn.Application.CoucheCompta.Features;
