@@ -53,7 +53,7 @@ public class AnnulerTransactionCommand : IRequest<Transaction>
                 else
                 {
                     // Paiement récurrent (abonnement)
-                    _ = await _abonnementsServices.CancelAbonnementAsync((Guid)dtoPrelevementCB.AbonnementId, cancellationToken);
+                    //_ = await _abonnementsServices.CancelAbonnementAsync((Guid)dtoPrelevementCB.AbonnementId, cancellationToken);
                 }
             }
 

@@ -167,17 +167,15 @@ public partial class TransactionsService : ITransactionsService
 
                 TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
 
-                if (await _systempayService.CheckIfExist(oldTransaction.Id, cancellationToken))
+                if (await _systempayService.CheckIfExist(oldTransaction.ModuleId, cancellationToken))
                 {
                     Transaction? transactionCB = await _systempayService.GetPaymentOrder(oldTransaction, cancellationToken);
-                    _ = _mapper.Map(transactionCB, oldTransaction);
+                    entity.Statut = _mapper.Map<TransactionStatutEnum>(transactionCB.Statut);
                 }
                 else
                 {
-                    oldTransaction.Statut = TransactionStatut.Expire;
+                    entity.Statut = TransactionStatutEnum.Expire;
                 }
-
-                _ = _mapper.Map(oldTransaction, entity);
             }
         }
         catch (Exception ex)

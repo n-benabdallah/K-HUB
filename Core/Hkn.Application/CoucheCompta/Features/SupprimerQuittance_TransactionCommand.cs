@@ -8,8 +8,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 
 public class SupprimerQuittance_TransactionCommand : IRequest<Quittance_Transaction>
 {
-    public required Guid QuittanceId { get; set; }
-    public required Guid TransactionId { get; set; }
+    public required Guid Id { get; set; }
 
     private class Handler : IRequestHandler<SupprimerQuittance_TransactionCommand, Quittance_Transaction>
     {
@@ -30,8 +29,7 @@ public class SupprimerQuittance_TransactionCommand : IRequest<Quittance_Transact
             {
                 Quittance_Transaction quittance_transaction = await _comptaServices
                     .DeleteQuittance_TransactionAsync(
-                        request.QuittanceId,
-                        request.TransactionId,
+                        request.Id,
                         cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

@@ -153,13 +153,28 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
 
             modelBuilder.Entity("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity_TransactionEntity", b =>
                 {
-                    b.Property<Guid>("QuittanceId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("AffectationDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("DossierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<float>("Montant")
+                        .HasColumnType("real");
+
+                    b.Property<Guid?>("QuittanceId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("TransactionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("QuittanceId", "TransactionId");
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuittanceId");
 
                     b.HasIndex("TransactionId");
 
@@ -1701,9 +1716,7 @@ namespace Hkn.Infrastructure.SqlServer.Migrations
                 {
                     b.HasOne("Hkn.Domain.Application.CoucheCompta.Entities.QuittanceEntity", "Quittance")
                         .WithMany("LiensTransactions")
-                        .HasForeignKey("QuittanceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("QuittanceId");
 
                     b.HasOne("Hkn.Domain.Modules.Transactions.Entities.TransactionEntity", "Transaction")
                         .WithMany("LiensQuittances")

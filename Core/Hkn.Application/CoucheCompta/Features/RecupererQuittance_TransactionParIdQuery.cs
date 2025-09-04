@@ -8,8 +8,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 
 public class RecupererQuittance_TransactionParIdQuery : IRequest<Quittance_Transaction>
 {
-    public required Guid QuittanceId { get; set; }
-    public required Guid TransactionId { get; set; }
+    public required Guid Id { get; set; }
 
     private class Handler : IRequestHandler<RecupererQuittance_TransactionParIdQuery, Quittance_Transaction>
     {
@@ -30,8 +29,7 @@ public class RecupererQuittance_TransactionParIdQuery : IRequest<Quittance_Trans
             {
                 Quittance_Transaction quittance_transaction = await _comptaServices
                     .GetQuittance_TransactionByIdAsync(
-                        request.QuittanceId,
-                        request.TransactionId,
+                        request.Id,
                         cancellationToken);
 
                 return quittance_transaction;

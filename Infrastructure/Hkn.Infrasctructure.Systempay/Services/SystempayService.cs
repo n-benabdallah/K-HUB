@@ -154,7 +154,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.Id);
+            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 

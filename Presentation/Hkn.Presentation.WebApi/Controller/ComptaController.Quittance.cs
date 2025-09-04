@@ -60,7 +60,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerQuittance([FromRoute] Guid echeanceId, [Required][FromRoute] Guid quittanceId)
     {
-        SupprimerQuittanceCommand command = new() { Id = quittanceId };
+        SupprimerQuittanceCommand command = new() { QuittanceId = quittanceId };
         Quittance result = await _mediator.Send(command);
 
         return Ok(result);
@@ -83,6 +83,42 @@ public partial class ComptaController : ControllerBase
         if (command.Quittance.Id != quittanceId)
             throw new Exception("Vous devez renseigner un seul identifiant de quittance");
 
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Annuler une quittance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}/annuler")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AnnulerQuittance([Required][FromBody] AnnulerQuittanceCommand command)
+    {
+        Quittance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Passer une quittance en impayé
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}/impaye")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Quittance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> PasserQuittanceImpaye([Required][FromBody] PasserQuittanceImpayeCascadeCommand command)
+    {
         Quittance result = await _mediator.Send(command);
 
         return Ok(result);

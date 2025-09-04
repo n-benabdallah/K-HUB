@@ -11,13 +11,20 @@ public class QuittanceEntity_TransactionEntityConfiguration : IEntityTypeConfigu
     {
         _ = builder.ToTable(nameof(IHokenDbContext.Quittances_Transactions), HokenDbContext._schemaCoucheCompta);
 
-        _ = builder.HasKey(x => new { x.QuittanceId, x.TransactionId });
+        _ = builder.HasKey(x => x.Id);
 
-        _ = builder.Property(x => x.QuittanceId)
-            .IsRequired();
+        _ = builder.Property(x => x.QuittanceId);
 
         _ = builder.Property(x => x.TransactionId)
             .IsRequired();
+
+        _ = builder.Property(x => x.DossierId)
+            .IsRequired();
+
+        _ = builder.Property(x => x.Montant)
+            .IsRequired();
+
+        _ = builder.Property(x => x.AffectationDate);
 
         _ = builder.HasOne(x => x.Quittance)
             .WithMany(x => x.LiensTransactions)

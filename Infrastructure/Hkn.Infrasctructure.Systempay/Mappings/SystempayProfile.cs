@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Hkn.Application.Modules.Transactions.Enums;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrasctructure.Systempay.Models;
 using Hkn.Module.Transactions.Models;

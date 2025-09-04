@@ -6,7 +6,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 
 public class SupprimerEcheanceCascadeCommand : IRequest<Echeance>
 {
-    public required Guid Id { get; set; }
+    public required Guid EcheanceId { get; set; }
 
     private class Handler : IRequestHandler<SupprimerEcheanceCascadeCommand, Echeance>
     {
@@ -34,7 +34,7 @@ public class SupprimerEcheanceCascadeCommand : IRequest<Echeance>
                     Filtre =
                     new QuittanceFiltre()
                     {
-                        EcheanceId = request.Id,
+                        EcheanceId = request.EcheanceId,
                         InclureSupprime = false
                     }
                 };
@@ -43,12 +43,12 @@ public class SupprimerEcheanceCascadeCommand : IRequest<Echeance>
 
                 foreach (Quittance quittance in quittancesListe)
                 {
-                    SupprimerQuittanceCommand supprimerQuittancesCommande = new SupprimerQuittanceCommand() { Id = quittance.Id, SuppressionToken = suppressionToken };
+                    SupprimerQuittanceCommand supprimerQuittancesCommande = new SupprimerQuittanceCommand() { QuittanceId = quittance.Id, SuppressionToken = suppressionToken };
                     _ = await _mediator.Send(supprimerQuittancesCommande, cancellationToken);
                 }
 
                 // Suppression de l'échéance
-                SupprimerEcheanceCommand supprimerEcheanceCommande = new SupprimerEcheanceCommand() { Id = request.Id, SuppressionToken = suppressionToken };
+                SupprimerEcheanceCommand supprimerEcheanceCommande = new SupprimerEcheanceCommand() { EcheanceId = request.EcheanceId, SuppressionToken = suppressionToken };
                 Echeance echeance = await _mediator.Send(supprimerEcheanceCommande, cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

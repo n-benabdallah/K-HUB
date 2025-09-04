@@ -7,7 +7,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 
 public class SupprimerQuittanceCommand : IRequest<Quittance>
 {
-    public required Guid Id { get; set; }
+    public required Guid QuittanceId { get; set; }
     public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerQuittanceCommand, Quittance>
@@ -25,7 +25,7 @@ public class SupprimerQuittanceCommand : IRequest<Quittance>
         {
             Quittance quittance = await _comptaServices
                 .SoftDeleteQuittanceAsync(
-                    request.Id,
+                    request.QuittanceId,
                     request.SuppressionToken,
                     cancellationToken);
 

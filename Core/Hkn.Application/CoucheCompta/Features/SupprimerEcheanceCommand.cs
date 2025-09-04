@@ -7,7 +7,7 @@ namespace Hkn.Application.CoucheCompta.Features;
 
 public class SupprimerEcheanceCommand : IRequest<Echeance>
 {
-    public required Guid Id { get; set; }
+    public required Guid EcheanceId { get; set; }
     public Guid SuppressionToken { get; set; } = Guid.NewGuid();
 
     private class Handler : IRequestHandler<SupprimerEcheanceCommand, Echeance>
@@ -25,7 +25,7 @@ public class SupprimerEcheanceCommand : IRequest<Echeance>
         {
             Echeance echeance = await _comptaServices
                 .SoftDeleteEcheanceAsync(
-                    request.Id,
+                    request.EcheanceId,
                     request.SuppressionToken,
                     cancellationToken);
 

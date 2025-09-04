@@ -57,7 +57,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> SupprimerEcheanceCascade([Required][FromRoute] Guid echeanceId)
     {
-        SupprimerEcheanceCascadeCommand command = new() { Id = echeanceId };
+        SupprimerEcheanceCascadeCommand command = new() { EcheanceId = echeanceId };
         Echeance result = await _mediator.Send(command);
 
         return Ok(result);
@@ -107,8 +107,7 @@ public partial class ComptaController : ControllerBase
     /// <summary>
     /// Valider une quittance (dans une échéance)
     /// </summary>
-    /// <param name="echeanceId"></param>
-    /// <param name="quittanceId"></param>
+    /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/echeances/{echeanceId}/quittances/{quittanceId}")]
     [HttpPost]
@@ -116,10 +115,10 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ValiderQuittanceDansEcheance([FromRoute] Guid echeanceId, [FromRoute] Guid quittanceId)
+    public async Task<IActionResult> ValiderQuittanceDansEcheance([FromRoute] ValiderQuittanceDansEcheanceCommand command)
     {
         // TODO : vérifier que echeanceId correspond bien à une echeance active qui a une Quittance avec quittanceId comme Id
-        ValiderQuittanceDansEcheanceCommand command = new() { QuittanceId = quittanceId };
+        //ValiderQuittanceDansEcheanceCommand command = new() { QuittanceId = quittanceId };
         Echeance result = await _mediator.Send(command);
 
         return Ok(result);
@@ -130,7 +129,7 @@ public partial class ComptaController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/echeances/impaye")]
+    [Route("api/[controller]/echeances/{echeanceId}/impaye")]
     [HttpPost]
     [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
@@ -148,13 +147,67 @@ public partial class ComptaController : ControllerBase
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    [Route("api/[controller]/echeances/bloquer")]
+    [Route("api/[controller]/echeances/{echeanceId}/bloquer")]
     [HttpPost]
     [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> BloquerEcheance([Required][FromBody] BloquerEcheanceCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Annuler une echeance
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/annuler")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> AnnulerEcheance([Required][FromBody] AnnulerEcheanceCascadeCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Mettre en demeure une échéance (MED)
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/med")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> MettreEnDemeureEcheance([Required][FromBody] MettreEnDemeureEcheanceCommand command)
+    {
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Suspendre la garantie (SUSP)
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/susp")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> SuspendreGarantieEcheance([Required][FromBody] SuspendreGarantieEcheanceCommand command)
     {
         Echeance result = await _mediator.Send(command);
 
