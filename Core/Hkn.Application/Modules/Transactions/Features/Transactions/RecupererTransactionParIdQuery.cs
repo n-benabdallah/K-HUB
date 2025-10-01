@@ -23,7 +23,6 @@ public class RecupererTransactionParIdQuery : IRequest<Transaction>
         {
             try
             {
-
                 Transaction transaction  = await _transactionsServices.GetTransactionByIdAsync(request.Id, cancellationToken);
 
                 return transaction;

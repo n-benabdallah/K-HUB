@@ -1,4 +1,5 @@
-﻿using Hkn.Application.Modules.Transactions.Models;
+﻿using Hkn.Application.Modules.Transactions.Enums;
+using Hkn.Application.Modules.Transactions.Models;
 
 namespace Hkn.Application.Modules.Transactions.Interfaces;
 
@@ -17,7 +18,9 @@ public interface ITransactionsService
     Task<TransactionCB> UpdateTransactionCBAsync(TransactionCB transactionCB, CancellationToken cancellationToken = default);
     Task<TransactionCB?> CancelTransactionCBAsync(Guid id, CancellationToken cancellationToken = default);
     Task<List<Transaction>> CheckCBLinksAsync(CancellationToken cancellationToken = default);
-    Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default);
+    //Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default);
+    Task<bool> CheckIfExistInSystempayAsync(Guid transactionId, CancellationToken cancellationToken = default);
+    Task<TransactionStatut> GetSystempayStatutAsync(TransactionCB transaction, CancellationToken cancellationToken = default);
 
     // Transaction Virement
     Task<TransactionVirement> CreateTransactionVirementAsync(TransactionVirement transaction, CancellationToken cancellationToken = default);
@@ -31,7 +34,7 @@ public interface ITransactionsService
     Task<TransactionPrelevementCB> UpdateTransactionPrelevementCBAsync(TransactionPrelevementCB transaction, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementCB> CancelTransactionPrelevementCBAsync(Guid id, CancellationToken cancellationToken = default);
     Task CreateAliasSystempayAsync(TransactionPrelevementCB transaction, string email, CancellationToken cancellationToken = default);
-    
+
     // Transaction Prelevement Sepa
     Task<TransactionPrelevementSepa> CreateTransactionPrelevementSepaAsync(TransactionPrelevementSepa transaction, CancellationToken cancellationToken = default);
     Task<TransactionPrelevementSepa> GetTransactionPrelevementSepaByIdAsync(Guid id, CancellationToken cancellationToken = default);

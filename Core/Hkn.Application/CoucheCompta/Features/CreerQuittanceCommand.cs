@@ -22,12 +22,14 @@ public class CreerQuittanceCommand : IRequest<Quittance>
         private readonly IComptaService _comptaServices;
         private readonly IHokenDbContext _context;
         private readonly IMapper _mapper;
+        private readonly IMediator _mediator;
 
-        public Handler(IComptaService comptaService, IHokenDbContext context, IMapper mapper)
+        public Handler(IComptaService comptaService, IHokenDbContext context, IMapper mapper, IMediator mediator)
         {
             _comptaServices = comptaService;
             _context = context;
             _mapper = mapper;
+            _mediator = mediator;
         }
 
         public async Task<Quittance> Handle(CreerQuittanceCommand request, CancellationToken cancellationToken)
@@ -35,6 +37,20 @@ public class CreerQuittanceCommand : IRequest<Quittance>
             try
             {
                 Quittance dtoQuittance = _mapper.Map<Quittance>(request);
+
+                QuittanceFiltre qFiltre = new() { EcheanceId = request.EcheanceId, InclureSupprime = false };
+                FiltrerQuittancesQuery filterCommand = new() { Filtre = qFiltre };
+                List<Quittance> quittanceListe = await _mediator.Send(filterCommand, cancellationToken);
+
+                float sommeQuittances = quittanceListe.Select(e => e.ClientSommeTTC).Sum();
+
+                RecupererEcheanceParIdQuery echeanceCommand = new() { Id = request.EcheanceId };
+                Echeance echeance = await _mediator.Send(echeanceCommand, cancellationToken);
+
+                if (sommeQuittances + request.ClientSommeTTC > echeance.MontantTotal)
+                {
+                    throw new Exception("La somme des quittances ne peut pas être supérieure à celle de l'échéance associée.");
+                }
 
                 Quittance quittance = await _comptaServices
                     .CreateQuittanceAsync(

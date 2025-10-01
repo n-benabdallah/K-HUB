@@ -85,7 +85,7 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
-            if (await _systempayService.CheckIfExist(transaction.ModuleId))
+            if (await CheckIfExistInSystempayAsync(transaction.ModuleId))
             {
                 await _systempayService.UpdatePaymentOrder(transaction, cancellationToken);
             }
@@ -128,11 +128,11 @@ public partial class TransactionsService : ITransactionsService
 
             foreach (TransactionCB transactionAVerifier in transactionsAVerifier)
             {
-                if (await _systempayService.CheckIfExist(transactionAVerifier.ModuleId, cancellationToken))
+                bool existInSystempay = await CheckIfExistInSystempayAsync(transactionAVerifier.ModuleId);
+                if (existInSystempay)
                 {
-                    Transaction? systempayTransaction = await _systempayService.GetPaymentOrder(transactionAVerifier, cancellationToken);
-
-                    if (transactionAVerifier.Statut != systempayTransaction.Statut)
+                    TransactionStatut statut = await GetSystempayStatutAsync(transactionAVerifier);
+                    if (transactionAVerifier.Statut != statut)
                     {
                         transactionsSuspectes.Add(transactionAVerifier);
                     }
@@ -151,36 +151,97 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
+    //public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+    //        foreach (Guid id in oldTransactionsId)
+    //        {
+    //            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
+
+    //            if (entity == null)
+    //            {
+    //                throw new ArgumentException(
+    //                    "Cette transaction n'existe pas.");
+    //            }
+
+    //            TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
+
+    //            if (await _systempayService.CheckIfExist(oldTransaction.ModuleId, cancellationToken))
+    //            {
+    //                Transaction? transactionCB = await _systempayService.GetPaymentOrder(oldTransaction, cancellationToken);
+
+    //                entity.Statut = _mapper.Map<TransactionStatutEnum>(transactionCB.Statut);
+    //            }
+    //            else
+    //            {
+    //                entity.Statut = TransactionStatutEnum.Expire;
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
+    //    }
+    //}
+    
+    //public async Task UpdateTransactionsStatusAsync(List<Guid> oldTransactionsId, CancellationToken cancellationToken = default)
+    //{
+    //    try
+    //    {
+    //        foreach (Guid id in oldTransactionsId)
+    //        {
+    //            TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
+
+    //            if (entity == null)
+    //            {
+    //                throw new ArgumentException(
+    //                    "Cette transaction n'existe pas.");
+    //            }
+
+    //            TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
+                
+    //            bool existInSystempay = await CheckIfExistInSystempayAsync(oldTransaction.ModuleId);
+    //            if (existInSystempay)
+    //            {
+    //                TransactionStatut statut = await GetTransactionCBSystempayStatutAsync(oldTransaction);
+    //                entity.Statut = _mapper.Map<TransactionStatutEnum>(statut);
+    //            }
+    //            else
+    //            {
+    //                entity.Statut = TransactionStatutEnum.Expire;
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
+    //    }
+    //}
+
+    public async Task<bool> CheckIfExistInSystempayAsync(Guid transactionId, CancellationToken cancellationToken = default)
     {
         try
         {
-            foreach (Guid id in oldTransactionsId)
-            {
-                TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
-
-                if (entity == null)
-                {
-                    throw new ArgumentException(
-                        "Cette transaction n'existe pas.");
-                }
-
-                TransactionCB oldTransaction = _mapper.Map<TransactionCB>(entity);
-
-                if (await _systempayService.CheckIfExist(oldTransaction.ModuleId, cancellationToken))
-                {
-                    Transaction? transactionCB = await _systempayService.GetPaymentOrder(oldTransaction, cancellationToken);
-                    entity.Statut = _mapper.Map<TransactionStatutEnum>(transactionCB.Statut);
-                }
-                else
-                {
-                    entity.Statut = TransactionStatutEnum.Expire;
-                }
-            }
+            return await _systempayService.CheckIfExist(transactionId, cancellationToken);
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors de la mise à jour du statut de la transaction CB.", ex);
+            throw new Exception("Erreur lors de la vérification de l'existence de la transaction dans systempay.", ex);
+        }
+    }
+
+    public async Task<TransactionStatut> GetSystempayStatutAsync(TransactionCB transaction, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            Transaction? transactionSystempay = await _systempayService.GetPaymentOrder(transaction, cancellationToken);
+
+            return transactionSystempay.Statut;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Erreur lors de la récupération du statut de la transaction dans systempay.", ex);
         }
     }
 }

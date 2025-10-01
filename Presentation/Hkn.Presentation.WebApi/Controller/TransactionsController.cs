@@ -96,6 +96,7 @@ public partial class TransactionsController : ControllerBase
         return Ok(result);
     }
 
+    [Obsolete]
     /// <summary>
     /// Valider une transaction
     /// </summary>

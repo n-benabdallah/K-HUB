@@ -115,7 +115,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ValiderQuittanceDansEcheance([FromRoute] ValiderQuittanceDansEcheanceCommand command)
+    public async Task<IActionResult> ValiderQuittanceDansEcheance([Required][FromRoute] ValiderQuittanceDansEcheanceCommand command)
     {
         // TODO : vérifier que echeanceId correspond bien à une echeance active qui a une Quittance avec quittanceId comme Id
         //ValiderQuittanceDansEcheanceCommand command = new() { QuittanceId = quittanceId };

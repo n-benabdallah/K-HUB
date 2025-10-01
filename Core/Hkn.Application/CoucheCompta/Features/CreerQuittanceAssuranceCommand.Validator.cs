@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using Hkn.Application.CoucheCompta.Enums;
 
 namespace Hkn.Application.CoucheCompta.Features;
 

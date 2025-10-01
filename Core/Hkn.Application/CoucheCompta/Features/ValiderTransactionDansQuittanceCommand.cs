@@ -18,7 +18,7 @@ public class ValiderTransactionDansQuittanceCommand : IRequest<Transaction>
         private readonly IMediator _mediator;
         private readonly IHokenDbContext _context;
 
-        public Handler(IComptaService comptaService, , IMediator mediator, IHokenDbContext context)
+        public Handler(IComptaService comptaService, IMediator mediator, IHokenDbContext context)
         {
             _comptaServices = comptaService;
             _mediator = mediator;
@@ -54,12 +54,14 @@ public class ValiderTransactionDansQuittanceCommand : IRequest<Transaction>
                             sommeTransactions += qtByQuittId.Montant;
                         }
                     }
+
                     RecupererQuittanceParIdQuery quittCommand = new() { Id = (Guid)qtByTransId.QuittanceId! };
                     Quittance quitt = await _mediator.Send(quittCommand, cancellationToken);
+
                     if (sommeTransactions == quitt.ClientSommeTTC)
                     {
-                        ValiderQuittanceCommand quittanceCommand = new() { QuittanceId = quitt.Id };
-                        Quittance quittance = await _mediator.Send(quittanceCommand, cancellationToken);
+                        ValiderQuittanceDansEcheanceCommand quittanceCommand = new() { QuittanceId = quitt.Id };
+                        _ = await _mediator.Send(quittanceCommand, cancellationToken);
                     }
                 }
 
