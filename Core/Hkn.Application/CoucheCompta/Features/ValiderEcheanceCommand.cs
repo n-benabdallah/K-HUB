@@ -6,12 +6,12 @@ using MediatR;
 
 namespace Hkn.Application.CoucheCompta.Features;
 
-public class PayerPartiellementEcheanceCommand : IRequest<Echeance>
+public class ValiderEcheanceCommand : IRequest<Echeance>
 {
     public required Guid EcheanceId { get; set; }
     public required float Montant { get; set; }
 
-    private class Handler : IRequestHandler<PayerPartiellementEcheanceCommand, Echeance>
+    private class Handler : IRequestHandler<ValiderEcheanceCommand, Echeance>
     {
         private readonly IComptaService _comptaServices;
         private readonly IHokenDbContext _context;
@@ -22,7 +22,7 @@ public class PayerPartiellementEcheanceCommand : IRequest<Echeance>
             _context = context;
         }
 
-        public async Task<Echeance> Handle(PayerPartiellementEcheanceCommand request, CancellationToken cancellationToken)
+        public async Task<Echeance> Handle(ValiderEcheanceCommand request, CancellationToken cancellationToken)
         {
             try
             {
@@ -33,7 +33,7 @@ public class PayerPartiellementEcheanceCommand : IRequest<Echeance>
 
                 echeanceDto.RestantDu -= request.Montant;
 
-                if (echeanceDto.RestantDu == 0)
+                if (echeanceDto.RestantDu < 1)
                 {
                     echeanceDto.Statut = EcheanceStatut.Paye;
                 }

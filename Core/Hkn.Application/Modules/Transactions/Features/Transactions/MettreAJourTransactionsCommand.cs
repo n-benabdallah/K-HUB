@@ -54,7 +54,6 @@ public class MettreAJourTransactionsCommand : IRequest<bool>
                         transCB.Statut = statut;
                         _ = await _transactionsServices.UpdateTransactionAsync(transCB);
 
-
                         //Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
                         //FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
                         //List<Quittance_Transaction> qtListeByTransId = await _mediator.Send(filterCommand, cancellationToken);

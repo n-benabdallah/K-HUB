@@ -24,14 +24,14 @@ public class ValiderQuittanceDansEcheanceCommand : IRequest<Echeance>
 
         public async Task<Echeance> Handle(ValiderQuittanceDansEcheanceCommand request, CancellationToken cancellationToken)
         {
-            await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
-                await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
+            //await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction =
+            //    await _context.DatabaseFacade.BeginTransactionAsync(cancellationToken);
             try
             {
                 ValiderQuittanceCommand validerQuittanceCommand = _mapper.Map<ValiderQuittanceCommand>(request);
                 Quittance quittanceValidee = await _mediator.Send(validerQuittanceCommand, cancellationToken);
 
-                PayerPartiellementEcheanceCommand payerEcheanceCommand = new()
+                ValiderEcheanceCommand payerEcheanceCommand = new()
                 {
                     EcheanceId = quittanceValidee.EcheanceId,
                     Montant = quittanceValidee.ClientSommeTTC
@@ -39,13 +39,13 @@ public class ValiderQuittanceDansEcheanceCommand : IRequest<Echeance>
                 Echeance echeance = await _mediator.Send(payerEcheanceCommand, cancellationToken);
                 
                 _ = await _context.SaveChangesAsync(cancellationToken);
-                await transaction.CommitAsync(cancellationToken);
+                //await transaction.CommitAsync(cancellationToken);
 
                 return echeance;
             }
             catch (Exception ex)
             {
-                await transaction.RollbackAsync(cancellationToken);
+                //await transaction.RollbackAsync(cancellationToken);
                 throw new Exception(ex.Message);
             }
         }

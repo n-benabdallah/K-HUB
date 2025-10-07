@@ -12,7 +12,7 @@ public class CreerEcheanceCommand : IRequest<Echeance>
     public required Guid DossierId { get; set; }
     public required EcheanceType Type { get; set; }
     public required EcheanceNature Nature { get; set; }
-    public required float MontantTotal { get; set; }
+    //public required float MontantTotal { get; set; }
     public required DateTimeOffset DebutDate { get; set; }
     public required DateTimeOffset FinDate { get; set; }
 
@@ -36,7 +36,6 @@ public class CreerEcheanceCommand : IRequest<Echeance>
                 Echeance dtoEcheance = _mapper.Map<Echeance>(request);
                 dtoEcheance.Statut = EcheanceStatut.Attente;
                 dtoEcheance.StatutDate = DateTimeOffset.Now;
-                dtoEcheance.RestantDu = request.MontantTotal;
 
                 Echeance echeance = await _comptaServices
                     .CreateEcheanceAsync(

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Hkn.Application.Common.Interfaces;
 using Hkn.Application.CoucheCompta.Models;
+using Hkn.Application.Modules.Transactions.Enums;
 using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
@@ -34,7 +35,7 @@ public class RepartirSoldeDossierCommand : IRequest<Quittance_Transaction?>
             try
             {
                 RecupererTransactionParIdQuery transactionCommand  = new() { Id = request.TransactionId };
-                Transaction transaction = await _mediator.Send(transactionCommand);
+                Transaction transaction = await _mediator.Send(transactionCommand);                
 
                 Quittance_Transaction? res = null;
 
@@ -49,12 +50,20 @@ public class RepartirSoldeDossierCommand : IRequest<Quittance_Transaction?>
                     RecupererQuittanceParIdQuery quittanceCommand = new() { Id = (Guid)request.QuittanceId };
                     Quittance quittance = await _mediator.Send(quittanceCommand);
 
+                    bool valider = (transaction.Statut == TransactionStatut.Effectue);
+
                     if (quittance.ClientSommeTTC == transaction.Montant)
                     {
                         CreerQuittance_TransactionCommand creationCommand = _mapper.Map<RepartirSoldeDossierCommand, CreerQuittance_TransactionCommand>(request);
                         creationCommand.Montant = transaction.Montant;
                         creationCommand.AffectationDate = DateTimeOffset.Now;
                         res = await _mediator.Send(creationCommand, cancellationToken);
+
+                        if (valider)
+                        {
+                            ValiderQuittanceDansEcheanceCommand validerQuittanceDansEcheanceCommand = new() { QuittanceId = quittance.Id };
+                            _ = await _mediator.Send(validerQuittanceDansEcheanceCommand);
+                        }
                     }
                     else if (quittance.ClientSommeTTC < transaction.Montant)
                     {
@@ -67,6 +76,12 @@ public class RepartirSoldeDossierCommand : IRequest<Quittance_Transaction?>
                         creationCommand.QuittanceId = null;
                         creationCommand.AffectationDate = null;
                         _ = await _mediator.Send(creationCommand, cancellationToken);
+
+                        if (valider)
+                        {
+                            ValiderQuittanceDansEcheanceCommand validerQuittanceDansEcheanceCommand = new() { QuittanceId = quittance.Id };
+                            _ = await _mediator.Send(validerQuittanceDansEcheanceCommand);
+                        }
                     }
                     else if (quittance.ClientSommeTTC > transaction.Montant)
                     {
@@ -96,11 +111,19 @@ public class RepartirSoldeDossierCommand : IRequest<Quittance_Transaction?>
                                 modificationCommand.Quittance_Transaction.QuittanceId = request.QuittanceId;
                                 modificationCommand.Quittance_Transaction.AffectationDate = DateTimeOffset.Now;
                                 _ = await _mediator.Send(modificationCommand, cancellationToken);
+
+                                RecupererTransactionParIdQuery recupererTransactionQuittanceCommand = new() { Id = listeQT[j].TransactionId };
+                                Transaction transactionQuittance = await _mediator.Send(recupererTransactionQuittanceCommand);
+
+                                if (transactionQuittance.Statut != TransactionStatut.Effectue)
+                                {
+                                    valider = false;
+                                }
                             }
 
                             if (newSolde == quittance.ClientSommeTTC)
                             {
-                                ModifierQuittance_TransactionCommand modificationCommand = new() { Quittance_Transaction = listeQT[i-1] };
+                                ModifierQuittance_TransactionCommand modificationCommand = new() { Quittance_Transaction = listeQT[i - 1] };
                                 modificationCommand.Quittance_Transaction.QuittanceId = request.QuittanceId;
                                 modificationCommand.Quittance_Transaction.AffectationDate = DateTimeOffset.Now;
                                 _ = await _mediator.Send(modificationCommand, cancellationToken);
@@ -122,6 +145,12 @@ public class RepartirSoldeDossierCommand : IRequest<Quittance_Transaction?>
                                     AffectationDate = null
                                 };
                                 _ = await _mediator.Send(creationCommand, cancellationToken);
+                            }
+
+                            if (valider)
+                            {
+                                ValiderQuittanceDansEcheanceCommand validerQuittanceDansEcheanceCommand = new() { QuittanceId = quittance.Id };
+                                _ = await _mediator.Send(validerQuittanceDansEcheanceCommand);
                             }
                         }
                         else

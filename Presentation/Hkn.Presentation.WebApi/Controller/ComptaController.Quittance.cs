@@ -244,7 +244,7 @@ public partial class ComptaController : ControllerBase
             DossierId = Guid.NewGuid(),
             Type = EcheanceType.AssurancePrincipale,
             Nature = EcheanceNature.Paiement,
-            MontantTotal = 1000,
+            //MontantTotal = 1000,
             DebutDate = DateTimeOffset.Now,
             FinDate = DateTimeOffset.Now.AddMonths(1)
         };

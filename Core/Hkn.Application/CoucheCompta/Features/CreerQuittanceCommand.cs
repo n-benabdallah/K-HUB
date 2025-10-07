@@ -38,23 +38,22 @@ public class CreerQuittanceCommand : IRequest<Quittance>
             {
                 Quittance dtoQuittance = _mapper.Map<Quittance>(request);
 
-                QuittanceFiltre qFiltre = new() { EcheanceId = request.EcheanceId, InclureSupprime = false };
-                FiltrerQuittancesQuery filterCommand = new() { Filtre = qFiltre };
-                List<Quittance> quittanceListe = await _mediator.Send(filterCommand, cancellationToken);
-
-                float sommeQuittances = quittanceListe.Select(e => e.ClientSommeTTC).Sum();
-
-                RecupererEcheanceParIdQuery echeanceCommand = new() { Id = request.EcheanceId };
-                Echeance echeance = await _mediator.Send(echeanceCommand, cancellationToken);
-
-                if (sommeQuittances + request.ClientSommeTTC > echeance.MontantTotal)
-                {
-                    throw new Exception("La somme des quittances ne peut pas être supérieure à celle de l'échéance associée.");
-                }
-
                 Quittance quittance = await _comptaServices
                     .CreateQuittanceAsync(
                         dtoQuittance,
+                        cancellationToken);
+
+                Echeance echeance = await _comptaServices
+                    .GetEcheanceByIdAsync(
+                        request.EcheanceId,
+                        cancellationToken);
+
+                echeance.MontantTotal += request.ClientSommeTTC;
+                echeance.RestantDu += request.ClientSommeTTC;
+
+                _ = await _comptaServices
+                    .UpdateEcheanceAsync(
+                        echeance,
                         cancellationToken);
 
                 _ = await _context.SaveChangesAsync(cancellationToken);

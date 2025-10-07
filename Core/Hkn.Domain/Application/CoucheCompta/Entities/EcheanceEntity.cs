@@ -11,8 +11,8 @@ public class EcheanceEntity : IAuditableEntity
     public DateTimeOffset StatutDate { get; set; }
     public EcheanceTypeEnum Type { get; set; }
     public EcheanceNatureEnum Nature { get; set; }
-    public float MontantTotal { get; set; }
-    public float RestantDu { get; set; }
+    public float MontantTotal { get; set; } = 0;
+    public float RestantDu { get; set; } = 0;
     public DateTimeOffset DebutDate { get; set; }
     public DateTimeOffset? FinDate { get; set; }
     public DateTimeOffset? MEDDate { get; set; }
