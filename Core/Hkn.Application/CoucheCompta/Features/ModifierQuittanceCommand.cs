@@ -24,6 +24,29 @@ public class ModifierQuittanceCommand : IRequest<Quittance>
         {
             try
             {
+                Quittance oldQuittance = await _comptaServices
+                    .GetQuittanceByIdAsync(
+                        request.Quittance.Id,
+                        cancellationToken);
+
+                float difference = request.Quittance.ClientSommeTTC - oldQuittance.ClientSommeTTC;
+
+                if (difference != 0)
+                {
+                    Echeance echeance = await _comptaServices
+                        .GetEcheanceByIdAsync(
+                            request.Quittance.EcheanceId, 
+                            cancellationToken);
+
+                    echeance.MontantTotal += difference;
+                    echeance.RestantDu += difference;
+
+                    _ = await _comptaServices
+                        .UpdateEcheanceAsync(
+                            echeance, 
+                            cancellationToken);
+                }
+
                 Quittance quittance = await _comptaServices
                     .UpdateQuittanceAsync(
                         request.Quittance,

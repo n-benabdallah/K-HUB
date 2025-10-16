@@ -36,7 +36,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerQuittance_Transaction([Required][FromBody] RepartirSoldeDossierCommand command)
+    public async Task<IActionResult> CreerQuittance_Transaction([Required][FromBody] LierTransactionQuittanceCommand command)
     {
         Quittance_Transaction? result = await _mediator.Send(command);
 

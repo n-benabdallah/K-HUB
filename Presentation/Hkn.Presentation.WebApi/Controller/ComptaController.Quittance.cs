@@ -302,7 +302,7 @@ public partial class ComptaController : ControllerBase
         };
         TransactionCB transactionCB1 = await _mediator.Send(creerTransactionCBCommand1);
 
-        RepartirSoldeDossierCommand creerQuittance_TransactionCommand1 = new()
+        LierTransactionQuittanceCommand creerQuittance_TransactionCommand1 = new()
         {
             DossierId = echeance.DossierId,
             TransactionId = transactionCB1.ModuleId,
@@ -323,7 +323,7 @@ public partial class ComptaController : ControllerBase
         };
         TransactionCB transactionCB2 = await _mediator.Send(creerTransactionCBCommand2);
 
-        RepartirSoldeDossierCommand creerQuittance_TransactionCommand2 = new()
+        LierTransactionQuittanceCommand creerQuittance_TransactionCommand2 = new()
         {
             DossierId = echeance.DossierId,
             TransactionId = transactionCB2.ModuleId,
@@ -344,7 +344,7 @@ public partial class ComptaController : ControllerBase
         };
         TransactionCB transactionCB3 = await _mediator.Send(creerTransactionCBCommand3);
 
-        RepartirSoldeDossierCommand creerQuittance_TransactionCommand3 = new()
+        LierTransactionQuittanceCommand creerQuittance_TransactionCommand3 = new()
         {
             DossierId = echeance.DossierId,
             TransactionId = transactionCB3.ModuleId,
@@ -365,7 +365,7 @@ public partial class ComptaController : ControllerBase
         };
         TransactionCB transactionCB4 = await _mediator.Send(creerTransactionCBCommand4);
 
-        RepartirSoldeDossierCommand creerQuittance_TransactionCommand4 = new()
+        LierTransactionQuittanceCommand creerQuittance_TransactionCommand4 = new()
         {
             DossierId = echeance.DossierId,
             TransactionId = transactionCB4.ModuleId,
@@ -386,7 +386,7 @@ public partial class ComptaController : ControllerBase
         };
         TransactionCB transactionCB5 = await _mediator.Send(creerTransactionCBCommand5);
 
-        RepartirSoldeDossierCommand creerQuittance_TransactionCommand5 = new()
+        LierTransactionQuittanceCommand creerQuittance_TransactionCommand5 = new()
         {
             DossierId = echeance.DossierId,
             TransactionId = transactionCB5.ModuleId,

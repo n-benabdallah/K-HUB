@@ -33,7 +33,7 @@ public class ValiderEcheanceCommand : IRequest<Echeance>
 
                 echeanceDto.RestantDu -= request.Montant;
 
-                if (echeanceDto.RestantDu < 1)
+                if (echeanceDto.RestantDu == 0)
                 {
                     echeanceDto.Statut = EcheanceStatut.Paye;
                 }

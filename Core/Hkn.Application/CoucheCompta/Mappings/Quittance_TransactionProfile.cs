@@ -10,7 +10,7 @@ public class Quittance_TransactionProfile : Profile
     public Quittance_TransactionProfile()
     {
         _ = CreateMap<CreerQuittance_TransactionCommand, Quittance_Transaction>();
-        _ = CreateMap<RepartirSoldeDossierCommand, CreerQuittance_TransactionCommand>();
+        _ = CreateMap<LierTransactionQuittanceCommand, CreerQuittance_TransactionCommand>();
 
         _ = CreateMap<QuittanceEntity_TransactionEntity, Quittance_Transaction>()
             .ForMember(e => e.Id, o => o.MapFrom(n => n.Id))
