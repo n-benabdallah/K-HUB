@@ -191,6 +191,7 @@ public partial class TransactionsController : ControllerBase
         return Ok(result);
     }
 
+    /*
     /// <summary>
     /// Vérifier que les transations CB en attente ont bien un lien CB encore actif. 
     /// Les transactions retournées seront celles qui ne sont pas conformes.
@@ -224,6 +225,24 @@ public partial class TransactionsController : ControllerBase
 
         bool result = await _mediator.Send(command);
 
+        return Ok(result);
+    }
+    */
+
+    /// <summary>
+    /// Vérifier et met à jour le statut de toutes les transactions cb actives.
+    /// Les transactions retournées seront celles qui ne sont pas conformes à systempay malgré la mise à jour du statut.
+    /// </summary>
+    /// <returns></returns>
+    [Route("api/[controller]/transaction-cb/verifier-transactions-cb")]
+    [HttpGet]
+    [ProducesResponseType(typeof(List<Transaction>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> VerifierPuisMAJTransactionsCB([FromQuery] VerifierPuisMAJTransactionsCBCommand command)
+    {
+        List<Transaction> result = await _mediator.Send(command);
         return Ok(result);
     }
 

@@ -1,5 +1,6 @@
 ﻿using Hkn.Application.CoucheCompta.Features;
 using Hkn.Application.CoucheCompta.Models;
+using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
@@ -24,11 +25,28 @@ public partial class ComptaController : ControllerBase
 
     //    return Ok(result);
     //}
-    
+
+    ///// <summary>
+    ///// Creer une quittance-transaction
+    ///// </summary>
+    ///// <param name="command"></param>
+    ///// <returns></returns>
+    //[Route("api/[controller]/quittances_transactions")]
+    //[HttpPost]
+    //[ProducesResponseType(typeof(Quittance_Transaction), StatusCodes.Status200OK)]
+    //[ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    //public async Task<IActionResult> CreerQuittance_Transaction([Required][FromBody] LierTransactionQuittanceCommand command)
+    //{
+    //    Quittance_Transaction? result = await _mediator.Send(command);
+
+    //    return Ok(result);
+    //}
+
     /// <summary>
-    /// Creer une quittance-transaction
+    /// Lier une transaction à une ou plusieurs quittances
     /// </summary>
-    /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/quittances_transactions")]
     [HttpPost]
@@ -36,9 +54,11 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CreerQuittance_Transaction([Required][FromBody] LierTransactionQuittanceCommand command)
+    public async Task<IActionResult> LierQuittances_Transaction([Required][FromQuery] Guid dossierId, [Required][FromQuery] Guid transactionId, [Required][FromQuery] List<Guid>quittancesIds)
     {
-        Quittance_Transaction? result = await _mediator.Send(command);
+        LierTransactionQuittancesCommand command = new() { DossierId = dossierId, TransactionId = transactionId, QuittancesId = quittancesIds };
+
+        List<Quittance_Transaction> result = await _mediator.Send(command);
 
         return Ok(result);
     }

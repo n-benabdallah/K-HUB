@@ -213,4 +213,23 @@ public partial class ComptaController : ControllerBase
 
         return Ok(result);
     }
+
+    /// <summary>
+    /// Vérifier le statut d'une échéance et de tous ses composants (quittances, transactions) en cascade
+    /// </summary>
+    /// <param name="echeanceId"></param>
+    /// <returns></returns>
+    [Route("api/[controller]/echeances/{echeanceId}/verifier")]
+    [HttpPost]
+    [ProducesResponseType(typeof(Echeance), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> VerifierStatutsEcheance([Required][FromRoute] Guid echeanceId)
+    {
+        VerifierStatutsEcheanceCommand command = new() { EcheanceId = echeanceId };
+        Echeance result = await _mediator.Send(command);
+
+        return Ok(result);
+    }
 }

@@ -32,7 +32,7 @@ public class SystempayProfile : Profile
         if (status == "EXPIRED")
             return "Expire";
 
-        if (status == "CANCELLED")
+        if (status == "CANCELED")
             return "Annule";
 
         return null;
@@ -42,7 +42,7 @@ public class SystempayProfile : Profile
     {
         if (status == "ACTIVE")
             return true;
-        else // EXPIRED / CANCELLED / ALL
+        else // EXPIRED / CANCELED / ALL
             return false;
     }
 

@@ -115,7 +115,7 @@ public class LierTransactionQuittanceCommand : IRequest<Quittance_Transaction?>
             CreerQuittance_TransactionCommand creationCommand = new()
             {
                 DossierId = request.DossierId,
-                TransactionId = transactionId, // transaction.ModuleId
+                TransactionId = transactionId,
                 Montant = montant,
                 QuittanceId = soldeDossier? null : request.QuittanceId,
                 AffectationDate = soldeDossier ? null : DateTimeOffset.Now
@@ -134,15 +134,6 @@ public class LierTransactionQuittanceCommand : IRequest<Quittance_Transaction?>
             qt.Montant = montant;
             ModifierQuittance_TransactionCommand modificationCommand = new() { Quittance_Transaction = qt };
             return await _mediator.Send(modificationCommand, cancellationToken);
-        }
-        
-        private (float solde, int index) CalculerSoldeDisponible(float montantInitial, float montantCible, List<Quittance_Transaction> sources)
-        {
-            float total = montantInitial;
-            int i = 0;
-            while (total < montantCible && i < sources.Count)
-                total += sources[i++].Montant;
-            return (total, i);
         }
 
         private async Task<List<Quittance_Transaction>> RecupererTransactionsNonAffecteesAsync(
@@ -166,8 +157,10 @@ public class LierTransactionQuittanceCommand : IRequest<Quittance_Transaction?>
         {
             Quittance_Transaction? result = null;
 
-            float montantConcerne = transactionPartielle?.Montant ?? transactionComplete.Montant;
-            (float soldeDossier, int i) = CalculerSoldeDisponible(montantConcerne, quittance.ClientSommeTTC, transactionsDisponibles);
+            float soldeDossier = transactionPartielle?.Montant ?? transactionComplete.Montant;
+            int i = 0;
+            while (soldeDossier < quittance.ClientSommeTTC && i < transactionsDisponibles.Count)
+                soldeDossier += transactionsDisponibles[i++].Montant;
 
             if (soldeDossier >= quittance.ClientSommeTTC) // sommeNonAffectee + les transactions disponibles dans le dossier suffisent ensemble à payer la quittance
             {
@@ -190,9 +183,12 @@ public class LierTransactionQuittanceCommand : IRequest<Quittance_Transaction?>
                     _ = await CreerQuittance_Transaction(request, transactionsDisponibles[i - 1].TransactionId, soldeDossier - quittance.ClientSommeTTC, true, cancellationToken);
                 }
             }
-            else
+            else // les transactions ensemble ne suffisent pas à payer la quittance
             {
-                result = await CreerQuittance_Transaction(request, transactionComplete.ModuleId, transactionComplete.Montant, true, cancellationToken);
+                if (transactionPartielle != null)
+                    result = transactionPartielle;
+                else 
+                    result = await CreerQuittance_Transaction(request, transactionComplete.ModuleId, transactionComplete.Montant, true, cancellationToken);
             }
 
             return result;

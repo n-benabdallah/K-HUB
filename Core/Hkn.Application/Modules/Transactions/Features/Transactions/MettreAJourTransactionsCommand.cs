@@ -30,39 +30,72 @@ public class MettreAJourTransactionsCommand : IRequest<bool>
 
         public async Task<bool> Handle(MettreAJourTransactionsCommand request, CancellationToken cancellationToken)
         {
-            //await _transactionsServices
-            //    .UpdateTransactionsStatusAsync(
-            //        request.Ids,
-            //        cancellationToken);
-
-            foreach (Guid id in request.Ids)
+            try
             {
-                TransactionCB transCB = await _transactionsServices.GetTransactionCBByIdAsync(id);
+                //await _transactionsServices
+                //    .UpdateTransactionsStatusAsync(
+                //        request.Ids,
+                //        cancellationToken);
 
-                bool existInSystempay = await _transactionsServices.CheckIfExistInSystempayAsync(transCB.ModuleId);
-                if (existInSystempay)
+                foreach (Guid id in request.Ids)
                 {
-                    TransactionStatut statut = await _transactionsServices.GetSystempayStatutAsync(transCB);
+                    TransactionCB transCB = await _transactionsServices.GetTransactionCBByIdAsync(id);
 
-                    if (statut == TransactionStatut.Effectue)
+                    bool existInSystempay = await _transactionsServices.CheckIfExistInSystempayAsync(transCB.ModuleId);
+                    if (existInSystempay)
                     {
-                        ValiderTransactionDansQuittanceCommand validationCommand = new() { TransactionId = transCB.ModuleId };
-                        Transaction trans = await _mediator.Send(validationCommand, cancellationToken);
+                        TransactionStatut statut = await _transactionsServices.GetSystempayStatutAsync(transCB);
+
+                        if (statut == TransactionStatut.Effectue)
+                        {
+                            ValiderTransactionDansQuittanceCommand validationCommand = new() { TransactionId = transCB.ModuleId };
+                            Transaction trans = await _mediator.Send(validationCommand, cancellationToken);
+                        }
+                        else if (statut is TransactionStatut.Expire or TransactionStatut.Annule)
+                        {
+                            transCB.Statut = statut;
+                            _ = await _transactionsServices.UpdateTransactionAsync(transCB);
+
+                            //Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
+                            //FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
+                            //List<Quittance_Transaction> qtListeByTransId = await _mediator.Send(filterCommand, cancellationToken);
+
+                            //foreach (Quittance_Transaction qtByTransId in qtListeByTransId)
+                            //{
+                            //    SupprimerQuittance_TransactionCommand supprimerCommand = new() { Id = qtByTransId.Id };
+                            //    _ = await _mediator.Send(supprimerCommand, cancellationToken);
+                            //}
+
+                            Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
+                            FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
+                            List<Quittance_Transaction> qtListeByTransId = await _mediator.Send(filterCommand, cancellationToken);
+
+                            foreach (Quittance_Transaction qtByTransId in qtListeByTransId)
+                            {
+                                if (qtByTransId.QuittanceId != null)
+                                {
+                                    qtFiltre = new() { QuittanceId = qtByTransId.QuittanceId };
+                                    filterCommand = new() { Filtre = qtFiltre };
+                                    List<Quittance_Transaction> qtListeByQuittId = await _mediator.Send(filterCommand, cancellationToken);
+
+                                    foreach (Quittance_Transaction qtByQuittId in qtListeByQuittId)
+                                    {
+                                        qtByQuittId.QuittanceId = null;
+                                        qtByQuittId.AffectationDate = null;
+                                        ModifierQuittance_TransactionCommand modifierQTCommand = new() { Quittance_Transaction = qtByQuittId };
+                                        _ = await _mediator.Send(modifierQTCommand, cancellationToken);
+                                    }
+                                }
+
+                                SupprimerQuittance_TransactionCommand supprimerCommand = new() { Id = qtByTransId.Id };
+                                _ = await _mediator.Send(supprimerCommand, cancellationToken);
+                            }
+                        }
                     }
-                    else if (statut is TransactionStatut.Expire or TransactionStatut.Annule)
+                    else
                     {
-                        transCB.Statut = statut;
+                        transCB.Statut = TransactionStatut.Expire;
                         _ = await _transactionsServices.UpdateTransactionAsync(transCB);
-
-                        //Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
-                        //FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
-                        //List<Quittance_Transaction> qtListeByTransId = await _mediator.Send(filterCommand, cancellationToken);
-
-                        //foreach (Quittance_Transaction qtByTransId in qtListeByTransId)
-                        //{
-                        //    SupprimerQuittance_TransactionCommand supprimerCommand = new() { Id = qtByTransId.Id };
-                        //    _ = await _mediator.Send(supprimerCommand, cancellationToken);
-                        //}
 
                         Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
                         FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
@@ -81,7 +114,7 @@ public class MettreAJourTransactionsCommand : IRequest<bool>
                                     qtByQuittId.QuittanceId = null;
                                     qtByQuittId.AffectationDate = null;
                                     ModifierQuittance_TransactionCommand modifierQTCommand = new() { Quittance_Transaction = qtByQuittId };
-                                    _= await _mediator.Send(modifierQTCommand, cancellationToken);
+                                    _ = await _mediator.Send(modifierQTCommand, cancellationToken);
                                 }
                             }
 
@@ -90,41 +123,15 @@ public class MettreAJourTransactionsCommand : IRequest<bool>
                         }
                     }
                 }
-                else
-                {
-                    transCB.Statut = TransactionStatut.Expire;
-                    _ = await _transactionsServices.UpdateTransactionAsync(transCB);
 
-                    Quittance_TransactionFiltre qtFiltre = new() { TransactionId = transCB.ModuleId };
-                    FiltrerQuittances_TransactionsQuery filterCommand = new() { Filtre = qtFiltre };
-                    List<Quittance_Transaction> qtListeByTransId = await _mediator.Send(filterCommand, cancellationToken);
+                _ = await _context.SaveChangesAsync(cancellationToken);
 
-                    foreach (Quittance_Transaction qtByTransId in qtListeByTransId)
-                    {
-                        if (qtByTransId.QuittanceId != null)
-                        {
-                            qtFiltre = new() { QuittanceId = qtByTransId.QuittanceId };
-                            filterCommand = new() { Filtre = qtFiltre };
-                            List<Quittance_Transaction> qtListeByQuittId = await _mediator.Send(filterCommand, cancellationToken);
-
-                            foreach (Quittance_Transaction qtByQuittId in qtListeByQuittId)
-                            {
-                                qtByQuittId.QuittanceId = null;
-                                qtByQuittId.AffectationDate = null;
-                                ModifierQuittance_TransactionCommand modifierQTCommand = new() { Quittance_Transaction = qtByQuittId };
-                                _ = await _mediator.Send(modifierQTCommand, cancellationToken);
-                            }
-                        }
-
-                        SupprimerQuittance_TransactionCommand supprimerCommand = new() { Id = qtByTransId.Id };
-                        _ = await _mediator.Send(supprimerCommand, cancellationToken);
-                    }
-                }
+                return true;
             }
-
-            _ = await _context.SaveChangesAsync(cancellationToken);
-
-            return true;
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
         }
     }
 }
