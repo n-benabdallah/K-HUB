@@ -12,7 +12,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddModuleTransactions(this IServiceCollection services)
     {
-        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());  //_ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<ITransactionsService, TransactionsService>();
         _ = services.AddScoped<ILiensSystempayTransactionsCBService, LiensSystempayTransactionsCBService>();

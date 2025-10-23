@@ -9,7 +9,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructureData(this IServiceCollection services)
     {
-        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly()); //_ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<ISirenService, SirenService>();
 

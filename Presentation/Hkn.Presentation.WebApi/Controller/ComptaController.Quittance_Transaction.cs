@@ -1,6 +1,5 @@
 ﻿using Hkn.Application.CoucheCompta.Features;
 using Hkn.Application.CoucheCompta.Models;
-using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 

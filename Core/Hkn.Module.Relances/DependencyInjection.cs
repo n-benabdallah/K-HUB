@@ -8,7 +8,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddModuleRelances(this IServiceCollection services)
     {
-        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());  //_ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddScoped<IRelancesService, RelancesService>();
         _ = services.AddScoped<ILiensHangfireRelancesService, LiensHangfireRelancesService>();

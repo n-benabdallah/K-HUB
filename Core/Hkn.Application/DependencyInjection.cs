@@ -19,7 +19,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        _ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
+        _ = services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly()); //services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
         _ = services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
