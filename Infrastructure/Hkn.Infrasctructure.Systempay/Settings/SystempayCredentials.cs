@@ -17,8 +17,10 @@ public class SystempayCredentials
     /// <exception cref="ArgumentNullException"></exception>
     public SystempayCredentials(string username, string password)
     {
-        if (string.IsNullOrEmpty(username)) throw new ArgumentNullException("username");
-        if (string.IsNullOrEmpty(password)) throw new ArgumentNullException("password");
+        if (string.IsNullOrEmpty(username))
+            throw new ArgumentNullException(nameof(username));
+        if (string.IsNullOrEmpty(password))
+            throw new ArgumentNullException(nameof(password));
 
         Username = username;
         Password = password;
@@ -96,13 +98,12 @@ public class SystempayCredentials
 
     private void SetProxy(IWebProxy proxy)
     {
-        if (proxy == null) throw new ArgumentNullException("proxy");
-
+        ArgumentNullException.ThrowIfNull(proxy);
         WebProxy = proxy;
     }
 
     internal string EncodedValue()
     {
-        return Convert.ToBase64String(Encoding.UTF8.GetBytes(UseSessionAuthentication ? SessionId.Value.ToString() : Username + ":" + Password));
+        return Convert.ToBase64String(Encoding.UTF8.GetBytes(UseSessionAuthentication ? SessionId!.Value.ToString() : Username + ":" + Password));
     }
 }

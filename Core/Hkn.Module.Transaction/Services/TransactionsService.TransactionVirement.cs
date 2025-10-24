@@ -12,8 +12,7 @@ public partial class TransactionsService : ITransactionsService
     {
         try
         {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));
+            ArgumentNullException.ThrowIfNull(transaction);
 
             TransactionVirementEntity entity = _mapper.Map<TransactionVirementEntity>(transaction);
 
@@ -35,11 +34,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionVirementEntity? entity = await _context.TransactionsVirement.FindAsync([id], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             return _mapper.Map<TransactionVirement>(entity);
         }
@@ -55,11 +50,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionVirementEntity? entity = await _context.TransactionsVirement.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             if (entity.EstSupprime)
             {
@@ -90,7 +81,7 @@ public partial class TransactionsService : ITransactionsService
 
     public async Task GenerateXmlVirementsFileAsync(DateTimeOffset debutVirementDate, DateTimeOffset finVirementDate, DateTimeOffset? newVirementDate, CancellationToken cancellationToken = default)
     {
-        TransactionVirementFiltre filtreTransactions = new TransactionVirementFiltre() { Mode = TransactionMode.Virement, Statut = TransactionStatut.Attente, DebutVirementDate = debutVirementDate, FinVirementDate = finVirementDate };
+        TransactionVirementFiltre filtreTransactions = new() { Mode = TransactionMode.Virement, Statut = TransactionStatut.Attente, DebutVirementDate = debutVirementDate, FinVirementDate = finVirementDate };
 
         List<TransactionVirement> transactionsSepa = await FilterTransactionsAsync<TransactionVirement, TransactionVirementFiltre>(filtreTransactions, cancellationToken);
 
@@ -99,7 +90,7 @@ public partial class TransactionsService : ITransactionsService
         if (newVirementDate == null)
         {
             DateTimeOffset transfertDateNow = DateTimeOffset.Now;
-            transactionsSepaGroupee = transactionsSepa.Where(t => t.VirementDate != null).GroupBy(t => t.VirementDate.Value.Date).Select(g => g.ToList()).ToList();
+            transactionsSepaGroupee = transactionsSepa.Where(t => t.VirementDate != null).GroupBy(t => t.VirementDate!.Value.Date).Select(g => g.ToList()).ToList();
             transactionsSepaGroupee.ForEach(async groupe =>
             {
                 LotVirements lot = new() { TransfertDate = transfertDateNow, SommeTotale = groupe.Sum(e => e.Montant), NombreTransactions = groupe.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };

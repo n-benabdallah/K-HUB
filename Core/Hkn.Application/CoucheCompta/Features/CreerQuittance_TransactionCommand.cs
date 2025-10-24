@@ -39,7 +39,7 @@ public class CreerQuittance_TransactionCommand : IRequest<Quittance_Transaction>
                 if (request.QuittanceId != null)
                 {
                     // Récupérer la liste des transactions
-                    Quittance_TransactionFiltre filtreQT = new Quittance_TransactionFiltre() { QuittanceId = request.QuittanceId };
+                    Quittance_TransactionFiltre filtreQT = new() { QuittanceId = request.QuittanceId };
                     List<Quittance_Transaction> quittances_transactions = await _comptaServices
                         .FilterQuittances_TransactionsAsync(
                             filtreQT,

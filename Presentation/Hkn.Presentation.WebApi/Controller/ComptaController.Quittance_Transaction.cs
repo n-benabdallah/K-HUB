@@ -75,7 +75,7 @@ public partial class ComptaController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> RecupererQuittance_Transaction([FromRoute] Guid id)
     {
-        RecupererQuittance_TransactionParIdQuery command = new RecupererQuittance_TransactionParIdQuery() { Id = id };
+        RecupererQuittance_TransactionParIdQuery command = new() { Id = id };
         Quittance_Transaction result = await _mediator.Send(command);
 
         return Ok(result);

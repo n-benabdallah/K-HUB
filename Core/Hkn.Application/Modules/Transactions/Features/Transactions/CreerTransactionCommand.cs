@@ -14,7 +14,7 @@ public class CreerTransactionCommand : IRequest<Transaction>
     public required TransactionMode Mode { get; set; }
     public required float Montant { get; set; }
     public required TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
-    public string Libelle { get; set; }
+    public required string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
 

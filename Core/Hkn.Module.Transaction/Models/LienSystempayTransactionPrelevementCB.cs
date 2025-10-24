@@ -2,7 +2,7 @@
 
 public class LienSystempayTransactionPrelevementCB
 {
-    public required Guid ModuleId { get; set; }
-    public required string SystempayId { get; set; }
-    public required string UrlTransaction { get; set; }
+    public Guid ModuleId { get; set; }
+    public string? SystempayId { get; set; }
+    public string? UrlTransaction { get; set; }
 }

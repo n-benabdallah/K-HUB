@@ -37,12 +37,12 @@ public class SystempayService : ISystempayService
         if (string.IsNullOrWhiteSpace(query))
             throw new ArgumentNullException(nameof(query), $"{nameof(SystempayService)}.{nameof(GetResultsAsync)}");
 
-        using HttpClient httpClient = new HttpClient();
+        using HttpClient httpClient = new();
         ApiHelper apiHelper = new(httpClient);
 
         try
         {
-            HttpResponseMessage response = await apiHelper.PostAsync(SystempaySettings.ApiBaseUrl + query, data, _credentials.EncodedValue());
+            HttpResponseMessage? response = await apiHelper.PostAsync(SystempaySettings.ApiBaseUrl + query, data, _credentials.EncodedValue());
 
             if (response == null)
                 return null;
@@ -67,7 +67,7 @@ public class SystempayService : ISystempayService
         }
     }
 
-    public async Task<LienSystempayTransactionCB> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
+    public async Task<LienSystempayTransactionCB?> CreatePaymentOrder(TransactionCB transaction, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -79,7 +79,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", data, cancellationToken);
 
-            LienSystempayTransactionCB lien = new() { ModuleId = transaction.ModuleId, SystempayId = results?.PaymentOrderId, UrlTransaction = results?.PaymentUrl };
+            LienSystempayTransactionCB? lien = new() { ModuleId = transaction.ModuleId, SystempayId = results?.PaymentOrderId, UrlTransaction = results?.PaymentUrl };
 
             return lien;
         }
@@ -103,11 +103,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Update", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "La mise à jour du paymentOrder a échoué");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             _ = _mapper.Map(results, newTransaction);
 
@@ -124,7 +120,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId);
+            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId, cancellationToken);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -133,11 +129,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Ce paymentOrder n'existe pas");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             TransactionCB transactionRes = _mapper.Map<SystempayAnswer, TransactionCB>(results); 
 
@@ -154,7 +146,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId);
+            LienSystempayTransactionCB lien = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transaction.ModuleId, cancellationToken);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -163,11 +155,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Ce paymentOrder n'existe pas");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             _ = _mapper.Map<SystempayAnswer, TransactionCB>(results, transaction);
 
@@ -184,7 +172,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            SystempayTransaction transaction = new SystempayTransaction() { Uuid = transactionId };
+            SystempayTransaction transaction = new() { Uuid = transactionId };
 
             JsonSerializerSettings camelSettings = new() { ContractResolver = new CamelCasePropertyNamesContractResolver() };
             JObject data = JObject.Parse(JsonConvert.SerializeObject(transaction, camelSettings));
@@ -210,7 +198,7 @@ public class SystempayService : ISystempayService
 
             try
             {
-                lienCb = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transactionId);
+                lienCb = await _liensSystempayTransactionsCBService.GetLienByTransactionIdAsync(transactionId, cancellationToken);
             }
             catch (Exception ex) 
             {
@@ -220,11 +208,10 @@ public class SystempayService : ISystempayService
                 }                
             }
 
-
             LienSystempayTransactionPrelevementCB? lienPrelCb = null;
             try
             {
-                lienPrelCb = await _liensSystempayTransactionsPrelevementCBService.GetLienByTransactionIdAsync(transactionId);
+                lienPrelCb = await _liensSystempayTransactionsPrelevementCBService.GetLienByTransactionIdAsync(transactionId, cancellationToken);
             }
             catch (Exception ex) 
             {
@@ -268,11 +255,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreatePaymentOrder", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "La creation du payement n'a pas fonctionné");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             LienSystempayTransactionPrelevementCB lien = new() { ModuleId = transaction.ModuleId, SystempayId = results.PaymentOrderId, UrlTransaction = results.PaymentUrl };
 
@@ -298,11 +281,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Get", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Ce paymentOrder n'existe pas");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             PaymentOrder newOrder = _mapper.Map<PaymentOrder>(newTransaction);
             newOrder.PaymentOrderId = lien.SystempayId;
@@ -359,13 +338,9 @@ public class SystempayService : ISystempayService
             JObject data = JObject.Parse(JsonConvert.SerializeObject(subscription, camelSettings));
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "CreateSubscription", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "La creation de l'abonnement n'a pas fonctionné");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
-            LienSystempayAbonnement lien = new() { ModuleId = abonnement.Id, SystempayId = results.SubscriptionId, Alias = alias };
+            LienSystempayAbonnement lien = new() { ModuleId = abonnement.Id, SystempayId = results.SubscriptionId!, Alias = alias };
 
             return lien;
         }
@@ -384,11 +359,7 @@ public class SystempayService : ISystempayService
             JObject data = JObject.Parse(JsonConvert.SerializeObject(new { paymentMethodToken = alias }, camelSettings));
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.TokenUri + "Get", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Cet alias n'existe pas");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             CBInfos updatedCBInfos = _mapper.Map<SystempayAnswer, CBInfos>(results);
 
@@ -409,11 +380,7 @@ public class SystempayService : ISystempayService
             JObject data = JObject.Parse(JsonConvert.SerializeObject(new { orderId = transactionModuleId }, camelSettings));
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.OrderUri + "Get", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Aucun Payment Order ne correspond à cet Id");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             if (results.Transactions == null || results.Transactions.Count == 0)
             {
@@ -436,7 +403,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId);
+            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId, cancellationToken);
 
             Subscription subscription = _mapper.Map<Subscription>(lien);
 
@@ -460,7 +427,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayTransactionPrelevementCB lien = await _liensSystempayTransactionsPrelevementCBService.GetLienByTransactionIdAsync(transaction.Id);
+            LienSystempayTransactionPrelevementCB lien = await _liensSystempayTransactionsPrelevementCBService.GetLienByTransactionIdAsync(transaction.Id, cancellationToken);
 
             PaymentOrder order = _mapper.Map<PaymentOrder>(lien);
 
@@ -469,11 +436,7 @@ public class SystempayService : ISystempayService
 
             SystempayAnswer? results = await GetResultsAsync(SystempaySettings.ChargeUri + "PaymentOrder/Cancel", data, cancellationToken);
 
-            if (results == null)
-            {
-                throw new ArgumentException(
-                    "Ce paymentOrder n'existe pas");
-            }
+            ArgumentNullException.ThrowIfNull(results);
 
             _ = _mapper.Map<SystempayAnswer, TransactionPrelevementCB>(results, transaction);
 
@@ -490,7 +453,7 @@ public class SystempayService : ISystempayService
     {
         try
         {
-            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId);
+            LienSystempayAbonnement lien = await _liensSystempayAbonnementsService.GetLienByAbonnementIdAsync(abonnementId, cancellationToken);
 
             Subscription subscription = _mapper.Map<Subscription>(lien);
 
@@ -505,7 +468,7 @@ public class SystempayService : ISystempayService
                     "L'annulation de la subscription n'a pas fonctionné");
             }
 
-            lien = await _liensSystempayAbonnementsService.DeleteLienSystempayAbonnementAsync(lien.ModuleId, lien.SystempayId);
+            lien = await _liensSystempayAbonnementsService.DeleteLienSystempayAbonnementAsync(lien.ModuleId, lien.SystempayId, cancellationToken);
 
             return true;
         }
@@ -535,19 +498,14 @@ public class SystempayService : ISystempayService
 
     private string FormatFrequency(AbonnementFrequence frequence, DateTimeOffset finDate, int prelevementJour)
     {
-        switch(frequence)
+        return frequence switch
         {
-            case (AbonnementFrequence.Mensuel):
-                return "RRULE:FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY="+prelevementJour+";UNTIL="+ new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'")+";";
-            case (AbonnementFrequence.Trimestriel):
-                return "RRULE:FREQ=MONTHLY;INTERVAL=4;BYMONTHDAY="+prelevementJour+";UNTIL="+ new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'")+";";
-            case (AbonnementFrequence.Semestriel):
-                return "RRULE:FREQ=MONTHLY;INTERVAL=6;BYMONTHDAY="+prelevementJour+";UNTIL="+ new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'")+";";
-            case (AbonnementFrequence.Annuel):
-                return "RRULE:FREQ=YEARLY;INTERVAL=1;BYMONTHDAY="+prelevementJour+";UNTIL="+ new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'")+";";
-            default:
-                throw new Exception("Cette fréquence n'existe pas");
-        }
+            AbonnementFrequence.Mensuel => "RRULE:FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=" + prelevementJour + ";UNTIL=" + new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'") + ";",
+            AbonnementFrequence.Trimestriel => "RRULE:FREQ=MONTHLY;INTERVAL=4;BYMONTHDAY=" + prelevementJour + ";UNTIL=" + new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'") + ";",
+            AbonnementFrequence.Semestriel => "RRULE:FREQ=MONTHLY;INTERVAL=6;BYMONTHDAY=" + prelevementJour + ";UNTIL=" + new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'") + ";",
+            AbonnementFrequence.Annuel => "RRULE:FREQ=YEARLY;INTERVAL=1;BYMONTHDAY=" + prelevementJour + ";UNTIL=" + new DateTimeOffset(finDate.Year, finDate.Month, finDate.Day, 0, 0, 0, finDate.Offset).ToString("yyyyMMdd'T'HHmmss'Z'") + ";",
+            _ => throw new Exception("Cette fréquence n'existe pas"),
+        };
     }
 
     private DateTimeOffset CalculateEffectDate(AbonnementFrequence frequence, DateTimeOffset debutDate)
@@ -558,7 +516,7 @@ public class SystempayService : ISystempayService
 
         switch (frequence)
         {
-            case (AbonnementFrequence.Mensuel):
+            case AbonnementFrequence.Mensuel:
                 mois += 1;
                 mois %= 12;
                 if (mois == 0)
@@ -566,7 +524,7 @@ public class SystempayService : ISystempayService
                 if (mois == 1)
                     annee += 1;
                 break;
-            case (AbonnementFrequence.Trimestriel):
+            case AbonnementFrequence.Trimestriel:
                 mois += 4;
                 mois %= 12;
                 if (mois == 0)
@@ -574,7 +532,7 @@ public class SystempayService : ISystempayService
                 if (mois <= 4)
                     annee += 1;
                 break;
-            case (AbonnementFrequence.Semestriel):
+            case AbonnementFrequence.Semestriel:
                 mois += 6;
                 mois %= 12;
                 if (mois == 0)
@@ -582,7 +540,7 @@ public class SystempayService : ISystempayService
                 if (mois <= 6)
                     annee += 1;
                 break;
-            case (AbonnementFrequence.Annuel):
+            case AbonnementFrequence.Annuel:
                 annee += 1;
                 break;
         }

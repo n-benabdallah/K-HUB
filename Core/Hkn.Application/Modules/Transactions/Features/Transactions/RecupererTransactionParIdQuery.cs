@@ -14,7 +14,7 @@ public class RecupererTransactionParIdQuery : IRequest<Transaction>
     {
         private readonly ITransactionsService _transactionsServices;
 
-        public Handler(ITransactionsService transactionsService, IHokenDbContext context, IMapper mapper)
+        public Handler(ITransactionsService transactionsService)
         {
             _transactionsServices = transactionsService;
         }

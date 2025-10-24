@@ -3,6 +3,7 @@ using Hkn.Application.Modules.Relances.Models;
 using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Module.Relances.Mappings;
 using Hkn.Module.Relances.Models;
+using Microsoft.Extensions.Logging;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -15,9 +16,13 @@ public class MappingTests
 
     public MappingTests()
     {
-        _configuration = new MapperConfiguration(config =>
-            config.AddMaps(Assembly.GetAssembly(typeof(RelanceProfile))));
-
+        //_configuration = new MapperConfiguration(config =>
+        //    config.AddMaps(Assembly.GetAssembly(typeof(RelanceProfile))));
+        ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddConsole()); // ou builder => { } si tu n’as pas besoin d’afficher
+        _configuration = new MapperConfiguration(
+            cfg => cfg.AddMaps(typeof(RelanceProfile).Assembly),
+            loggerFactory
+        );
         _mapper = _configuration.CreateMapper();
     }
 

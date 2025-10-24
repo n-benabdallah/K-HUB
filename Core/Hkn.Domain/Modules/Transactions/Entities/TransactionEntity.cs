@@ -13,7 +13,7 @@ public class TransactionEntity : IAuditableEntity, IAuditableUserEntity
     public TransactionModeEnum Mode { get; set; }
     public float Montant { get; set; }
     public TransactionDeviseEnum Devise { get; set; } = TransactionDeviseEnum.Euro;
-    public string Libelle { get; set; }
+    public required string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     //public TransactionRetourEnum Retour { get; set; } // RejetPrelevement ou RetourVirement

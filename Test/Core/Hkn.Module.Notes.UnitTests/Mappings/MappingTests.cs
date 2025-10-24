@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Module.Notes.Mappings;
+using Microsoft.Extensions.Logging;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -13,9 +15,13 @@ public class MappingTests
 
     public MappingTests()
     {
-        _configuration = new MapperConfiguration(config =>
-            config.AddMaps(Assembly.GetAssembly(typeof(NoteProfile))));
-
+        //_configuration = new MapperConfiguration(config =>
+        //    config.AddMaps(Assembly.GetAssembly(typeof(NoteProfile))));
+        ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddConsole()); // ou builder => { } si tu n’as pas besoin d’afficher
+        _configuration = new MapperConfiguration(
+            cfg => cfg.AddMaps(typeof(NoteProfile).Assembly),
+            loggerFactory
+        );
         _mapper = _configuration.CreateMapper();
     }
 

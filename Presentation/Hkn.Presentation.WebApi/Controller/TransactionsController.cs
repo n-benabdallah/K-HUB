@@ -12,22 +12,16 @@ namespace Hkn.Presentation.WebApi.Controller;
 /// 
 /// </summary>
 [ApiController]
-public partial class TransactionsController : ControllerBase
+public partial class TransactionsController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator;
+    private readonly IMediator _mediator = mediator;
 
-    public TransactionsController(
-        IMediator mediator)
-    {
-        _mediator = mediator;
-    }
-
-    [Obsolete]
     /// <summary>
     /// Créer une transaction
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
+    [Obsolete]
     [Route("api/[controller]")]
     [HttpPost]
     [ProducesResponseType(typeof(Transaction), StatusCodes.Status200OK)]
@@ -61,6 +55,7 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Modifier une transaction
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/{id}")]
@@ -69,8 +64,11 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTransaction([Required][FromBody] ModifierTransactionCommand command)
-    {
+    public async Task<IActionResult> ModifierTransaction([Required][FromRoute] Guid id,[Required][FromBody] ModifierTransactionCommand command)
+    {        
+        if (id != command.Transaction.Id)
+            throw new Exception("Vous devez indiquer l'id de la transaction à modifier");
+
         Transaction result = await _mediator.Send(command);
 
         return Ok(result);
@@ -96,12 +94,12 @@ public partial class TransactionsController : ControllerBase
         return Ok(result);
     }
 
-    [Obsolete]
     /// <summary>
     /// Valider une transaction
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
+    [Obsolete]
     [Route("api/[controller]/{id}/Valider")]
     [HttpPost]
     [ProducesResponseType(typeof(Transaction), StatusCodes.Status200OK)]
@@ -176,6 +174,7 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Modifier une transaction CB
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/transaction-cb/{id}")]
@@ -184,8 +183,11 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTransactionCB([Required][FromBody] ModifierTransactionCBCommand command)
-    {
+    public async Task<IActionResult> ModifierTransactionCB( [Required][FromRoute] Guid id,[Required][FromBody] ModifierTransactionCBCommand command)
+    {       
+        if (id != command.Transaction.Id)
+            throw new Exception("Vous devez indiquer l'id de la transaction à modifier");
+
         TransactionCB result = await _mediator.Send(command);
 
         return Ok(result);
@@ -285,6 +287,7 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Modifier une transaction virement
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/transaction-virement/{id}")]
@@ -293,8 +296,11 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTransactionVirement([Required][FromBody] ModifierTransactionVirementCommand command)
-    {
+    public async Task<IActionResult> ModifierTransactionVirement([Required][FromRoute] Guid id,[Required][FromBody] ModifierTransactionVirementCommand command)
+    {        
+        if (id != command.Transaction.Id)
+            throw new Exception("Vous devez indiquer l'id de la transaction à modifier");
+
         TransactionVirement result = await _mediator.Send(command);
 
         return Ok(result);
@@ -336,12 +342,12 @@ public partial class TransactionsController : ControllerBase
         return Ok(result);
     }
 
-    [Obsolete]
     /// <summary>
     /// Créer une transaction PrelevementCB
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
+    [Obsolete]
     [Route("api/[controller]/transaction-prelevement-cb")]
     [HttpPost]
     [ProducesResponseType(typeof(TransactionPrelevementCB), StatusCodes.Status200OK)]
@@ -358,6 +364,7 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Modifier une transaction prelevement cb
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/transaction-prelevement-cb/{id}")]
@@ -366,8 +373,10 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTransactionPrelevementCB([Required][FromBody] ModifierTransactionPrelevementCBCommand command)
-    {
+    public async Task<IActionResult> ModifierTransactionPrelevementCB([Required][FromRoute] Guid id, [Required][FromBody] ModifierTransactionPrelevementCBCommand command)
+    {        
+        if (id != command.Transaction.Id)
+            throw new Exception("Vous devez indiquer l'id de la transaction à modifier");
         TransactionPrelevementCB result = await _mediator.Send(command);
 
         return Ok(result);
@@ -504,6 +513,7 @@ public partial class TransactionsController : ControllerBase
     /// <summary>
     /// Modifier une transaction prelevement sepa
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="command"></param>
     /// <returns></returns>
     [Route("api/[controller]/transaction-prelevement-sepa/{id}")]
@@ -512,8 +522,10 @@ public partial class TransactionsController : ControllerBase
     [ProducesResponseType(typeof(Dictionary<string, string[]>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ModifierTransactionPrelevementSepa([Required][FromBody] ModifierTransactionPrelevementSepaCommand command)
+    public async Task<IActionResult> ModifierTransactionPrelevementSepa([Required][FromRoute] Guid id, [Required][FromBody] ModifierTransactionPrelevementSepaCommand command)
     {
+        if (id != command.Transaction.Id)
+            throw new Exception("Vous devez indiquer l'id de la transaction à modifier");
         TransactionPrelevementSepa result = await _mediator.Send(command);
 
         return Ok(result);

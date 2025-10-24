@@ -13,7 +13,7 @@ public class Transaction : IAuditable, IAuditableUser
     public TransactionMode Mode { get; set; }
     public float Montant { get; set; }
     public TransactionDevise Devise { get; set; } = TransactionDevise.Euro;
-    public string Libelle { get; set; }
+    public required string Libelle { get; set; }
     public Guid HokenRibId { get; set; }
     public DateTimeOffset? TransactionDate { get; set; }
     public string? MetaData { get; set; }

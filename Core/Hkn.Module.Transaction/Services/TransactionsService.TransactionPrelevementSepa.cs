@@ -13,8 +13,7 @@ public partial class TransactionsService : ITransactionsService
     {
         try
         {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));
+            ArgumentNullException.ThrowIfNull(transaction);
 
             TransactionPrelevementSepaEntity entity = _mapper.Map<TransactionPrelevementSepaEntity>(transaction);
 
@@ -36,11 +35,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionPrelevementSepaEntity? entity = await _context.TransactionsPrelevementSepa.FindAsync([id], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             return _mapper.Map<TransactionPrelevementSepa>(entity);
         }
@@ -56,11 +51,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionPrelevementSepaEntity? entity = await _context.TransactionsPrelevementSepa.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             if (entity.EstSupprime)
             {
@@ -92,11 +83,11 @@ public partial class TransactionsService : ITransactionsService
     public async Task GenerateXmlPrelevementsFileAsync(string ics, string hokenIban, DateTimeOffset debutPrelevementDate, DateTimeOffset finPrelevementDate, DateTimeOffset? newPrelevementDate, CancellationToken cancellationToken = default)
     {
         // Filtrage des transactions SEPA en attente split en deux groupes (first et recurr)
-        MandatFiltre filtreMandatFirst = new MandatFiltre() { FirstPrelevement = true, InclureSupprime = false, InclureNonActif = false, ICS = ics };
-        MandatFiltre filtreMandatRecurr = new MandatFiltre() { FirstPrelevement = false, InclureSupprime = false, InclureNonActif = false, ICS = ics };
+        MandatFiltre filtreMandatFirst = new() { FirstPrelevement = true, InclureSupprime = false, InclureNonActif = false, ICS = ics };
+        MandatFiltre filtreMandatRecurr = new() { FirstPrelevement = false, InclureSupprime = false, InclureNonActif = false, ICS = ics };
 
-        TransactionPrelevementSepaFiltre filtreTransactionsFirst = new TransactionPrelevementSepaFiltre() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatFirst };
-        TransactionPrelevementSepaFiltre filtreTransactionsRecurr = new TransactionPrelevementSepaFiltre() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatRecurr };
+        TransactionPrelevementSepaFiltre filtreTransactionsFirst = new() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatFirst };
+        TransactionPrelevementSepaFiltre filtreTransactionsRecurr = new() { Mode = TransactionMode.Prelevement, Statut = TransactionStatut.Attente, DebutPrelevementDate = debutPrelevementDate, FinPrelevementDate = finPrelevementDate, MandatFiltre = filtreMandatRecurr };
 
         List<TransactionPrelevementSepa> transactionsSepaFirst = await FilterTransactionsAsync<TransactionPrelevementSepa, TransactionPrelevementSepaFiltre>(filtreTransactionsFirst, cancellationToken);
         List<TransactionPrelevementSepa> transactionsSepaRecurr = await FilterTransactionsAsync<TransactionPrelevementSepa, TransactionPrelevementSepaFiltre>(filtreTransactionsRecurr, cancellationToken);
@@ -107,7 +98,7 @@ public partial class TransactionsService : ITransactionsService
         if (newPrelevementDate == null)
         {
             DateTimeOffset transfertDateNow = DateTimeOffset.Now;
-            transactionsSepaFirstGroupee = transactionsSepaFirst.Where(t => t.PrelevementDate != null).GroupBy(t => t.PrelevementDate.Value.Date).Select(g => g.ToList()).ToList();
+            transactionsSepaFirstGroupee = transactionsSepaFirst.Where(t => t.PrelevementDate != null).GroupBy(t => t.PrelevementDate!.Value.Date).Select(g => g.ToList()).ToList();
             transactionsSepaFirstGroupee.ForEach(async groupe =>
             {
                 LotPrelevements lotFirst = new() { TransfertDate = transfertDateNow, SommeTotale = groupe.Sum(e => e.Montant), NombreTransactions = groupe.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
@@ -122,7 +113,7 @@ public partial class TransactionsService : ITransactionsService
             });
             await _xmlSepaGeneratorService.GenerateXmlPrelevement(transactionsSepaFirstGroupee, true, cancellationToken);
 
-            transactionsSepaRecurrGroupee = transactionsSepaRecurr.Where(t => t.PrelevementDate != null).GroupBy(t => t.PrelevementDate.Value.Date).Select(g => g.ToList()).ToList();
+            transactionsSepaRecurrGroupee = transactionsSepaRecurr.Where(t => t.PrelevementDate != null).GroupBy(t => t.PrelevementDate!.Value.Date).Select(g => g.ToList()).ToList();
             transactionsSepaRecurrGroupee.ForEach(async groupe =>
             {
                 LotPrelevements lotRecurr = new() { TransfertDate = transfertDateNow, SommeTotale = groupe.Sum(e => e.Montant), NombreTransactions = groupe.Count, CreationDate = DateTimeOffset.UtcNow, ModificationDate = DateTimeOffset.UtcNow, EstSupprime = false };
@@ -191,7 +182,7 @@ public partial class TransactionsService : ITransactionsService
 
         query = queryTransactionsWithMandat.Select(t => t.mandat);
 
-        List<MandatEntity> mandatsEntityList = await query.ToListAsync();
+        List<MandatEntity> mandatsEntityList = await query.ToListAsync(cancellationToken: cancellationToken);
 
         foreach(MandatEntity mandatEntity in mandatsEntityList)
         {

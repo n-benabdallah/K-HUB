@@ -1,35 +1,19 @@
-﻿using AutoMapper;
-using Hkn.Application.Common.Interfaces;
-using Hkn.Application.Modules.Transactions.Interfaces;
+﻿using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Infrastructure.XmlSepaGenerator.Models;
 using Hkn.Module.Transactions.Interfaces;
-using Microsoft.Extensions.Logging;
 
 namespace Hkn.Infrastructure.XmlSepaGenerator.Services;
 
 public class XmlSepaGeneratorService : IXmlSepaGeneratorService
 {
-    private readonly ILogger<XmlSepaGeneratorService> _logger;
-    private readonly IHokenDbContext _context;
-    private readonly IMapper _mapper;
     private readonly ITransactionsRibService _transactionsRibService;
     private readonly IMandatsService _mandatsService;
 
-
     public XmlSepaGeneratorService(
-        ILogger<XmlSepaGeneratorService> logger,
-        IHokenDbContext context,
-        IMapper mapper,
-        ISystempayService transactionsCBService,
-        ILiensSystempayTransactionsCBService liensSystempayTransactionsService,
-        ILotPrelevementsService lotsPrelevementsService,
         ITransactionsRibService transactionsRibService,
         IMandatsService mandatsService)
     {
-        _logger = logger;
-        _context = context;
-        _mapper = mapper;
         _transactionsRibService = transactionsRibService;
         _mandatsService = mandatsService;
     }
@@ -50,8 +34,8 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
                 List<PrelevementPaymentInfo> paymentInfos = [];
                 foreach (List<TransactionPrelevementSepa> lot in lotsTransactionsSource)
                 {
-                    TransactionRib creditorRib = await _transactionsRibService.GetTransactionRibByIdAsync(lot[0].HokenRibId);
-                    Mandat mandat = await _mandatsService.GetMandatByIdAsync(lot[0].MandatId);
+                    TransactionRib creditorRib = await _transactionsRibService.GetTransactionRibByIdAsync(lot[0].HokenRibId, cancellationToken);
+                    Mandat mandat = await _mandatsService.GetMandatByIdAsync(lot[0].MandatId, cancellationToken);
 
                     PrelevementPaymentInfo paymentInfo = new()
                     {
@@ -68,8 +52,8 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
 
                     foreach (TransactionPrelevementSepa transaction in lot)
                     {
-                        mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId);
-                        TransactionRib clientRib = await _transactionsRibService.GetTransactionRibByIdAsync(mandat.ClientRibId);
+                        mandat = await _mandatsService.GetMandatByIdAsync(transaction.MandatId, cancellationToken);
+                        TransactionRib clientRib = await _transactionsRibService.GetTransactionRibByIdAsync(mandat.ClientRibId, cancellationToken);
                         paymentInfo.Transactions.Add(new DirectDebitTransaction
                         {
                             EndToEndId = mandat.Id.ToString(),
@@ -117,11 +101,11 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
 
                 foreach (List<TransactionVirement> lot in lotTransactionsSource)
                 {
-                    TransactionRib debtorRib = await _transactionsRibService.GetTransactionRibByIdAsync(lot[0].HokenRibId);
+                    TransactionRib debtorRib = await _transactionsRibService.GetTransactionRibByIdAsync(lot[0].HokenRibId, cancellationToken);
 
                     VirementPaymentInfo paymentInfo = new()
                     {
-                        PaymentInfoId = lot[0].LotId.ToString()/*.Substring(0, lot[0].LotId.ToString().Length-2)*/,
+                        PaymentInfoId = lot[0].LotId?.ToString() ?? ""/*.Substring(0, lot[0].LotId.ToString().Length-2)*/,
                         DebtorName = debtorRib.Titulaire,
                         DebtorAdress = debtorRib.Domiciliation,
                         DebtorCountry = "FR",
@@ -133,7 +117,7 @@ public class XmlSepaGeneratorService : IXmlSepaGeneratorService
 
                     foreach (TransactionVirement transaction in lot)
                     {
-                        TransactionRib beneficiaryRib = await _transactionsRibService.GetTransactionRibByIdAsync(transaction.ClientRibId);
+                        TransactionRib beneficiaryRib = await _transactionsRibService.GetTransactionRibByIdAsync(transaction.ClientRibId, cancellationToken);
 
                         paymentInfo.Transactions.Add(new CreditTransferTransaction
                         {

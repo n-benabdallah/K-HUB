@@ -20,7 +20,7 @@ using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienRelances.Enums;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Application.LienTaches.Enums;
-using System.Reflection;
+using Microsoft.Extensions.Logging;
 using System.Runtime.CompilerServices;
 
 namespace Application.UnitTests.Common.Mappings;
@@ -31,9 +31,13 @@ public class MappingTests
 
     public MappingTests()
     {
-        _configuration = new MapperConfiguration(config =>
-            config.AddMaps(Assembly.GetAssembly(typeof(IHokenDbContext))));
-
+        //_configuration = new MapperConfiguration(config =>
+        //    config.AddMaps(Assembly.GetAssembly(typeof(IHokenDbContext))));
+        ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddConsole()); // ou builder => { } si tu n’as pas besoin d’afficher
+        _configuration = new MapperConfiguration(
+            cfg => cfg.AddMaps(typeof(IHokenDbContext).Assembly),
+            loggerFactory
+        );
         _mapper = _configuration.CreateMapper();
     }
 

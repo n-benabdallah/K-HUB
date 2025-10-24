@@ -13,8 +13,7 @@ public partial class TransactionsService : ITransactionsService
     {
         try
         {
-            if (transaction == null)
-                throw new ArgumentNullException(nameof(transaction));
+            ArgumentNullException.ThrowIfNull(transaction);
 
             TransactionCBEntity entity = _mapper.Map<TransactionCBEntity>(transaction);
 
@@ -22,7 +21,7 @@ public partial class TransactionsService : ITransactionsService
 
             TransactionCB transactionCree = _mapper.Map<TransactionCB>(entity);
 
-            LienSystempayTransactionCB lien = await _systempayService.CreatePaymentOrder(transactionCree, cancellationToken);
+            LienSystempayTransactionCB? lien = await _systempayService.CreatePaymentOrder(transactionCree, cancellationToken);
 
             LienSystempayTransactionCBEntity lienEntity = _mapper.Map<LienSystempayTransactionCBEntity>(lien);
 
@@ -42,11 +41,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([id], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             return _mapper.Map<TransactionCB>(entity);
         }
@@ -62,11 +57,7 @@ public partial class TransactionsService : ITransactionsService
         {
             TransactionCBEntity? entity = await _context.TransactionsCB.FindAsync([transaction.ModuleId], cancellationToken: cancellationToken);
 
-            if (entity == null)
-            {
-                throw new ArgumentException(
-                    "Cette transaction n'existe pas.");
-            }
+            ArgumentNullException.ThrowIfNull(entity);
 
             if (entity.EstSupprime)
             {
@@ -85,9 +76,9 @@ public partial class TransactionsService : ITransactionsService
                     "La transaction a été annulée");
             }
 
-            if (await CheckIfExistInSystempayAsync(transaction.ModuleId))
+            if (await CheckIfExistInSystempayAsync(transaction.ModuleId, cancellationToken))
             {
-                await _systempayService.UpdatePaymentOrder(transaction, cancellationToken);
+                _ = await _systempayService.UpdatePaymentOrder(transaction, cancellationToken);
             }
 
             _ = _mapper.Map(transaction, entity);
@@ -123,15 +114,15 @@ public partial class TransactionsService : ITransactionsService
         {
             List<Transaction> transactionsSuspectes = [];
 
-            TransactionCBFiltre filtre = new TransactionCBFiltre() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
+            TransactionCBFiltre filtre = new() { Mode = TransactionMode.CB, Statut = TransactionStatut.Attente };
             List<TransactionCB> transactionsAVerifier = await FilterTransactionsAsync<TransactionCB, TransactionCBFiltre>(filtre, cancellationToken);
 
             foreach (TransactionCB transactionAVerifier in transactionsAVerifier)
             {
-                bool existInSystempay = await CheckIfExistInSystempayAsync(transactionAVerifier.ModuleId);
+                bool existInSystempay = await CheckIfExistInSystempayAsync(transactionAVerifier.ModuleId, cancellationToken);
                 if (existInSystempay)
                 {
-                    TransactionStatut statut = await GetSystempayStatutAsync(transactionAVerifier);
+                    TransactionStatut statut = await GetSystempayStatutAsync(transactionAVerifier, cancellationToken);
                     if (transactionAVerifier.Statut != statut)
                     {
                         transactionsSuspectes.Add(transactionAVerifier);

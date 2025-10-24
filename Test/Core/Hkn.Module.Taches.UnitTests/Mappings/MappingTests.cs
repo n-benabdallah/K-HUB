@@ -4,6 +4,7 @@ using Hkn.Module.Taches.Mappings;
 using AutoMapper;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Microsoft.Extensions.Logging;
 
 namespace Hkn.Module.Taches.UnitTests.Mappings;
 public class MappingTests
@@ -13,9 +14,13 @@ public class MappingTests
 
     public MappingTests()
     {
-        _configuration = new MapperConfiguration(config =>
-            config.AddMaps(Assembly.GetAssembly(typeof(TacheProfile))));
-
+        //_configuration = new MapperConfiguration(config =>
+        //    config.AddMaps(Assembly.GetAssembly(typeof(TacheProfile))));
+        ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddConsole()); // ou builder => { } si tu n’as pas besoin d’afficher
+        _configuration = new MapperConfiguration(
+            cfg => cfg.AddMaps(typeof(TacheProfile).Assembly),
+            loggerFactory
+        );
         _mapper = _configuration.CreateMapper();
     }
 
