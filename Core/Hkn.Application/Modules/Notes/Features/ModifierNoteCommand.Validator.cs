@@ -25,6 +25,6 @@ public class ModifierNoteCommandValidator : AbstractValidator<ModifierNoteComman
 
         RuleFor(command => command.Note.Visibilite)
             .IsInEnum()
-            .WithMessage("La date de début de l'intervalle doit être inférieure à la date de fin.");
+            .WithMessage("Ce niveau de visibilité n'existe pas.");
     }
 }

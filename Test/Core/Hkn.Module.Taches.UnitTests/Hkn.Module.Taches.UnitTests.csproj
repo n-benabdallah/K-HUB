@@ -11,11 +11,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
-    <ProjectReference Include="..\..\Hkn.UnitTests.Core\Hkn.UnitTests.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

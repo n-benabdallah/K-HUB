@@ -72,3 +72,5 @@ _ = app.UseEndpoints(routes =>
 });
 
 app.Run();
+
+public partial class Program { }

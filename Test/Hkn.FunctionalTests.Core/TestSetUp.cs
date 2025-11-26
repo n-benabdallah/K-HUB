@@ -1,12 +1,11 @@
-﻿using Hkn.Application.Modules.Notes.Enums;
+﻿using FluentAssertions;
+using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Features;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Infrastructure.SqlServer;
 using MediatR;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using FluentAssertions;
 
 namespace Hkn.FunctionalTests.Core;
 [TestFixture]

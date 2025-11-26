@@ -1,10 +1,8 @@
 ﻿using AutoMapper;
-using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
 using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Module.Notes.Mappings;
 using Microsoft.Extensions.Logging;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace Hkn.Module.Notes.UnitTests.Mappings;

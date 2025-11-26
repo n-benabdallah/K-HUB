@@ -1,12 +1,14 @@
-﻿using Hkn.Application.Modules.Taches.Models;
+﻿using AutoMapper;
+using Hkn.Application.Modules.Taches.Models;
 using Hkn.Domain.Modules.Taches.Entities;
 using Hkn.Module.Taches.Mappings;
-using AutoMapper;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
+using NUnit.Framework;
+using System.Runtime.CompilerServices;
 
 namespace Hkn.Module.Taches.UnitTests.Mappings;
+
+[TestFixture]
 public class MappingTests
 {
     private readonly IConfigurationProvider _configuration;

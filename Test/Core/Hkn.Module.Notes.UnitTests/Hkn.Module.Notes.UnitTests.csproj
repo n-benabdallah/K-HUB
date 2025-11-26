@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
   </ItemGroup>
 
   <ItemGroup>
@@ -23,7 +24,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
-    <ProjectReference Include="..\..\Hkn.UnitTests.Core\Hkn.UnitTests.Core.csproj" />
   </ItemGroup>
 
 </Project>

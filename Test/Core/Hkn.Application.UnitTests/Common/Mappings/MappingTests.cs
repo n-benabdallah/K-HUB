@@ -24,6 +24,8 @@ using Microsoft.Extensions.Logging;
 using System.Runtime.CompilerServices;
 
 namespace Application.UnitTests.Common.Mappings;
+
+[TestFixture]
 public class MappingTests
 {
     private readonly IConfigurationProvider _configuration;

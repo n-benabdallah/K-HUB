@@ -3,7 +3,6 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Notes.Enums;
 using Hkn.Application.Modules.Notes.Interfaces;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Application.CoucheCourtiers.Agences.Entities;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
 using Microsoft.EntityFrameworkCore;

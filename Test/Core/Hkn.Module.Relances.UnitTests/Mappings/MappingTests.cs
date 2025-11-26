@@ -4,7 +4,6 @@ using Hkn.Domain.Modules.Relances.Entities;
 using Hkn.Module.Relances.Mappings;
 using Hkn.Module.Relances.Models;
 using Microsoft.Extensions.Logging;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace Hkn.Module.Relances.UnitTests.Mappings;

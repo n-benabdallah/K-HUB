@@ -10,7 +10,7 @@ public class Note
     public Guid ModuleId { get; set; }
     public NoteStatut Statut { get; set; } = NoteStatut.Brouillon;
     public NoteCriticite Criticite { get; set; } = NoteCriticite.Normal;
-    public NoteVisibilite Visibilite { get; set; }
+    public NoteVisibilite Visibilite { get; set; } = NoteVisibilite.General;
     public string? Commentaire { get; set; }
     [SwaggerSchema(ReadOnly = true)]
     public DateTimeOffset? PublicationDate { get; set; }
