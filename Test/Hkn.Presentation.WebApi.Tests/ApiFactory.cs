@@ -6,7 +6,7 @@ using Moq;
 
 namespace Hkn.Presentation.WebApi.Tests;
 
-public class NotesApiFactory : WebApplicationFactory<Program>
+public class ApiFactory : WebApplicationFactory<Program>
 {
     public Mock<IMediator> MediatorMock { get; } = new(MockBehavior.Strict);
 

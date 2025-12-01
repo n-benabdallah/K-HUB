@@ -15,7 +15,7 @@ namespace Hkn.Presentation.WebApi.Tests.Controller;
 [TestFixture]
 public class NotesControllerIntegrationTests
 {
-    private NotesApiFactory _factory = null!;
+    private ApiFactory _factory = null!;
     private HttpClient _client = null!;
     private Mock<IMediator> _mediatorMock = null!;
 
@@ -32,7 +32,7 @@ public class NotesControllerIntegrationTests
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        _factory = new NotesApiFactory();
+        _factory = new ApiFactory();
         _client = _factory.CreateClient();
         _mediatorMock = _factory.MediatorMock;
     }

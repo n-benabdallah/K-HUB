@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using FluentAssertions;
 using Hkn.Application.Modules.Notes.Models;
-using Hkn.Domain.Modules.Notes.Entities;
 using Hkn.Infrastructure.SqlServer;
 using Hkn.Infrastructure.SqlServer.Interceptors;
 using Hkn.Module.Notes.Mappings;
