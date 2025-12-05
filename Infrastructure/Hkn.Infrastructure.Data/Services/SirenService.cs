@@ -8,18 +8,23 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace Hkn.Infrastructure.Data.Siren.Services;
+
 public class SirenService : ISirenService
 {
     private const string _settings = "https://recherche-entreprises.api.gouv.fr/search";
 
     private readonly ILogger<SirenService> _logger;
     private readonly IMapper _mapper;
+    private readonly IApiHelper _apiHelper;
+
     public SirenService(
         ILogger<SirenService> logger,
-        IMapper mapper)
+        IMapper mapper,
+        IApiHelper apiHelper)
     {
         _logger = logger;
         _mapper = mapper;
+        _apiHelper = apiHelper;
     }
 
     private async Task<SirenRoot?> GetResultsAsync(string query, CancellationToken cancellationToken = default)
@@ -27,13 +32,9 @@ public class SirenService : ISirenService
         if (string.IsNullOrWhiteSpace(query))
             throw new ArgumentNullException(nameof(query), $"{nameof(SirenService)}.{nameof(GetResultsAsync)}");
 
-        using HttpClient httpClient = new HttpClient();
-
-        ApiHelper sirenApi = new(httpClient);
-
         try
         {
-            HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + query);
+            HttpResponseMessage? response = await _apiHelper.GetAsync(_settings + "?q=" + query);
 
             if (response == null)
                 return null;
@@ -46,29 +47,27 @@ public class SirenService : ISirenService
             if (results == null || results.Results?.Count == 0)
                 return null;
 
+            // Nettoyage des [NON-DIFFUSIBLE] via SirenProfile (SirenResult -> SirenResult)
             results.Results = _mapper.Map<List<SirenResult>>(results.Results);
 
             SirenResult result = results.Results.First();
 
-            if (result != null)
+            if (result != null && result.Finances != null)
             {
-                if (result.Finances != null)
-                {
-                    IList<JToken> list = result.Finances;
-                    result.FinancesParAnnee = new List<SirenFinanceParAnnee>();
+                IList<JToken> list = result.Finances;
+                result.FinancesParAnnee = new List<SirenFinanceParAnnee>();
 
-                    foreach (JToken annee in list)
-                    {
-                        result.FinancesParAnnee.Add(_mapper.Map<SirenFinanceParAnnee>(annee));
-                    }
+                foreach (JToken annee in list)
+                {
+                    result.FinancesParAnnee.Add(_mapper.Map<SirenFinanceParAnnee>(annee));
                 }
             }
 
             return results;
-
         }
         catch
         {
+            // On garde le même comportement que l’implémentation d’origine : on renvoie null.
             return null;
         }
     }
@@ -89,7 +88,6 @@ public class SirenService : ISirenService
             SirenSiege? siege = result.Siege;
 
             return _mapper.Map<Siege>(siege);
-
         }
         catch
         {
@@ -107,7 +105,7 @@ public class SirenService : ISirenService
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
             SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
-            if(result == null)
+            if (result == null)
                 return null;
 
             List<SirenDirigeant>? dirigeants = result.Dirigeants;
@@ -173,6 +171,7 @@ public class SirenService : ISirenService
 
         try
         {
+            // Premier appel : par siren
             SirenRoot? results = await GetResultsAsync(siren, cancellationToken);
             SirenResult? result = results?.Results?.First(s => s.Siren == siren);
 
@@ -190,9 +189,8 @@ public class SirenService : ISirenService
                 }
             }
 
-            using HttpClient httpClient = new HttpClient();
-            ApiHelper sirenApi = new(httpClient);
-            HttpResponseMessage? response = await sirenApi.GetAsync(_settings + "?q=" + nom);
+            // Deuxième appel : par nom (comme dans l’implémentation d’origine, mais via IApiHelper)
+            HttpResponseMessage? response = await _apiHelper.GetAsync(_settings + "?q=" + nom);
 
             if (response == null)
                 return null;
@@ -205,7 +203,7 @@ public class SirenService : ISirenService
             if (results == null || results.Results?.Count == 0)
                 return null;
 
-            result = results?.Results?.First(s => s.Siren == siren);
+            result = results.Results.First(s => s.Siren == siren);
 
             if (result == null)
                 return null;
@@ -222,7 +220,7 @@ public class SirenService : ISirenService
             if (siege == null)
             {
                 etablissements.Insert(0, _mapper.Map<Siege>(result.Siege));
-            } 
+            }
             else
             {
                 etablissements.Remove(siege);
@@ -279,7 +277,7 @@ public class SirenService : ISirenService
             return null;
         }
     }
-    
+
     public async Task<EffectifSalarie?> GetEffectifAsync(string siren, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(siren))

@@ -1,4 +1,5 @@
 ﻿using Hkn.Application.Modules.Siren.Interfaces;
+using Hkn.Infrastructure.Data.Helpers;
 using Hkn.Infrastructure.Data.Siren.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -11,6 +12,7 @@ public static class DependencyInjection
     {
         _ = services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly()); //_ = services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
+        _ = services.AddHttpClient<IApiHelper, ApiHelper>(); // ou AddTransient<IApiHelper, ApiHelper>()            
         _ = services.AddScoped<ISirenService, SirenService>();
 
         return services;

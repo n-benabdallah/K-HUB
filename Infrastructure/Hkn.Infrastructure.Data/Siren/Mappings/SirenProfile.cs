@@ -8,10 +8,6 @@ using Newtonsoft.Json.Linq;
 namespace Hkn.Infrastructure.Data.Siren.Mappings;
 public class SirenProfile : Profile
 {
-    private const string PathEffectif = "..\\..\\Infrastructure\\Hkn.Infrastructure.Data\\Siren\\Settings\\TrancheEffectif.json";
-    private const string PathActivitePrincipale = "..\\..\\Infrastructure\\Hkn.Infrastructure.Data\\Siren\\Settings\\ActivitePrincipale.json";
-    private const string PathNatureJuridique = "..\\..\\Infrastructure\\Hkn.Infrastructure.Data\\Siren\\Settings\\NatureJuridique.json";
-
     private const string NonDiffusible = "[NON-DIFFUSIBLE]";
     private const string ND = "[ND]";
     private const string PersonneMorale = "personne morale";
@@ -45,17 +41,25 @@ public class SirenProfile : Profile
 
     public SirenProfile()
     {
-        using StreamReader readerE = new(PathEffectif);
+        var basePath = AppContext.BaseDirectory;
+        var settingsDir = Path.Combine(basePath, "Siren", "Settings");
+
+        var pathEffectif = Path.Combine(settingsDir, "TrancheEffectif.json");
+        var pathActivitePrincipale = Path.Combine(settingsDir, "ActivitePrincipale.json");
+        var pathNatureJuridique = Path.Combine(settingsDir, "NatureJuridique.json");
+
+        using StreamReader readerE = new(pathEffectif);
         string jsonE = readerE.ReadToEnd();
         Dictionary<string, string>? trancheEffectif = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonE);
 
-        using StreamReader readerAP = new(PathActivitePrincipale);
+        using StreamReader readerAP = new(pathActivitePrincipale);
         string jsonAP = readerAP.ReadToEnd();
         Dictionary<string, string>? activitePrincipale = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonAP);
 
-        using StreamReader readerNJ = new(PathNatureJuridique);
+        using StreamReader readerNJ = new(pathNatureJuridique);
         string jsonNJ = readerNJ.ReadToEnd();
-        Dictionary<string, Dictionary<string, string>>? natureJuridique = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(jsonNJ);
+        Dictionary<string, Dictionary<string, string>>? natureJuridique =
+            JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(jsonNJ);
 
         // Premier mapping : siren vers siren
         // On enlève les Non-Diffusible
@@ -198,11 +202,18 @@ public class SirenProfile : Profile
             .ForMember(e => e.CodePostal, o => o.MapFrom(n => n.CodePostal))
             .ForMember(e => e.Adresse, o => o.MapFrom(n => n.Adresse))
             .ForMember(e => e.Latitude, o => o.MapFrom(n => n.Latitude))
-            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude));
+            .ForMember(e => e.Longitude, o => o.MapFrom(n => n.Longitude))
+            .ForMember(e => e.NumeroVoie, o => o.Ignore())
+            .ForMember(e => e.Bis, o => o.Ignore())
+            .ForMember(e => e.TypeVoie, o => o.Ignore())
+            .ForMember(e => e.LibelleVoie, o => o.Ignore())
+            .ForMember(e => e.ComplementAdresse, o => o.Ignore())
+            .ForMember(e => e.Cedex, o => o.Ignore())
+            .ForMember(e => e.CodePaysEtranger, o => o.Ignore());
 
         _ = CreateMap<SirenResult, Societe>()
             .ForMember(e => e.Siren, o => o.MapFrom(n => n.Siren))
-            .ForMember(e => e.Nom, o => o.MapFrom(n => n.NomRaisonSociale == null ? n.NomComplet : n.NomComplet))
+            .ForMember(e => e.Nom, o => o.MapFrom(n => n.NomRaisonSociale ?? n.NomComplet))
             .ForMember(e => e.NombreEtablissements, o => o.MapFrom(n => n.NombreEtablissements))
             .ForMember(e => e.NombreEtablissementsOuverts, o => o.MapFrom(n => n.NombreEtablissementsOuverts))
             .ForMember(e => e.Siege, o => o.MapFrom(n => n.Siege))
@@ -234,9 +245,29 @@ public class SirenProfile : Profile
 
         _ = CreateMap<SirenResult, NatureJuridique>()
             .ForMember(e => e.Code, o => o.MapFrom(n => n.NatureJuridique))
-            .ForMember(e => e.Niveau1, o => o.MapFrom(n => (n.NatureJuridique != null && natureJuridique != null) ? natureJuridique["Niveau 1"][n.NatureJuridique.Substring(0, 1)] : null))
-            .ForMember(e => e.Niveau2, o => o.MapFrom(n => (n.NatureJuridique != null && natureJuridique != null) ? natureJuridique["Niveau 2"][n.NatureJuridique.Substring(0, 2)] : null))
-            .ForMember(e => e.Niveau3, o => o.MapFrom(n => (n.NatureJuridique != null && natureJuridique != null) ? natureJuridique["Niveau 3"][n.NatureJuridique] : null));
+            .ForMember(e => e.Niveau1, o => o.MapFrom(n =>
+                n.NatureJuridique != null
+                && natureJuridique != null
+                && n.NatureJuridique.Length >= 1
+                && natureJuridique["Niveau 1"].ContainsKey(n.NatureJuridique.Substring(0, 1))
+                    ? natureJuridique["Niveau 1"][n.NatureJuridique.Substring(0, 1)]
+                    : null
+            ))
+            .ForMember(e => e.Niveau2, o => o.MapFrom(n =>
+                n.NatureJuridique != null
+                && natureJuridique != null
+                && n.NatureJuridique.Length >= 2
+                && natureJuridique["Niveau 2"].ContainsKey(n.NatureJuridique.Substring(0, 2))
+                    ? natureJuridique["Niveau 2"][n.NatureJuridique.Substring(0, 2)]
+                    : null
+            ))
+            .ForMember(e => e.Niveau3, o => o.MapFrom(n =>
+                n.NatureJuridique != null
+                && natureJuridique != null
+                && natureJuridique["Niveau 3"].ContainsKey(n.NatureJuridique)
+                    ? natureJuridique["Niveau 3"][n.NatureJuridique]
+                    : null
+            ));
 
         _ = CreateMap<JToken, SirenFinanceParAnnee>()
             .ForMember(e => e.Annee, o => o.MapFrom(n => n.Path))

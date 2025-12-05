@@ -13,7 +13,18 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
   </ItemGroup>
-
+	
+    <ItemGroup>
+        <None Include="Siren\Settings\ActivitePrincipale.json">
+	        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="Siren\Settings\NatureJuridique.json">
+	        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="Siren\Settings\TrancheEffectif.json">
+	        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
   <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
 
 </Project>

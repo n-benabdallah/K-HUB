@@ -5,10 +5,25 @@ using System.Net.Http.Headers;
 using System.Text;
 
 namespace Hkn.Infrastructure.Data.Helpers;
+
+/// <summary>
+/// Abstraction pour appeler une API (facilite le mock dans les tests).
+/// </summary>
+public interface IApiHelper
+{
+    Task<HttpResponseMessage?> GetAsync(string webApiUrl);
+
+    Task<HttpResponseMessage?> PatchAsync(string webApiUrl, JObject data, string basicauth);
+
+    Task<HttpResponseMessage?> PostAsync(string webApiUrl, JObject data, string basicauth);
+
+    Task<HttpResponseMessage?> PutAsync(string webApiUrl, StreamContent data, string basicauth);
+}
+
 /// <summary>
 /// Helper class to call a protected API and process its result
 /// </summary>
-public class ApiHelper
+public class ApiHelper : IApiHelper
 {
     /// <summary>
     /// Constructor
@@ -44,6 +59,7 @@ public class ApiHelper
         else
         {
             string content = await response.Content.ReadAsStringAsync();
+            // Tu peux logger "content" ici si besoin via un ILogger
         }
 
         return null;
@@ -53,6 +69,7 @@ public class ApiHelper
     /// Calls the protected Web API and processes the result
     /// </summary>
     /// <param name="webApiUrl">Url of the Web API to call (supposed to return Json)</param>
+    /// <param name="data">Json payload</param>
     /// <param name="basicauth">Access token used as a basic auth to call the Web API</param>
     public async Task<HttpResponseMessage?> PatchAsync(string webApiUrl, JObject data, string basicauth)
     {
@@ -86,12 +103,11 @@ public class ApiHelper
     }
 
     /// <summary>
-    ///
+    /// Calls the protected Web API and processes the result
     /// </summary>
-    /// <param name="webApiUrl"></param>
-    /// <param name="data"></param>
-    /// <param name="basicauth"></param>
-    /// <returns></returns>
+    /// <param name="webApiUrl">Url of the Web API to call (supposed to return Json)</param>
+    /// <param name="data">Json payload</param>
+    /// <param name="basicauth">Access token used as a basic auth to call the Web API</param>
     public async Task<HttpResponseMessage?> PostAsync(string webApiUrl, JObject data, string basicauth)
     {
         if (string.IsNullOrWhiteSpace(webApiUrl))
@@ -107,7 +123,7 @@ public class ApiHelper
 
             defaultRequetHeaders.Authorization = new AuthenticationHeaderValue("Basic", basicauth);
 
-            // Serialize our concrete class into a JSON String
+            // Serialize our concrete class into a JSON String (camelCase)
             JsonSerializerSettings camelSettings = new JsonSerializerSettings { ContractResolver = new CamelCasePropertyNamesContractResolver() };
             string dataJson = await Task.Run(() => JsonConvert.SerializeObject(data, camelSettings));
 
@@ -127,14 +143,13 @@ public class ApiHelper
     /// <summary>
     /// Calls the protected Web API and processes the result
     /// </summary>
-    /// <param name="webApiUrl"></param>
-    /// <param name="data"></param>
-    /// <param name="basicauth"></param>
-    /// <returns></returns>
+    /// <param name="webApiUrl">Url of the Web API to call</param>
+    /// <param name="data">StreamContent payload</param>
+    /// <param name="basicauth">Access token used as a basic auth to call the Web API</param>
     public async Task<HttpResponseMessage?> PutAsync(string webApiUrl, StreamContent data, string basicauth)
     {
         if (string.IsNullOrWhiteSpace(webApiUrl))
-            throw new ArgumentNullException(nameof(webApiUrl), $"{nameof(ApiHelper)}.{nameof(PutAsync)}");
+            throw new ArgumentNullException(nameof(webApiUrl), $"{nameof(webApiUrl)}.{nameof(PutAsync)}");
 
         if (!string.IsNullOrWhiteSpace(basicauth))
         {
@@ -145,12 +160,6 @@ public class ApiHelper
             }
 
             defaultRequetHeaders.Authorization = new AuthenticationHeaderValue("Basic", basicauth);
-
-            // Serialize our concrete class into a JSON String
-            // var dataJson = await Task.Run(() => JsonConvert.SerializeObject(data));
-
-            // Wrap our JSON inside a StringContent which then can be used by the HttpClient class
-            //var httpContent = new StreamContent(data);
 
             HttpResponseMessage response = await HttpClient.PutAsync(webApiUrl, data);
 
