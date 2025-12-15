@@ -1,0 +1,252 @@
+﻿using AutoMapper;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Transactions.Models;
+using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Module.Transactions.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using System.Reflection;
+
+namespace Hkn.Module.Transactions.Tests.Services;
+
+[TestFixture]
+public class LotVirementsServiceTests
+{
+    private IMapper _mapper = null!;
+    private LotVirementsService _service = null!;
+    private LotsVirementsTestDbContext _dbContext = null!;
+    private Mock<IHokenDbContext> _contextMock = null!;
+    private Mock<ILogger<LotVirementsService>> _loggerMock = null!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        var options = new DbContextOptionsBuilder<LotsVirementsTestDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        _dbContext = new LotsVirementsTestDbContext(options);
+
+        _contextMock = new Mock<IHokenDbContext>();
+
+        _contextMock
+            .Setup(c => c.LotsVirements)
+            .Returns(_dbContext.LotsVirements);
+
+        _contextMock
+            .Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .Returns((CancellationToken ct) => _dbContext.SaveChangesAsync(ct));
+
+        // AutoMapper : on charge le TransactionProfile du module
+        var moduleAssembly = Assembly.Load("Hkn.Module.Transactions");
+
+        var mapperConfig = new MapperConfiguration(
+            cfg =>
+            {
+                var profileType = moduleAssembly.GetType(
+                    "Hkn.Module.Transactions.Mappings.TransactionProfile",
+                    throwOnError: true);
+
+                var profileInstance = (Profile)Activator.CreateInstance(profileType!)!;
+                cfg.AddProfile(profileInstance);
+            },
+            NullLoggerFactory.Instance
+        );
+
+        _mapper = mapperConfig.CreateMapper();
+
+        _loggerMock = new Mock<ILogger<LotVirementsService>>();
+
+        _service = new LotVirementsService(
+            _loggerMock.Object,
+            _contextMock.Object,
+            _mapper);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _dbContext?.Dispose();
+    }
+
+    #region CreateLotVirementsAsync
+
+    [Test]
+    public void CreateLotVirementsAsync_Should_Throw_When_Lot_Is_Null()
+    {
+        // Arrange
+        LotVirements? lot = null;
+
+        // Act
+        var act = () => _service.CreateLotVirementsAsync(lot!, CancellationToken.None);
+
+        // Assert
+        var ex = Assert.ThrowsAsync<Exception>(async () => await act());
+        Assert.That(ex, Is.Not.Null);
+        Assert.That(ex!.InnerException, Is.TypeOf<ArgumentNullException>());
+        Assert.That(ex.Message, Is.EqualTo("Erreur lors de la création du lot de virements."));
+    }
+
+    [Test]
+    public async Task CreateLotVirementsAsync_Should_Map_And_Add_Lot()
+    {
+        // Arrange
+        var lot = new LotVirements
+        {
+            Id = Guid.NewGuid(),
+            TransfertDate = DateTimeOffset.UtcNow,
+            NombreTransactions = 3,
+            SommeTotale = 300000,
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow,
+            SuppressionDate = null,
+            EstSupprime = false,
+            SuppressionToken = Guid.NewGuid()
+        };
+
+        // Act
+        var result = await _service.CreateLotVirementsAsync(lot, CancellationToken.None);
+
+        // IMPORTANT : pour que InMemory "voit" l'entité dans les requêtes
+        await _dbContext.SaveChangesAsync();
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.TransfertDate.Date, Is.EqualTo(lot.TransfertDate.Date));
+        Assert.That(result.NombreTransactions, Is.EqualTo(3));
+        Assert.That(result.SommeTotale, Is.EqualTo(300000));
+
+        var entityInDb = await _dbContext.LotsVirements.SingleAsync();
+        Assert.That(entityInDb.TransfertDate.Date, Is.EqualTo(lot.TransfertDate.Date));
+        Assert.That(entityInDb.NombreTransactions, Is.EqualTo(3));
+        Assert.That(entityInDb.SommeTotale, Is.EqualTo(300000));
+    }
+
+    #endregion
+
+    #region DeleteLotVirementsAsync
+
+    [Test]
+    public void DeleteLotVirementsAsync_Should_Throw_When_Lot_Not_Found()
+    {
+        // Arrange
+        var unknownId = Guid.NewGuid();
+
+        // Act
+        var act = () => _service.DeleteLotVirementsAsync(unknownId, CancellationToken.None);
+
+        // Assert
+        var ex = Assert.ThrowsAsync<Exception>(async () => await act());
+        Assert.That(ex, Is.Not.Null);
+        Assert.That(ex!.InnerException, Is.TypeOf<ArgumentException>());
+        Assert.That(ex.InnerException!.Message, Is.EqualTo("Ce lot de virements n'existe pas."));
+        Assert.That(ex.Message, Is.EqualTo("Erreur lors de la suppression du lot de transactions."));
+    }
+
+    [Test]
+    public async Task DeleteLotVirementsAsync_Should_Remove_Entity_And_Return_Lot()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+
+        var entity = new LotVirementsEntity
+        {
+            Id = id,
+            TransfertDate = DateTimeOffset.UtcNow,
+            NombreTransactions = 5,
+            SommeTotale = 500000,
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow,
+            SuppressionDate = null,
+            EstSupprime = false,
+            SuppressionToken = Guid.NewGuid()
+        };
+
+        _dbContext.LotsVirements.Add(entity);
+        await _dbContext.SaveChangesAsync();
+
+        // Act
+        var result = await _service.DeleteLotVirementsAsync(id, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.Id, Is.EqualTo(id));
+        Assert.That(result.NombreTransactions, Is.EqualTo(5));
+        Assert.That(result.SommeTotale, Is.EqualTo(500000));
+
+        var entry = _dbContext.Entry(entity);
+        Assert.That(entry.State, Is.EqualTo(EntityState.Deleted));
+    }
+
+    #endregion
+
+    #region GetLotVirementsByIdAsync
+
+    [Test]
+    public void GetLotVirementsByIdAsync_Should_Throw_When_Not_Found()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+
+        // Act
+        var act = () => _service.GetLotVirementsByIdAsync(id, CancellationToken.None);
+
+        // Assert
+        var ex = Assert.ThrowsAsync<Exception>(async () => await act());
+        Assert.That(ex, Is.Not.Null);
+        Assert.That(ex!.InnerException, Is.TypeOf<ArgumentException>());
+        Assert.That(ex.InnerException!.Message, Is.EqualTo("Ce lot de virements n'existe pas."));
+        Assert.That(ex.Message, Is.EqualTo("Erreur lors de la récupération du lot de transactions par son Id."));
+    }
+
+    [Test]
+    public async Task GetLotVirementsByIdAsync_Should_Return_Lot_When_Found()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+
+        var entity = new LotVirementsEntity
+        {
+            Id = id,
+            TransfertDate = DateTimeOffset.UtcNow,
+            NombreTransactions = 7,
+            SommeTotale = 700000,
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow,
+            SuppressionDate = null,
+            EstSupprime = false,
+            SuppressionToken = Guid.NewGuid()
+        };
+
+        _dbContext.LotsVirements.Add(entity);
+        await _dbContext.SaveChangesAsync();
+
+        // Act
+        var result = await _service.GetLotVirementsByIdAsync(id, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.Id, Is.EqualTo(id));
+        Assert.That(result.NombreTransactions, Is.EqualTo(7));
+        Assert.That(result.SommeTotale, Is.EqualTo(700000));
+        Assert.That(result.TransfertDate.Date, Is.EqualTo(entity.TransfertDate.Date));
+    }
+
+    #endregion
+}
+
+/// <summary>
+/// DbContext de test minimal pour les lots de virements.
+/// </summary>
+internal class LotsVirementsTestDbContext : DbContext
+{
+    public LotsVirementsTestDbContext(DbContextOptions<LotsVirementsTestDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<LotVirementsEntity> LotsVirements { get; set; } = null!;
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        => base.SaveChangesAsync(cancellationToken);
+}

@@ -1,5 +1,4 @@
 ﻿using Hkn.Application.Modules.Abonnements.Features.Abonnements;
-using Hkn.Application.Modules.Objects.Features.Objects;
 using Hkn.Application.Modules.Transactions.Features.Transactions;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;

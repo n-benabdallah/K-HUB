@@ -2,7 +2,7 @@
 
 namespace Hkn.Application.Modules.Transactions.Features.Transactions;
 
-class CreerTransactionPrelevementSepaCommandValidator : AbstractValidator<CreerTransactionPrelevementSepaCommand>
+public class CreerTransactionPrelevementSepaCommandValidator : AbstractValidator<CreerTransactionPrelevementSepaCommand>
 {
     public CreerTransactionPrelevementSepaCommandValidator()
     {

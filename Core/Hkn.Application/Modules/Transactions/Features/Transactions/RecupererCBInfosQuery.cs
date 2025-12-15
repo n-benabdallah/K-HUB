@@ -4,7 +4,7 @@ using Hkn.Application.Modules.Transactions.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using MediatR;
 
-namespace Hkn.Application.Modules.Objects.Features.Objects;
+namespace Hkn.Application.Modules.Transactions.Features.Transactions;
 
 public class RecupererCBInfosQuery : IRequest<CBInfos>
 {
