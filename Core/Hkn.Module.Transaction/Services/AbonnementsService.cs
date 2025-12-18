@@ -196,7 +196,7 @@ public class AbonnementsService : IAbonnementsService
         }
         catch(Exception ex)
         {
-            throw new Exception("Erreur lors du démarrage de l'abonnement", ex);
+            throw new Exception("Erreur lors de l'annulation de l'abonnement", ex);
         }
     }
 }

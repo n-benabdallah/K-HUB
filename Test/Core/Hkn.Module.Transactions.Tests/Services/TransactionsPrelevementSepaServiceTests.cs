@@ -7,6 +7,8 @@ using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -16,7 +18,7 @@ using System.Reflection;
 namespace Hkn.Module.Transactions.Tests.Services;
 
 [TestFixture]
-public class TransactionsServicePrelevementSepaTests
+public class TransactionsPrelevementSepaServiceTests
 {
     private IMapper _mapper = null!;
     private TransactionsService _service = null!;
@@ -31,15 +33,21 @@ public class TransactionsServicePrelevementSepaTests
     private Mock<IXmlSepaGeneratorService> _xmlSepaGeneratorServiceMock = null!;
     private Mock<IAbonnementsService> _abonnementsServiceMock = null!;
     private Mock<ILogger<TransactionsService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TransactionsPrelevementSepaTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsPrelevementSepaTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -100,9 +108,13 @@ public class TransactionsServicePrelevementSepaTests
     }
 
     [TearDown]
-    public void TearDown()
+    public async Task TearDown()
     {
-        _dbContext?.Dispose();
+        if (_dbContext is not null)
+            await _dbContext.DisposeAsync();
+
+        if (_connection is not null)
+            await _connection.DisposeAsync();
     }
 
     #region CreateTransactionPrelevementSepaAsync
@@ -473,7 +485,7 @@ public class TransactionsServicePrelevementSepaTests
     {
         // Arrange
         var ics = "ICS-TEST";
-        var debut = DateTimeOffset.UtcNow.Date;
+        var debut = new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero);
         var fin = debut.AddDays(5);
 
         // Mandat "first" (DernierPrelevementDate null)
@@ -484,7 +496,7 @@ public class TransactionsServicePrelevementSepaTests
             HokenRibId = Guid.NewGuid(),
             ICS = ics,
             EstSupprime = false,
-            EstActif = false,
+            EstActif = true, // ✅ IMPORTANT : sinon filtré (InclureNonActif=false)
             CreationDate = DateTimeOffset.UtcNow,
             ModificationDate = DateTimeOffset.UtcNow
         };
@@ -497,7 +509,7 @@ public class TransactionsServicePrelevementSepaTests
             HokenRibId = Guid.NewGuid(),
             ICS = ics,
             EstSupprime = false,
-            EstActif = false,
+            EstActif = true, // ✅ IMPORTANT : sinon filtré (InclureNonActif=false)
             DernierPrelevementDate = debut.AddDays(-10),
             CreationDate = DateTimeOffset.UtcNow,
             ModificationDate = DateTimeOffset.UtcNow
@@ -572,7 +584,6 @@ public class TransactionsServicePrelevementSepaTests
                 It.IsAny<CancellationToken>()),
             Times.Exactly(2));
 
-        // Génération XML pour first + recurr
         _xmlSepaGeneratorServiceMock.Verify(
             s => s.GenerateXmlPrelevement(
                 It.IsAny<List<List<TransactionPrelevementSepa>>>(),
@@ -599,9 +610,9 @@ public class TransactionsServicePrelevementSepaTests
     {
         // Arrange
         var ics = "ICS-TEST-2";
-        DateTimeOffset debut = DateTimeOffset.UtcNow.Date;
-        DateTimeOffset fin = debut.AddDays(5);
-        DateTimeOffset newDate = debut.AddDays(10);
+        var debut = new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero);
+        var fin = debut.AddDays(5);
+        var newDate = debut.AddDays(10);
 
         var mandatFirst = new MandatEntity
         {
@@ -610,7 +621,7 @@ public class TransactionsServicePrelevementSepaTests
             HokenRibId = Guid.NewGuid(),
             ICS = ics,
             EstSupprime = false,
-            EstActif = false,
+            EstActif = true, // ✅ IMPORTANT : sinon filtré (InclureNonActif=false)
             DernierPrelevementDate = null,
             CreationDate = DateTimeOffset.UtcNow,
             ModificationDate = DateTimeOffset.UtcNow
@@ -784,7 +795,7 @@ public class TransactionsServicePrelevementSepaTests
 /// DbContext de test minimal pour les méthodes SEPA :
 /// Transactions (base) + TransactionsPrelevementSepa + Mandats.
 /// </summary>
-internal class TransactionsPrelevementSepaTestDbContext : DbContext
+internal class TransactionsPrelevementSepaTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsPrelevementSepaTestDbContext(DbContextOptions<TransactionsPrelevementSepaTestDbContext> options)
         : base(options)
@@ -794,6 +805,16 @@ internal class TransactionsPrelevementSepaTestDbContext : DbContext
     public DbSet<TransactionEntity> Transactions { get; set; } = null!;
     public DbSet<TransactionPrelevementSepaEntity> TransactionsPrelevementSepa { get; set; } = null!;
     public DbSet<MandatEntity> Mandats { get; set; } = null!;
+
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<TransactionEntity>();
+
+        modelBuilder.Entity<TransactionPrelevementSepaEntity>()
+            .HasBaseType<TransactionEntity>();
+
+        modelBuilder.Entity<MandatEntity>();
+    }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(cancellationToken);

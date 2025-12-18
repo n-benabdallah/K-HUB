@@ -3,6 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -18,16 +20,22 @@ public class LotVirementsServiceTests
     private LotVirementsService _service = null!;
     private LotsVirementsTestDbContext _dbContext = null!;
     private Mock<IHokenDbContext> _contextMock = null!;
-    private Mock<ILogger<LotVirementsService>> _loggerMock = null!;
+    private Mock<ILogger<LotVirementsService>> _loggerMock = null!; 
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<LotsVirementsTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new LotsVirementsTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -69,6 +77,7 @@ public class LotVirementsServiceTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateLotVirementsAsync
@@ -238,7 +247,7 @@ public class LotVirementsServiceTests
 /// <summary>
 /// DbContext de test minimal pour les lots de virements.
 /// </summary>
-internal class LotsVirementsTestDbContext : DbContext
+internal class LotsVirementsTestDbContext : SqliteTestDbContextBase
 {
     public LotsVirementsTestDbContext(DbContextOptions<LotsVirementsTestDbContext> options)
         : base(options)

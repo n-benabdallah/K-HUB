@@ -11,27 +11,37 @@ using Hkn.Module.Taches.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
+using Microsoft.Data.Sqlite;
 
 namespace Hkn.Module.Taches.Tests.Services;
 
 [TestFixture]
 public class TachesServiceIntegrationTests
 {
-    private HokenDbContext _db = null!;
+    private HokenDbContext _dbContext = null!;
     private TachesService _service = null!;
-    private IMapper _mapper = null!;
+    private IMapper _mapper = null!; 
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void Setup()
     {
         var interceptor = new AuditableInterceptor();
 
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
+        var auditableInterceptor = new AuditableInterceptor();
+
         var options = new DbContextOptionsBuilder<HokenDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .AddInterceptors(interceptor)
+            .UseSqlite(_connection)
+            .AddInterceptors(auditableInterceptor)
             .Options;
 
-        _db = new HokenDbContext(options);
+        _dbContext = new HokenDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
+
 
         var loggerFactory = LoggerFactory.Create(builder => { } /* builder.AddConsole() */);
         var config = new MapperConfiguration(cfg =>
@@ -43,12 +53,16 @@ public class TachesServiceIntegrationTests
 
         _service = new TachesService(
             Mock.Of<ILogger<TachesService>>(),
-            _db,
+            _dbContext,
             _mapper);
     }
 
     [TearDown]
-    public async Task Cleanup() => await _db.DisposeAsync();
+    public async Task Cleanup()
+    {
+        await _dbContext.DisposeAsync();
+        await _connection.DisposeAsync();
+    }
 
     [Test]
     public async Task CreateTacheAsync_ShouldSetCreationAndModificationDates()
@@ -68,10 +82,10 @@ public class TachesServiceIntegrationTests
 
         // Act
         var result = await _service.CreateTacheAsync(tache);
-        await _db.SaveChangesAsync();
+        await _dbContext.SaveChangesAsync();
 
         // Assert
-        var entity = await _db.Taches.FindAsync(tache.ModuleId);
+        var entity = await _dbContext.Taches.FindAsync(tache.ModuleId);
         entity.Should().NotBeNull();
         entity!.CreationDate.Should().NotBe(default);
         entity.ModificationDate.Should().NotBe(default);
@@ -101,8 +115,8 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.Add(entity);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.Add(entity);
+        await _dbContext.SaveChangesAsync();
 
         var dto = new Tache
         {
@@ -118,10 +132,10 @@ public class TachesServiceIntegrationTests
 
         // Act
         var result = await _service.UpdateTacheAsync(dto);
-        await _db.SaveChangesAsync();
+        await _dbContext.SaveChangesAsync();
 
         // Assert
-        var updated = await _db.Taches.FindAsync(entity.Id);
+        var updated = await _dbContext.Taches.FindAsync(entity.Id);
         updated.Should().NotBeNull();
         updated!.Titre.Should().Be("Titre mis à jour");
         updated.ModificationDate.Should().BeAfter(entity.CreationDate);
@@ -161,8 +175,8 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.AddRange(t1, t2);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.AddRange(t1, t2);
+        await _dbContext.SaveChangesAsync();
 
         var filtre = new TacheFiltre
         {
@@ -211,8 +225,8 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.AddRange(t1, t2);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.AddRange(t1, t2);
+        await _dbContext.SaveChangesAsync();
 
         var filtre = new TacheFiltre
         {
@@ -261,8 +275,8 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.AddRange(t1, t2);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.AddRange(t1, t2);
+        await _dbContext.SaveChangesAsync();
 
         var ids = new[] { t1.ApplicationId, t2.ApplicationId };
 
@@ -292,15 +306,15 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.Add(t);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.Add(t);
+        await _dbContext.SaveChangesAsync();
 
         // Act
         await _service.DeleteTacheAsync(t.Id);
-        await _db.SaveChangesAsync(); // déclenche l'interceptor
+        await _dbContext.SaveChangesAsync(); // déclenche l'interceptor
 
         // Assert
-        var updated = await _db.Taches.FindAsync(t.Id);
+        var updated = await _dbContext.Taches.FindAsync(t.Id);
         updated.Should().NotBeNull();
         updated!.EstSupprime.Should().BeTrue();
         updated.SuppressionDate.Should().NotBeNull();
@@ -326,15 +340,15 @@ public class TachesServiceIntegrationTests
             SuppressionDate = DateTimeOffset.UtcNow.AddDays(-1)
         };
 
-        _db.Taches.Add(t);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.Add(t);
+        await _dbContext.SaveChangesAsync();
 
         // Act
         await _service.RestoreTacheAsync(t.Id);
-        await _db.SaveChangesAsync();
+        await _dbContext.SaveChangesAsync();
 
         // Assert
-        var updated = await _db.Taches.FindAsync(t.Id);
+        var updated = await _dbContext.Taches.FindAsync(t.Id);
         updated.Should().NotBeNull();
         updated!.EstSupprime.Should().BeFalse();
         updated.SuppressionDate.Should().BeNull();
@@ -366,8 +380,8 @@ public class TachesServiceIntegrationTests
             EstSupprime = false
         };
 
-        _db.Taches.Add(entity);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.Add(entity);
+        await _dbContext.SaveChangesAsync();
 
         var dto = new Tache
         {
@@ -388,9 +402,9 @@ public class TachesServiceIntegrationTests
 
         // Act
         var result = await _service.UpdateTacheAsync(dto);
-        await _db.SaveChangesAsync();
+        await _dbContext.SaveChangesAsync();
 
-        var updated = await _db.Taches.FindAsync(entity.Id);
+        var updated = await _dbContext.Taches.FindAsync(entity.Id);
 
         // Assert
         result.PublicationDate.Should().NotBeNull("le service doit positionner la date de publication si la tâche n'est plus en brouillon");
@@ -439,8 +453,8 @@ public class TachesServiceIntegrationTests
             ModificationDate = now.AddDays(-2)
         };
 
-        _db.Taches.AddRange(active, deleted);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.AddRange(active, deleted);
+        await _dbContext.SaveChangesAsync();
 
         var filtre = new TacheFiltre
         {
@@ -494,8 +508,8 @@ public class TachesServiceIntegrationTests
             ModificationDate = now.AddDays(-2)
         };
 
-        _db.Taches.AddRange(active, deleted);
-        await _db.SaveChangesAsync();
+        _dbContext.Taches.AddRange(active, deleted);
+        await _dbContext.SaveChangesAsync();
 
         var filtre = new TacheFiltre
         {

@@ -3,7 +3,9 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Application.Modules.Transactions.Models;
 using Hkn.Domain.Common.Enums;
 using Hkn.Domain.Modules.Transactions.Entities;
+using Hkn.Module.Transactions.Tests.Common;
 using Hkn.Module.TransactionsRib.Services;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,17 +21,22 @@ public class TransactionsRibServiceTests
     private TransactionsRibService _service = null!;
     private TransactionsRibTestDbContext _dbContext = null!;
     private Mock<IHokenDbContext> _contextMock = null!;
-    private Mock<ILogger<TransactionsRibService>> _loggerMock = null!;
+    private Mock<ILogger<TransactionsRibService>> _loggerMock = null!; 
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
-        // DbContext EF InMemory pour simuler IHokenDbContext.TransactionsRib
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TransactionsRibTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsRibTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -41,7 +48,6 @@ public class TransactionsRibServiceTests
             .Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .Returns((CancellationToken ct) => _dbContext.SaveChangesAsync(ct));
 
-        // AutoMapper : on charge le TransactionProfile du module Transactions
         var moduleAssembly = Assembly.Load("Hkn.Module.Transactions");
 
         var mapperConfig = new MapperConfiguration(
@@ -71,6 +77,7 @@ public class TransactionsRibServiceTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateTransactionRibAsync
@@ -391,7 +398,8 @@ public class TransactionsRibServiceTests
     public async Task FilterTransactionsRibsAsync_Should_Filter_By_Criteria()
     {
         // Arrange
-        var today = DateTimeOffset.UtcNow.Date;
+        var now = DateTimeOffset.UtcNow;
+        var today = new DateTimeOffset(now.Date, TimeSpan.Zero);
 
         var ribMatch = new TransactionRibEntity
         {
@@ -470,7 +478,7 @@ public class TransactionsRibServiceTests
 /// <summary>
 /// DbContext de test minimal pour TransactionsRib.
 /// </summary>
-internal class TransactionsRibTestDbContext : DbContext
+internal class TransactionsRibTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsRibTestDbContext(DbContextOptions<TransactionsRibTestDbContext> options)
         : base(options)

@@ -8,6 +8,8 @@ using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Models;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -17,7 +19,7 @@ using System.Reflection;
 namespace Hkn.Module.Transactions.Tests.Services;
 
 [TestFixture]
-public class TransactionsServicePrelevementCBTests
+public class TransactionsPrelevementCBServiceTests
 {
     private IMapper _mapper = null!;
     private TransactionsService _service = null!;
@@ -32,19 +34,26 @@ public class TransactionsServicePrelevementCBTests
     private Mock<IXmlSepaGeneratorService> _xmlSepaGeneratorServiceMock = null!;
     private Mock<IAbonnementsService> _abonnementsServiceMock = null!;
     private Mock<ILogger<TransactionsService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        // SQLite in-memory (relationnel) + connexion conservée ouverte pendant le test
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TransactionsPrelevementCBTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsPrelevementCBTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
-        // DbSet mappés sur le DbContext InMemory
+        // DbSet mappés sur le DbContext SQLite
         _contextMock
             .Setup(c => c.Transactions)
             .Returns(_dbContext.Transactions);
@@ -101,10 +110,12 @@ public class TransactionsServicePrelevementCBTests
             _abonnementsServiceMock.Object);
     }
 
+
     [TearDown]
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateTransactionPrelevementCBAsync
@@ -131,6 +142,7 @@ public class TransactionsServicePrelevementCBTests
         // Arrange
         var moduleId = Guid.NewGuid();
         var email = "client@test.com";
+        var abonnementId = Guid.NewGuid();
 
         var transaction = new TransactionPrelevementCB
         {
@@ -146,8 +158,12 @@ public class TransactionsServicePrelevementCBTests
             ModificationDate = DateTimeOffset.UtcNow,
             EstSupprime = false,
             PrelevementDate = DateTimeOffset.UtcNow.Date.AddDays(5),
-            AbonnementId = Guid.NewGuid()
+            AbonnementId = abonnementId
         };
+
+        // IMPORTANT (SQLite) : on seed les FK requises AVANT que le service ajoute l'entité
+        var probeEntity = _mapper.Map<TransactionPrelevementCBEntity>(transaction);
+        await EnsureRequiredPrincipalsAsync(probeEntity);
 
         var lien = new LienSystempayTransactionPrelevementCB
         {
@@ -174,13 +190,11 @@ public class TransactionsServicePrelevementCBTests
         Assert.That(result.Libelle, Is.EqualTo("Création prélèvement CB"));
         Assert.That(result.ModuleId, Is.EqualTo(moduleId));
 
-        // L'entité est ajoutée dans le DbSet de base Transactions
         var baseEntity = await _dbContext.Transactions.SingleAsync();
         Assert.That(baseEntity, Is.InstanceOf<TransactionPrelevementCBEntity>());
         Assert.That(baseEntity.Libelle, Is.EqualTo("Création prélèvement CB"));
         Assert.That(baseEntity.Montant, Is.EqualTo(100000));
 
-        // Le lien est bien enregistré
         var lienInDb = await _dbContext.LiensSystempayTransactionsPrelevementCB.SingleAsync();
         Assert.That(lienInDb.ModuleId, Is.EqualTo(moduleId));
         Assert.That(lienInDb.UrlTransaction, Is.EqualTo("https://systempay.test/payment/prelevement/123"));
@@ -192,6 +206,7 @@ public class TransactionsServicePrelevementCBTests
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }
+
 
     #endregion
 
@@ -237,6 +252,8 @@ public class TransactionsServicePrelevementCBTests
             AbonnementId = Guid.NewGuid()
         };
 
+        await EnsureRequiredPrincipalsAsync(entity);
+
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
 
@@ -249,6 +266,7 @@ public class TransactionsServicePrelevementCBTests
         Assert.That(result.ModuleId, Is.EqualTo(moduleId));
         Assert.That(result.Libelle, Is.EqualTo("Get prélèvement CB"));
     }
+
 
     #endregion
 
@@ -308,6 +326,8 @@ public class TransactionsServicePrelevementCBTests
             AbonnementId = Guid.NewGuid()
         };
 
+        await EnsureRequiredPrincipalsAsync(entity);
+
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
 
@@ -359,6 +379,8 @@ public class TransactionsServicePrelevementCBTests
             PrelevementDate = DateTimeOffset.UtcNow.Date.AddDays(-1),
             AbonnementId = Guid.NewGuid()
         };
+
+        await EnsureRequiredPrincipalsAsync(entity);
 
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
@@ -412,6 +434,8 @@ public class TransactionsServicePrelevementCBTests
             AbonnementId = Guid.NewGuid()
         };
 
+        await EnsureRequiredPrincipalsAsync(entity);
+
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
 
@@ -464,6 +488,8 @@ public class TransactionsServicePrelevementCBTests
             PrelevementDate = DateTimeOffset.UtcNow.Date.AddDays(3),
             AbonnementId = Guid.NewGuid()
         };
+
+        await EnsureRequiredPrincipalsAsync(entity);
 
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
@@ -540,6 +566,8 @@ public class TransactionsServicePrelevementCBTests
             PrelevementDate = DateTimeOffset.UtcNow.Date.AddDays(3),
             AbonnementId = Guid.NewGuid()
         };
+
+        await EnsureRequiredPrincipalsAsync(entity);
 
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
@@ -658,6 +686,8 @@ public class TransactionsServicePrelevementCBTests
             AbonnementId = Guid.NewGuid()
         };
 
+        await EnsureRequiredPrincipalsAsync(entity);
+
         _dbContext.TransactionsPrelevementCB.Add(entity);
         await _dbContext.SaveChangesAsync();
 
@@ -698,14 +728,269 @@ public class TransactionsServicePrelevementCBTests
             Times.Once);
     }
 
+
     #endregion
+
+    private async Task EnsureRequiredPrincipalsAsync(object dependent, CancellationToken ct = default)
+    {
+        // V3 : seed des FK requises + seed des FK optionnelles SI elles sont renseignées.
+        // (Sinon SQLite plante : FK optionnelle côté EF mais valeur présente côté test => parent absent)
+
+        var dependentEntry = _dbContext.Entry(dependent);
+        var dependentWasDetached = dependentEntry.State == EntityState.Detached;
+
+        if (dependentWasDetached)
+        {
+            _dbContext.Attach(dependent);
+            dependentEntry.State = EntityState.Unchanged; // on ne veut pas insérer le dependent ici
+        }
+
+        var queue = new Queue<object>();
+        queue.Enqueue(dependent);
+
+        var ensured = new HashSet<string>(); // principalType + key
+
+        while (queue.Count > 0)
+        {
+            var current = queue.Dequeue();
+
+            var currentEntry = _dbContext.Entry(current);
+            var currentWasDetached = currentEntry.State == EntityState.Detached;
+
+            if (currentWasDetached)
+            {
+                _dbContext.Attach(current);
+                currentEntry.State = EntityState.Unchanged;
+            }
+
+            var currentEntityType = currentEntry.Metadata;
+
+            foreach (var fk in currentEntityType.GetForeignKeys())
+            {
+                var fkProps = fk.Properties;
+                var principalKeyProps = fk.PrincipalKey.Properties;
+
+                var count = Math.Min(fkProps.Count, principalKeyProps.Count);
+
+                // 1) Lire les valeurs FK actuelles (y compris shadow)
+                var rawValues = new object?[count];
+                var rawAllDefault = true;
+
+                for (int i = 0; i < count; i++)
+                {
+                    var depProp = fkProps[i];
+
+                    object? value = depProp.PropertyInfo != null
+                        ? depProp.PropertyInfo.GetValue(current)
+                        : currentEntry.Property(depProp.Name).CurrentValue;
+
+                    rawValues[i] = value;
+
+                    if (!IsNullOrDefault(value, depProp.ClrType))
+                        rawAllDefault = false;
+                }
+
+                // 2) Décider si on seed cette FK :
+                // - FK requise : toujours
+                // - FK optionnelle : seulement si au moins une valeur est renseignée
+                var fkIsRequired = fk.IsRequired; // EF Core
+                if (!fkIsRequired && rawAllDefault)
+                    continue;
+
+                // 3) Construire les keyValues en complétant les trous si besoin (et écrire dans le dependent)
+                var keyValues = new object?[count];
+
+                for (int i = 0; i < count; i++)
+                {
+                    var depProp = fkProps[i];
+                    var value = rawValues[i];
+
+                    if (IsNullOrDefault(value, depProp.ClrType))
+                    {
+                        value = GetDefaultValue(depProp.ClrType, depProp.Name);
+
+                        if (depProp.PropertyInfo != null && depProp.PropertyInfo.CanWrite)
+                        {
+                            depProp.PropertyInfo.SetValue(current, value);
+                        }
+                        else
+                        {
+                            currentEntry.Property(depProp.Name).CurrentValue = value;
+                        }
+                    }
+
+                    keyValues[i] = value;
+                }
+
+                var principalClrType = fk.PrincipalEntityType.ClrType;
+
+                var ensuredKey = $"{principalClrType.FullName}:{string.Join("|", keyValues.Select(v => v?.ToString() ?? "null"))}";
+                if (!ensured.Add(ensuredKey))
+                    continue;
+
+                var existing = await _dbContext.FindAsync(principalClrType, keyValues!, ct);
+                if (existing != null)
+                {
+                    queue.Enqueue(existing);
+                    continue;
+                }
+
+                var principal = CreateEntityInstance(principalClrType);
+
+                // Set des clés du principal (PK/AK) depuis la FK du dependent (shadow OK)
+                for (int i = 0; i < count; i++)
+                {
+                    var pkProp = principalKeyProps[i];
+                    SetPropertyValue(_dbContext, principal, pkProp, keyValues[i]);
+                }
+
+                // Remplir les champs NOT NULL (shadow OK)
+                PopulateRequiredScalarProperties(_dbContext, principal, fk.PrincipalEntityType);
+
+                _dbContext.Add(principal);
+                queue.Enqueue(principal);
+            }
+        }
+
+        await _dbContext.SaveChangesAsync(ct);
+
+        if (dependentWasDetached)
+            _dbContext.Entry(dependent).State = EntityState.Detached;
+    }
+
+    private static bool IsNullOrDefault(object? value, Type clrType)
+    {
+        if (value == null)
+            return true;
+
+        var t = Nullable.GetUnderlyingType(clrType) ?? clrType;
+
+        if (!t.IsValueType)
+            return false;
+
+        var defaultValue = Activator.CreateInstance(t);
+        return Equals(value, defaultValue);
+    }
+
+    private static object CreateEntityInstance(Type clrType)
+    {
+        try
+        {
+            return Activator.CreateInstance(clrType)
+                   ?? throw new InvalidOperationException($"Impossible d'instancier {clrType.FullName} (ctor null).");
+        }
+        catch
+        {
+#pragma warning disable SYSLIB0050
+            return System.Runtime.Serialization.FormatterServices.GetUninitializedObject(clrType);
+#pragma warning restore SYSLIB0050
+        }
+    }
+
+    private static void PopulateRequiredScalarProperties(
+        DbContext db,
+        object entity,
+        Microsoft.EntityFrameworkCore.Metadata.IEntityType entityType)
+    {
+        var entry = db.Entry(entity);
+
+        foreach (var prop in entityType.GetProperties())
+        {
+            if (prop.IsNullable)
+                continue;
+
+            if (prop.ValueGenerated != Microsoft.EntityFrameworkCore.Metadata.ValueGenerated.Never)
+                continue;
+
+            object? currentValue;
+
+            if (prop.PropertyInfo != null)
+            {
+                currentValue = prop.PropertyInfo.GetValue(entity);
+                if (!IsNullOrDefault(currentValue, prop.ClrType))
+                    continue;
+            }
+            else
+            {
+                currentValue = entry.Property(prop.Name).CurrentValue;
+                if (!IsNullOrDefault(currentValue, prop.ClrType))
+                    continue;
+            }
+
+            var defaultValue = GetDefaultValue(prop.ClrType, prop.Name);
+            SetPropertyValue(db, entity, prop, defaultValue);
+        }
+    }
+
+    private static void SetPropertyValue(DbContext db, object target, Microsoft.EntityFrameworkCore.Metadata.IProperty prop, object? value)
+    {
+        if (prop.PropertyInfo != null && prop.PropertyInfo.CanWrite)
+        {
+            var targetType = Nullable.GetUnderlyingType(prop.PropertyInfo.PropertyType) ?? prop.PropertyInfo.PropertyType;
+
+            if (value == null)
+            {
+                if (targetType.IsValueType)
+                    prop.PropertyInfo.SetValue(target, Activator.CreateInstance(targetType));
+                return;
+            }
+
+            if (targetType.IsInstanceOfType(value))
+            {
+                prop.PropertyInfo.SetValue(target, value);
+                return;
+            }
+
+            try
+            {
+                var converted = Convert.ChangeType(value, targetType);
+                prop.PropertyInfo.SetValue(target, converted);
+            }
+            catch
+            {
+            }
+
+            return;
+        }
+
+        db.Entry(target).Property(prop.Name).CurrentValue = value;
+    }
+
+    private static object? GetDefaultValue(Type type, string propertyName)
+    {
+        var t = Nullable.GetUnderlyingType(type) ?? type;
+
+        if (t == typeof(string))
+        {
+            if (propertyName.Contains("Email", StringComparison.OrdinalIgnoreCase)) return "test@test.com";
+            if (propertyName.Contains("Iban", StringComparison.OrdinalIgnoreCase)) return "FR7612345987650123456789014";
+            if (propertyName.Contains("Bic", StringComparison.OrdinalIgnoreCase)) return "TESTFRPPXXX";
+            return "TEST";
+        }
+
+        if (t == typeof(Guid)) return Guid.NewGuid();
+        if (t == typeof(DateTimeOffset)) return DateTimeOffset.UtcNow;
+        if (t == typeof(DateTime)) return DateTime.UtcNow;
+        if (t == typeof(bool)) return false;
+
+        if (t == typeof(int)) return 0;
+        if (t == typeof(long)) return 0L;
+        if (t == typeof(decimal)) return 0m;
+        if (t == typeof(double)) return 0d;
+        if (t == typeof(float)) return 0f;
+
+        if (t.IsEnum) return Activator.CreateInstance(t);
+
+        return t.IsValueType ? Activator.CreateInstance(t) : null;
+    }
+
 }
 
 /// <summary>
 /// DbContext de test pour Prélèvement CB :
 /// Transactions (base) + TransactionsPrelevementCB + LiensSystempayTransactionsPrelevementCB.
 /// </summary>
-internal class TransactionsPrelevementCBTestDbContext : DbContext
+internal class TransactionsPrelevementCBTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsPrelevementCBTestDbContext(DbContextOptions<TransactionsPrelevementCBTestDbContext> options)
         : base(options)
@@ -716,18 +1001,18 @@ internal class TransactionsPrelevementCBTestDbContext : DbContext
     public DbSet<TransactionPrelevementCBEntity> TransactionsPrelevementCB { get; set; } = null!;
     public DbSet<LienSystempayTransactionPrelevementCBEntity> LiensSystempayTransactionsPrelevementCB { get; set; } = null!;
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
+        // Base
+        modelBuilder.Entity<TransactionEntity>();
 
         // Héritage Transaction / TransactionPrelevementCB
-        modelBuilder.Entity<TransactionEntity>();
         modelBuilder.Entity<TransactionPrelevementCBEntity>()
             .HasBaseType<TransactionEntity>();
 
-        // Clé pour le lien Systempay (adaptée à ton modèle réel si besoin)
+        // Clé composite pour le lien Systempay (ModuleId + SystempayId)
         modelBuilder.Entity<LienSystempayTransactionPrelevementCBEntity>()
-            .HasKey(l => l.ModuleId);
+            .HasKey(e => new { e.ModuleId, e.SystempayId });
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

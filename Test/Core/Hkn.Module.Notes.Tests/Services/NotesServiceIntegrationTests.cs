@@ -5,6 +5,7 @@ using Hkn.Infrastructure.SqlServer;
 using Hkn.Infrastructure.SqlServer.Interceptors;
 using Hkn.Module.Notes.Mappings;
 using Hkn.Module.Notes.Services;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -14,28 +15,41 @@ namespace Hkn.Module.Notes.Tests.Services;
 [TestFixture]
 public class NotesServiceIntegrationTests
 {
-    private HokenDbContext _db;
-    private NotesService _service;
-    private IMapper _mapper;
+    private SqliteConnection _connection = null!;
+    private HokenDbContext _db = null!;
+    private NotesService _service = null!;
+    private IMapper _mapper = null!;
 
     [SetUp]
     public void Setup()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var interceptor = new AuditableInterceptor();
         var options = new DbContextOptionsBuilder<HokenDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .AddInterceptors(interceptor)
             .Options;
 
         _db = new HokenDbContext(options);
-        var loggerFactory = LoggerFactory.Create(builder => { } /*builder.AddConsole()*/);
+
+        _db.Database.EnsureCreated();
+        _db.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
+
+        var loggerFactory = LoggerFactory.Create(builder => { });
         var config = new MapperConfiguration(cfg => cfg.AddMaps(typeof(NoteProfile).Assembly), loggerFactory);
         _mapper = config.CreateMapper();
+
         _service = new NotesService(Mock.Of<ILogger<NotesService>>(), _db, _mapper);
     }
 
     [TearDown]
-    public async Task Cleanup() => await _db.DisposeAsync();
+    public async Task Cleanup()
+    {
+        await _db.DisposeAsync();
+        await _connection.DisposeAsync();
+    }
 
     [Test]
     public async Task CreateNoteAsync_ShouldSetCreationAndModificationDates()

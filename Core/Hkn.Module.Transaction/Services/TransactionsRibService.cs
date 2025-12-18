@@ -145,11 +145,27 @@ public class TransactionsRibService : ITransactionsRibService
             if (filtre.SuppressionToken != null)
                 query = query.Where(x => x.SuppressionToken == filtre.SuppressionToken);
             if (filtre.CreationDate != null)
-                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(filtre.CreationDate.Value.Date, filtre.CreationDate.Value.Offset);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x => x.CreationDate >= start && x.CreationDate < endExclusive);
+            }
+
             if (filtre.SuppressionDate != null)
-                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(filtre.SuppressionDate.Value.Date, filtre.SuppressionDate.Value.Offset);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x => x.SuppressionDate.HasValue
+                                         && x.SuppressionDate.Value >= start
+                                         && x.SuppressionDate.Value < endExclusive);
+            }
+
             if (filtre.ModificationDate != null)
-                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(filtre.ModificationDate.Value.Date, filtre.ModificationDate.Value.Offset);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x => x.ModificationDate >= start && x.ModificationDate < endExclusive);
+            }
 
             List<TransactionRibEntity> listeEntity = await query.ToListAsync();
 
@@ -157,7 +173,7 @@ public class TransactionsRibService : ITransactionsRibService
         }
         catch (Exception ex)
         {
-            throw new Exception("Erreur lors du filtrage des mandats.", ex);
+            throw new Exception("Erreur lors du filtrage des RIB.", ex);
         }
     }
 }

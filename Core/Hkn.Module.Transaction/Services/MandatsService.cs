@@ -152,16 +152,49 @@ public class MandatsService : IMandatsService
                 query = query.Where(x => x.HokenRibId == filtre.HokenRibId);
 
             if (filtre.DebutDernierPrelevementDate != null)
-                query = query.Where(x => x.DernierPrelevementDate.HasValue && x.DernierPrelevementDate.Value.Date >= filtre.DebutDernierPrelevementDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(
+                    filtre.DebutDernierPrelevementDate.Value.Date,
+                    filtre.DebutDernierPrelevementDate.Value.Offset);
+
+                query = query.Where(x =>
+                    x.DernierPrelevementDate.HasValue &&
+                    x.DernierPrelevementDate.Value >= start);
+            }
+
             if (filtre.FinDernierPrelevementDate != null)
-                query = query.Where(x => x.DernierPrelevementDate.HasValue && x.DernierPrelevementDate.Value.Date <= filtre.FinDernierPrelevementDate.Value.Date);
+            {
+                DateTimeOffset endExclusive = new DateTimeOffset(
+                    filtre.FinDernierPrelevementDate.Value.Date,
+                    filtre.FinDernierPrelevementDate.Value.Offset).AddDays(1);
+
+                query = query.Where(x =>
+                    x.DernierPrelevementDate.HasValue &&
+                    x.DernierPrelevementDate.Value < endExclusive);
+            }
 
             if (filtre.DebutDate != null)
-                query = query.Where(x => x.DebutDate.Date >= filtre.DebutDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(filtre.DebutDate.Value.Date, filtre.DebutDate.Value.Offset);
+                query = query.Where(m => m.DebutDate >= start);
+            }
+
             if (filtre.FinDate != null)
-                query = query.Where(x => x.FinDate.HasValue && x.FinDate.Value.Date <= filtre.FinDate.Value.Date);
+            {
+                DateTimeOffset endExclusive = new DateTimeOffset(filtre.FinDate.Value.Date, filtre.FinDate.Value.Offset).AddDays(1);
+                query = query.Where(m => m.DebutDate < endExclusive);
+            }
+
             if (filtre.CreationDate != null)
-                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            {
+                DateTimeOffset start = new DateTimeOffset(
+                    filtre.CreationDate.Value.Date,
+                    filtre.CreationDate.Value.Offset);
+
+                DateTimeOffset endExclusive = start.AddDays(1);
+
+                query = query.Where(x => x.CreationDate >= start && x.CreationDate < endExclusive);
+            }
 
             List<MandatEntity> listeEntity = await query.ToListAsync();
 

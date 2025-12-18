@@ -3,6 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Models;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,15 +21,21 @@ public class LiensSystempayTransactionsCBServiceTests
     private LiensSystempayTransactionsCBTestDbContext _dbContext = null!;
     private Mock<IHokenDbContext> _contextMock = null!;
     private Mock<ILogger<LiensSystempayTransactionsCBService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<LiensSystempayTransactionsCBTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new LiensSystempayTransactionsCBTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -69,6 +77,7 @@ public class LiensSystempayTransactionsCBServiceTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateLienSystempayTransactionAsync
@@ -217,7 +226,7 @@ public class LiensSystempayTransactionsCBServiceTests
     #endregion
 }
 
-internal class LiensSystempayTransactionsCBTestDbContext : DbContext
+internal class LiensSystempayTransactionsCBTestDbContext : SqliteTestDbContextBase
 {
     public LiensSystempayTransactionsCBTestDbContext(DbContextOptions<LiensSystempayTransactionsCBTestDbContext> options)
         : base(options)
@@ -226,10 +235,8 @@ internal class LiensSystempayTransactionsCBTestDbContext : DbContext
 
     public DbSet<LienSystempayTransactionCBEntity> LiensSystempayTransactionsCB { get; set; } = null!;
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
-
         // Clé primaire composite supposée : ModuleId + SystempayId
         modelBuilder.Entity<LienSystempayTransactionCBEntity>()
             .HasKey(e => new { e.ModuleId, e.SystempayId });

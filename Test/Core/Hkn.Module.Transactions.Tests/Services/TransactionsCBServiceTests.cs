@@ -8,6 +8,8 @@ using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Models;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -17,7 +19,7 @@ using System.Reflection;
 namespace Hkn.Module.Transactions.Tests.Services;
 
 [TestFixture]
-public class TransactionsServiceCBTests
+public class TransactionsCBServiceTests
 {
     private IMapper _mapper = null!;
     private TransactionsService _service = null!;
@@ -32,15 +34,21 @@ public class TransactionsServiceCBTests
     private Mock<IXmlSepaGeneratorService> _xmlSepaGeneratorServiceMock = null!;
     private Mock<IAbonnementsService> _abonnementsServiceMock = null!;
     private Mock<ILogger<TransactionsService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TransactionsCBTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsCBTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -56,15 +64,10 @@ public class TransactionsServiceCBTests
             .Setup(c => c.Transactions)
             .Returns(_dbContext.Transactions);
 
-        // Si ton IHokenDbContext expose aussi .Transactions, on peut lier vers un DbSet vide
-        // ou un DbSet réel si besoin plus tard :
-        // _contextMock.Setup(c => c.Transactions).Returns(_dbContext.Transactions);
-
         _contextMock
             .Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .Returns((CancellationToken ct) => _dbContext.SaveChangesAsync(ct));
 
-        // AutoMapper : on charge le TransactionProfile du module
         var moduleAssembly = Assembly.Load("Hkn.Module.Transactions");
 
         var mapperConfig = new MapperConfiguration(
@@ -108,6 +111,7 @@ public class TransactionsServiceCBTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateTransactionCBAsync
@@ -920,7 +924,7 @@ public class TransactionsServiceCBTests
 /// <summary>
 /// DbContext de test minimal pour les méthodes CB : TransactionsCB + LiensSystempayTransactionsCB.
 /// </summary>
-internal class TransactionsCBTestDbContext : DbContext
+internal class TransactionsCBTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsCBTestDbContext(DbContextOptions<TransactionsCBTestDbContext> options)
         : base(options)
@@ -935,14 +939,13 @@ internal class TransactionsCBTestDbContext : DbContext
 
     public DbSet<LienSystempayTransactionCBEntity> LiensSystempayTransactionsCB { get; set; } = null!;
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
+        // Base : clé explicite (SQLite aime bien qu’on soit clair)
+        modelBuilder.Entity<TransactionEntity>()
+            .HasKey(e => e.Id);
 
-        // Base
-        modelBuilder.Entity<TransactionEntity>();
-
-        // Héritage CB
+        // Héritage (TPH)
         modelBuilder.Entity<TransactionCBEntity>()
             .HasBaseType<TransactionEntity>();
 
@@ -950,5 +953,8 @@ internal class TransactionsCBTestDbContext : DbContext
         modelBuilder.Entity<LienSystempayTransactionCBEntity>()
             .HasKey(e => new { e.ModuleId, e.SystempayId });
     }
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        => base.SaveChangesAsync(cancellationToken);
 }
 

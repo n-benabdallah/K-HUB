@@ -7,6 +7,8 @@ using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -16,7 +18,7 @@ using System.Reflection;
 namespace Hkn.Module.Transactions.Tests.Services;
 
 [TestFixture]
-public class TransactionsServiceVirementTests
+public class TransactionsVirementServiceTests
 {
     private IMapper _mapper = null!;
     private TransactionsVirementTestDbContext _dbContext = null!;
@@ -31,19 +33,24 @@ public class TransactionsServiceVirementTests
     private Mock<IXmlSepaGeneratorService> _xmlSepaGeneratorServiceMock = null!;
     private Mock<IAbonnementsService> _abonnementsServiceMock = null!;
     private Mock<ILogger<TransactionsService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TransactionsVirementTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsVirementTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
-        // DbSets utilisés par le service Virement
         _contextMock
             .Setup(c => c.Transactions)
             .Returns(_dbContext.Transactions);
@@ -56,7 +63,7 @@ public class TransactionsServiceVirementTests
             .Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .Returns((CancellationToken ct) => _dbContext.SaveChangesAsync(ct));
 
-        // AutoMapper : on charge le TransactionProfile du module
+        // AutoMapper : TransactionProfile du module
         var moduleAssembly = Assembly.Load("Hkn.Module.Transactions");
 
         var mapperConfig = new MapperConfiguration(
@@ -74,7 +81,6 @@ public class TransactionsServiceVirementTests
 
         _mapper = mapperConfig.CreateMapper();
 
-        // Mocks des dépendances du service
         _loggerMock = new Mock<ILogger<TransactionsService>>();
         _systempayServiceMock = new Mock<ISystempayService>();
         _liensSystempayTransactionsCBServiceMock = new Mock<ILiensSystempayTransactionsCBService>();
@@ -101,6 +107,7 @@ public class TransactionsServiceVirementTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateTransactionVirementAsync
@@ -662,7 +669,7 @@ public class TransactionsServiceVirementTests
 /// <summary>
 /// DbContext de test minimal pour les transactions virement.
 /// </summary>
-internal class TransactionsVirementTestDbContext : DbContext
+internal class TransactionsVirementTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsVirementTestDbContext(DbContextOptions<TransactionsVirementTestDbContext> options)
         : base(options)

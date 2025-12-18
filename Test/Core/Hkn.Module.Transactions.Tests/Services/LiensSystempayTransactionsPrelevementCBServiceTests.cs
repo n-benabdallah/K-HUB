@@ -3,6 +3,8 @@ using Hkn.Application.Common.Interfaces;
 using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Module.Transactions.Models;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,16 +21,21 @@ public class LiensSystempayTransactionsPrelevementCBServiceTests
     private LiensSystempayTransactionsPrelevementCBTestDbContext _dbContext = null!;
     private Mock<IHokenDbContext> _contextMock = null!;
     private Mock<ILogger<LiensSystempayTransactionsPrelevementCBService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
-        // DbContext InMemory
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<LiensSystempayTransactionsPrelevementCBTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new LiensSystempayTransactionsPrelevementCBTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -70,6 +77,7 @@ public class LiensSystempayTransactionsPrelevementCBServiceTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     #region CreateLienSystempayTransactionAsync
@@ -203,7 +211,7 @@ public class LiensSystempayTransactionsPrelevementCBServiceTests
 /// <summary>
 /// DbContext de test minimal pour les liens Systempay / TransactionsPrelevementCB.
 /// </summary>
-internal class LiensSystempayTransactionsPrelevementCBTestDbContext : DbContext
+internal class LiensSystempayTransactionsPrelevementCBTestDbContext : SqliteTestDbContextBase
 {
     public LiensSystempayTransactionsPrelevementCBTestDbContext(
         DbContextOptions<LiensSystempayTransactionsPrelevementCBTestDbContext> options)
@@ -213,16 +221,10 @@ internal class LiensSystempayTransactionsPrelevementCBTestDbContext : DbContext
 
     public DbSet<LienSystempayTransactionPrelevementCBEntity> LiensSystempayTransactionsPrelevementCB { get; set; } = null!;
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
-
-        // Clé primaire minimale pour satisfaire EF InMemory
-        // Adapte si en "vrai" tu as une clé composite.
         modelBuilder.Entity<LienSystempayTransactionPrelevementCBEntity>()
-            .HasKey(l => l.ModuleId);
-        // ou, si dans ton modèle réel c'est composite :
-        // .HasKey(l => new { l.ModuleId, l.SystempayId });
+            .HasKey(e => new { e.ModuleId, e.SystempayId });
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

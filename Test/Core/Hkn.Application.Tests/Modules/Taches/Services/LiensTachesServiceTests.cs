@@ -8,10 +8,10 @@ using Hkn.Application.Modules.Taches.Models;
 using Hkn.Application.Modules.Taches.Services;
 using Hkn.Domain.Application.LienTaches.Entities;
 using Hkn.Domain.Application.LienTaches.Enums;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
-using NUnit.Framework;
 
 namespace Hkn.Application.Tests.Modules.Taches.Services;
 
@@ -23,27 +23,45 @@ public class LiensTachesServiceTests
     private Mock<ITachesService> _tachesServiceMock = null!;
     private IMapper _mapper = null!;
     private LiensTachesService _service = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        // SQLite in-memory : DB vivante tant que la connexion reste ouverte
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<TachesModuleTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _efContext = new TachesModuleTestDbContext(options);
+
+        // Crée le schéma SQLite depuis le modèle EF
+        _efContext.Database.EnsureCreated();
+
+        // Active les FK (bonne pratique)
+        _efContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>(MockBehavior.Strict);
         _contextMock
             .Setup(x => x.LiensTaches)
             .Returns(_efContext.LiensTaches);
 
+        // Par sécurité si un jour le service appelle SaveChangesAsync
+        _contextMock
+            .Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .Returns((CancellationToken ct) => _efContext.SaveChangesAsync(ct));
+
         var loggerFactory = LoggerFactory.Create(builder => { });
+
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<LienTacheProfile>();
             cfg.AddProfile<TacheProfile>();
         }, loggerFactory);
+
         mapperConfig.AssertConfigurationIsValid();
         _mapper = mapperConfig.CreateMapper();
 
@@ -60,6 +78,8 @@ public class LiensTachesServiceTests
     public void TearDown()
     {
         _efContext.Dispose();
+        _connection.Dispose();
+
         _tachesServiceMock.VerifyNoOtherCalls();
         _contextMock.Verify(x => x.LiensTaches, Times.AtLeastOnce);
     }
@@ -857,8 +877,8 @@ public class LiensTachesServiceTests
 }
 
 /// <summary>
-/// DbContext EF Core InMemory minimal pour les tests de LiensTachesService.
-/// Il ne connaît QUE LienTacheEntity, donc aucun problème de clé sur d'autres entités.
+/// DbContext EF Core SQLite in-memory minimal pour les tests de LiensTachesService.
+/// Il ne connaît QUE LienTacheEntity.
 /// </summary>
 internal class TachesModuleTestDbContext : DbContext
 {
@@ -871,6 +891,10 @@ internal class TachesModuleTestDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<LienTacheEntity>();
+        modelBuilder.Entity<LienTacheEntity>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.Property(x => x.Id).ValueGeneratedOnAdd();
+        });
     }
 }

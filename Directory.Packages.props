@@ -46,5 +46,7 @@
     <PackageVersion Include="Hangfire.SqlServer" Version="1.8.21" />
     <PackageVersion Include="MassTransit" Version="8.2.0" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="6.1.2" />
+	<PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
+	<PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.10" />
   </ItemGroup>
 </Project>

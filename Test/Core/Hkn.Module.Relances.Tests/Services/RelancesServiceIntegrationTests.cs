@@ -11,6 +11,7 @@ using Hkn.Module.Relances.Mappings;
 using Hkn.Module.Relances.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Microsoft.Data.Sqlite;
 using Moq;
 
 namespace Hkn.Module.Relances.Tests.Services;
@@ -23,16 +24,22 @@ public class RelancesServiceIntegrationTests
     private Mock<IHangfireService> _hangfireServiceMock = null!;
     private Mock<ILiensHangfireRelancesService> _liensHangfireRelancesServiceMock = null!;
     private Mock<ILogger<RelancesService>> _loggerMock = null!;
-    private RelancesService _service = null!;
+    private RelancesService _service = null!; 
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<HokenDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new HokenDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         var loggerFactory = LoggerFactory.Create(builder => { });
 
@@ -60,6 +67,7 @@ public class RelancesServiceIntegrationTests
     public void TearDown()
     {
         _dbContext.Dispose();
+        _connection.Dispose();
     }
 
     [Test]

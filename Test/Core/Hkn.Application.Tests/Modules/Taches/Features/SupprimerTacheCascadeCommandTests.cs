@@ -6,6 +6,7 @@ using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Taches.Features;
 using Hkn.Application.Modules.Taches.Models;
 using MediatR;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -21,6 +22,8 @@ public class SupprimerTacheCascadeCommandTests
     private Mock<IMediator> _mediatorMock = null!;
     private Mock<DatabaseFacade> _databaseFacadeMock = null!;
     private Mock<IDbContextTransaction> _transactionMock = null!;
+    private SqliteConnection _connection = null!;
+    private DbContext _efContext = null!;
 
     private object CreateHandler()
     {
@@ -55,15 +58,26 @@ public class SupprimerTacheCascadeCommandTests
         _dbContextMock = new Mock<IHokenDbContext>();
         _mediatorMock = new Mock<IMediator>();
 
-        // Contexte EF minimal juste pour construire un DatabaseFacade
+        // SQLite in-memory : vivant tant que la connexion reste ouverte
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<DbContext>()
-            .UseInMemoryDatabase("SupprimerTacheCascadeCommandTests")
+            .UseSqlite(_connection)
             .Options;
 
-        var efContext = new DbContext(options);
+        _efContext = new DbContext(options);
 
-        _databaseFacadeMock = new Mock<DatabaseFacade>(efContext);
+        // Même si on n'a pas de DbSet ici, on reste cohérent avec la config SQLite
+        _efContext.Database.EnsureCreated();
+        _efContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
+
+        _databaseFacadeMock = new Mock<DatabaseFacade>(_efContext);
         _transactionMock = new Mock<IDbContextTransaction>();
+
+        _transactionMock
+            .Setup(t => t.DisposeAsync())
+            .Returns(ValueTask.CompletedTask);
 
         _databaseFacadeMock
             .Setup(d => d.BeginTransactionAsync(It.IsAny<CancellationToken>()))
@@ -76,6 +90,13 @@ public class SupprimerTacheCascadeCommandTests
         _dbContextMock
             .Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(1);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _efContext?.Dispose();
+        _connection?.Dispose();
     }
 
     [Test]

@@ -8,10 +8,10 @@ using Hkn.Application.Modules.Notes.Models;
 using Hkn.Application.Modules.Notes.Services;
 using Hkn.Domain.Application.LienNotes.Entities;
 using Hkn.Domain.Application.LienNotes.Enums;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
-using NUnit.Framework;
 
 namespace Hkn.Application.Tests.Modules.Notes.Services;
 
@@ -23,22 +23,36 @@ public class LiensNotesServiceTests
     private Mock<INotesService> _notesServiceMock = null!;
     private IMapper _mapper = null!;
     private LiensNotesService _service = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
-        // DbContext EF Core InMemory MINIMAL (uniquement LienNoteEntity)
+        // SQLite in-memory (la DB vit tant que la connexion reste ouverte)
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<NotesModuleTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _efContext = new NotesModuleTestDbContext(options);
 
-        // Mock IHokenDbContext => ne fournit QUE LiensNotes
+        // Crée le schéma SQLite basé sur le modèle du TestDbContext
+        _efContext.Database.EnsureCreated();
+
+        // FK ON (même si ici tu n’as pas de FK, on garde la règle standard)
+        _efContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
+
+        // Mock IHokenDbContext => ne fournit QUE LiensNotes (+ SaveChangesAsync par sécurité si un jour le service l'appelle)
         _contextMock = new Mock<IHokenDbContext>(MockBehavior.Strict);
         _contextMock
             .Setup(x => x.LiensNotes)
             .Returns(_efContext.LiensNotes);
+
+        _contextMock
+            .Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .Returns((CancellationToken ct) => _efContext.SaveChangesAsync(ct));
 
         // AutoMapper réel avec les profils existants
         var loggerFactory = LoggerFactory.Create(builder => { });
@@ -47,6 +61,7 @@ public class LiensNotesServiceTests
             cfg.AddProfile<LienNoteProfile>();
             cfg.AddProfile<NoteProfile>();
         }, loggerFactory);
+
         mapperConfig.AssertConfigurationIsValid();
         _mapper = mapperConfig.CreateMapper();
 
@@ -63,6 +78,8 @@ public class LiensNotesServiceTests
     public void TearDown()
     {
         _efContext.Dispose();
+        _connection.Dispose();
+
         _notesServiceMock.VerifyNoOtherCalls();
         _contextMock.Verify(x => x.LiensNotes, Times.AtLeastOnce);
     }
@@ -885,8 +902,8 @@ public class LiensNotesServiceTests
 }
 
 /// <summary>
-/// DbContext EF Core InMemory minimal pour les tests de LiensNotesService.
-/// Il ne connaît QUE LienNoteEntity, donc aucun problème de clé sur d'autres entités.
+/// DbContext EF Core SQLite in-memory minimal pour les tests de LiensNotesService.
+/// Il ne connaît QUE LienNoteEntity.
 /// </summary>
 internal class NotesModuleTestDbContext : DbContext
 {
@@ -899,6 +916,10 @@ internal class NotesModuleTestDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<LienNoteEntity>();
+        modelBuilder.Entity<LienNoteEntity>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.Property(x => x.Id).ValueGeneratedOnAdd();
+        });
     }
 }

@@ -7,6 +7,8 @@ using Hkn.Domain.Modules.Transactions.Entities;
 using Hkn.Domain.Modules.Transactions.Enums;
 using Hkn.Module.Transactions.Interfaces;
 using Hkn.Module.Transactions.Services;
+using Hkn.Module.Transactions.Tests.Common;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -31,17 +33,21 @@ public class TransactionsServiceTests
     private Mock<IXmlSepaGeneratorService> _xmlSepaGeneratorServiceMock = null!;
     private Mock<IAbonnementsService> _abonnementsServiceMock = null!;
     private Mock<ILogger<TransactionsService>> _loggerMock = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
-        // DbContext EF InMemory pour simuler IHokenDbContext.Transactions et Mandats
-        var options = new DbContextOptionsBuilder<TransactionsTestDbContext>()
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
 
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+        var options = new DbContextOptionsBuilder<TransactionsTestDbContext>()
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new TransactionsTestDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>();
 
@@ -108,6 +114,7 @@ public class TransactionsServiceTests
     public void TearDown()
     {
         _dbContext?.Dispose();
+        _connection?.Dispose();
     }
 
     [Test]
@@ -749,7 +756,7 @@ public class TransactionsServiceTests
 /// <summary>
 /// DbContext de test minimal pour simuler IHokenDbContext.Transactions et Mandats.
 /// </summary>
-internal class TransactionsTestDbContext : DbContext
+internal class TransactionsTestDbContext : SqliteTestDbContextBase
 {
     public TransactionsTestDbContext(DbContextOptions<TransactionsTestDbContext> options)
         : base(options)
@@ -759,18 +766,13 @@ internal class TransactionsTestDbContext : DbContext
     public DbSet<TransactionEntity> Transactions { get; set; } = null!;
     public DbSet<MandatEntity> Mandats { get; set; } = null!;
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreatingCore(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
-
-        // Base
         modelBuilder.Entity<TransactionEntity>();
 
-        // Types dérivés utilisés dans tes tests de filtrage
         modelBuilder.Entity<TransactionCBEntity>()
             .HasBaseType<TransactionEntity>();
 
-        // Si tu veux être ultra propre pour les futurs tests :
         modelBuilder.Entity<TransactionVirementEntity>()
             .HasBaseType<TransactionEntity>();
         modelBuilder.Entity<TransactionPrelevementCBEntity>()

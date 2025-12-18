@@ -8,6 +8,7 @@ using Hkn.Module.Relances.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Data.Sqlite;
 
 namespace Hkn.Module.Relances.Tests.Services;
 
@@ -18,16 +19,23 @@ public class LiensHangfireRelancesServiceIntegrationTests
     private IHokenDbContext _context = null!;
     private IMapper _mapper = null!;
     private ILogger<LiensHangfireRelancesService> _logger = null!;
-    private LiensHangfireRelancesService _service = null!;
+    private LiensHangfireRelancesService _service = null!; 
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<HokenDbContext>()
-            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _dbContext = new HokenDbContext(options);
+        _dbContext.Database.EnsureCreated();
+        _dbContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
+
         _context = _dbContext;
 
         var loggerFactory = LoggerFactory.Create(builder => { } /* builder.AddConsole() */);
@@ -46,8 +54,8 @@ public class LiensHangfireRelancesServiceIntegrationTests
     [TearDown]
     public async Task TearDown()
     {
-        await _dbContext.Database.EnsureDeletedAsync();
         await _dbContext.DisposeAsync();
+        await _connection.DisposeAsync();
     }
 
     #region Create + GetLienHangfireRelanceByIdsAsync

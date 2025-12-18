@@ -204,137 +204,242 @@ public partial class TransactionsService : ITransactionsService
         }
     }
 
-    private async Task<List<T>> FiltreGenerique<T, F>(F filtre, CancellationToken cancellationToken = default) where T : TransactionEntity where F : TransactionFiltre
+    private async Task<List<T>> FiltreGenerique<T, F>(F filtre, CancellationToken cancellationToken = default)
+        where T : TransactionEntity
+        where F : TransactionFiltre
     {
         try
         {
-            IQueryable<T> query = _context.Transactions.OfType<T>().Where(x => true);
+            static DateTimeOffset StartOfDay(DateTimeOffset d) => new DateTimeOffset(d.Date, d.Offset);
+            static DateTimeOffset EndExclusiveDay(DateTimeOffset d) => new DateTimeOffset(d.Date, d.Offset).AddDays(1);
+
+            IQueryable<T> query = _context.Transactions.OfType<T>();
 
             if (filtre.InclureSupprime is null or false)
                 query = query.Where(x => x.EstSupprime == false);
+
             if (filtre.HokenRibId != null)
                 query = query.Where(x => x.HokenRibId == filtre.HokenRibId);
 
             if (filtre.Statut != null)
                 query = query.Where(x => x.Statut == _mapper.Map<TransactionStatutEnum>(filtre.Statut));
+
             if (filtre.Type != null)
                 query = query.Where(x => x.Type == _mapper.Map<TransactionTypeEnum>(filtre.Type));
+
             if (filtre.Mode != null)
                 query = query.Where(x => x.Mode == _mapper.Map<TransactionModeEnum>(filtre.Mode));
 
+            // TransactionDate : filtre "jour" inclusif
             if (filtre.DebutTransactionDate != null)
-                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value.Date >= filtre.DebutTransactionDate.Value.Date);
+            {
+                DateTimeOffset start = StartOfDay(filtre.DebutTransactionDate.Value);
+                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value >= start);
+            }
+
             if (filtre.FinTransactionDate != null)
-                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value.Date <= filtre.FinTransactionDate.Value.Date);
+            {
+                DateTimeOffset endExclusive = EndExclusiveDay(filtre.FinTransactionDate.Value);
+                query = query.Where(x => x.TransactionDate.HasValue && x.TransactionDate.Value < endExclusive);
+            }
 
             if (filtre.Montant != null)
                 query = query.Where(x => x.Montant == filtre.Montant);
 
+            // Creation/Modification/Suppression : filtre "jour" sans .Date
             if (filtre.CreationDate != null)
-                query = query.Where(x => x.CreationDate.Date == filtre.CreationDate.Value.Date);
+            {
+                DateTimeOffset start = StartOfDay(filtre.CreationDate.Value);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x => x.CreationDate >= start && x.CreationDate < endExclusive);
+            }
+
             if (filtre.ModificationDate != null)
-                query = query.Where(x => x.ModificationDate.Date == filtre.ModificationDate.Value.Date);
+            {
+                DateTimeOffset start = StartOfDay(filtre.ModificationDate.Value);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x => x.ModificationDate >= start && x.ModificationDate < endExclusive);
+            }
+
             if (filtre.SuppressionDate != null)
-                query = query.Where(x => x.SuppressionDate.HasValue && x.SuppressionDate.Value.Date == filtre.SuppressionDate.Value.Date);
-            
+            {
+                DateTimeOffset start = StartOfDay(filtre.SuppressionDate.Value);
+                DateTimeOffset endExclusive = start.AddDays(1);
+                query = query.Where(x =>
+                    x.SuppressionDate.HasValue &&
+                    x.SuppressionDate.Value >= start &&
+                    x.SuppressionDate.Value < endExclusive);
+            }
+
             if (filtre.Libelle != null)
                 query = query.Where(x => x.Libelle != null && EF.Functions.Like(x.Libelle, $"%{filtre.Libelle}%"));
 
             if (filtre.Devise != null)
                 query = query.Where(x => x.Devise == _mapper.Map<TransactionDeviseEnum>(filtre.Devise));
 
+            // ====== TransactionCBFiltre
             if (filtre is TransactionCBFiltre filtreCB && typeof(T) == typeof(TransactionCBEntity))
             {
+                IQueryable<TransactionCBEntity> q = (IQueryable<TransactionCBEntity>)query;
+
                 if (filtreCB.DebutExpirationDate != null)
-                    query = query.Where(x => (x as TransactionCBEntity)!.ExpirationLienDate.Date >= filtreCB.DebutExpirationDate.Value.Date);
+                {
+                    DateTimeOffset start = StartOfDay(filtreCB.DebutExpirationDate.Value);
+                    q = q.Where(x => x.ExpirationLienDate >= start);
+                }
+
                 if (filtreCB.FinExpirationDate != null)
-                    query = query.Where(x => (x as TransactionCBEntity)!.ExpirationLienDate.Date <= filtreCB.FinExpirationDate.Value.Date);
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtreCB.FinExpirationDate.Value);
+                    q = q.Where(x => x.ExpirationLienDate < endExclusive);
+                }
+
+                query = (IQueryable<T>)q;
             }
 
+            // ====== TransactionVirementFiltre
             if (filtre is TransactionVirementFiltre filtreVirement && typeof(T) == typeof(TransactionVirementEntity))
             {
+                IQueryable<TransactionVirementEntity> q = (IQueryable<TransactionVirementEntity>)query;
+
                 if (filtreVirement.ClientRibId != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.ClientRibId == filtreVirement.ClientRibId);
+                    q = q.Where(x => x.ClientRibId == filtreVirement.ClientRibId);
+
                 if (filtreVirement.DebutTransfertDate != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.TransfertDate >= filtreVirement.DebutTransfertDate.Value.Date);
+                {
+                    DateTimeOffset start = StartOfDay(filtreVirement.DebutTransfertDate.Value);
+                    q = q.Where(x => x.TransfertDate >= start);
+                }
+
                 if (filtreVirement.FinTransfertDate != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.TransfertDate <= filtreVirement.FinTransfertDate.Value.Date);
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtreVirement.FinTransfertDate.Value);
+                    q = q.Where(x => x.TransfertDate < endExclusive);
+                }
+
                 if (filtreVirement.DebutVirementDate != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.VirementDate >= filtreVirement.DebutVirementDate.Value.Date);
+                {
+                    DateTimeOffset start = StartOfDay(filtreVirement.DebutVirementDate.Value);
+                    q = q.Where(x => x.VirementDate >= start);
+                }
+
                 if (filtreVirement.FinVirementDate != null)
-                    query = query.Where(x => (x as TransactionVirementEntity)!.VirementDate <= filtreVirement.FinVirementDate.Value.Date);
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtreVirement.FinVirementDate.Value);
+                    q = q.Where(x => x.VirementDate < endExclusive);
+                }
+
+                query = (IQueryable<T>)q;
             }
 
+            // ====== TransactionPrelevementCBFiltre
             if (filtre is TransactionPrelevementCBFiltre filtrePrelevementCB && typeof(T) == typeof(TransactionPrelevementCBEntity))
             {
+                IQueryable<TransactionPrelevementCBEntity> q = (IQueryable<TransactionPrelevementCBEntity>)query;
+
                 if (filtrePrelevementCB.DebutPrelevementDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.PrelevementDate >= filtrePrelevementCB.DebutPrelevementDate.Value.Date);
+                {
+                    DateTimeOffset start = StartOfDay(filtrePrelevementCB.DebutPrelevementDate.Value);
+                    q = q.Where(x => x.PrelevementDate >= start);
+                }
+
                 if (filtrePrelevementCB.FinPrelevementDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementCBEntity)!.PrelevementDate <= filtrePrelevementCB.FinPrelevementDate.Value.Date);
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtrePrelevementCB.FinPrelevementDate.Value);
+                    q = q.Where(x => x.PrelevementDate < endExclusive);
+                }
+
+                query = (IQueryable<T>)q;
             }
 
+            // ====== TransactionPrelevementSepaFiltre
             if (filtre is TransactionPrelevementSepaFiltre filtrePrelevementSepa && typeof(T) == typeof(TransactionPrelevementSepaEntity))
             {
-                if (filtrePrelevementSepa.DebutPrelevementDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.PrelevementDate >= filtrePrelevementSepa.DebutPrelevementDate.Value.Date);
-                if (filtrePrelevementSepa.FinPrelevementDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.PrelevementDate <= filtrePrelevementSepa.FinPrelevementDate.Value.Date);
-                if (filtrePrelevementSepa.DebutTransfertDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.TransfertDate >= filtrePrelevementSepa.DebutTransfertDate.Value.Date);
-                if (filtrePrelevementSepa.FinTransfertDate != null)
-                    query = query.Where(x => (x as TransactionPrelevementSepaEntity)!.TransfertDate <= filtrePrelevementSepa.FinTransfertDate.Value.Date);
+                IQueryable<TransactionPrelevementSepaEntity> q = (IQueryable<TransactionPrelevementSepaEntity>)query;
 
+                if (filtrePrelevementSepa.DebutPrelevementDate != null)
+                {
+                    DateTimeOffset start = StartOfDay(filtrePrelevementSepa.DebutPrelevementDate.Value);
+                    q = q.Where(x => x.PrelevementDate >= start);
+                }
+
+                if (filtrePrelevementSepa.FinPrelevementDate != null)
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtrePrelevementSepa.FinPrelevementDate.Value);
+                    q = q.Where(x => x.PrelevementDate < endExclusive);
+                }
+
+                if (filtrePrelevementSepa.DebutTransfertDate != null)
+                {
+                    DateTimeOffset start = StartOfDay(filtrePrelevementSepa.DebutTransfertDate.Value);
+                    q = q.Where(x => x.TransfertDate >= start);
+                }
+
+                if (filtrePrelevementSepa.FinTransfertDate != null)
+                {
+                    DateTimeOffset endExclusive = EndExclusiveDay(filtrePrelevementSepa.FinTransfertDate.Value);
+                    q = q.Where(x => x.TransfertDate < endExclusive);
+                }
+
+                // MandatFiltre
                 if (filtrePrelevementSepa.MandatFiltre != null)
                 {
-                    var queryWithMandat = from transaction in query
-                                          join mandat in _context.Mandats
-                                          on transaction.HokenRibId equals mandat.HokenRibId
-                                          where mandat.EstSupprime == false // Si tu veux uniquement des mandats non supprimés
-                                          select new { transaction, mandat };
+                    MandatFiltre mf = filtrePrelevementSepa.MandatFiltre;
 
-                    if (filtrePrelevementSepa.MandatFiltre.FirstPrelevement is not null and true)
+                    var queryWithMandat =
+                        from transaction in q
+                        join mandat in _context.Mandats on transaction.HokenRibId equals mandat.HokenRibId
+                        select new { transaction, mandat };
+
+                    // InclureSupprime : si null/false => uniquement non supprimés
+                    if (mf.InclureSupprime is null or false)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstSupprime == false);
+
+                    // InclureNonActif : si null/false => uniquement actifs
+                    // si true => on n'ajoute PAS de filtre (on inclut actifs + non actifs)
+                    if (mf.InclureNonActif is null or false)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstActif == true);
+
+                    if (mf.FirstPrelevement is not null and true)
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate == null);
 
-                    if (filtrePrelevementSepa.MandatFiltre.FirstPrelevement is not null and false)
+                    if (mf.FirstPrelevement is not null and false)
                         queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate != null);
 
-                    if (!string.IsNullOrEmpty(filtrePrelevementSepa.MandatFiltre.RumId))
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.RumId == filtrePrelevementSepa.MandatFiltre.RumId);
+                    if (!string.IsNullOrEmpty(mf.RumId))
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.RumId == mf.RumId);
 
-                    if (!string.IsNullOrEmpty(filtrePrelevementSepa.MandatFiltre.ICS))
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ICS == filtrePrelevementSepa.MandatFiltre.ICS);
+                    if (!string.IsNullOrEmpty(mf.ICS))
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ICS == mf.ICS);
 
-                    if (filtrePrelevementSepa.MandatFiltre.DossierId != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DossierId == filtrePrelevementSepa.MandatFiltre.DossierId);
+                    if (mf.DossierId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DossierId == mf.DossierId);
 
-                    if (filtrePrelevementSepa.MandatFiltre.HokenRibId != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.HokenRibId == filtrePrelevementSepa.MandatFiltre.HokenRibId);
+                    if (mf.HokenRibId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.HokenRibId == mf.HokenRibId);
 
-                    if (filtrePrelevementSepa.MandatFiltre.ClientRibId != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ClientRibId == filtrePrelevementSepa.MandatFiltre.ClientRibId);
+                    if (mf.ClientRibId != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.ClientRibId == mf.ClientRibId);
 
-                    if (filtrePrelevementSepa.MandatFiltre.DebutDernierPrelevementDate != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate >= filtrePrelevementSepa.MandatFiltre.DebutDernierPrelevementDate);
+                    if (mf.DebutDernierPrelevementDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate >= mf.DebutDernierPrelevementDate);
 
-                    if (filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate <= filtrePrelevementSepa.MandatFiltre.FinDernierPrelevementDate);
+                    if (mf.FinDernierPrelevementDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DernierPrelevementDate <= mf.FinDernierPrelevementDate);
 
-                    if (filtrePrelevementSepa.MandatFiltre.InclureNonActif != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.EstActif == filtrePrelevementSepa.MandatFiltre.InclureNonActif);
+                    if (mf.DebutDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DebutDate >= mf.DebutDate);
 
-                    if (filtrePrelevementSepa.MandatFiltre.DebutDate != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.DebutDate >= filtrePrelevementSepa.MandatFiltre.DebutDate);
+                    if (mf.FinDate != null)
+                        queryWithMandat = queryWithMandat.Where(t => t.mandat.FinDate <= mf.FinDate);
 
-                    if (filtrePrelevementSepa.MandatFiltre.FinDate != null)
-                        queryWithMandat = queryWithMandat.Where(t => t.mandat.FinDate <= filtrePrelevementSepa.MandatFiltre.FinDate);
-
-                    query = queryWithMandat.Select(t => t.transaction);
+                    q = queryWithMandat.Select(t => t.transaction);
                 }
+
+                query = (IQueryable<T>)q;
             }
 
-            List<T> listeEntity = await query.ToListAsync();
-
-            return _mapper.Map<List<T>>(listeEntity);            
+            return await query.ToListAsync(cancellationToken);
         }
         catch (Exception ex)
         {

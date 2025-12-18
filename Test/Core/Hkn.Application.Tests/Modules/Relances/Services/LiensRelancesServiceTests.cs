@@ -7,6 +7,7 @@ using Hkn.Application.Modules.Relances.Models;
 using Hkn.Application.Modules.Relances.Services;
 using Hkn.Domain.Application.LienRelances.Entities;
 using Hkn.Domain.Application.LienRelances.Enums;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -21,20 +22,36 @@ public class LiensRelancesServiceTests
     private Mock<IRelancesService> _relancesServiceMock = null!;
     private IMapper _mapper = null!;
     private LiensRelancesService _service = null!;
+    private SqliteConnection _connection = null!;
 
     [SetUp]
     public void SetUp()
     {
+        // SQLite in-memory : la DB existe tant que la connexion reste ouverte
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
         var options = new DbContextOptionsBuilder<RelancesModuleTestDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .UseSqlite(_connection)
             .Options;
 
         _efContext = new RelancesModuleTestDbContext(options);
+
+        // Crée le schéma SQLite basé sur le modèle EF
+        _efContext.Database.EnsureCreated();
+
+        // Active les FK (bonne pratique standard)
+        _efContext.Database.ExecuteSqlRaw("PRAGMA foreign_keys = ON;");
 
         _contextMock = new Mock<IHokenDbContext>(MockBehavior.Strict);
         _contextMock
             .Setup(x => x.LiensRelances)
             .Returns(_efContext.LiensRelances);
+
+        // Par sécurité si un jour le service appelle SaveChangesAsync
+        _contextMock
+            .Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .Returns((CancellationToken ct) => _efContext.SaveChangesAsync(ct));
 
         var loggerFactory = LoggerFactory.Create(builder => { });
 
@@ -60,6 +77,7 @@ public class LiensRelancesServiceTests
     public void TearDown()
     {
         _efContext.Dispose();
+        _connection.Dispose();
     }
 
     // Helper pour créer une entité complète (tous les required initialisés)
@@ -734,7 +752,7 @@ public class LiensRelancesServiceTests
 }
 
 /// <summary>
-/// DbContext EF Core InMemory minimal pour les tests de LiensRelancesService.
+/// DbContext EF Core SQLite in-memory minimal pour les tests de LiensRelancesService.
 /// Il ne connaît QUE LienRelanceEntity.
 /// </summary>
 internal class RelancesModuleTestDbContext : DbContext
@@ -748,6 +766,10 @@ internal class RelancesModuleTestDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<LienRelanceEntity>();
+        modelBuilder.Entity<LienRelanceEntity>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.Property(x => x.Id).ValueGeneratedOnAdd();
+        });
     }
 }
