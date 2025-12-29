@@ -14,7 +14,9 @@
     <PackageVersion Include="ISO20022.Parser" Version="1.2.0" />
     <PackageVersion Include="ISO20022.Suite" Version="1.0.0" />
     <PackageVersion Include="iso20022Generator" Version="3.1.0" />
-    <PackageVersion Include="MediatR" Version="13.0.0" />
+    <PackageVersion Include="MediatR" Version="14.0.0" />
+    <PackageVersion Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.10" />
@@ -46,7 +48,7 @@
     <PackageVersion Include="Hangfire.SqlServer" Version="1.8.21" />
     <PackageVersion Include="MassTransit" Version="8.2.0" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="6.1.2" />
-	<PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
-	<PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.10" />
   </ItemGroup>
 </Project>

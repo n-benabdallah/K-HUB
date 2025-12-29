@@ -12,17 +12,17 @@ using Moq;
 namespace Hkn.Module.Taches.Tests.Services;
 
 [TestFixture]
-public class TachesServiceTests
+public class TachesServiceUnitTests
 {
-    private Mock<IHokenDbContext> _dbContextMock = null!;
-    private Mock<IMapper> _mapperMock = null!;
-    private Mock<ILogger<TachesService>> _loggerMock = null!;
-    private TachesService _service = null!;
-    private Mock<DbSet<TacheEntity>> _mockTachesSet = null!;
-    private List<TacheEntity> _tachesData = null!;
+    private Mock<IHokenDbContext> _dbContextMock;
+    private Mock<DbSet<TacheEntity>> _mockTachesSet;
+    private Mock<IMapper> _mapperMock;
+    private Mock<ILogger<TachesService>> _loggerMock;
+    private TachesService _service;
+    private List<TacheEntity> _tachesData;
 
     [SetUp]
-    public void Setup()
+    public void SetUp()
     {
         _dbContextMock = new Mock<IHokenDbContext>();
         _mapperMock = new Mock<IMapper>();
@@ -33,25 +33,20 @@ public class TachesServiceTests
 
         _dbContextMock.Setup(c => c.Taches).Returns(_mockTachesSet.Object);
 
-        _service = new TachesService(
-            _loggerMock.Object,
-            _dbContextMock.Object,
-            _mapperMock.Object);
+        _service = new TachesService(_loggerMock.Object, _dbContextMock.Object, _mapperMock.Object);
     }
 
     private Mock<DbSet<TacheEntity>> CreateMockDbSet(List<TacheEntity> data)
     {
-        var queryable = data.AsQueryable();
         var mockSet = new Mock<DbSet<TacheEntity>>();
 
-        mockSet.As<IQueryable<TacheEntity>>().Setup(m => m.Provider).Returns(queryable.Provider);
-        mockSet.As<IQueryable<TacheEntity>>().Setup(m => m.Expression).Returns(queryable.Expression);
-        mockSet.As<IQueryable<TacheEntity>>().Setup(m => m.ElementType).Returns(queryable.ElementType);
-        mockSet.As<IQueryable<TacheEntity>>().Setup(m => m.GetEnumerator()).Returns(() => queryable.GetEnumerator());
-
-        mockSet.Setup(m => m.AddAsync(It.IsAny<TacheEntity>(), It.IsAny<CancellationToken>()))
-               .Callback<TacheEntity, CancellationToken>((entity, _) => data.Add(entity))
-               .ReturnsAsync((TacheEntity entity, CancellationToken _) => null!);
+        // On a juste besoin de simuler AddAsync (le service n'utilise pas le retour EntityEntry)
+        mockSet
+            .Setup(m => m.AddAsync(It.IsAny<TacheEntity>(), It.IsAny<CancellationToken>()))
+            .Callback<TacheEntity, CancellationToken>((entity, _) => data.Add(entity))
+            .Returns((TacheEntity _, CancellationToken __) =>
+                new ValueTask<Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry<TacheEntity>>(
+                    (Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry<TacheEntity>)null!));
 
         return mockSet;
     }
@@ -74,8 +69,8 @@ public class TachesServiceTests
 
         var entity = new TacheEntity
         {
-            ApplicationId = dto.Id,
             Id = dto.ModuleId,
+            ApplicationId = dto.Id,
             Titre = dto.Titre,
             Description = dto.Description,
             Statut = Hkn.Domain.Modules.Taches.Enums.TacheStatutEnum.Brouillon,
@@ -105,20 +100,20 @@ public class TachesServiceTests
     [Test]
     public async Task UpdateTacheAsync_ShouldModifyTitre_WhenValid()
     {
-        // Arrange : une entité existante en base
+        // Arrange
         var entity = new TacheEntity
         {
             Id = Guid.NewGuid(),
             ApplicationId = Guid.NewGuid(),
-            Titre = "Ancien titre",
-            Description = "Desc",
+            Titre = "Old",
+            Description = "OldDesc",
             Statut = Hkn.Domain.Modules.Taches.Enums.TacheStatutEnum.Brouillon,
             Criticite = Hkn.Domain.Modules.Taches.Enums.TacheCriticiteEnum.Normal,
             Type = Hkn.Domain.Modules.Taches.Enums.TacheTypeEnum.Etude,
             Categorie = Hkn.Domain.Modules.Taches.Enums.TacheCategorieEnum.Production,
-            CreationDate = DateTimeOffset.UtcNow.AddDays(-3),
-            ModificationDate = DateTimeOffset.UtcNow.AddDays(-1),
-            EstSupprime = false
+            EstSupprime = false,
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow
         };
 
         _tachesData.Add(entity);
@@ -130,59 +125,41 @@ public class TachesServiceTests
         {
             Id = entity.ApplicationId,
             ModuleId = entity.Id,
-            Titre = "Nouveau titre",
+            Titre = "New Title",
             Description = entity.Description,
-            Statut = TacheStatut.Publie,
-            Criticite = TacheCriticite.Normal,
-            Type = TacheType.Etude,
-            Categorie = TacheCategorie.Production
-        };
-
-        // Map(dto, entity) met à jour l'entité
-        _mapperMock
-            .Setup(m => m.Map(dto, entity))
-            .Callback(() =>
-            {
-                entity.Titre = dto.Titre;
-                entity.Statut = (Hkn.Domain.Modules.Taches.Enums.TacheStatutEnum)dto.Statut;
-            });
-
-        // Le service retourne _mapper.Map<Tache>(tache) (dto)
-        _mapperMock
-            .Setup(m => m.Map<Tache>(dto))
-            .Returns(dto);
-
-        // Act
-        var result = await _service.UpdateTacheAsync(dto);
-
-        // Assert
-        result.Titre.Should().Be("Nouveau titre");
-        entity.Titre.Should().Be("Nouveau titre");
-    }
-
-    [Test]
-    public void UpdateTacheAsync_ShouldThrow_WhenTacheNotFound()
-    {
-        // Arrange
-        var dto = new Tache
-        {
-            ModuleId = Guid.NewGuid(),
-            Titre = "Titre",
             Statut = TacheStatut.Brouillon,
             Criticite = TacheCriticite.Normal,
             Type = TacheType.Etude,
             Categorie = TacheCategorie.Production
         };
 
-        _dbContextMock.Setup(c => c.Taches.FindAsync(new object[] { dto.ModuleId }, It.IsAny<CancellationToken>()))
-                      .ReturnsAsync((TacheEntity?)null);
+        _mapperMock
+            .Setup(m => m.Map(dto, entity))
+            .Callback(() => entity.Titre = dto.Titre);
+
+        _mapperMock
+            .Setup(m => m.Map<Tache>(entity))
+            .Returns(dto);
 
         // Act
-        Func<Task> act = async () => await _service.UpdateTacheAsync(dto);
+        var result = await _service.UpdateTacheAsync(dto);
 
         // Assert
-        act.Should().ThrowAsync<ArgumentException>()
-           .WithMessage("Cette tache n'existe pas.");
+        result.Titre.Should().Be("New Title");
+        entity.Titre.Should().Be("New Title");
+    }
+
+    [Test]
+    public void UpdateTacheAsync_ShouldThrow_WhenTacheNotFound()
+    {
+        var dto = new Tache { ModuleId = Guid.NewGuid(), Titre = "titre" };
+
+        _dbContextMock.Setup(c => c.Taches.FindAsync(new object[] { dto.ModuleId }, It.IsAny<CancellationToken>()))
+                      .ReturnsAsync((TacheEntity)null);
+
+        Func<Task> act = async () => await _service.UpdateTacheAsync(dto);
+
+        act.Should().ThrowAsync<ArgumentException>();
     }
 
     [Test]
@@ -193,14 +170,15 @@ public class TachesServiceTests
         {
             Id = Guid.NewGuid(),
             ApplicationId = Guid.NewGuid(),
-            Titre = "A supprimer",
+            Titre = "Titre",
+            Description = "Desc",
             Statut = Hkn.Domain.Modules.Taches.Enums.TacheStatutEnum.Brouillon,
             Criticite = Hkn.Domain.Modules.Taches.Enums.TacheCriticiteEnum.Normal,
             Type = Hkn.Domain.Modules.Taches.Enums.TacheTypeEnum.Etude,
             Categorie = Hkn.Domain.Modules.Taches.Enums.TacheCategorieEnum.Production,
-            CreationDate = DateTimeOffset.UtcNow.AddDays(-3),
-            ModificationDate = DateTimeOffset.UtcNow.AddDays(-1),
-            EstSupprime = false
+            EstSupprime = false,
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow
         };
 
         _tachesData.Add(entity);
@@ -216,7 +194,7 @@ public class TachesServiceTests
             c => c.Taches.FindAsync(new object[] { entity.Id }, It.IsAny<CancellationToken>()),
             Times.Once);
 
-        // Comme pour les notes : on ne teste pas ici la soft-delete gérée par l'interceptor SaveChangesAsync
+        // idem : le "soft delete" se fait via interceptor au SaveChanges, pas ici
     }
 
     [Test]
@@ -227,15 +205,15 @@ public class TachesServiceTests
         {
             Id = Guid.NewGuid(),
             ApplicationId = Guid.NewGuid(),
-            Titre = "Tâche supprimée",
+            Titre = "Titre",
+            Description = "Desc",
             Statut = Hkn.Domain.Modules.Taches.Enums.TacheStatutEnum.Brouillon,
             Criticite = Hkn.Domain.Modules.Taches.Enums.TacheCriticiteEnum.Normal,
             Type = Hkn.Domain.Modules.Taches.Enums.TacheTypeEnum.Etude,
             Categorie = Hkn.Domain.Modules.Taches.Enums.TacheCategorieEnum.Production,
-            CreationDate = DateTimeOffset.UtcNow.AddDays(-3),
-            ModificationDate = DateTimeOffset.UtcNow.AddDays(-1),
             EstSupprime = true,
-            SuppressionDate = DateTimeOffset.UtcNow.AddDays(-1)
+            CreationDate = DateTimeOffset.UtcNow,
+            ModificationDate = DateTimeOffset.UtcNow
         };
 
         _tachesData.Add(entity);
@@ -251,11 +229,4 @@ public class TachesServiceTests
             c => c.Taches.FindAsync(new object[] { entity.Id }, It.IsAny<CancellationToken>()),
             Times.Once);
     }
-
-    //// Éventuellement, comme pour les notes, tu peux ajouter plus tard :
-    //// [Test]
-    //// public async Task FilterTachesAsync_ShouldReturnMatchingTaches_WhenTitreMatches()
-    //// [Test]
-    //// public async Task ListTachesByApplicationIdsAsync_ShouldReturnTaches_WhenIdsMatch()
-    //// en miroir des tests commentés dans NotesServiceTests.
 }

@@ -1,0 +1,178 @@
+﻿using FluentAssertions;
+using Hkn.Application.Common.Interfaces;
+using Hkn.Application.Modules.Relances.Enums;
+using Hkn.Application.Modules.Relances.Features;
+using Hkn.Application.Modules.Relances.Interfaces;
+using Hkn.Application.Modules.Relances.Models;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Moq;
+
+namespace Hkn.Application.UnitTests.Modules.Relances.Features;
+
+[TestFixture]
+public class AnnulerRelanceCommandHandlerTests
+{
+    private Mock<IRelancesService> _relancesServiceMock = null!;
+    private Mock<ILiensRelancesService> _liensRelancesServiceMock = null!;
+    private Mock<IHokenDbContext> _dbContextMock = null!;
+    private IMediator _mediator = null!;
+
+    [SetUp]
+    public void Setup()
+    {
+        _relancesServiceMock = new Mock<IRelancesService>();
+        _liensRelancesServiceMock = new Mock<ILiensRelancesService>();
+        _dbContextMock = new Mock<IHokenDbContext>();
+
+        _dbContextMock
+            .Setup(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1);
+
+        var loggerFactory = LoggerFactory.Create(builder => { });
+
+        var services = new ServiceCollection();
+
+        services.AddSingleton(loggerFactory);
+        services.AddSingleton(_relancesServiceMock.Object);
+        services.AddSingleton(_liensRelancesServiceMock.Object);
+        services.AddSingleton(_dbContextMock.Object);
+
+        // Enregistre tous les handlers de l’assembly Relances (dont AnnulerRelanceCommand.Handler)
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AnnulerRelanceCommand).Assembly));
+
+        var provider = services.BuildServiceProvider();
+
+        _mediator = provider.GetRequiredService<IMediator>();
+    }
+
+    [Test]
+    public async Task AnnulerRelanceCommand_Should_Set_Statut_To_Annule_And_Update_Relance()
+    {
+        // ARRANGE
+        var relanceId = Guid.NewGuid();
+        var moduleId = Guid.NewGuid();
+
+        var command = new AnnulerRelanceCommand
+        {
+            Id = relanceId
+        };
+
+        var lien = new LienRelance
+        {
+            Id = relanceId,
+            ModuleId = moduleId
+        };
+
+        var relanceCourante = new Relance
+        {
+            Id = relanceId,
+            ModuleId = moduleId,
+            Statut = RelanceStatut.Cree,
+            DebutDate = DateTimeOffset.UtcNow.AddDays(1),
+            FinDate = DateTimeOffset.UtcNow.AddDays(10)
+        };
+
+        var relanceAnnulee = new Relance
+        {
+            Id = relanceId,
+            ModuleId = moduleId,
+            Statut = RelanceStatut.Annule,
+            DebutDate = relanceCourante.DebutDate,
+            FinDate = relanceCourante.FinDate
+        };
+
+        _liensRelancesServiceMock
+            .Setup(x => x.GetLienRelanceByIdAsync(relanceId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(lien);
+
+        _relancesServiceMock
+            .Setup(x => x.GetRelanceByIdAsync(moduleId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(relanceCourante);
+
+        _relancesServiceMock
+            .Setup(x => x.UpdateRelanceAsync(
+                It.Is<Relance>(r => r.Id == relanceId && r.Statut == RelanceStatut.Annule),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(relanceAnnulee);
+
+        // ACT
+        var result = await _mediator.Send(command);
+
+        // ASSERT
+        result.Should().NotBeNull();
+        result.Id.Should().Be(relanceId);
+        result.ModuleId.Should().Be(moduleId);
+        result.Statut.Should().Be(RelanceStatut.Annule);
+
+        _liensRelancesServiceMock.Verify(
+            x => x.GetLienRelanceByIdAsync(relanceId, It.IsAny<CancellationToken>()),
+            Times.Once);
+
+        _relancesServiceMock.Verify(
+            x => x.GetRelanceByIdAsync(moduleId, It.IsAny<CancellationToken>()),
+            Times.Once);
+
+        _relancesServiceMock.Verify(
+            x => x.UpdateRelanceAsync(
+                It.Is<Relance>(r => r.Id == relanceId && r.Statut == RelanceStatut.Annule),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+
+        _dbContextMock.Verify(
+            x => x.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Test]
+    public async Task AnnulerRelanceCommand_Should_Throw_When_Relance_Is_EnCours()
+    {
+        // ARRANGE
+        var relanceId = Guid.NewGuid();
+        var moduleId = Guid.NewGuid();
+
+        var command = new AnnulerRelanceCommand
+        {
+            Id = relanceId
+        };
+
+        var lien = new LienRelance
+        {
+            Id = relanceId,
+            ModuleId = moduleId
+        };
+
+        var relanceEnCours = new Relance
+        {
+            Id = relanceId,
+            ModuleId = moduleId,
+            Statut = RelanceStatut.EnCours,
+            DebutDate = DateTimeOffset.UtcNow.AddHours(-1),
+            FinDate = DateTimeOffset.UtcNow.AddDays(1)
+        };
+
+        _liensRelancesServiceMock
+            .Setup(x => x.GetLienRelanceByIdAsync(relanceId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(lien);
+
+        _relancesServiceMock
+            .Setup(x => x.GetRelanceByIdAsync(moduleId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(relanceEnCours);
+
+        // ACT
+        Func<Task> act = async () => await _mediator.Send(command);
+
+        // ASSERT
+        var ex = await act.Should().ThrowAsync<Exception>();
+        ex.Which.Message.Should().Be("On ne peut pas annuler une relance qui a commencé. Il faut la terminer.");
+
+        _relancesServiceMock.Verify(
+            x => x.UpdateRelanceAsync(It.IsAny<Relance>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+
+        _dbContextMock.Verify(
+            x => x.SaveChangesAsync(It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+}

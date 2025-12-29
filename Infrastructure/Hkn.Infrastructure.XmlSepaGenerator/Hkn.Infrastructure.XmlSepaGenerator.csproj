@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Hkn.Application\Hkn.Application.csproj" />
-    <ProjectReference Include="..\..\Core\Hkn.Module.Transaction\Hkn.Module.Transactions.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Transactions\Hkn.Module.Transactions.csproj" />
   </ItemGroup>
 
 </Project>

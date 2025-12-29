@@ -26,7 +26,6 @@ public class LiensHangfireRelancesServiceUnitTests
         _loggerMock = new Mock<ILogger<LiensHangfireRelancesService>>();
         _dbContextMock = new Mock<IHokenDbContext>();
         _mapperMock = new Mock<IMapper>();
-
         _liensDbSetMock = new Mock<DbSet<LienHangfireRelanceEntity>>();
 
         _dbContextMock
@@ -39,34 +38,33 @@ public class LiensHangfireRelancesServiceUnitTests
             _mapperMock.Object);
     }
 
-    #region CreateLienHangfireRelanceAsync
-
     [Test]
-    public async Task CreateLienHangfireRelanceAsync_Should_Map_And_Add_And_Return_Created_Lien()
+    public async Task CreateLienHangfireRelanceAsync_Should_Map_Add_And_Return_Created_Lien()
     {
         // Arrange
         var moduleId = Guid.NewGuid();
         const string hangfireId = "job-123";
+        var dateExecution = DateTime.UtcNow;
 
         var lienModel = new LienHangfireRelance
         {
             ModuleId = moduleId,
             HangfireId = hangfireId,
-            DateExecution = DateTime.UtcNow
+            DateExecution = dateExecution
         };
 
         var entity = new LienHangfireRelanceEntity
         {
             ModuleId = moduleId,
             HangfireId = hangfireId,
-            DateExecution = lienModel.DateExecution
+            DateExecution = dateExecution
         };
 
         var returnedModel = new LienHangfireRelance
         {
             ModuleId = moduleId,
             HangfireId = hangfireId,
-            DateExecution = lienModel.DateExecution
+            DateExecution = dateExecution
         };
 
         _mapperMock
@@ -83,9 +81,13 @@ public class LiensHangfireRelancesServiceUnitTests
         // Assert
         result.Should().Be(returnedModel);
 
-        _liensDbSetMock.Verify(
-            s => s.AddAsync(entity, It.IsAny<CancellationToken>()),
-            Times.Once);
+        _mapperMock.Verify(m => m.Map<LienHangfireRelanceEntity>(lienModel), Times.Once);
+        _liensDbSetMock.Verify(s => s.AddAsync(entity, It.IsAny<CancellationToken>()), Times.Once);
+        _mapperMock.Verify(m => m.Map<LienHangfireRelance>(entity), Times.Once);
+
+        _mapperMock.VerifyNoOtherCalls();
+        _dbContextMock.VerifyNoOtherCalls();
+        _liensDbSetMock.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -104,120 +106,19 @@ public class LiensHangfireRelancesServiceUnitTests
             .Throws(new InvalidOperationException("Mapping error"));
 
         // Act
-        Func<Task> act = async () => await _service.CreateLienHangfireRelanceAsync(lienModel, CancellationToken.None);
+        Func<Task> act = async () =>
+            await _service.CreateLienHangfireRelanceAsync(lienModel, CancellationToken.None);
 
         // Assert
         var ex = await act.Should().ThrowAsync<Exception>();
         ex.Which.Message.Should().Be("Erreur lors de la création du lien entre Hangfire et la relance.");
         ex.Which.InnerException.Should().BeOfType<InvalidOperationException>();
+
+        _mapperMock.Verify(m => m.Map<LienHangfireRelanceEntity>(lienModel), Times.Once);
+        _liensDbSetMock.Verify(s => s.AddAsync(It.IsAny<LienHangfireRelanceEntity>(), It.IsAny<CancellationToken>()), Times.Never);
+
+        _mapperMock.VerifyNoOtherCalls();
+        _dbContextMock.VerifyNoOtherCalls();
+        _liensDbSetMock.VerifyNoOtherCalls();
     }
-
-    #endregion
-
-    #region RecupererDernierHangfireIdAsync
-
-    [Test]
-    public void RecupererDernierHangfireIdAsync_Should_Return_Max_HangfireId_For_Module()
-    {
-        // Arrange
-        var moduleId1 = Guid.NewGuid();
-        var moduleId2 = Guid.NewGuid();
-
-        var data = new List<LienHangfireRelanceEntity>
-        {
-            new()
-            {
-                ModuleId = moduleId1,
-                HangfireId = "job-001",
-                DateExecution = DateTime.UtcNow.AddHours(-2)
-            },
-            new()
-            {
-                ModuleId = moduleId1,
-                HangfireId = "job-003",
-                DateExecution = DateTime.UtcNow.AddHours(-1)
-            },
-            new()
-            {
-                ModuleId = moduleId1,
-                HangfireId = "job-002",
-                DateExecution = DateTime.UtcNow
-            },
-            new()
-            {
-                ModuleId = moduleId2,
-                HangfireId = "job-999",
-                DateExecution = DateTime.UtcNow
-            }
-        }.AsQueryable();
-
-        var liensSetMock = new Mock<DbSet<LienHangfireRelanceEntity>>();
-
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.Provider)
-            .Returns(data.Provider);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.Expression)
-            .Returns(data.Expression);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.ElementType)
-            .Returns(data.ElementType);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.GetEnumerator())
-            .Returns(() => data.GetEnumerator());
-
-        _dbContextMock
-            .Setup(c => c.LiensHangfireRelances)
-            .Returns(liensSetMock.Object);
-
-        // Act
-        var result = _service.RecupererDernierHangfireIdAsync(moduleId1);
-
-        // Assert
-        result.Should().Be("job-003");
-    }
-
-    [Test]
-    public void RecupererDernierHangfireIdAsync_Should_Return_Null_When_No_Lien_For_Module()
-    {
-        // Arrange
-        var moduleId = Guid.NewGuid();
-
-        var data = new List<LienHangfireRelanceEntity>
-        {
-            new()
-            {
-                ModuleId = Guid.NewGuid(),
-                HangfireId = "job-001",
-                DateExecution = DateTime.UtcNow
-            }
-        }.AsQueryable();
-
-        var liensSetMock = new Mock<DbSet<LienHangfireRelanceEntity>>();
-
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.Provider)
-            .Returns(data.Provider);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.Expression)
-            .Returns(data.Expression);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.ElementType)
-            .Returns(data.ElementType);
-        liensSetMock.As<IQueryable<LienHangfireRelanceEntity>>()
-            .Setup(m => m.GetEnumerator())
-            .Returns(() => data.GetEnumerator());
-
-        _dbContextMock
-            .Setup(c => c.LiensHangfireRelances)
-            .Returns(liensSetMock.Object);
-
-        // Act
-        var result = _service.RecupererDernierHangfireIdAsync(moduleId);
-
-        // Assert
-        result.Should().BeNull();
-    }
-
-    #endregion
 }

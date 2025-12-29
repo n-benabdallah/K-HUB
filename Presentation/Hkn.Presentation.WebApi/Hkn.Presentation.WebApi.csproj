@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<NoWarn>$(NoWarn);1591</NoWarn>
+	  
+	  <PreserveCompilationContext>true</PreserveCompilationContext>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,7 +29,7 @@
     <ProjectReference Include="..\..\Core\Hkn.Module.Notes\Hkn.Module.Notes.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Relances\Hkn.Module.Relances.csproj" />
     <ProjectReference Include="..\..\Core\Hkn.Module.Taches\Hkn.Module.Taches.csproj" />
-    <ProjectReference Include="..\..\Core\Hkn.Module.Transaction\Hkn.Module.Transactions.csproj" />
+    <ProjectReference Include="..\..\Core\Hkn.Module.Transactions\Hkn.Module.Transactions.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrasctructure.Systempay\Hkn.Infrasctructure.Systempay.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Data\Hkn.Infrastructure.Data.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Hkn.Infrastructure.Hangfire\Hkn.Infrastructure.Hangfire.csproj" />
